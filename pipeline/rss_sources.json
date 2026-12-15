@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "2.0",
+  "verifiedAt": "2026-12-15",
+  "policyNote": "本專案僅抓取免費公開日文 RSS 標題、摘要與連結作為選題素材與參考出處，不轉載、不重製原文內容。",
+  "categories": {
+    "life": [
+      {
+        "id": "nhk_one_life",
+        "name": "NHKONEニュース（暮らし）",
+        "url": "https://news.web.nhk/n-data/conf/na/rss/cat2.xml",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "NHK 公開 RSS；僅供個人閱覽與參考連結，禁止未授權轉載原文或圖片。"
+      },
+      {
+        "id": "nhk_economy",
+        "name": "NHKニュース（経済）",
+        "url": "https://www3.nhk.or.jp/rss/news/cat5.xml",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "NHK 公開 RSS；僅作標題選題與出處連結，不轉載報導本文。"
+      },
+      {
+        "id": "yahoo_life",
+        "name": "Yahoo!ニュース（ライフ）",
+        "url": "https://news.yahoo.co.jp/rss/categories/life.xml",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "Yahoo!ニュース RSS 僅取標題選題與保留原始連結。"
+      },
+      {
+        "id": "yahoo_business",
+        "name": "Yahoo!ニュース（経済）",
+        "url": "https://news.yahoo.co.jp/rss/categories/business.xml",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "Yahoo!ニュース RSS 僅取標題選題與保留原始連結。"
+      }
+    ],
+    "work_travel": [
+      {
+        "id": "nhk_society",
+        "name": "NHKニュース（社会）",
+        "url": "https://www3.nhk.or.jp/rss/news/cat1.xml",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "NHK 公開 RSS；僅供標題選題與出處連結，不轉載原文。"
+      },
+      {
+        "id": "itmedia_business",
+        "name": "ITmedia ビジネスオンライン",
+        "url": "https://rss.itmedia.co.jp/rss/2.0/business.xml",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "ITmedia 公開 RSS 2.0；僅用於職場與商業趨勢選題及參考連結。"
+      },
+      {
+        "id": "traicy_travel",
+        "name": "TRAICY（トライシー）",
+        "url": "https://www.traicy.com/feed",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "TRAICY 旅遊交通新聞公開 RSS 2.0；僅用於交通旅遊話題選題與附註原文連結。"
+      },
+      {
+        "id": "yahoo_domestic",
+        "name": "Yahoo!ニュース（国内）",
+        "url": "https://news.yahoo.co.jp/rss/categories/domestic.xml",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "Yahoo!ニュース RSS 僅取標題與原始連結作為選題依據。"
+      }
+    ],
+    "social": [
+      {
+        "id": "itmedia_netlab",
+        "name": "ねとらぼ（ITmedia）",
+        "url": "https://rss.itmedia.co.jp/rss/2.0/netlab.xml",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "ITmedia ねとらぼ公開 RSS 2.0；僅供社群熱議趨勢選題與保留參考網址。"
+      },
+      {
+        "id": "jcast_news",
+        "name": "J-CASTニュース",
+        "url": "https://www.j-cast.com/index.xml",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "J-CAST 公開 RSS 2.0；僅作話題選題與出處引用。"
+      },
+      {
+        "id": "jcast_trend",
+        "name": "J-CASTトレンド",
+        "url": "https://www.j-cast.com/trend/index.xml",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "J-CAST トレンド公開 RSS 2.0；僅用於生活與社群流行話題選題。"
+      },
+      {
+        "id": "yahoo_top_picks",
+        "name": "Yahoo!ニュース・トピックス（主要）",
+        "url": "https://news.yahoo.co.jp/rss/topics/top-picks.xml",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "Yahoo!ニュース トピックス RSS 僅作為熱度比對與出處連結。"
+      }
+    ],
+    "culture": [
+      {
+        "id": "nhk_top",
+        "name": "NHKニュース（主要）",
+        "url": "https://www3.nhk.or.jp/rss/news/cat0.xml",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "NHK 公開 RSS；僅供主要時事選題與原文導流連結。"
+      },
+      {
+        "id": "nhk_culture_ent",
+        "name": "NHKニュース（文化・エンタメ）",
+        "url": "https://www3.nhk.or.jp/rss/news/cat2.xml",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "NHK 公開 RSS；僅供文化時事選題與出處連結。"
+      },
+      {
+        "id": "nhk_one_sci_culture",
+        "name": "NHKONEニュース（科学・文化）",
+        "url": "https://news.web.nhk/n-data/conf/na/rss/cat3.xml",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "NHK 公開 RSS；僅取標題摘要與連結作為文化選題素材。"
+      },
+      {
+        "id": "yahoo_topics_domestic",
+        "name": "Yahoo!ニュース・トピックス（国内）",
+        "url": "https://news.yahoo.co.jp/rss/topics/domestic.xml",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "Yahoo!ニュース RSS 僅作時事熱度參考與附註原文連結。"
+      }
+    ],
+    "med_tech": [
+      {
+        "id": "nhk_sci_med",
+        "name": "NHKニュース（科学・医療）",
+        "url": "https://www3.nhk.or.jp/rss/news/cat3.xml",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "NHK 公開 RSS；僅作醫療與科學新知選題與參考出處。"
+      },
+      {
+        "id": "itmedia_news",
+        "name": "ITmedia NEWS",
+        "url": "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "ITmedia NEWS 公開 RSS 2.0；僅用於科技與 AI 話題選題及出處連結。"
+      },
+      {
+        "id": "yahoo_it",
+        "name": "Yahoo!ニュース（IT）",
+        "url": "https://news.yahoo.co.jp/rss/categories/it.xml",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "Yahoo!ニュース RSS 僅取標題與原始連結作為選題參考。"
+      },
+      {
+        "id": "yahoo_science",
+        "name": "Yahoo!ニュース（科学）",
+        "url": "https://news.yahoo.co.jp/rss/categories/science.xml",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "Yahoo!ニュース RSS 僅取標題與原始連結作為選題參考。"
+      }
+    ],
+    "drama_anime": [
+      {
+        "id": "animeanime",
+        "name": "アニメ！アニメ！",
+        "url": "https://animeanime.jp/rss20/index.rdf",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "アニメ！アニメ！公開 RSS；僅作動畫新聞話題背景選題與出處連結，嚴禁引用劇中台詞。"
+      },
+      {
+        "id": "realsound_movie",
+        "name": "Real Sound 映画部",
+        "url": "https://realsound.jp/movie/feed",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "Real Sound 公開 RSS 2.0；僅作日劇與電影話題背景參考，教案對話完全原創、不引用台詞。"
+      },
+      {
+        "id": "yahoo_entertainment",
+        "name": "Yahoo!ニュース（エンタメ）",
+        "url": "https://news.yahoo.co.jp/rss/categories/entertainment.xml",
+        "format": "rss2",
+        "enabled": true,
+        "terms_note": "Yahoo!ニュース RSS 僅作日劇動漫話題選題與出處連結。"
+      }
+    ]
+  }
+}

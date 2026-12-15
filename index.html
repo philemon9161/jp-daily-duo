@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#58CC02">
+  <title>日語每日闖關｜jp_daily_duo（N5–N3 時事微學習）</title>
+  <meta name="description" content="Duolingo 風格每日日語微學習網站：6+1 日本時事主題、N5–N3 混合難度、男女聲真人級 MP3 + Web Speech 備援、5 種互動闖關題型與 SM-2 SRS 複習。">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Gamified HUD Header -->
+    <header class="top-hud">
+      <div class="hud-inner">
+        <button type="button" id="brand-home-btn" class="brand-btn" aria-label="回到學習路徑">
+          <span class="brand-badge" aria-hidden="true">日</span>
+          <span class="brand-info">
+            <span class="brand-title">日語每日闖關</span>
+            <span class="brand-sub">jp_daily_duo ・ N5–N3</span>
+          </span>
+        </button>
+
+        <div class="hud-stats" aria-label="學習成就統計">
+          <div class="stat-pill stat-streak" title="連續學習天數">
+            <span aria-hidden="true">🔥</span>
+            <span id="hud-streak">0</span>
+          </div>
+          <div class="stat-pill stat-xp" title="累積經驗值 XP">
+            <span aria-hidden="true">⚡</span>
+            <span id="hud-xp">0</span>
+          </div>
+          <button type="button" id="hud-sfx-btn" class="icon-chip" title="切換答題音效" aria-label="切換答題音效">🔊</button>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation Bar -->
+      <nav class="primary-nav" aria-label="主要導覽">
+        <button type="button" class="nav-tab is-active" data-tab="path">
+          <span class="nav-icon" aria-hidden="true">🗺️</span>
+          <span>學習路徑</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="vocab">
+          <span class="nav-icon" aria-hidden="true">📘</span>
+          <span>生字本</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="grammar">
+          <span class="nav-icon" aria-hidden="true">⚖️</span>
+          <span>文法庫</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="srs">
+          <span class="nav-icon" aria-hidden="true">🔁</span>
+          <span>SRS 複習</span>
+          <span id="nav-srs-badge" class="badge-pill is-hidden">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="settings">
+          <span class="nav-icon" aria-hidden="true">⚙️</span>
+          <span>備份設定</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Dynamic Workspace -->
+    <main id="main-content" class="main-content" aria-live="polite">
+      <div class="loading-box">正在載入今日日語關卡…</div>
+    </main>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav class="mobile-bottom-nav" aria-label="行動版導覽">
+      <button type="button" class="m-nav-btn is-active" data-tab="path">
+        <span aria-hidden="true">🗺️</span>
+        <span>路徑</span>
+      </button>
+      <button type="button" class="m-nav-btn" data-tab="vocab">
+        <span aria-hidden="true">📘</span>
+        <span>生字</span>
+      </button>
+      <button type="button" class="m-nav-btn" data-tab="grammar">
+        <span aria-hidden="true">⚖️</span>
+        <span>文法</span>
+      </button>
+      <button type="button" class="m-nav-btn" data-tab="srs">
+        <span aria-hidden="true">🔁</span>
+        <span>複習</span>
+        <span id="m-nav-srs-badge" class="m-badge is-hidden">0</span>
+      </button>
+      <button type="button" class="m-nav-btn" data-tab="settings">
+        <span aria-hidden="true">⚙️</span>
+        <span>設定</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Full-Screen Duolingo Quiz Overlay -->
+  <div id="quiz-overlay" class="quiz-overlay is-hidden" role="dialog" aria-modal="true" aria-label="每日互動闖關"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript-banner">
+      本網站需要啟用 JavaScript 才能使用互動闖關、MP3／語音朗讀與 SRS 複習功能。
+    </div>
+  </noscript>
+
+  <!-- DATA_VERSION -->
+  <script src="data/index.js?v=20261215185732"></script>
+  <script src="data/vocab_bank.js?v=20261215185732"></script>
+  <script src="data/grammar_bank.js?v=20261215185732"></script>
+  <!-- /DATA_VERSION -->
+
+  <script src="js/audio.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/quiz_engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
