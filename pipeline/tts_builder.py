@@ -1,8 +1,14 @@
-"""Batch Japanese MP3 synthesizer using edge-tts with hash caching and graceful fallback.
+"""Batch Japanese MP3 synthesizer using edge-tts with hash caching and graceful fallback (v3).
 
-Synthesizes lightweight mono MP3 files (ja-JP-NanamiNeural / ja-JP-KeitaNeural) under
-`data/audio/YYYY-MM-DD/*.mp3`. Any network/rate-limit failure logs a warning and leaves
-`audioPath = None` so the frontend seamlessly falls back to Web Speech API.
+Synthesizes mono MP3 files (ja-JP-NanamiNeural / ja-JP-KeitaNeural) under `data/audio/YYYY-MM-DD/*.mp3` for:
+- Vocab words (10-15)
+- Grammar demo sentences (5-8)
+- Shared example pool sentences (10-15)
+- Reading passage sentences (4-6)
+- Dialogue lines (4-6)
+- Listening task clips (listening_cloze & audio_word_bank)
+- Writing model sentences (2-3)
+- Comprehensive exercise clips (cloze_choice, word_bank, dialogue_reply)
 """
 
 from __future__ import annotations
@@ -53,7 +59,7 @@ def collect_audio_tasks(
     lesson: DailyLesson,
     audio_root: Path = AUDIO_DIR,
 ) -> list[AudioTask]:
-    """Collect every speakable item in a DailyLesson with deterministic IDs & relative paths."""
+    """Collect every speakable item in a v3 DailyLesson with deterministic IDs & relative paths."""
     date_dir = audio_root / lesson.date
     tasks: list[AudioTask] = []
 
@@ -78,19 +84,30 @@ def collect_audio_tasks(
 
     for v in lesson.vocab:
         _add(f"vocab_{v.id}", v.word, "female")
-        _add(f"vocab_{v.id}_ex", v.example.ja, "female")
 
-    for g in lesson.grammar:
-        for idx, ex in enumerate(g.examples, start=1):
-            _add(f"grammar_{g.id}_ex{idx}", ex.ja, "female" if idx % 2 == 1 else "male")
+    for idx, g in enumerate(lesson.grammar, start=1):
+        _add(f"grammar_{g.id}_demo", g.demoJa, "female" if idx % 2 == 1 else "male")
+
+    for ex_item in lesson.examples:
+        _add(f"example_{ex_item.id}", ex_item.ja, ex_item.voice)
+
+    for sent in lesson.reading.sentences:
+        _add(f"reading_{sent.id}", sent.ja, "female")
 
     for line in lesson.dialogue:
         _add(f"dlg_{line.id}", line.ja, line.voice)
 
+    for lt in lesson.listeningTasks:
+        if lt.type == "listening_cloze":
+            _add(f"lt_{lt.id}", lt.audioJa, lt.audioVoice)
+        elif lt.type == "audio_word_bank":
+            _add(f"lt_{lt.id}", lt.targetJa, lt.audioVoice)
+
+    for wt in lesson.writingTasks:
+        _add(f"wt_{wt.id}", wt.modelJa, "female")
+
     for ex in lesson.exercises:
-        if ex.type == "listening_choice":
-            _add(f"ex_{ex.id}", ex.audioJa, ex.audioVoice)
-        elif ex.type == "cloze_choice":
+        if ex.type == "cloze_choice":
             _add(f"ex_{ex.id}", ex.audioJa, "female")
         elif ex.type == "word_bank":
             _add(f"ex_{ex.id}", ex.targetJa, "female")
@@ -114,9 +131,9 @@ async def build_lesson_audio_async(
     audio_root: Path = AUDIO_DIR,
     synth_func: SynthFunc | None = None,
     dry_run: bool = False,
-    concurrency: int = 3,
+    concurrency: int = 4,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Synthesize all MP3s for a lesson dict and populate `audioPath` fields in place (on a copy)."""
+    """Synthesize all MP3s for a v3 lesson dict and populate audioPath fields on a copy."""
     lesson = DailyLesson.model_validate(lesson_dict)
     tasks = collect_audio_tasks(lesson, audio_root=audio_root)
     date_dir = audio_root / lesson.date
@@ -172,26 +189,35 @@ async def build_lesson_audio_async(
             encoding="utf-8",
         )
 
-    # Inject resolved audioPath values back into a deep-copied dict
+    # Inject resolved audio paths into deep-copied dict
     updated = json.loads(json.dumps(lesson_dict, ensure_ascii=False))
     for v in updated.get("vocab", []):
-        vid = v["id"]
-        v["audioPath"] = available_map.get(f"vocab_{vid}")
-        if isinstance(v.get("example"), dict):
-            v["example"]["audioPath"] = available_map.get(f"vocab_{vid}_ex")
+        v["audioPath"] = available_map.get(f"vocab_{v['id']}")
 
     for g in updated.get("grammar", []):
-        gid = g["id"]
-        for idx, ex in enumerate(g.get("examples", []), start=1):
-            ex["audioPath"] = available_map.get(f"grammar_{gid}_ex{idx}")
+        g["demoAudioPath"] = available_map.get(f"grammar_{g['id']}_demo")
+
+    for ex_item in updated.get("examples", []):
+        ex_item["audioPath"] = available_map.get(f"example_{ex_item['id']}")
+
+    reading = updated.get("reading")
+    if isinstance(reading, dict):
+        for sent in reading.get("sentences", []):
+            sent["audioPath"] = available_map.get(f"reading_{sent['id']}")
 
     for line in updated.get("dialogue", []):
         line["audioPath"] = available_map.get(f"dlg_{line['id']}")
 
+    for lt in updated.get("listeningTasks", []):
+        if lt.get("type") in ("listening_cloze", "audio_word_bank"):
+            lt["audioPath"] = available_map.get(f"lt_{lt['id']}")
+
+    for wt in updated.get("writingTasks", []):
+        wt["modelAudioPath"] = available_map.get(f"wt_{wt['id']}")
+
     for ex in updated.get("exercises", []):
-        eid = ex["id"]
-        if ex.get("type") in ("listening_choice", "cloze_choice", "word_bank", "dialogue_reply"):
-            ex["audioPath"] = available_map.get(f"ex_{eid}")
+        if ex.get("type") in ("cloze_choice", "word_bank", "dialogue_reply"):
+            ex["audioPath"] = available_map.get(f"ex_{ex['id']}")
 
     stats = {
         "date": lesson.date,
@@ -222,7 +248,7 @@ def build_lesson_audio(
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Generate edge-tts MP3 audio for a DailyLesson.")
+    parser = argparse.ArgumentParser(description="Generate edge-tts MP3 audio for a v3 DailyLesson.")
     parser.add_argument("--date", required=True, help="Lesson date YYYY-MM-DD (reads data/lessons/raw/<date>.json)")
     parser.add_argument("--raw-dir", default=str(RAW_LESSONS_DIR), help="Directory containing raw lesson JSONs")
     parser.add_argument("--audio-dir", default=str(AUDIO_DIR), help="Directory to write audio MP3s")

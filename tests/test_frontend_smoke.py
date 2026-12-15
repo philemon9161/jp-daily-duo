@@ -1,55 +1,66 @@
-"""Static frontend smoke tests (offline/file:// compatibility & contract integrity)."""
+"""Static frontend smoke tests & v3 aesthetic / live lesson verification."""
 
 from __future__ import annotations
 
 import json
 import re
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+from pipeline.config import PROJECT_ROOT, RAW_LESSONS_DIR
+from pipeline.validator import validate_lesson_dict
+
+_EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]")
 
 
-class TestFrontendSmoke(unittest.TestCase):
-    def test_required_frontend_files_exist_utf8_no_bom(self) -> None:
-        required = [
-            "index.html",
-            "manifest.webmanifest",
+class TestV3FrontendSmoke(unittest.TestCase):
+    def test_index_html_references_all_v3_assets_and_zero_emoji(self) -> None:
+        html = (PROJECT_ROOT / "index.html").read_text(encoding="utf-8")
+        for asset in (
             "css/style.css",
-            "js/audio.js",
+            "js/storage.js",
             "js/progress.js",
+            "js/audio.js",
+            "js/recorder.js",
             "js/quiz_engine.js",
             "js/app.js",
-        ]
-        for rel in required:
-            p = PROJECT_ROOT / rel
-            self.assertTrue(p.exists(), f"Missing frontend file: {rel}")
-            raw = p.read_bytes()
-            self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), f"File should not have UTF-8 BOM: {rel}")
-            raw.decode("utf-8")
+            "data/index.js",
+            "data/vocab_bank.js",
+            "data/grammar_bank.js",
+        ):
+            self.assertIn(asset, html, msg=f"Missing asset in index.html: {asset}")
+        self.assertEqual(_EMOJI_RE.findall(html), [], msg="index.html must not contain emojis")
 
-    def test_index_html_offline_compatible_and_version_block_valid(self) -> None:
-        html = (PROJECT_ROOT / "index.html").read_text(encoding="utf-8")
-        # Must NOT use ES modules (breaks file:// in browsers) or external CDN scripts
-        self.assertNotIn('type="module"', html)
-        self.assertIsNone(re.search(r'<script[^>]+src="https?://', html))
-        self.assertIsNone(re.search(r'<link[^>]+href="https?://', html))
-        # Must contain DATA_VERSION block with all 3 data scripts
-        self.assertIn("<!-- DATA_VERSION -->", html)
-        self.assertIn("<!-- /DATA_VERSION -->", html)
-        self.assertIn("data/index.js?v=", html)
-        self.assertIn("data/vocab_bank.js?v=", html)
-        self.assertIn("data/grammar_bank.js?v=", html)
+    def test_css_has_washi_palette_and_no_ai_gradients(self) -> None:
+        css = (PROJECT_ROOT / "css" / "style.css").read_text(encoding="utf-8")
+        self.assertIn("#F7F4EC", css)
+        self.assertIn("#1F4E79", css)
+        self.assertIn("#C44536", css)
+        self.assertNotIn("linear-gradient", css.lower())
 
-    def test_manifest_is_valid_json(self) -> None:
-        manifest = json.loads((PROJECT_ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["display"], "standalone")
-        self.assertEqual(manifest["lang"], "zh-Hant-TW")
+    def test_js_files_pass_node_syntax_check_if_available(self) -> None:
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node not installed")
+        for js_file in sorted((PROJECT_ROOT / "js").glob("*.js")):
+            proc = subprocess.run([node, "--check", str(js_file)], capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, msg=f"Syntax error in {js_file.name}: {proc.stderr}")
 
-    def test_quiz_engine_supports_all_5_types(self) -> None:
-        quiz_js = (PROJECT_ROOT / "js" / "quiz_engine.js").read_text(encoding="utf-8")
-        for qtype in ("match_pairs", "listening_choice", "cloze_choice", "word_bank", "dialogue_reply"):
-            self.assertIn(qtype, quiz_js, f"quiz_engine.js missing handler for {qtype}")
+    def test_live_day1_lesson_validates_as_v3_full_capacity(self) -> None:
+        raw_path = RAW_LESSONS_DIR / "2026-12-15.json"
+        if not raw_path.exists():
+            self.skipTest("2026-12-15.json not generated yet")
+        data = json.loads(raw_path.read_text(encoding="utf-8"))
+        self.assertEqual(data.get("schemaVersion"), "3.0")
+        report = validate_lesson_dict(data)
+        self.assertTrue(report.valid, msg=f"Live 2026-12-15 failed validation: {report.hard_errors}")
+        self.assertGreaterEqual(len(data["vocab"]), 10)
+        self.assertGreaterEqual(len(data["grammar"]), 5)
+        self.assertGreaterEqual(len(data["examples"]), 10)
+        self.assertGreaterEqual(len(data["listeningTasks"]), 4)
+        self.assertGreaterEqual(len(data["writingTasks"]), 2)
 
 
 if __name__ == "__main__":

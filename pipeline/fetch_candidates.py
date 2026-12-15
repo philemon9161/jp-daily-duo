@@ -1,4 +1,7 @@
-"""Fetch daily Japanese RSS candidates (or Sunday weekly review pool) with 12-week deduplication.
+"""Fetch daily Japanese RSS candidates (or Sunday weekly review pool) with:
+- 12-week RSS topic deduplication
+- 365-day vocabulary avoid-list injection
+- 60-day grammar avoid-list injection
 
 Uses Python standard library only (urllib.request + xml.etree.ElementTree).
 """
@@ -24,14 +27,18 @@ if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
 from pipeline.config import (
+    GRAMMAR_DEDUP_DAYS,
     HISTORY_AVOID_WEEKS,
+    HISTORY_GRAMMAR_PATH,
     HISTORY_TOPICS_PATH,
+    HISTORY_VOCAB_PATH,
     RAW_LESSONS_DIR,
     RSS_SOURCES_PATH,
     RSS_TIMEOUT_SECONDS,
     RSS_USER_AGENT,
     SCHEMA_VERSION,
     TAIPEI_TZ,
+    VOCAB_DEDUP_DAYS,
     WORK_DIR,
     date_to_iso_week,
     get_topic_for_date,
@@ -40,7 +47,13 @@ from pipeline.config import (
     resolve_category_code,
     today_taipei_str,
 )
-from pipeline.schemas import CandidateItem, HistoryTopicsFile, validate_http_url
+from pipeline.schemas import (
+    CandidateItem,
+    HistoryGrammarFile,
+    HistoryTopicsFile,
+    HistoryVocabFile,
+    validate_http_url,
+)
 
 _HTML_TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
@@ -239,7 +252,7 @@ def load_recent_history(
     history_path: Path = HISTORY_TOPICS_PATH,
     avoid_weeks: int = HISTORY_AVOID_WEEKS,
 ) -> tuple[set[str], set[str]]:
-    """Return (recent_title_keys, recent_urls) within the last `avoid_weeks` weeks."""
+    """Return (recent_title_keys, recent_urls) within the last `avoid_weeks` weeks (excluding target_date)."""
     if not history_path.exists():
         return set(), set()
     try:
@@ -253,6 +266,8 @@ def load_recent_history(
     keys: set[str] = set()
     urls: set[str] = set()
     for entry in hist.entries:
+        if entry.date == target_date_str:
+            continue
         try:
             ed = parse_date_str(entry.date)
         except ValueError:
@@ -265,11 +280,71 @@ def load_recent_history(
     return keys, urls
 
 
+def load_avoid_vocab(
+    target_date_str: str,
+    history_vocab_path: Path = HISTORY_VOCAB_PATH,
+    dedup_days: int = VOCAB_DEDUP_DAYS,
+) -> list[str]:
+    """Return sorted list of vocabulary words used within the last 365 days (excluding target_date)."""
+    if not history_vocab_path.exists():
+        return []
+    try:
+        hist = HistoryVocabFile.model_validate(json.loads(history_vocab_path.read_text(encoding="utf-8")))
+    except Exception:
+        return []
+    target_d = parse_date_str(target_date_str)
+    cutoff = target_d - timedelta(days=dedup_days)
+    words: set[str] = set()
+    for entry in hist.entries:
+        for ds in entry.dates:
+            if ds == target_date_str:
+                continue
+            try:
+                ed = parse_date_str(ds)
+            except ValueError:
+                continue
+            if cutoff <= ed <= target_d:
+                words.add(entry.word)
+                if entry.lemma and entry.lemma != entry.word:
+                    words.add(entry.lemma)
+                break
+    return sorted(words)
+
+
+def load_avoid_grammar(
+    target_date_str: str,
+    history_grammar_path: Path = HISTORY_GRAMMAR_PATH,
+    dedup_days: int = GRAMMAR_DEDUP_DAYS,
+) -> list[str]:
+    """Return sorted list of grammar patterns used within the last 60 days (excluding target_date)."""
+    if not history_grammar_path.exists():
+        return []
+    try:
+        hist = HistoryGrammarFile.model_validate(json.loads(history_grammar_path.read_text(encoding="utf-8")))
+    except Exception:
+        return []
+    target_d = parse_date_str(target_date_str)
+    cutoff = target_d - timedelta(days=dedup_days)
+    patterns: set[str] = set()
+    for entry in hist.entries:
+        for ds in entry.dates:
+            if ds == target_date_str:
+                continue
+            try:
+                ed = parse_date_str(ds)
+            except ValueError:
+                continue
+            if cutoff <= ed <= target_d:
+                patterns.add(entry.pattern)
+                break
+    return sorted(patterns)
+
+
 def build_weekly_review_pool(
     target_date_str: str,
     raw_dir: Path = RAW_LESSONS_DIR,
 ) -> dict[str, Any]:
-    """Collect vocabulary, grammar, and topics from Mon-Sat of the same week for Sunday Boss Review."""
+    """Collect vocabulary, grammar, and topics from Mon-Sat of the same week for Sunday Review."""
     target_d = parse_date_str(target_date_str)
     week_str = date_to_iso_week(target_d)
     pool_lessons: list[dict[str, Any]] = []
@@ -284,7 +359,6 @@ def build_weekly_review_pool(
                 continue
             if lesson.get("categoryCode") == "review":
                 continue
-            # Prefer same week, or fall back to last 6 days
             try:
                 ld = parse_date_str(str(lesson.get("date", "")))
             except ValueError:
@@ -309,12 +383,15 @@ def build_weekly_review_pool(
         "mode": "weekly_review_pool",
         "date": target_date_str,
         "week": week_str,
+        "weekday": target_d.weekday(),
         "categoryCode": "review",
-        "categoryName": "週總複習 Boss 關",
+        "categoryName": "週總複習",
         "fetchedAt": iso_now_taipei(),
         "sourceLessons": pool_lessons,
         "vocabPool": vocab_pool,
         "grammarPool": grammar_pool,
+        "avoidVocab365d": [],
+        "avoidGrammar60d": [],
     }
 
 
@@ -324,6 +401,8 @@ def fetch_daily_candidates(
     category_override: str | None = None,
     rss_sources_path: Path = RSS_SOURCES_PATH,
     history_path: Path = HISTORY_TOPICS_PATH,
+    history_vocab_path: Path = HISTORY_VOCAB_PATH,
+    history_grammar_path: Path = HISTORY_GRAMMAR_PATH,
     raw_dir: Path = RAW_LESSONS_DIR,
     fetcher: HttpFetcher = default_http_fetch,
     max_candidates: int = 20,
@@ -340,6 +419,9 @@ def fetch_daily_candidates(
 
     if cat_code == "review":
         return build_weekly_review_pool(date_str, raw_dir=raw_dir)
+
+    avoid_vocab = load_avoid_vocab(date_str, history_vocab_path=history_vocab_path)
+    avoid_grammar = load_avoid_grammar(date_str, history_grammar_path=history_grammar_path)
 
     if offline_mock:
         mock_items = [
@@ -373,6 +455,8 @@ def fetch_daily_candidates(
             "categoryCode": cat_code,
             "fetchedAt": iso_now_taipei(),
             "sourcesStatus": [{"sourceId": "mock", "ok": True, "count": len(mock_items)}],
+            "avoidVocab365d": avoid_vocab,
+            "avoidGrammar60d": avoid_grammar,
             "candidates": [c.model_dump() for c in mock_items],
         }
 
@@ -414,7 +498,6 @@ def fetch_daily_candidates(
                 {"sourceId": src_id, "name": src_name, "ok": False, "error": str(exc)}
             )
 
-    # Sort newest first (items with publishedAt first)
     all_items.sort(key=lambda x: x.publishedAt or "", reverse=True)
     selected = all_items[:max_candidates]
 
@@ -427,12 +510,14 @@ def fetch_daily_candidates(
         "categoryCode": cat_code,
         "fetchedAt": iso_now_taipei(),
         "sourcesStatus": sources_status,
+        "avoidVocab365d": avoid_vocab,
+        "avoidGrammar60d": avoid_grammar,
         "candidates": [c.model_dump() for c in selected],
     }
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Fetch daily Japanese RSS candidates for jp_daily_duo.")
+    parser = argparse.ArgumentParser(description="Fetch daily Japanese RSS candidates for jp_daily_duo v3.")
     parser.add_argument("--date", default=None, help="Target date YYYY-MM-DD (default: today in Asia/Taipei)")
     parser.add_argument("--category", default=None, help="Override category code or Chinese name")
     parser.add_argument("--max", type=int, default=20, help="Max candidate items to return")
@@ -451,7 +536,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     count = len(result.get("candidates", result.get("vocabPool", [])))
-    print(f"[fetch_candidates] date={result['date']} category={result['categoryCode']} items={count} -> {out_path}")
+    print(
+        f"[fetch_candidates] date={result['date']} category={result['categoryCode']} "
+        f"items={count} avoid_vocab={len(result.get('avoidVocab365d', []))} "
+        f"avoid_grammar={len(result.get('avoidGrammar60d', []))} -> {out_path}"
+    )
     return 0
 
 

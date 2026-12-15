@@ -1,60 +1,14 @@
 /* ==========================================================================
-   jp_daily_duo — Progress, Streak, XP, SM-2 SRS & JSON Backup (window.JP_V2_PROGRESS)
-   All keys strictly prefixed with "jp_daily_duo:"
+   日々日本語 v3 — Learning Records, Makeup Calendar, Notebook & Multi-Week Mistake Recall
+   (window.JP_PROGRESS) — Isolated per active profile via window.JP_STORAGE
    ========================================================================== */
 (function (global) {
   "use strict";
 
-  var STORAGE_KEY = "jp_daily_duo:state_v1";
-  var DAY_MS = 24 * 60 * 60 * 1000;
-
-  var memoryFallback = null;
-
-  function defaultState() {
-    return {
-      schemaVersion: "2.0",
-      xp: 0,
-      completedLessons: {}, // { "YYYY-MM-DD": { attempts, bestAccuracy, xpEarned, completedAt } }
-      activeDates: [],      // ["YYYY-MM-DD", ...] unique sorted
-      srs: {},              // { "vocab:v-xxx" | "grammar:g-xxx": { id, kind, reps, interval, easeFactor, lapses, dueAt } }
-      prefs: {
-        showRuby: true,
-        dialogueMode: "full" // "blind" | "ja" | "full"
-      }
-    };
-  }
-
-  function loadState() {
-    try {
-      if (global.localStorage) {
-        var raw = global.localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          var parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === "object") {
-            var base = defaultState();
-            return {
-              schemaVersion: "2.0",
-              xp: typeof parsed.xp === "number" ? parsed.xp : 0,
-              completedLessons: parsed.completedLessons && typeof parsed.completedLessons === "object" ? parsed.completedLessons : {},
-              activeDates: Array.isArray(parsed.activeDates) ? parsed.activeDates : [],
-              srs: parsed.srs && typeof parsed.srs === "object" ? parsed.srs : {},
-              prefs: Object.assign(base.prefs, parsed.prefs || {})
-            };
-          }
-        }
-      }
-    } catch (_e) {}
-    return memoryFallback || defaultState();
-  }
-
-  function saveState(state) {
-    memoryFallback = state;
-    try {
-      if (global.localStorage) {
-        global.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      }
-    } catch (_e) {}
-  }
+  // Multi-week recall schedule (days): 1d -> 3d -> 1w -> 2w -> 4w
+  var REVIEW_STAGES = [1, 3, 7, 14, 28];
+  var STAGE_LABELS = ["第 1 天複習", "第 3 天複習", "第 1 週複習", "第 2 週複習", "第 4 週複習"];
+  var STEP_KEYS = ["vocab", "grammar", "examples", "reading", "listening", "writing", "quiz"];
 
   function todayLocalIso() {
     var d = new Date();
@@ -73,7 +27,90 @@
     return y + "-" + m + "-" + day;
   }
 
-  function recordActiveToday(state) {
+  function defaultUserState() {
+    return {
+      schemaVersion: "3.0",
+      activeDates: [],
+      lessonProgress: {}, // { "YYYY-MM-DD": { stepsDone:{}, lastStep:"vocab", quizScore:null, completedAt:null, isMakeup:false } }
+      bookmarks: {},      // { "vocab:v-xxx": true, "grammar:g-xxx": true }
+      notes: {},          // { "vocab:v-xxx": "...", "grammar:g-xxx": "..." }
+      errorCounts: {},    // { "vocab:v-xxx": 2, ... }
+      mistakes: {},       // { "YYYY-MM-DD::section::itemId": { key, lessonDate, section, itemId, promptPreview, linkedIds, stage, lapses, nextDueDate, lastReviewedAt, mastered } }
+      skillStats: {
+        reading: { ok: 0, total: 0 },
+        listening: { ok: 0, total: 0 },
+        writing: { ok: 0, total: 0 },
+        exercise: { ok: 0, total: 0 }
+      },
+      recentLogs: [],
+      prefs: {
+        showRuby: true,
+        hideExampleZh: false,
+        shadowingAutoPause: true,
+        dialogueSubtitleMode: "full" // "blind" | "ja" | "ruby" | "full"
+      }
+    };
+  }
+
+  function normalizeState(raw) {
+    var base = defaultUserState();
+    if (!raw || typeof raw !== "object") return base;
+    return {
+      schemaVersion: "3.0",
+      activeDates: Array.isArray(raw.activeDates) ? raw.activeDates.slice() : [],
+      lessonProgress: raw.lessonProgress && typeof raw.lessonProgress === "object" ? raw.lessonProgress : {},
+      bookmarks: raw.bookmarks && typeof raw.bookmarks === "object" ? raw.bookmarks : {},
+      notes: raw.notes && typeof raw.notes === "object" ? raw.notes : {},
+      errorCounts: raw.errorCounts && typeof raw.errorCounts === "object" ? raw.errorCounts : {},
+      mistakes: raw.mistakes && typeof raw.mistakes === "object" ? raw.mistakes : {},
+      skillStats: {
+        reading: Object.assign({ ok: 0, total: 0 }, (raw.skillStats && raw.skillStats.reading) || {}),
+        listening: Object.assign({ ok: 0, total: 0 }, (raw.skillStats && raw.skillStats.listening) || {}),
+        writing: Object.assign({ ok: 0, total: 0 }, (raw.skillStats && raw.skillStats.writing) || {}),
+        exercise: Object.assign({ ok: 0, total: 0 }, (raw.skillStats && raw.skillStats.exercise) || {})
+      },
+      recentLogs: Array.isArray(raw.recentLogs) ? raw.recentLogs.slice(0, 60) : [],
+      prefs: Object.assign(base.prefs, raw.prefs || {})
+    };
+  }
+
+  function load() {
+    var profile = global.JP_STORAGE.getActiveProfile();
+    var saved = global.JP_STORAGE.loadUserState(profile.id);
+    if (saved) return normalizeState(saved);
+
+    // One-time migration from legacy v1 state for default profile
+    var fresh = defaultUserState();
+    if (profile.id === "u_default") {
+      var legacy = global.JP_STORAGE.readLegacyV1State();
+      if (legacy && typeof legacy === "object") {
+        if (Array.isArray(legacy.activeDates)) fresh.activeDates = legacy.activeDates.slice();
+        if (legacy.completedLessons && typeof legacy.completedLessons === "object") {
+          Object.keys(legacy.completedLessons).forEach(function (dt) {
+            var rec = legacy.completedLessons[dt];
+            fresh.lessonProgress[dt] = {
+              stepsDone: { vocab: true, grammar: true, examples: true, reading: true, listening: true, writing: true, quiz: true },
+              lastStep: "quiz",
+              quizScore: rec && typeof rec.bestAccuracy === "number" ? rec.bestAccuracy : 100,
+              completedAt: (rec && rec.completedAt) || new Date().toISOString(),
+              isMakeup: false
+            };
+          });
+        }
+        if (legacy.prefs && typeof legacy.prefs.showRuby === "boolean") {
+          fresh.prefs.showRuby = legacy.prefs.showRuby;
+        }
+        global.JP_STORAGE.saveUserState(fresh, profile.id);
+      }
+    }
+    return fresh;
+  }
+
+  function save(state) {
+    global.JP_STORAGE.saveUserState(state);
+  }
+
+  function touchActiveToday(state) {
     var today = todayLocalIso();
     if (state.activeDates.indexOf(today) === -1) {
       state.activeDates.push(today);
@@ -81,17 +118,101 @@
     }
   }
 
+  function appendLog(state, entry) {
+    state.recentLogs.unshift(Object.assign({
+      date: todayLocalIso(),
+      at: new Date().toISOString()
+    }, entry));
+    if (state.recentLogs.length > 60) {
+      state.recentLogs = state.recentLogs.slice(0, 60);
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Lesson 7-Step Progress & Makeup Calendar Status
+  // -------------------------------------------------------------------------
+  function ensureLessonRecord(state, lessonDate) {
+    if (!state.lessonProgress[lessonDate]) {
+      state.lessonProgress[lessonDate] = {
+        stepsDone: {},
+        lastStep: "vocab",
+        quizScore: null,
+        completedAt: null,
+        isMakeup: false
+      };
+    }
+    return state.lessonProgress[lessonDate];
+  }
+
+  function setLastStep(lessonDate, stepKey) {
+    var state = load();
+    var rec = ensureLessonRecord(state, lessonDate);
+    rec.lastStep = stepKey;
+    save(state);
+  }
+
+  function markStepDone(lessonDate, stepKey, extra) {
+    var state = load();
+    var rec = ensureLessonRecord(state, lessonDate);
+    rec.stepsDone[stepKey] = true;
+    rec.lastStep = stepKey;
+    if (extra && typeof extra.quizScore === "number") {
+      rec.quizScore = Math.max(rec.quizScore || 0, Math.round(extra.quizScore));
+    }
+    touchActiveToday(state);
+
+    // Check if lesson is completed (quiz done or all 7 steps done)
+    var allCoreDone = STEP_KEYS.every(function (k) { return Boolean(rec.stepsDone[k]); });
+    if ((stepKey === "quiz" || allCoreDone) && !rec.completedAt) {
+      rec.completedAt = new Date().toISOString();
+      rec.isMakeup = lessonDate < todayLocalIso();
+      appendLog(state, {
+        lessonDate: lessonDate,
+        section: rec.isMakeup ? "補課完成" : "今日完成",
+        detail: "完成課程" + (rec.quizScore != null ? "（綜合 " + rec.quizScore + "%）" : "")
+      });
+    }
+    save(state);
+    return rec;
+  }
+
+  function getLessonProgress(lessonDate) {
+    var state = load();
+    return state.lessonProgress[lessonDate] || {
+      stepsDone: {},
+      lastStep: "vocab",
+      quizScore: null,
+      completedAt: null,
+      isMakeup: false
+    };
+  }
+
+  function getLessonStatus(lessonDate) {
+    var rec = getLessonProgress(lessonDate);
+    if (rec.completedAt) return rec.isMakeup ? "makeup" : "done";
+    var doneCount = Object.keys(rec.stepsDone || {}).filter(function (k) { return rec.stepsDone[k]; }).length;
+    if (doneCount > 0) return "in_progress";
+    if (lessonDate < todayLocalIso()) return "missed";
+    return "pending";
+  }
+
+  function getMissedLessonDates(allLessonDates) {
+    var today = todayLocalIso();
+    return (allLessonDates || []).filter(function (dt) {
+      if (dt >= today) return false;
+      var st = getLessonStatus(dt);
+      return st === "missed" || st === "in_progress";
+    });
+  }
+
   function getStreak() {
-    var state = loadState();
+    var state = load();
     if (!state.activeDates.length) return 0;
     var set = {};
-    for (var i = 0; i < state.activeDates.length; i++) {
-      set[state.activeDates[i]] = true;
-    }
+    state.activeDates.forEach(function (d) { set[d] = true; });
     var today = todayLocalIso();
     var cursor = set[today] ? today : shiftDateIso(today, -1);
     if (!set[cursor]) return 0;
-
     var streak = 0;
     while (set[cursor]) {
       streak++;
@@ -100,213 +221,276 @@
     return streak;
   }
 
-  function getXp() {
-    return loadState().xp;
-  }
-
-  function addXp(amount) {
-    var state = loadState();
-    state.xp = Math.max(0, state.xp + (Number(amount) || 0));
-    recordActiveToday(state);
-    saveState(state);
-    return state.xp;
-  }
-
-  function completeLesson(lessonDate, accuracy, xpEarned) {
-    var state = loadState();
-    var prev = state.completedLessons[lessonDate] || { attempts: 0, bestAccuracy: 0, xpEarned: 0 };
-    state.completedLessons[lessonDate] = {
-      attempts: prev.attempts + 1,
-      bestAccuracy: Math.max(prev.bestAccuracy, Math.round(accuracy)),
-      xpEarned: prev.xpEarned + xpEarned,
-      completedAt: new Date().toISOString()
-    };
-    state.xp += xpEarned;
-    recordActiveToday(state);
-    saveState(state);
-    return state.completedLessons[lessonDate];
-  }
-
-  function isLessonCompleted(lessonDate) {
-    var state = loadState();
-    return Boolean(state.completedLessons[lessonDate]);
-  }
-
-  function getLessonRecord(lessonDate) {
-    return loadState().completedLessons[lessonDate] || null;
-  }
-
   // -------------------------------------------------------------------------
-  // SM-2 Spaced Repetition System
+  // Personal Notebook (Bookmarks, Notes, Frequent Error Counter)
   // -------------------------------------------------------------------------
-  function srsKey(kind, id) {
+  function itemKey(kind, id) {
     return kind + ":" + id;
   }
 
-  function enrollSrs(kind, id, forceDueNow) {
-    var state = loadState();
-    var key = srsKey(kind, id);
-    var now = Date.now();
-    if (!state.srs[key]) {
-      state.srs[key] = {
-        id: id,
-        kind: kind,
-        reps: 0,
-        interval: 0,
-        easeFactor: 2.5,
-        lapses: 0,
-        dueAt: now
+  function toggleBookmark(kind, id) {
+    var state = load();
+    var k = itemKey(kind, id);
+    if (state.bookmarks[k]) delete state.bookmarks[k];
+    else state.bookmarks[k] = true;
+    save(state);
+    return Boolean(state.bookmarks[k]);
+  }
+
+  function isBookmarked(kind, id) {
+    return Boolean(load().bookmarks[itemKey(kind, id)]);
+  }
+
+  function setNote(kind, id, text) {
+    var state = load();
+    var k = itemKey(kind, id);
+    var cleaned = String(text || "").trim();
+    if (cleaned) state.notes[k] = cleaned;
+    else delete state.notes[k];
+    save(state);
+    return cleaned;
+  }
+
+  function getNote(kind, id) {
+    return load().notes[itemKey(kind, id)] || "";
+  }
+
+  function appendNote(kind, id, line) {
+    var cur = getNote(kind, id);
+    var next = cur ? (cur + "\n" + line) : line;
+    return setNote(kind, id, next);
+  }
+
+  function getErrorCount(kind, id) {
+    return load().errorCounts[itemKey(kind, id)] || 0;
+  }
+
+  // -------------------------------------------------------------------------
+  // Skill Recording & Multi-Week Active Mistake Recall
+  // -------------------------------------------------------------------------
+  function recordAttempt(info) {
+    // info: { lessonDate, section ("reading"|"listening"|"writing"|"exercise"), itemId, isCorrect, promptPreview, linkedIds }
+    var state = load();
+    var sec = info.section || "exercise";
+    if (state.skillStats[sec]) {
+      state.skillStats[sec].total += 1;
+      if (info.isCorrect) state.skillStats[sec].ok += 1;
+    }
+    touchActiveToday(state);
+
+    if (!info.isCorrect) {
+      var mKey = info.lessonDate + "::" + sec + "::" + info.itemId;
+      var prev = state.mistakes[mKey];
+      var today = todayLocalIso();
+      state.mistakes[mKey] = {
+        key: mKey,
+        lessonDate: info.lessonDate,
+        section: sec,
+        itemId: info.itemId,
+        promptPreview: String(info.promptPreview || "").slice(0, 80),
+        linkedIds: Array.isArray(info.linkedIds) ? info.linkedIds.slice() : [],
+        stage: 0,
+        lapses: (prev ? prev.lapses : 0) + 1,
+        nextDueDate: shiftDateIso(today, REVIEW_STAGES[0]),
+        lastReviewedAt: new Date().toISOString(),
+        mastered: false
       };
-    } else if (forceDueNow) {
-      state.srs[key].dueAt = now;
-      state.srs[key].lapses = (state.srs[key].lapses || 0) + 1;
+
+      // Increment error counters for linked vocab & grammar
+      (info.linkedIds || []).forEach(function (lid) {
+        var kind = String(lid).indexOf("g-") === 0 ? "grammar" : "vocab";
+        var ek = itemKey(kind, lid);
+        state.errorCounts[ek] = (state.errorCounts[ek] || 0) + 1;
+      });
     }
-    saveState(state);
-    return state.srs[key];
+
+    save(state);
   }
 
-  function removeSrs(kind, id) {
-    var state = loadState();
-    delete state.srs[srsKey(kind, id)];
-    saveState(state);
-  }
+  function recordReviewResult(mistakeKey, isCorrect) {
+    var state = load();
+    var rec = state.mistakes[mistakeKey];
+    if (!rec) return null;
+    var today = todayLocalIso();
 
-  function isTrackedSrs(kind, id) {
-    var state = loadState();
-    return Boolean(state.srs[srsKey(kind, id)]);
-  }
-
-  function computeNextSm2(rec, quality) {
-    // quality: 1 (忘記), 3 (困難), 4 (記得), 5 (簡單)
-    var reps = rec.reps || 0;
-    var interval = rec.interval || 0;
-    var ef = rec.easeFactor || 2.5;
-    var lapses = rec.lapses || 0;
-
-    if (quality < 3) {
-      reps = 0;
-      interval = 1;
-      lapses += 1;
+    if (isCorrect) {
+      var nextStage = (rec.stage || 0) + 1;
+      if (nextStage >= REVIEW_STAGES.length) {
+        rec.stage = nextStage;
+        rec.mastered = true;
+        rec.nextDueDate = null;
+      } else {
+        rec.stage = nextStage;
+        rec.mastered = false;
+        rec.nextDueDate = shiftDateIso(today, REVIEW_STAGES[nextStage]);
+      }
     } else {
-      if (reps === 0) interval = 1;
-      else if (reps === 1) interval = 6;
-      else interval = Math.max(1, Math.round(interval * ef));
-      if (quality === 3) interval = Math.max(1, Math.round(interval * 0.8));
-      if (quality === 5) interval = Math.max(2, Math.round(interval * 1.25));
-      reps += 1;
+      rec.stage = 0;
+      rec.lapses = (rec.lapses || 0) + 1;
+      rec.mastered = false;
+      rec.nextDueDate = shiftDateIso(today, REVIEW_STAGES[0]);
     }
-
-    ef = ef + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02));
-    if (ef < 1.3) ef = 1.3;
-
-    return {
-      reps: reps,
-      interval: interval,
-      easeFactor: Math.round(ef * 100) / 100,
-      lapses: lapses,
-      dueAt: Date.now() + interval * DAY_MS
-    };
-  }
-
-  function reviewSrs(kind, id, quality) {
-    var state = loadState();
-    var key = srsKey(kind, id);
-    var rec = state.srs[key] || { id: id, kind: kind, reps: 0, interval: 0, easeFactor: 2.5, lapses: 0, dueAt: Date.now() };
-    var next = computeNextSm2(rec, quality);
-    state.srs[key] = Object.assign({ id: id, kind: kind }, next);
-    state.xp += 5;
-    recordActiveToday(state);
-    saveState(state);
-    return state.srs[key];
-  }
-
-  function previewSrsIntervals(kind, id) {
-    var state = loadState();
-    var rec = state.srs[srsKey(kind, id)] || { reps: 0, interval: 0, easeFactor: 2.5, lapses: 0 };
-    return {
-      1: computeNextSm2(rec, 1).interval,
-      3: computeNextSm2(rec, 3).interval,
-      4: computeNextSm2(rec, 4).interval,
-      5: computeNextSm2(rec, 5).interval
-    };
-  }
-
-  function getDueSrsItems() {
-    var state = loadState();
-    var now = Date.now();
-    var list = [];
-    Object.keys(state.srs).forEach(function (k) {
-      var rec = state.srs[k];
-      if (rec && rec.dueAt <= now) list.push(rec);
+    rec.lastReviewedAt = new Date().toISOString();
+    touchActiveToday(state);
+    appendLog(state, {
+      lessonDate: rec.lessonDate,
+      section: "錯題複習",
+      detail: (isCorrect ? "複習通過：" : "再次答錯，重排明日：") + (rec.promptPreview || rec.itemId)
     });
-    list.sort(function (a, b) { return a.dueAt - b.dueAt; });
+    save(state);
+    return rec;
+  }
+
+  function getDueMistakes(asOfIso) {
+    var state = load();
+    var ref = asOfIso || todayLocalIso();
+    var list = [];
+    Object.keys(state.mistakes).forEach(function (k) {
+      var m = state.mistakes[k];
+      if (m && !m.mastered && m.nextDueDate && m.nextDueDate <= ref) {
+        list.push(m);
+      }
+    });
+    list.sort(function (a, b) {
+      if (a.nextDueDate !== b.nextDueDate) return a.nextDueDate < b.nextDueDate ? -1 : 1;
+      return (b.lapses || 0) - (a.lapses || 0);
+    });
     return list;
   }
 
-  function getAllSrsItems() {
-    var state = loadState();
-    return Object.keys(state.srs).map(function (k) { return state.srs[k]; });
+  function getUpcomingMistakes(daysAhead) {
+    var state = load();
+    var today = todayLocalIso();
+    var horizon = shiftDateIso(today, daysAhead || 28);
+    var list = [];
+    Object.keys(state.mistakes).forEach(function (k) {
+      var m = state.mistakes[k];
+      if (m && !m.mastered && m.nextDueDate && m.nextDueDate > today && m.nextDueDate <= horizon) {
+        list.push(m);
+      }
+    });
+    list.sort(function (a, b) {
+      return a.nextDueDate < b.nextDueDate ? -1 : (a.nextDueDate > b.nextDueDate ? 1 : 0);
+    });
+    return list;
+  }
+
+  function getFrequentMistakes() {
+    var state = load();
+    var list = [];
+    Object.keys(state.mistakes).forEach(function (k) {
+      var m = state.mistakes[k];
+      if (m && (m.lapses || 0) >= 2) list.push(m);
+    });
+    list.sort(function (a, b) { return (b.lapses || 0) - (a.lapses || 0); });
+    return list;
+  }
+
+  function getMasteredMistakes() {
+    var state = load();
+    var list = [];
+    Object.keys(state.mistakes).forEach(function (k) {
+      var m = state.mistakes[k];
+      if (m && m.mastered) list.push(m);
+    });
+    return list;
+  }
+
+  function getStageLabel(stage) {
+    var idx = Math.min(STAGE_LABELS.length - 1, Math.max(0, stage || 0));
+    return STAGE_LABELS[idx];
   }
 
   // -------------------------------------------------------------------------
-  // Preferences & JSON Backup / Restore
+  // Prefs & Backup Export/Import
   // -------------------------------------------------------------------------
   function getPrefs() {
-    return loadState().prefs;
+    return load().prefs;
   }
 
-  function savePrefs(partial) {
-    var state = loadState();
-    state.prefs = Object.assign({}, state.prefs, partial || {});
-    saveState(state);
+  function setPref(key, value) {
+    var state = load();
+    state.prefs[key] = value;
+    save(state);
     return state.prefs;
   }
 
-  function exportJson() {
-    return JSON.stringify(loadState(), null, 2);
-  }
-
-  function importJson(jsonText) {
-    var parsed = JSON.parse(jsonText);
-    if (!parsed || typeof parsed !== "object" || typeof parsed.xp !== "number") {
-      throw new Error("備份檔格式不正確，請確認為 jp_daily_duo 匯出之 JSON。");
-    }
-    var base = defaultState();
-    var merged = {
-      schemaVersion: "2.0",
-      xp: parsed.xp,
-      completedLessons: parsed.completedLessons || {},
-      activeDates: Array.isArray(parsed.activeDates) ? parsed.activeDates : [],
-      srs: parsed.srs || {},
-      prefs: Object.assign(base.prefs, parsed.prefs || {})
+  function getDashboardStats() {
+    var state = load();
+    var completedCount = 0;
+    var makeupCount = 0;
+    Object.keys(state.lessonProgress).forEach(function (dt) {
+      var rec = state.lessonProgress[dt];
+      if (rec && rec.completedAt) {
+        completedCount++;
+        if (rec.isMakeup) makeupCount++;
+      }
+    });
+    var bookmarkedCount = Object.keys(state.bookmarks).length;
+    var notesCount = Object.keys(state.notes).length;
+    return {
+      streak: getStreak(),
+      completedCount: completedCount,
+      makeupCount: makeupCount,
+      bookmarkedCount: bookmarkedCount,
+      notesCount: notesCount,
+      dueMistakesCount: getDueMistakes().length,
+      upcomingMistakesCount: getUpcomingMistakes(28).length,
+      frequentMistakesCount: getFrequentMistakes().length,
+      masteredMistakesCount: getMasteredMistakes().length,
+      skillStats: state.skillStats,
+      recentLogs: state.recentLogs
     };
-    saveState(merged);
-    return merged;
   }
 
-  function resetAll() {
-    saveState(defaultState());
+  function exportUserJson() {
+    var profile = global.JP_STORAGE.getActiveProfile();
+    return JSON.stringify({
+      exportedAt: new Date().toISOString(),
+      schemaVersion: "3.0",
+      profile: profile,
+      state: load()
+    }, null, 2);
   }
 
-  global.JP_V2_PROGRESS = {
+  function importUserJson(rawStr) {
+    var parsed = JSON.parse(rawStr);
+    if (!parsed || typeof parsed !== "object" || !parsed.state) {
+      throw new Error("備份檔格式不正確，請選擇由本網站匯出的 JSON 檔。");
+    }
+    var normalized = normalizeState(parsed.state);
+    save(normalized);
+    return normalized;
+  }
+
+  global.JP_PROGRESS = {
+    REVIEW_STAGES: REVIEW_STAGES,
+    STEP_KEYS: STEP_KEYS,
+    todayLocalIso: todayLocalIso,
+    shiftDateIso: shiftDateIso,
+    getLessonProgress: getLessonProgress,
+    setLastStep: setLastStep,
+    markStepDone: markStepDone,
+    getLessonStatus: getLessonStatus,
+    getMissedLessonDates: getMissedLessonDates,
     getStreak: getStreak,
-    getXp: getXp,
-    addXp: addXp,
-    completeLesson: completeLesson,
-    isLessonCompleted: isLessonCompleted,
-    getLessonRecord: getLessonRecord,
-    getAllCompleted: function () { return loadState().completedLessons; },
-    enrollSrs: enrollSrs,
-    removeSrs: removeSrs,
-    isTrackedSrs: isTrackedSrs,
-    reviewSrs: reviewSrs,
-    previewSrsIntervals: previewSrsIntervals,
-    getDueSrsItems: getDueSrsItems,
-    getAllSrsItems: getAllSrsItems,
+    toggleBookmark: toggleBookmark,
+    isBookmarked: isBookmarked,
+    setNote: setNote,
+    getNote: getNote,
+    appendNote: appendNote,
+    getErrorCount: getErrorCount,
+    recordAttempt: recordAttempt,
+    recordReviewResult: recordReviewResult,
+    getDueMistakes: getDueMistakes,
+    getUpcomingMistakes: getUpcomingMistakes,
+    getFrequentMistakes: getFrequentMistakes,
+    getMasteredMistakes: getMasteredMistakes,
+    getStageLabel: getStageLabel,
     getPrefs: getPrefs,
-    savePrefs: savePrefs,
-    exportJson: exportJson,
-    importJson: importJson,
-    resetAll: resetAll
+    setPref: setPref,
+    getDashboardStats: getDashboardStats,
+    exportUserJson: exportUserJson,
+    importUserJson: importUserJson
   };
 })(window);

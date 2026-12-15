@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "3.0",
+  "updatedAt": "2026-12-16T00:34:56+08:00",
+  "entries": [
+    {
+      "pattern": "～ことになった",
+      "patternKey": "ことになった",
+      "firstDate": "2026-12-15",
+      "lastDate": "2026-12-15",
+      "dates": [
+        "2026-12-15"
+      ]
+    },
+    {
+      "pattern": "～てある",
+      "patternKey": "てある",
+      "firstDate": "2026-12-15",
+      "lastDate": "2026-12-15",
+      "dates": [
+        "2026-12-15"
+      ]
+    },
+    {
+      "pattern": "～の代わりに",
+      "patternKey": "の代わりに",
+      "firstDate": "2026-12-15",
+      "lastDate": "2026-12-15",
+      "dates": [
+        "2026-12-15"
+      ]
+    },
+    {
+      "pattern": "～ていただけませんか",
+      "patternKey": "ていただけませんか",
+      "firstDate": "2026-12-15",
+      "lastDate": "2026-12-15",
+      "dates": [
+        "2026-12-15"
+      ]
+    },
+    {
+      "pattern": "～かもしれません",
+      "patternKey": "かもしれません",
+      "firstDate": "2026-12-15",
+      "lastDate": "2026-12-15",
+      "dates": [
+        "2026-12-15"
+      ]
+    },
+    {
+      "pattern": "～んですが",
+      "patternKey": "んですが",
+      "firstDate": "2026-12-15",
+      "lastDate": "2026-12-15",
+      "dates": [
+        "2026-12-15"
+      ]
+    },
+    {
+      "pattern": "～のため",
+      "patternKey": "のため",
+      "firstDate": "2026-12-15",
+      "lastDate": "2026-12-15",
+      "dates": [
+        "2026-12-15"
+      ]
+    },
+    {
+      "pattern": "～という",
+      "patternKey": "という",
+      "firstDate": "2026-12-15",
+      "lastDate": "2026-12-15",
+      "dates": [
+        "2026-12-15"
+      ]
+    }
+  ]
+}

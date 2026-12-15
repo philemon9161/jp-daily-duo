@@ -1,925 +1,1841 @@
 /* ==========================================================================
-   jp_daily_duo — Main Single-Page App Controller (window.JP_V2_APP)
-   Learning Path Map, 2-Step Daily Briefing, Vocab Bank, Grammar Bank, SRS, Backup
+   日々日本語 v3 — Main Application Controller (window.JP_APP)
+   5 Tabs:
+   1. today     — 7-Step Irodori Lesson Workspace (Vocab/Grammar/Examples+Shadowing+Mic/Reading/Listening/Writing/Quiz)
+   2. calendar  — Monthly Japanese Hanko Calendar & Missed Lesson Makeup
+   3. notebook  — Renshuu-Style Personal Vocab & Grammar Notebook + Flashcards / Quick Quiz
+   4. review    — Multi-Week Active Mistake Recall Center (1d / 3d / 1w / 2w / 4w)
+   5. profile   — Plan A Multi-User Profile Manager, Records & JSON Backup
    ========================================================================== */
 (function (global) {
   "use strict";
 
-  var WEEKDAY_ZH = ["週一", "週二", "週三", "週四", "週五", "週六", "週日"];
+  var WEEKDAY_JA = ["月", "火", "水", "木", "金", "土", "日"];
+  var STEPS = [
+    { key: "vocab", num: "一", label: "生字" },
+    { key: "grammar", num: "二", label: "文法" },
+    { key: "examples", num: "三", label: "例句跟讀" },
+    { key: "reading", num: "四", label: "短文閱讀" },
+    { key: "listening", num: "五", label: "互動聽力" },
+    { key: "writing", num: "六", label: "引導寫作" },
+    { key: "quiz", num: "七", label: "綜合練習" }
+  ];
 
-  var currentTab = "path";
-  var activeLessonDate = null;
-  var activeLesson = null;
-  var vocabFilter = { q: "", level: "ALL", category: "ALL", verbsOnly: false };
-  var grammarFilter = { q: "", level: "ALL", category: "ALL" };
-  var srsState = { revealed: false, queue: [] };
-  var playingLineId = null;
+  var BOOKMARK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>';
 
-  function esc(str) {
-    return String(str == null ? "" : str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
+  var appState = {
+    tab: "today",
+    currentDate: null,
+    currentStep: "vocab",
+    lessonCache: {},
+    calYear: new Date().getFullYear(),
+    calMonth: new Date().getMonth(), // 0-11
+    calOnlyMissed: false,
+    nbKind: "vocab",       // "vocab" | "grammar"
+    nbFilter: "all",       // "all" | "bookmarked" | "noted" | "frequent"
+    nbLevel: "ALL",
+    nbQuery: "",
+    activeSpeakingId: null,
+    shadowPauseInfo: null
+  };
 
-  function renderRuby(rubyStr, fallbackJa) {
-    var src = rubyStr || fallbackJa || "";
-    return esc(src).replace(/([^《》\s、。！？「」『』（）・]+)《([^《》]+)》/g, "<ruby>$1<rt>$2</rt></ruby>");
-  }
+  function esc(s) { return global.JP_QUIZ.esc(s); }
+  function renderRuby(s) { return global.JP_QUIZ.renderRuby(s); }
+  function speakSvg() { return global.JP_QUIZ.SPEAK_SVG; }
 
   function toast(msg) {
-    var box = document.getElementById("toast-container");
-    if (!box) return;
+    var root = document.getElementById("toast-root");
+    if (!root) return;
     var el = document.createElement("div");
-    el.className = "toast";
+    el.className = "toast-item";
     el.textContent = msg;
-    box.appendChild(el);
-    setTimeout(function () {
-      if (el.parentNode) el.parentNode.removeChild(el);
-    }, 2600);
+    root.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2800);
   }
 
   function getIndex() {
-    return global.JP_V2_INDEX || { version: "0", lessons: [], weeks: [], totalLessons: 0, totalVocab: 0, totalGrammar: 0 };
+    return global.JP_V3_INDEX || { lessons: [], weeks: [], totalLessons: 0, totalVocab: 0, totalGrammar: 0 };
   }
 
-  function getVocabBank() {
-    return Array.isArray(global.JP_V2_VOCAB) ? global.JP_V2_VOCAB : [];
-  }
+  function getVocabBank() { return global.JP_V3_VOCAB || []; }
+  function getGrammarBank() { return global.JP_V3_GRAMMAR || []; }
 
-  function getGrammarBank() {
-    return Array.isArray(global.JP_V2_GRAMMAR) ? global.JP_V2_GRAMMAR : [];
-  }
+  function loadLessonByDate(dateStr) {
+    if (global.JP_V3_LESSONS && global.JP_V3_LESSONS[dateStr]) {
+      appState.lessonCache[dateStr] = global.JP_V3_LESSONS[dateStr];
+      return Promise.resolve(appState.lessonCache[dateStr]);
+    }
+    if (appState.lessonCache[dateStr]) return Promise.resolve(appState.lessonCache[dateStr]);
 
-  function updateHud() {
-    var prog = global.JP_V2_PROGRESS;
-    var audio = global.JP_V2_AUDIO;
-    var streakEl = document.getElementById("hud-streak");
-    var xpEl = document.getElementById("hud-xp");
-    var sfxBtn = document.getElementById("hud-sfx-btn");
-    if (streakEl && prog) streakEl.textContent = String(prog.getStreak());
-    if (xpEl && prog) xpEl.textContent = String(prog.getXp());
-    if (sfxBtn && audio) sfxBtn.textContent = audio.isSfxEnabled() ? "🔊" : "🔇";
-
-    var dueCount = prog ? prog.getDueSrsItems().length : 0;
-    ["nav-srs-badge", "m-nav-srs-badge"].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (!el) return;
-      el.textContent = String(dueCount);
-      el.classList.toggle("is-hidden", dueCount === 0);
+    return new Promise(function (resolve, reject) {
+      var idx = getIndex();
+      var ver = idx.version || Date.now();
+      var script = document.createElement("script");
+      script.src = "data/lessons/" + dateStr + ".js?v=" + ver;
+      script.onload = function () {
+        var data = global.JP_V3_LESSONS && global.JP_V3_LESSONS[dateStr];
+        if (data) {
+          appState.lessonCache[dateStr] = data;
+          resolve(data);
+        } else {
+          reject(new Error("找不到課程資料：" + dateStr));
+        }
+      };
+      script.onerror = function () { reject(new Error("無法載入課程檔案：" + dateStr)); };
+      document.head.appendChild(script);
     });
   }
 
-  function syncNavTabs() {
-    document.querySelectorAll("[data-tab]").forEach(function (btn) {
-      btn.classList.toggle("is-active", btn.getAttribute("data-tab") === currentTab);
-    });
-  }
-
-  // Dynamic <script> loader (works on both file:// and GitHub Pages without CORS issues)
-  function loadLessonScript(dateStr, scriptPath, onLoaded, onError) {
-    global.JP_V2_LESSONS = global.JP_V2_LESSONS || {};
-    if (global.JP_V2_LESSONS[dateStr]) {
-      onLoaded(global.JP_V2_LESSONS[dateStr]);
-      return;
-    }
-    var idx = getIndex();
-    var script = document.createElement("script");
-    script.src = scriptPath + "?v=" + encodeURIComponent(idx.version || "0");
-    script.onload = function () {
-      if (global.JP_V2_LESSONS && global.JP_V2_LESSONS[dateStr]) {
-        onLoaded(global.JP_V2_LESSONS[dateStr]);
-      } else {
-        onError("課程檔案載入異常：" + dateStr);
-      }
-    };
-    script.onerror = function () {
-      onError("找不到課程資料檔：" + scriptPath);
-    };
-    document.body.appendChild(script);
-  }
-
   // -------------------------------------------------------------------------
-  // Tab 1: Learning Path Map
+  // Header Sync (Ruby Toggle, Rate, Profile Chip, Badges)
   // -------------------------------------------------------------------------
-  function renderPath() {
-    var main = document.getElementById("main-content");
-    var idx = getIndex();
-    var prog = global.JP_V2_PROGRESS;
-
-    if (!idx.weeks || !idx.weeks.length) {
-      main.innerHTML =
-        '<div class="empty-card">' +
-        '  <div style="font-size:48px;margin-bottom:8px">🌱</div>' +
-        '  <h2 style="margin:0 0 8px">尚未發布每日課程</h2>' +
-        '  <p>請先執行本機管線產出第一天課程，並執行 <code>uv run python pipeline/build_site_data.py</code>。</p>' +
-        '</div>';
-      return;
-    }
-
-    var latest = idx.lessons[0];
-    var completedCount = Object.keys(prog.getAllCompleted()).length;
-
-    var heroHtml =
-      '<section class="hero-banner">' +
-      '  <div>' +
-      '    <h1>每日 5 分鐘，日語闖關不中斷！</h1>' +
-      '    <p>已收錄 ' + idx.totalLessons + ' 天課程・' + idx.totalVocab + ' 個生字・' + idx.totalGrammar + ' 個文法・已完成 ' + completedCount + ' 關</p>' +
-      '  </div>' +
-      (latest
-        ? '<button type="button" class="btn btn-gold" id="hero-open-latest">' + esc(latest.categoryIcon) + ' 進入最新關卡（' + esc(latest.date) + '）</button>'
-        : "") +
-      '</section>';
-
-    var unitsHtml = idx.weeks.map(function (unit, uIdx) {
-      var nodesHtml = unit.lessons.map(function (lesson, lIdx) {
-        var done = prog.isLessonCompleted(lesson.date);
-        var rec = prog.getLessonRecord(lesson.date);
-        var offsetCls = lIdx % 3 === 1 ? " offset-left" : lIdx % 3 === 2 ? " offset-right" : "";
-        var levelsHtml = (lesson.levels || []).map(function (lv) {
-          return '<span class="lvl-badge lvl-' + esc(lv) + '">' + esc(lv) + '</span>';
-        }).join("");
-
-        return (
-          '<button type="button" class="path-node-row' + offsetCls + (done ? " is-completed" : "") + '" data-open-date="' + esc(lesson.date) + '" data-script-path="' + esc(lesson.scriptPath) + '">' +
-          '  <div class="node-circle' + (done ? " is-completed" : "") + '" style="background:' + esc(lesson.categoryColor || "#58CC02") + '">' +
-          '    <span>' + esc(lesson.categoryIcon || "📘") + '</span>' +
-          (done ? '<span class="node-crown" aria-label="已通關">👑</span>' : "") +
-          '  </div>' +
-          '  <div class="node-meta">' +
-          '    <div class="node-date-row">' +
-          '      <span>' + esc(lesson.date) + '（' + esc(WEEKDAY_ZH[lesson.weekday] || "") + '）</span>' +
-          '      <span>・' + esc(lesson.categoryName) + '</span>' +
-          levelsHtml +
-          '    </div>' +
-          '    <h3 class="node-title">' + esc(lesson.titleZh) + '</h3>' +
-          '    <p class="node-sub">' + esc(lesson.subtitleJa) + '</p>' +
-          '  </div>' +
-          '  <span class="node-status-pill ' + (done ? "done" : "todo") + '">' +
-          (done ? ("已通關 " + (rec ? rec.bestAccuracy + "%" : "")) : (lesson.exerciseCount + " 題闖關")) +
-          '  </span>' +
-          '</button>'
-        );
-      }).join("");
-
-      return (
-        '<section class="unit-section">' +
-        '  <div class="unit-header">' +
-        '    <div>' +
-        '      <h2 class="unit-title">Unit ' + (idx.weeks.length - uIdx) + ' ・ ' + esc(unit.week) + '</h2>' +
-        '      <p class="unit-sub">共 ' + unit.lessons.length + ' 天每日微學習（N5–N3 混合難度）</p>' +
-        '    </div>' +
-        '    <span class="tag-pill">🗺️ 學習地圖</span>' +
-        '  </div>' +
-        '  <div class="path-track">' + nodesHtml + '</div>' +
-        '</section>'
-      );
-    }).join("");
-
-    main.innerHTML = heroHtml + unitsHtml;
-
-    var latestBtn = document.getElementById("hero-open-latest");
-    if (latestBtn && latest) {
-      latestBtn.addEventListener("click", function () {
-        openLesson(latest.date, latest.scriptPath);
-      });
-    }
-
-    main.querySelectorAll("[data-open-date]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        openLesson(btn.getAttribute("data-open-date"), btn.getAttribute("data-script-path"));
-      });
-    });
-  }
-
-  function openLesson(dateStr, scriptPath) {
-    var main = document.getElementById("main-content");
-    main.innerHTML = '<div class="loading-box">正在載入 ' + esc(dateStr) + ' 課程資料…</div>';
-    loadLessonScript(
-      dateStr,
-      scriptPath,
-      function (lesson) {
-        activeLessonDate = dateStr;
-        activeLesson = lesson;
-        renderLessonBriefing();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      },
-      function (errMsg) {
-        main.innerHTML = '<div class="empty-card"><p>' + esc(errMsg) + '</p><button type="button" class="btn btn-outline" id="err-back-btn">返回路徑</button></div>';
-        var b = document.getElementById("err-back-btn");
-        if (b) b.addEventListener("click", renderPath);
-      }
-    );
-  }
-
-  // -------------------------------------------------------------------------
-  // Step 1 of 2-Step Daily Experience: Lesson Briefing + Audio + Start Quest
-  // -------------------------------------------------------------------------
-  function renderLessonBriefing() {
-    var lesson = activeLesson;
-    if (!lesson) return renderPath();
-    var main = document.getElementById("main-content");
-    var prog = global.JP_V2_PROGRESS;
-    var audio = global.JP_V2_AUDIO;
-    var prefs = prog.getPrefs();
+  function syncHeaderUI() {
+    var prefs = global.JP_PROGRESS.getPrefs();
     var showRuby = prefs.showRuby !== false;
-    var dlgMode = prefs.dialogueMode || "full";
-    var rate = audio ? audio.getRate() : 1.0;
+    document.body.classList.toggle("hide-ruby", !showRuby);
 
-    var speedHtml = (audio ? audio.ALLOWED_RATES : [0.7, 0.85, 1.0, 1.15]).map(function (r) {
-      var label = r === 0.7 ? "🐢 0.7x" : r + "x";
-      return '<button type="button" class="speed-btn' + (rate === r ? " is-active" : "") + '" data-set-rate="' + r + '">' + label + '</button>';
-    }).join("");
+    var rubyBtn = document.getElementById("toggle-ruby-btn");
+    var rubyBadge = document.getElementById("ruby-state-badge");
+    if (rubyBtn) {
+      rubyBtn.classList.toggle("is-on", showRuby);
+      rubyBtn.setAttribute("aria-pressed", showRuby ? "true" : "false");
+    }
+    if (rubyBadge) rubyBadge.textContent = showRuby ? "ON" : "OFF";
 
-    var sourcesHtml = (lesson.sources || []).map(function (s) {
-      return '<a class="source-link" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">🔗 ' + esc(s.source || "新聞出處") + '：' + esc(s.title) + '</a>';
-    }).join("");
+    var rateBadge = document.getElementById("rate-state-badge");
+    if (rateBadge && global.JP_AUDIO) {
+      rateBadge.textContent = global.JP_AUDIO.getState().rate.toFixed(2).replace(/\.00$/, ".0").replace(/0$/, "") + "x";
+    }
 
-    var vocabHtml = lesson.vocab.map(function (v) {
-      var tracked = prog.isTrackedSrs("vocab", v.id);
-      return (
-        '<article class="vocab-card">' +
-        '  <div class="vocab-top">' +
-        '    <div>' +
-        '      <div class="vocab-word">' + renderRuby(v.ruby, v.word) + '</div>' +
-        '      <div class="vocab-reading">' + esc(v.reading) + ' ・ ' + esc(v.pos) + '</div>' +
-        '    </div>' +
-        '    <div style="display:flex;gap:6px;align-items:center">' +
-        '      <span class="lvl-badge lvl-' + esc(v.level) + '">' + esc(v.level) + '</span>' +
-        '      <button type="button" class="play-btn" data-speak-text="' + esc(v.word) + '" data-speak-mp3="' + esc(v.audioPath || "") + '">🔊</button>' +
-        '    </div>' +
-        '  </div>' +
-        '  <div class="vocab-meaning">' + esc(v.meaning) + '</div>' +
-        '  <div class="vocab-nuance">' + esc(v.nuance) + '</div>' +
-        '  <div class="example-box">' +
-        '    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">' +
-        '      <div class="example-ja">' + renderRuby(v.example.ruby, v.example.ja) + '</div>' +
-        '      <button type="button" class="play-btn" style="flex-shrink:0" data-speak-text="' + esc(v.example.ja) + '" data-speak-mp3="' + esc(v.example.audioPath || "") + '">🔊</button>' +
-        '    </div>' +
-        '    <div class="example-zh">' + esc(v.example.zh) + '</div>' +
-        '  </div>' +
-        '  <div style="margin-top:auto;padding-top:4px">' +
-        '    <button type="button" class="btn btn-sm ' + (tracked ? "btn-gold" : "btn-outline") + '" data-toggle-srs="vocab:' + esc(v.id) + '">' +
-        (tracked ? "⭐ 已在 SRS 複習中" : "＋ 加入 SRS 複習") + '</button>' +
-        '  </div>' +
-        '</article>'
-      );
-    }).join("");
+    var profile = global.JP_STORAGE.getActiveProfile();
+    var sealEl = document.getElementById("header-profile-seal");
+    var nameEl = document.getElementById("header-profile-name");
+    if (sealEl) sealEl.textContent = profile.seal;
+    if (nameEl) nameEl.textContent = profile.name;
 
-    var grammarHtml = lesson.grammar.map(function (g) {
-      var tracked = prog.isTrackedSrs("grammar", g.id);
-      var contrastHtml = g.contrast
-        ? '<div class="contrast-box">' +
-          '  <div class="contrast-title">⚖️ 易混淆對比：vs ' + esc(g.contrast.target) + '</div>' +
-          '  <div>' + esc(g.contrast.difference) + '</div>' +
-          (g.contrast.wrongExample ? '<div style="margin-top:4px;color:var(--red-dark)">❌ ' + esc(g.contrast.wrongExample) + '</div>' : "") +
-          (g.contrast.rightExample ? '<div style="color:var(--green-dark)">⭕ ' + esc(g.contrast.rightExample) + '</div>' : "") +
-          '</div>'
-        : "";
+    // Update missed & due review badges
+    var allDates = (getIndex().lessons || []).map(function (l) { return l.date; });
+    var missedCount = global.JP_PROGRESS.getMissedLessonDates(allDates).length;
+    var dueCount = global.JP_PROGRESS.getDueMistakes().length;
 
-      var exHtml = g.examples.map(function (ex) {
-        return (
-          '<div class="example-box" style="margin-top:8px">' +
-          '  <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">' +
-          '    <div class="example-ja">' + renderRuby(ex.ruby, ex.ja) + '</div>' +
-          '    <button type="button" class="play-btn" style="flex-shrink:0" data-speak-text="' + esc(ex.ja) + '" data-speak-mp3="' + esc(ex.audioPath || "") + '">🔊</button>' +
-          '  </div>' +
-          '  <div class="example-zh">' + esc(ex.zh) + '</div>' +
-          '</div>'
-        );
-      }).join("");
+    updateBadge("nav-missed-badge", missedCount);
+    updateBadge("m-missed-badge", missedCount);
+    updateBadge("nav-review-badge", dueCount);
+    updateBadge("m-review-badge", dueCount);
 
-      return (
-        '<article class="grammar-item">' +
-        '  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">' +
-        '    <div class="grammar-pattern">' + esc(g.pattern) + '</div>' +
-        '    <div style="display:flex;gap:8px;align-items:center">' +
-        '      <span class="lvl-badge lvl-' + esc(g.level) + '">' + esc(g.level) + '</span>' +
-        '      <button type="button" class="btn btn-sm ' + (tracked ? "btn-gold" : "btn-outline") + '" data-toggle-srs="grammar:' + esc(g.id) + '">' +
-        (tracked ? "⭐ 已在 SRS" : "＋ 加入 SRS") + '</button>' +
-        '    </div>' +
-        '  </div>' +
-        '  <div class="grammar-conn">接續：' + esc(g.connection) + '</div>' +
-        '  <div style="font-weight:800;margin:4px 0">' + esc(g.meaning) + '</div>' +
-        '  <div style="font-size:14px;color:var(--text-muted)">' + esc(g.nuance) + '</div>' +
-        contrastHtml + exHtml +
-        '</article>'
-      );
-    }).join("");
+    document.querySelectorAll("[data-tab]").forEach(function (el) {
+      el.classList.toggle("is-active", el.getAttribute("data-tab") === appState.tab);
+    });
+  }
 
-    var dialogueHtml = lesson.dialogue.map(function (line) {
-      var activeCls = playingLineId === line.id ? " is-active-line" : "";
-      var body = "";
-      if (dlgMode === "blind") {
-        body = '<div class="blind-mask">🎧 盲聽模式中（點擊 🔊 聆聽後可切換顯示原文）</div>';
-      } else if (dlgMode === "ja") {
-        body = '<div class="bubble-ja">' + renderRuby(line.ruby, line.ja) + '</div>';
-      } else {
-        body =
-          '<div class="bubble-ja">' + renderRuby(line.ruby, line.ja) + '</div>' +
-          '<div class="bubble-kana">' + esc(line.kana) + '</div>' +
-          '<div class="bubble-zh">' + esc(line.zh) + '</div>';
-      }
-      return (
-        '<div class="dialogue-row speaker-' + esc(line.speaker) + activeCls + '">' +
-        '  <div class="avatar avatar-' + esc(line.voice) + '">' + esc(line.speakerName.slice(0, 1)) + '</div>' +
-        '  <div class="bubble">' +
-        '    <div class="bubble-head">' +
-        '      <span>' + esc(line.speakerName) + '（' + (line.voice === "male" ? "男聲" : "女聲") + '）</span>' +
-        '      <button type="button" class="play-btn" data-speak-text="' + esc(line.ja) + '" data-speak-mp3="' + esc(line.audioPath || "") + '" data-line-id="' + esc(line.id) + '">🔊 聽這句</button>' +
-        '    </div>' +
-        body +
-        '  </div>' +
-        '</div>'
-      );
-    }).join("");
+  function updateBadge(id, count) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (count > 0) {
+      el.textContent = count > 99 ? "99+" : String(count);
+      el.classList.remove("is-hidden");
+    } else {
+      el.classList.add("is-hidden");
+    }
+  }
 
-    main.innerHTML =
-      '<div class="' + (showRuby ? "" : "hide-ruby") + '">' +
-      '  <div class="back-bar">' +
-      '    <button type="button" id="back-to-path" class="btn btn-outline btn-sm">← 回到學習路徑</button>' +
-      '    <div class="audio-toolbar">' +
-      '      <div class="speed-group" aria-label="語速調整">' + speedHtml + '</div>' +
-      '      <button type="button" id="toggle-ruby-btn" class="btn btn-outline btn-sm">' + (showRuby ? "振假名：開" : "振假名：關") + '</button>' +
-      '    </div>' +
-      '  </div>' +
-
-      '  <section class="card lesson-header-card">' +
-      '    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">' +
-      '      <span class="tag-pill">' + esc(lesson.date) + '（' + esc(WEEKDAY_ZH[lesson.weekday] || "") + '）</span>' +
-      '      <span class="tag-pill">' + esc(lesson.categoryName) + '</span>' +
-      '    </div>' +
-      '    <h1>' + esc(lesson.titleZh) + '</h1>' +
-      '    <p class="lesson-subtitle-ja">' + esc(lesson.subtitleJa) + '</p>' +
-      '    <div class="background-box">' + esc(lesson.backgroundZh) + '</div>' +
-      (sourcesHtml ? '<div class="source-list">' + sourcesHtml + '</div>' : "") +
-      '  </section>' +
-
-      '  <section class="card">' +
-      '    <div class="section-heading"><h2>📘 今日重點生字與動詞搭配（' + lesson.vocab.length + '）</h2></div>' +
-      '    <div class="vocab-grid">' + vocabHtml + '</div>' +
-      '  </section>' +
-
-      '  <section class="card">' +
-      '    <div class="section-heading"><h2>⚖️ 今日核心文法（' + lesson.grammar.length + '）</h2></div>' +
-      grammarHtml +
-      '  </section>' +
-
-      '  <section class="card">' +
-      '    <div class="section-heading">' +
-      '      <h2>🎧 情境短對話（男女分聲）</h2>' +
-      '      <div style="display:flex;gap:8px">' +
-      '        <button type="button" id="play-full-dlg" class="btn btn-blue btn-sm">▶ 整段連播</button>' +
-      '        <button type="button" id="stop-audio-btn" class="btn btn-outline btn-sm">⏹ 停止</button>' +
-      '      </div>' +
-      '    </div>' +
-      '    <div class="dialogue-controls">' +
-      '      <button type="button" class="mode-chip' + (dlgMode === "blind" ? " is-active" : "") + '" data-dlg-mode="blind">🙈 盲聽</button>' +
-      '      <button type="button" class="mode-chip' + (dlgMode === "ja" ? " is-active" : "") + '" data-dlg-mode="ja">🇯🇵 僅日文</button>' +
-      '      <button type="button" class="mode-chip' + (dlgMode === "full" ? " is-active" : "") + '" data-dlg-mode="full">🇹🇼 日文＋假名＋繁中</button>' +
-      '    </div>' +
-      '    <div class="dialogue-list">' + dialogueHtml + '</div>' +
-      '  </section>' +
-
-      '  <div class="start-quest-cta">' +
-      '    <button type="button" id="start-daily-quiz-btn" class="btn btn-primary btn-block" style="font-size:17px;padding:15px">' +
-      '      🚀 開始今日闖關（' + lesson.exercises.length + ' 題・5 種 Duolingo 互動題型）' +
-      '    </button>' +
-      '  </div>' +
+  // -------------------------------------------------------------------------
+  // Modal Helpers
+  // -------------------------------------------------------------------------
+  function openModal(title, bodyHtml, onBind) {
+    var root = document.getElementById("modal-root");
+    if (!root) return;
+    root.innerHTML =
+      '<div class="modal-card">' +
+      '<div class="modal-head">' +
+      '<h3 class="section-heading" style="margin:0;font-size:18px;">' + esc(title) + '</h3>' +
+      '<button type="button" class="btn btn-sm js-modal-close">關閉</button>' +
+      '</div>' +
+      '<div class="js-modal-body">' + bodyHtml + '</div>' +
       '</div>';
+    root.classList.remove("is-hidden");
+    root.querySelector(".js-modal-close").addEventListener("click", closeModal);
+    root.onclick = function (ev) { if (ev.target === root) closeModal(); };
+    if (typeof onBind === "function") onBind(root.querySelector(".js-modal-body"));
+  }
 
-    // Bind briefing events
-    document.getElementById("back-to-path").addEventListener("click", function () {
-      if (global.JP_V2_AUDIO) global.JP_V2_AUDIO.stop();
-      activeLessonDate = null;
-      activeLesson = null;
-      renderPath();
-    });
+  function closeModal() {
+    var root = document.getElementById("modal-root");
+    if (!root) return;
+    if (global.JP_AUDIO) global.JP_AUDIO.stop();
+    root.classList.add("is-hidden");
+    root.innerHTML = "";
+  }
 
-    document.getElementById("toggle-ruby-btn").addEventListener("click", function () {
-      prog.savePrefs({ showRuby: !showRuby });
-      renderLessonBriefing();
-    });
+  // -------------------------------------------------------------------------
+  // Recorder Strip Helper (Used in Examples, Reading, Dialogue)
+  // -------------------------------------------------------------------------
+  function buildRecorderStripHtml(itemId) {
+    var recState = global.JP_RECORDER ? global.JP_RECORDER.getState() : { recordingId: null };
+    var isRec = recState.recordingId === itemId;
+    var hasRec = global.JP_RECORDER && global.JP_RECORDER.hasRecording(itemId);
+    var html = [];
+    html.push('<div class="rec-strip" data-rec-slot="' + esc(itemId) + '">');
+    html.push('<button type="button" class="rec-btn js-rec-toggle' + (isRec ? " is-recording" : "") + '" data-rec-id="' + esc(itemId) + '"><span class="rec-dot"></span><span>' + (isRec ? "停止錄音" : "錄音跟讀") + '</span></button>');
+    if (hasRec) {
+      html.push('<button type="button" class="btn btn-sm js-rec-play" data-rec-id="' + esc(itemId) + '">聽自己</button>');
+      html.push('<button type="button" class="btn btn-sm btn-primary js-rec-compare" data-rec-id="' + esc(itemId) + '">原音與自己對照</button>');
+    }
+    html.push('</div>');
+    return html.join("");
+  }
 
-    main.querySelectorAll("[data-set-rate]").forEach(function (btn) {
+  function bindRecorderStrips(container, audioLookupMap) {
+    container.querySelectorAll(".js-rec-toggle").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        if (global.JP_V2_AUDIO) global.JP_V2_AUDIO.setRate(Number(btn.getAttribute("data-set-rate")));
-        renderLessonBriefing();
+        var id = btn.getAttribute("data-rec-id");
+        var recState = global.JP_RECORDER.getState();
+        if (recState.recordingId === id) {
+          global.JP_RECORDER.stopRecording();
+        } else {
+          global.JP_RECORDER.startRecording(id).catch(function (err) {
+            toast(err.message || "無法使用麥克風");
+          });
+        }
       });
     });
 
-    main.querySelectorAll("[data-dlg-mode]").forEach(function (btn) {
+    container.querySelectorAll(".js-rec-play").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        prog.savePrefs({ dialogueMode: btn.getAttribute("data-dlg-mode") });
-        renderLessonBriefing();
+        global.JP_RECORDER.playRecording(btn.getAttribute("data-rec-id"));
       });
     });
 
-    main.querySelectorAll("[data-speak-text]").forEach(function (btn) {
+    container.querySelectorAll(".js-rec-compare").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        if (!global.JP_V2_AUDIO) return;
-        var text = btn.getAttribute("data-speak-text");
-        var mp3 = btn.getAttribute("data-speak-mp3");
-        var lid = btn.getAttribute("data-line-id") || null;
-        playingLineId = lid;
-        global.JP_V2_AUDIO.play({
-          audioPath: mp3,
-          text: text,
-          id: lid || text,
-          onDone: function () {
-            if (playingLineId === lid) {
-              playingLineId = null;
-            }
+        var id = btn.getAttribute("data-rec-id");
+        var nativeOpts = audioLookupMap[id];
+        if (!nativeOpts) return;
+        global.JP_RECORDER.compareWithNative(id, nativeOpts, function (phase) {
+          if (phase === "native") btn.textContent = "播放原音中…";
+          else if (phase === "user") btn.textContent = "播放自己錄音…";
+          else btn.textContent = "原音與自己對照";
+        });
+      });
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // Tab 1: Today's 7-Step Irodori Lesson Workspace
+  // -------------------------------------------------------------------------
+  function renderTodayTab(main) {
+    var idx = getIndex();
+    if (!idx.lessons || !idx.lessons.length) {
+      main.innerHTML = '<div class="paper-sheet">尚未建立任何課程資料，請先執行每日產課管線。</div>';
+      return;
+    }
+
+    if (!appState.currentDate) {
+      var today = global.JP_PROGRESS.todayLocalIso();
+      var match = idx.lessons.find(function (l) { return l.date === today; });
+      appState.currentDate = match ? match.date : idx.lessons[0].date;
+      var savedProg = global.JP_PROGRESS.getLessonProgress(appState.currentDate);
+      appState.currentStep = savedProg.lastStep || "vocab";
+    }
+
+    main.innerHTML = '<div class="loading-sheet">正在開啟 ' + esc(appState.currentDate) + ' 學習帖…</div>';
+
+    loadLessonByDate(appState.currentDate).then(function (lesson) {
+      renderLessonWorkspace(main, lesson);
+    }).catch(function (err) {
+      main.innerHTML = '<div class="paper-sheet">' + esc(err.message) + '</div>';
+    });
+  }
+
+  function renderLessonWorkspace(main, lesson) {
+    var prog = global.JP_PROGRESS.getLessonProgress(lesson.date);
+    var status = global.JP_PROGRESS.getLessonStatus(lesson.date);
+    var dueMistakes = global.JP_PROGRESS.getDueMistakes();
+    var idx = getIndex();
+    var summary = (idx.lessons || []).find(function (l) { return l.date === lesson.date; }) || {};
+    var wd = WEEKDAY_JA[lesson.weekday] || "";
+
+    var statusStamp = "";
+    if (status === "done") statusStamp = '<span class="hanko-stamp">済</span>';
+    else if (status === "makeup") statusStamp = '<span class="hanko-stamp">補済</span>';
+    else if (status === "in_progress") statusStamp = '<span class="hanko-stamp is-yamabuki">途</span>';
+    else if (status === "missed") statusStamp = '<span class="hanko-stamp is-muted">未</span>';
+
+    var html = [];
+
+    // Warm-up banner for due multi-week mistakes
+    if (dueMistakes.length > 0) {
+      html.push('<div class="warmup-banner">');
+      html.push('<div class="warmup-info">');
+      html.push('<strong>溫故熱身：今日有 ' + dueMistakes.length + ' 題歷史錯題到期複習</strong>');
+      html.push('<p>包含過去 1 天至 4 週內曾答錯的題目，建議花 2 分鐘先複習再進新課。</p>');
+      html.push('</div>');
+      html.push('<button type="button" class="btn btn-vermilion btn-sm js-start-warmup">開始溫故複習</button>');
+      html.push('</div>');
+    }
+
+    // Editorial Masthead
+    html.push('<section class="lesson-masthead">');
+    html.push('<div class="masthead-top">');
+    html.push('<div>');
+    html.push('<div class="masthead-kicker">');
+    html.push('<span class="hanko-stamp is-indigo">' + esc(summary.categorySeal || "日") + '</span>');
+    html.push('<span>' + esc(lesson.date) + '（' + wd + '）・' + esc(lesson.categoryName) + '</span>');
+    if (idx.lessons.length > 1) {
+      html.push('<select id="lesson-date-select" class="tool-btn" aria-label="切換課程日期" style="min-height:30px;padding:2px 6px;">');
+      idx.lessons.forEach(function (l) {
+        html.push('<option value="' + esc(l.date) + '"' + (l.date === lesson.date ? " selected" : "") + '>' + esc(l.date) + ' ' + esc(l.titleZh) + '</option>');
+      });
+      html.push('</select>');
+    }
+    html.push('</div>');
+    html.push('<h1 class="lesson-title-zh">' + esc(lesson.titleZh) + '</h1>');
+    html.push('<p class="lesson-subtitle-ja">' + esc(lesson.subtitleJa) + '</p>');
+    html.push('</div>');
+    html.push('<div>' + statusStamp + '</div>');
+    html.push('</div>');
+
+    html.push('<div class="cando-box"><span class="cando-label">今日目標</span>' + esc(lesson.canDoZh) + '</div>');
+
+    html.push('<details class="background-toggle"><summary>展開話題背景導讀與參考出處（' + (lesson.sources || []).length + ' 筆）</summary>');
+    html.push('<div class="background-body"><p style="margin:0 0 8px;">' + esc(lesson.backgroundZh) + '</p>');
+    if (lesson.sources && lesson.sources.length) {
+      html.push('<ul class="source-list">');
+      lesson.sources.forEach(function (s) {
+        html.push('<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + '</a>' + (s.source ? '（' + esc(s.source) + '）' : '') + '</li>');
+      });
+      html.push('</ul>');
+    }
+    html.push('</div></details>');
+    html.push('</section>');
+
+    // 7-Step Stepper
+    html.push('<div class="step-bar" role="tablist" aria-label="課程七步驟">');
+    STEPS.forEach(function (st) {
+      var active = appState.currentStep === st.key;
+      var done = Boolean(prog.stepsDone && prog.stepsDone[st.key]);
+      html.push(
+        '<button type="button" role="tab" class="step-pill' + (active ? " is-active" : "") + (done ? " is-done" : "") + '" data-step="' + st.key + '">' +
+        '<span class="step-num">' + st.num + '</span>' +
+        '<span>' + st.label + '</span>' +
+        (done ? '<span style="font-family:var(--font-serif);font-size:11px;">済</span>' : '') +
+        '</button>'
+      );
+    });
+    html.push('</div>');
+
+    html.push('<div id="lesson-step-body"></div>');
+    main.innerHTML = html.join("");
+
+    // Bind top controls
+    var warmupBtn = main.querySelector(".js-start-warmup");
+    if (warmupBtn) warmupBtn.addEventListener("click", function () { startMistakeRecallSession(dueMistakes.slice(0, 5)); });
+
+    var sel = main.querySelector("#lesson-date-select");
+    if (sel) {
+      sel.addEventListener("change", function () {
+        if (global.JP_AUDIO) global.JP_AUDIO.stop();
+        appState.currentDate = sel.value;
+        appState.currentStep = global.JP_PROGRESS.getLessonProgress(sel.value).lastStep || "vocab";
+        renderCurrentView();
+      });
+    }
+
+    main.querySelectorAll(".step-pill").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (global.JP_AUDIO) global.JP_AUDIO.stop();
+        appState.currentStep = btn.getAttribute("data-step");
+        global.JP_PROGRESS.setLastStep(lesson.date, appState.currentStep);
+        renderLessonWorkspace(main, lesson);
+      });
+    });
+
+    var stepBody = main.querySelector("#lesson-step-body");
+    renderStepContent(stepBody, lesson, function () {
+      renderLessonWorkspace(main, lesson);
+    });
+  }
+
+  function renderStepFooter(container, lesson, stepKey, onRefresh) {
+    var idx = STEPS.findIndex(function (s) { return s.key === stepKey; });
+    var prevStep = idx > 0 ? STEPS[idx - 1] : null;
+    var nextStep = idx < STEPS.length - 1 ? STEPS[idx + 1] : null;
+
+    var nav = document.createElement("div");
+    nav.className = "step-footer-nav";
+    nav.innerHTML =
+      (prevStep ? '<button type="button" class="btn js-step-prev">← 上一步：' + prevStep.label + '</button>' : '<span></span>') +
+      (nextStep
+        ? '<button type="button" class="btn btn-primary js-step-next">完成此步，前往「' + nextStep.label + '」→</button>'
+        : '<button type="button" class="btn btn-vermilion js-step-finish">蓋上「済」完成本課</button>');
+    container.appendChild(nav);
+
+    var prevBtn = nav.querySelector(".js-step-prev");
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        if (global.JP_AUDIO) global.JP_AUDIO.stop();
+        appState.currentStep = prevStep.key;
+        global.JP_PROGRESS.setLastStep(lesson.date, prevStep.key);
+        onRefresh();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    var nextBtn = nav.querySelector(".js-step-next");
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        if (global.JP_AUDIO) global.JP_AUDIO.stop();
+        global.JP_PROGRESS.markStepDone(lesson.date, stepKey);
+        appState.currentStep = nextStep.key;
+        global.JP_PROGRESS.setLastStep(lesson.date, nextStep.key);
+        syncHeaderUI();
+        onRefresh();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    var finBtn = nav.querySelector(".js-step-finish");
+    if (finBtn) {
+      finBtn.addEventListener("click", function () {
+        global.JP_PROGRESS.markStepDone(lesson.date, "quiz");
+        syncHeaderUI();
+        toast("恭喜完成本課！已蓋上完成印章。");
+        onRefresh();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+  }
+
+  function renderStepContent(container, lesson, onRefresh) {
+    var exById = {};
+    (lesson.examples || []).forEach(function (e) { exById[e.id] = e; });
+    var vocabById = {};
+    (lesson.vocab || []).forEach(function (v) { vocabById[v.id] = v; });
+    var grammarById = {};
+    (lesson.grammar || []).forEach(function (g) { grammarById[g.id] = g; });
+
+    var step = appState.currentStep;
+
+    if (step === "vocab") {
+      renderVocabStep(container, lesson, exById);
+      renderStepFooter(container, lesson, "vocab", onRefresh);
+    } else if (step === "grammar") {
+      renderGrammarStep(container, lesson, exById);
+      renderStepFooter(container, lesson, "grammar", onRefresh);
+    } else if (step === "examples") {
+      renderExamplesStep(container, lesson);
+      renderStepFooter(container, lesson, "examples", onRefresh);
+    } else if (step === "reading") {
+      renderReadingStep(container, lesson, vocabById);
+      renderStepFooter(container, lesson, "reading", onRefresh);
+    } else if (step === "listening") {
+      renderListeningStep(container, lesson);
+      renderStepFooter(container, lesson, "listening", onRefresh);
+    } else if (step === "writing") {
+      renderWritingStep(container, lesson, vocabById, grammarById);
+      renderStepFooter(container, lesson, "writing", onRefresh);
+    } else if (step === "quiz") {
+      renderQuizStep(container, lesson, onRefresh);
+      renderStepFooter(container, lesson, "quiz", onRefresh);
+    }
+  }
+
+  // ---- Step 1: 15 Vocabulary Cards ----
+  function renderVocabStep(container, lesson, exById) {
+    var html = [];
+    html.push('<div class="shadow-toolbar">');
+    html.push('<div><strong>今日重點生字（共 ' + lesson.vocab.length + ' 個）</strong><div style="font-size:13px;color:var(--ink-muted);">點擊喇叭即時發音，可隨時收藏或寫下記憶筆記。</div></div>');
+    html.push('<button type="button" class="btn btn-sm btn-primary js-play-all-vocab">全部生字連播</button>');
+    html.push('</div>');
+
+    html.push('<div class="card-stack">');
+    lesson.vocab.forEach(function (v, i) {
+      var saved = global.JP_PROGRESS.isBookmarked("vocab", v.id);
+      var note = global.JP_PROGRESS.getNote("vocab", v.id);
+      html.push('<article class="study-card">');
+      html.push('<div class="card-head">');
+      html.push('<div>');
+      html.push('<h3 class="word-main jp-text">' + (i + 1) + '. ' + renderRuby(v.ruby) + '</h3>');
+      html.push('<div class="word-reading">' + esc(v.reading) + '</div>');
+      html.push('</div>');
+      html.push('<div class="card-actions">');
+      html.push('<button type="button" class="speak-btn js-speak-vocab" data-vid="' + esc(v.id) + '" title="朗讀生字">' + speakSvg() + '</button>');
+      html.push('<button type="button" class="bookmark-btn js-bm' + (saved ? " is-saved" : "") + '" data-kind="vocab" data-id="' + esc(v.id) + '">' + BOOKMARK_SVG + '<span>' + (saved ? "已收藏" : "收藏") + '</span></button>');
+      html.push('</div></div>');
+
+      html.push('<div class="card-meta-row">');
+      html.push('<span class="tag-pill level-' + esc(v.level) + '">' + esc(v.level) + '</span>');
+      html.push('<span class="tag-pill">' + esc(v.pos) + '</span>');
+      if (v.isVerbOrCollocation) html.push('<span class="tag-pill">動詞・搭配</span>');
+      html.push('</div>');
+
+      html.push('<div class="card-meaning">' + esc(v.meaning) + '</div>');
+      html.push('<div class="card-nuance">' + esc(v.nuance) + '</div>');
+
+      var linkedExs = (v.exampleIds || []).map(function (eid) { return exById[eid]; }).filter(Boolean);
+      if (linkedExs.length) {
+        html.push('<div class="linked-ex-box">');
+        linkedExs.forEach(function (ex) {
+          html.push('<div class="linked-ex-row">');
+          html.push('<div><p class="ex-ja jp-text">' + renderRuby(ex.ruby) + '</p><p class="ex-zh">' + esc(ex.zh) + '</p></div>');
+          html.push('<button type="button" class="speak-btn js-speak-ex" data-eid="' + esc(ex.id) + '" title="朗讀例句">' + speakSvg() + '</button>');
+          html.push('</div>');
+        });
+        html.push('</div>');
+      }
+
+      html.push('<div class="note-inline"><div class="note-input-row">');
+      html.push('<input type="text" class="text-input js-note-inp" data-kind="vocab" data-id="' + esc(v.id) + '" placeholder="寫下個人記憶口訣或補充筆記..." value="' + esc(note) + '">');
+      html.push('<button type="button" class="btn btn-sm js-note-save" data-kind="vocab" data-id="' + esc(v.id) + '">儲存</button>');
+      html.push('</div></div>');
+      html.push('</article>');
+    });
+    html.push('</div>');
+
+    container.innerHTML = html.join("");
+
+    container.querySelector(".js-play-all-vocab").addEventListener("click", function () {
+      var items = lesson.vocab.map(function (v) {
+        return { id: "vocab_" + v.id, audioPath: v.audioPath, text: v.word };
+      });
+      global.JP_AUDIO.playSequence(items, { shadowing: false, gapMs: 700 });
+    });
+
+    container.querySelectorAll(".js-speak-vocab").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var v = lesson.vocab.find(function (x) { return x.id === btn.getAttribute("data-vid"); });
+        if (v) global.JP_AUDIO.play({ id: "vocab_" + v.id, audioPath: v.audioPath, text: v.word });
+      });
+    });
+
+    container.querySelectorAll(".js-speak-ex").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var ex = exById[btn.getAttribute("data-eid")];
+        if (ex) global.JP_AUDIO.play({ id: "example_" + ex.id, audioPath: ex.audioPath, text: ex.ja });
+      });
+    });
+
+    bindBookmarkAndNoteControls(container);
+  }
+
+  // ---- Step 2: 8 Grammar Cards (Core + Support) ----
+  function renderGrammarStep(container, lesson, exById) {
+    var coreList = lesson.grammar.filter(function (g) { return g.tier === "core"; });
+    var supportList = lesson.grammar.filter(function (g) { return g.tier !== "core"; });
+
+    function renderGroup(title, list) {
+      if (!list.length) return "";
+      var parts = ['<h3 class="section-heading" style="font-size:17px;margin:14px 0 10px;">' + esc(title) + '</h3><div class="card-stack">'];
+      list.forEach(function (g) {
+        var saved = global.JP_PROGRESS.isBookmarked("grammar", g.id);
+        var note = global.JP_PROGRESS.getNote("grammar", g.id);
+        parts.push('<article class="study-card' + (g.tier === "core" ? " is-core" : "") + '">');
+        parts.push('<div class="card-head">');
+        parts.push('<div><h4 class="grammar-pattern">' + esc(g.pattern) + '</h4><div class="grammar-conn">接續：' + esc(g.connection) + '</div></div>');
+        parts.push('<div class="card-actions">');
+        parts.push('<button type="button" class="speak-btn js-speak-gdemo" data-gid="' + esc(g.id) + '" title="朗讀文法示範句">' + speakSvg() + '</button>');
+        parts.push('<button type="button" class="bookmark-btn js-bm' + (saved ? " is-saved" : "") + '" data-kind="grammar" data-id="' + esc(g.id) + '">' + BOOKMARK_SVG + '<span>' + (saved ? "已收藏" : "收藏") + '</span></button>');
+        parts.push('</div></div>');
+
+        parts.push('<div class="card-meta-row"><span class="tag-pill level-' + esc(g.level) + '">' + esc(g.level) + '</span>' + (g.tier === "core" ? '<span class="tag-pill tier-core">主力核心</span>' : '<span class="tag-pill">實用句型</span>') + '</div>');
+        parts.push('<div class="card-meaning">' + esc(g.meaning) + '</div>');
+        parts.push('<div class="card-nuance">' + esc(g.nuance) + '</div>');
+
+        // Core demo sentence
+        parts.push('<div class="linked-ex-box">');
+        parts.push('<div class="linked-ex-row"><div><div style="font-size:11px;color:var(--ink-muted);">核心示範句</div><p class="ex-ja jp-text">' + renderRuby(g.demoRuby) + '</p><p class="ex-zh">' + esc(g.demoZh) + '</p></div><button type="button" class="speak-btn js-speak-gdemo" data-gid="' + esc(g.id) + '">' + speakSvg() + '</button></div>');
+
+        (g.exampleIds || []).map(function (eid) { return exById[eid]; }).filter(Boolean).forEach(function (ex) {
+          parts.push('<div class="linked-ex-row"><div><div style="font-size:11px;color:var(--ink-muted);">關聯例句 ' + esc(ex.id) + '</div><p class="ex-ja jp-text">' + renderRuby(ex.ruby) + '</p><p class="ex-zh">' + esc(ex.zh) + '</p></div><button type="button" class="speak-btn js-speak-ex" data-eid="' + esc(ex.id) + '">' + speakSvg() + '</button></div>');
+        });
+        parts.push('</div>');
+
+        // Contrast box with click-to-speak
+        if (g.contrast) {
+          parts.push('<div class="contrast-box">');
+          parts.push('<div class="contrast-title">易混淆對比：vs ' + esc(g.contrast.target) + '</div>');
+          parts.push('<div>' + esc(g.contrast.difference) + '</div>');
+          parts.push('<div class="contrast-pair">');
+          if (g.contrast.wrongExample) {
+            parts.push('<div class="contrast-line"><span>誤：' + esc(g.contrast.wrongExample) + '</span></div>');
+          }
+          if (g.contrast.rightExample) {
+            parts.push('<div class="contrast-line"><span>正：' + esc(g.contrast.rightExample) + '</span><button type="button" class="speak-btn js-speak-raw" data-text="' + esc(g.contrast.rightExample) + '" title="聽正確句發音">' + speakSvg() + '</button></div>');
+          }
+          parts.push('</div></div>');
+        }
+
+        parts.push('<div class="note-inline"><div class="note-input-row">');
+        parts.push('<input type="text" class="text-input js-note-inp" data-kind="grammar" data-id="' + esc(g.id) + '" placeholder="記下文法筆記或自造句..." value="' + esc(note) + '">');
+        parts.push('<button type="button" class="btn btn-sm js-note-save" data-kind="grammar" data-id="' + esc(g.id) + '">儲存</button>');
+        parts.push('</div></div>');
+        parts.push('</article>');
+      });
+      parts.push('</div>');
+      return parts.join("");
+    }
+
+    container.innerHTML =
+      renderGroup("主力核心文法（" + coreList.length + " 條）", coreList) +
+      renderGroup("實用句型與助詞搭配（" + supportList.length + " 條）", supportList);
+
+    container.querySelectorAll(".js-speak-gdemo").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var g = lesson.grammar.find(function (x) { return x.id === btn.getAttribute("data-gid"); });
+        if (g) global.JP_AUDIO.play({ id: "grammar_" + g.id + "_demo", audioPath: g.demoAudioPath, text: g.demoJa });
+      });
+    });
+
+    container.querySelectorAll(".js-speak-ex").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var ex = exById[btn.getAttribute("data-eid")];
+        if (ex) global.JP_AUDIO.play({ id: "example_" + ex.id, audioPath: ex.audioPath, text: ex.ja });
+      });
+    });
+
+    container.querySelectorAll(".js-speak-raw").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        global.JP_AUDIO.play({ text: btn.getAttribute("data-text") });
+      });
+    });
+
+    bindBookmarkAndNoteControls(container);
+  }
+
+  // ---- Step 3: 15 Shared Examples + Shadowing & Local Mic Comparison ----
+  function renderExamplesStep(container, lesson) {
+    var prefs = global.JP_PROGRESS.getPrefs();
+    var hideZh = Boolean(prefs.hideExampleZh);
+    var shadowPause = prefs.shadowingAutoPause !== false;
+    var audioMap = {};
+    lesson.examples.forEach(function (ex) {
+      audioMap["ex_" + ex.id] = { id: "example_" + ex.id, audioPath: ex.audioPath, text: ex.ja };
+    });
+
+    var html = [];
+    html.push('<div class="shadow-toolbar">');
+    html.push('<div class="shadow-group">');
+    html.push('<button type="button" class="btn btn-primary btn-sm js-ex-playall">連播全部 ' + lesson.examples.length + ' 句</button>');
+    html.push('<button type="button" class="btn btn-sm js-ex-stop">停止</button>');
+    html.push('</div>');
+    html.push('<div class="shadow-group">');
+    html.push('<button type="button" class="tool-btn js-toggle-shadow' + (shadowPause ? " is-on" : "") + '">跟讀自動留白：<strong>' + (shadowPause ? "開" : "關") + '</strong></button>');
+    html.push('<button type="button" class="tool-btn js-toggle-zh' + (hideZh ? " is-on" : "") + '">' + (hideZh ? "顯示中譯" : "隱藏中譯") + '</button>');
+    html.push('</div>');
+    html.push('<div id="ex-pause-meter" class="pause-meter is-hidden" style="width:100%;"><div id="ex-pause-text">請跟讀…</div><div class="pause-bar-track"><div id="ex-pause-fill" class="pause-bar-fill"></div></div></div>');
+    html.push('</div>');
+
+    html.push('<div class="card-stack">');
+    lesson.examples.forEach(function (ex) {
+      var slotId = "ex_" + ex.id;
+      html.push('<div class="sentence-row" data-audio-row="example_' + esc(ex.id) + '">');
+      html.push('<div class="sentence-head">');
+      html.push('<div class="shadow-group"><span class="sentence-id">' + esc(ex.id) + '</span><span class="tag-pill level-' + esc(ex.level) + '">' + esc(ex.level) + '</span><span class="tag-pill">' + (ex.voice === "male" ? "男聲" : "女聲") + '</span></div>');
+      html.push('<div class="shadow-group">');
+      html.push('<button type="button" class="btn btn-sm js-ex-loop" data-eid="' + esc(ex.id) + '">單句循環</button>');
+      html.push('<button type="button" class="speak-btn js-ex-speak" data-eid="' + esc(ex.id) + '">' + speakSvg() + '<span>朗讀</span></button>');
+      html.push('</div></div>');
+      html.push('<p class="ex-ja jp-text" style="font-size:18px;">' + renderRuby(ex.ruby) + '</p>');
+      if (!hideZh) html.push('<p class="ex-zh">' + esc(ex.zh) + '</p>');
+      html.push(buildRecorderStripHtml(slotId));
+      html.push('</div>');
+    });
+    html.push('</div>');
+
+    container.innerHTML = html.join("");
+
+    var meter = container.querySelector("#ex-pause-meter");
+    var meterTxt = container.querySelector("#ex-pause-text");
+    var meterFill = container.querySelector("#ex-pause-fill");
+
+    function startSeq(items, loopSingle) {
+      global.JP_AUDIO.playSequence(items, {
+        shadowing: shadowPause,
+        loopSingle: loopSingle,
+        onItemStart: function (item) {
+          if (meter) meter.classList.add("is-hidden");
+          container.querySelectorAll(".sentence-row").forEach(function (r) {
+            r.classList.toggle("is-speaking", r.getAttribute("data-audio-row") === item.id);
+          });
+        },
+        onPauseTick: function (item, pct, remMs) {
+          if (meter) {
+            meter.classList.remove("is-hidden");
+            meterTxt.textContent = "跟讀時間：請唸一次（剩餘 " + (remMs / 1000).toFixed(1) + " 秒）";
+            meterFill.style.width = Math.round(pct * 100) + "%";
+          }
+        },
+        onPauseEnd: function () {
+          if (meter) meter.classList.add("is-hidden");
+        },
+        onComplete: function () {
+          if (meter) meter.classList.add("is-hidden");
+          container.querySelectorAll(".sentence-row").forEach(function (r) { r.classList.remove("is-speaking"); });
+        }
+      });
+    }
+
+    container.querySelector(".js-ex-playall").addEventListener("click", function () {
+      var items = lesson.examples.map(function (ex) {
+        return { id: "example_" + ex.id, audioPath: ex.audioPath, text: ex.ja };
+      });
+      startSeq(items, false);
+    });
+
+    container.querySelector(".js-ex-stop").addEventListener("click", function () {
+      global.JP_AUDIO.stop();
+      if (meter) meter.classList.add("is-hidden");
+      container.querySelectorAll(".sentence-row").forEach(function (r) { r.classList.remove("is-speaking"); });
+    });
+
+    container.querySelector(".js-toggle-shadow").addEventListener("click", function () {
+      global.JP_PROGRESS.setPref("shadowingAutoPause", !shadowPause);
+      renderExamplesStep(container, lesson);
+    });
+
+    container.querySelector(".js-toggle-zh").addEventListener("click", function () {
+      global.JP_PROGRESS.setPref("hideExampleZh", !hideZh);
+      renderExamplesStep(container, lesson);
+    });
+
+    container.querySelectorAll(".js-ex-speak").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var ex = lesson.examples.find(function (x) { return x.id === btn.getAttribute("data-eid"); });
+        if (ex) global.JP_AUDIO.play({ id: "example_" + ex.id, audioPath: ex.audioPath, text: ex.ja });
+      });
+    });
+
+    container.querySelectorAll(".js-ex-loop").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var ex = lesson.examples.find(function (x) { return x.id === btn.getAttribute("data-eid"); });
+        if (ex) startSeq([{ id: "example_" + ex.id, audioPath: ex.audioPath, text: ex.ja }], true);
+      });
+    });
+
+    bindRecorderStrips(container, audioMap);
+  }
+
+  // ---- Step 4: NHK Easy Style Reading Passage + Word Lookup + 2 Qs ----
+  function renderReadingSentenceHtml(sent, vocabById) {
+    // Render ruby first, then wrap highlighted vocab words as clickable lookup triggers
+    var html = renderRuby(sent.ruby);
+    (sent.highlightVocabIds || []).forEach(function (vid) {
+      var v = vocabById[vid];
+      if (!v) return;
+      var targetRuby = renderRuby(v.ruby);
+      if (targetRuby && html.indexOf(targetRuby) !== -1) {
+        html = html.replace(
+          targetRuby,
+          '<button type="button" class="vocab-lookup-btn js-lookup-word" data-vid="' + esc(vid) + '">' + targetRuby + '</button>'
+        );
+      } else if (v.word && html.indexOf(esc(v.word)) !== -1) {
+        html = html.replace(
+          esc(v.word),
+          '<button type="button" class="vocab-lookup-btn js-lookup-word" data-vid="' + esc(vid) + '">' + esc(v.word) + '</button>'
+        );
+      }
+    });
+    return html;
+  }
+
+  function openVocabLookupModal(v) {
+    var saved = global.JP_PROGRESS.isBookmarked("vocab", v.id);
+    var note = global.JP_PROGRESS.getNote("vocab", v.id);
+    var body =
+      '<div class="card-head"><div><div class="word-main jp-text">' + renderRuby(v.ruby) + '</div><div class="word-reading">' + esc(v.reading) + '</div></div>' +
+      '<div class="card-actions">' +
+      '<button type="button" class="speak-btn js-pop-speak">' + speakSvg() + '<span>發音</span></button>' +
+      '<button type="button" class="bookmark-btn js-pop-bm' + (saved ? " is-saved" : "") + '">' + BOOKMARK_SVG + '<span>' + (saved ? "已收藏" : "收藏") + '</span></button>' +
+      '</div></div>' +
+      '<div class="card-meta-row"><span class="tag-pill level-' + esc(v.level) + '">' + esc(v.level) + '</span><span class="tag-pill">' + esc(v.pos) + '</span></div>' +
+      '<p class="card-meaning">' + esc(v.meaning) + '</p>' +
+      '<p class="card-nuance">' + esc(v.nuance) + '</p>' +
+      '<div class="note-inline"><div class="note-input-row">' +
+      '<input type="text" class="text-input js-pop-note" placeholder="寫下個人筆記..." value="' + esc(note) + '">' +
+      '<button type="button" class="btn btn-sm btn-primary js-pop-save">儲存筆記</button>' +
+      '</div></div>';
+
+    openModal("生字快查", body, function (box) {
+      box.querySelector(".js-pop-speak").addEventListener("click", function () {
+        global.JP_AUDIO.play({ id: "vocab_" + v.id, audioPath: v.audioPath, text: v.word });
+      });
+      var bmBtn = box.querySelector(".js-pop-bm");
+      bmBtn.addEventListener("click", function () {
+        var now = global.JP_PROGRESS.toggleBookmark("vocab", v.id);
+        bmBtn.classList.toggle("is-saved", now);
+        bmBtn.querySelector("span").textContent = now ? "已收藏" : "收藏";
+        toast(now ? "已加入生字筆記本" : "已取消收藏");
+      });
+      box.querySelector(".js-pop-save").addEventListener("click", function () {
+        var val = box.querySelector(".js-pop-note").value;
+        global.JP_PROGRESS.setNote("vocab", v.id, val);
+        toast("已儲存生字筆記");
+      });
+    });
+  }
+
+  function renderReadingStep(container, lesson, vocabById) {
+    var r = lesson.reading;
+    var showZh = false;
+    var audioMap = {};
+    r.sentences.forEach(function (s) {
+      audioMap["read_" + s.id] = { id: "reading_" + s.id, audioPath: s.audioPath, text: s.ja };
+    });
+
+    function paintPassage() {
+      var passageBox = container.querySelector("#reading-passage-box");
+      var html = [];
+      html.push('<article class="reading-article">');
+      html.push('<div class="shadow-toolbar" style="margin-bottom:14px;">');
+      html.push('<div class="shadow-group"><button type="button" class="btn btn-primary btn-sm js-read-all">全文逐句朗讀</button><button type="button" class="btn btn-sm js-read-stop">停止</button></div>');
+      html.push('<button type="button" class="tool-btn js-read-zh' + (showZh ? " is-on" : "") + '">' + (showZh ? "隱藏中文翻譯" : "顯示中文翻譯") + '</button>');
+      html.push('</div>');
+      html.push('<h2 class="reading-title-ja jp-text">' + renderRuby(r.titleRuby) + '</h2>');
+      if (showZh) html.push('<p class="section-sub">' + esc(r.titleZh) + '</p>');
+      html.push('<p style="font-size:12px;color:var(--ink-muted);margin:0 0 10px;">提示：文中帶虛線底線的今日生字可直接點擊查閱意思與發音。</p>');
+
+      r.sentences.forEach(function (sent) {
+        html.push('<div class="reading-sentence" data-read-row="reading_' + esc(sent.id) + '">');
+        html.push('<div class="reading-sent-top">');
+        html.push('<p class="reading-sent-ja jp-text">' + renderReadingSentenceHtml(sent, vocabById) + '</p>');
+        html.push('<button type="button" class="speak-btn js-read-sent" data-sid="' + esc(sent.id) + '" title="朗讀此句">' + speakSvg() + '</button>');
+        html.push('</div>');
+        if (showZh) html.push('<p class="ex-zh">' + esc(sent.zh) + '</p>');
+        html.push(buildRecorderStripHtml("read_" + sent.id));
+        html.push('</div>');
+      });
+      html.push('</article>');
+      passageBox.innerHTML = html.join("");
+
+      passageBox.querySelector(".js-read-all").addEventListener("click", function () {
+        var items = r.sentences.map(function (s) {
+          return { id: "reading_" + s.id, audioPath: s.audioPath, text: s.ja };
+        });
+        global.JP_AUDIO.playSequence(items, {
+          shadowing: false,
+          gapMs: 500,
+          onItemStart: function (item) {
+            passageBox.querySelectorAll(".reading-sentence").forEach(function (el) {
+              el.classList.toggle("is-speaking", el.getAttribute("data-read-row") === item.id);
+            });
+          },
+          onComplete: function () {
+            passageBox.querySelectorAll(".reading-sentence").forEach(function (el) { el.classList.remove("is-speaking"); });
           }
         });
       });
-    });
 
-    document.getElementById("play-full-dlg").addEventListener("click", function () {
-      if (!global.JP_V2_AUDIO) return;
-      var seq = lesson.dialogue.map(function (l) {
-        return { id: l.id, audioPath: l.audioPath, text: l.ja };
+      passageBox.querySelector(".js-read-stop").addEventListener("click", function () {
+        global.JP_AUDIO.stop();
+        passageBox.querySelectorAll(".reading-sentence").forEach(function (el) { el.classList.remove("is-speaking"); });
       });
-      global.JP_V2_AUDIO.playSequence(seq, {
-        onStep: function (item) {
-          playingLineId = item.id;
-          renderLessonBriefing();
-        },
-        onComplete: function () {
-          playingLineId = null;
-          renderLessonBriefing();
-        }
+
+      passageBox.querySelector(".js-read-zh").addEventListener("click", function () {
+        showZh = !showZh;
+        paintPassage();
       });
-    });
 
-    document.getElementById("stop-audio-btn").addEventListener("click", function () {
-      if (global.JP_V2_AUDIO) global.JP_V2_AUDIO.stop();
-      playingLineId = null;
-      renderLessonBriefing();
-    });
-
-    main.querySelectorAll("[data-toggle-srs]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var parts = btn.getAttribute("data-toggle-srs").split(":");
-        var kind = parts[0], id = parts[1];
-        if (prog.isTrackedSrs(kind, id)) {
-          prog.removeSrs(kind, id);
-          toast("已從 SRS 複習清單移除");
-        } else {
-          prog.enrollSrs(kind, id, false);
-          toast("已加入 SRS 每日複習清單！");
-        }
-        updateHud();
-        renderLessonBriefing();
-      });
-    });
-
-    document.getElementById("start-daily-quiz-btn").addEventListener("click", function () {
-      if (global.JP_V2_AUDIO) global.JP_V2_AUDIO.stop();
-      global.JP_V2_QUIZ.start(lesson, {
-        onFinish: function () {
-          updateHud();
-          activeLesson = null;
-          activeLessonDate = null;
-          renderPath();
-        }
-      });
-    });
-  }
-
-  // -------------------------------------------------------------------------
-  // Tab 2: Vocab Bank
-  // -------------------------------------------------------------------------
-  function renderVocabTab() {
-    var main = document.getElementById("main-content");
-    var prog = global.JP_V2_PROGRESS;
-    var all = getVocabBank();
-
-    var filtered = all.filter(function (v) {
-      if (vocabFilter.level !== "ALL" && v.level !== vocabFilter.level) return false;
-      if (vocabFilter.category !== "ALL" && v.categoryCode !== vocabFilter.category) return false;
-      if (vocabFilter.verbsOnly && !v.isVerbOrCollocation) return false;
-      if (vocabFilter.q) {
-        var q = vocabFilter.q.toLowerCase();
-        var hay = (v.word + " " + v.reading + " " + v.meaning + " " + v.nuance).toLowerCase();
-        if (hay.indexOf(q) === -1) return false;
-      }
-      return true;
-    });
-
-    var cardsHtml = filtered.length
-      ? '<div class="vocab-grid">' + filtered.map(function (v) {
-          var tracked = prog.isTrackedSrs("vocab", v.id);
-          return (
-            '<article class="vocab-card">' +
-            '  <div class="vocab-top">' +
-            '    <div><div class="vocab-word">' + renderRuby(v.ruby, v.word) + '</div>' +
-            '    <div class="vocab-reading">' + esc(v.reading) + ' ・ ' + esc(v.pos) + '</div></div>' +
-            '    <div style="display:flex;gap:6px;align-items:center">' +
-            '      <span class="lvl-badge lvl-' + esc(v.level) + '">' + esc(v.level) + '</span>' +
-            '      <button type="button" class="play-btn" data-speak-text="' + esc(v.word) + '" data-speak-mp3="' + esc(v.audioPath || "") + '">🔊</button>' +
-            '    </div>' +
-            '  </div>' +
-            '  <div class="vocab-meaning">' + esc(v.meaning) + '</div>' +
-            '  <div class="vocab-nuance">' + esc(v.nuance) + '</div>' +
-            '  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px">' +
-            '    <span class="tag-pill">' + esc(v.categoryIcon || "") + ' ' + esc(v.categoryName || "") + '</span>' +
-            '    <button type="button" class="btn btn-sm ' + (tracked ? "btn-gold" : "btn-outline") + '" data-toggle-srs="vocab:' + esc(v.id) + '">' +
-            (tracked ? "⭐ SRS 中" : "＋ SRS") + '</button>' +
-            '  </div>' +
-            '</article>'
-          );
-        }).join("") + '</div>'
-      : '<div class="empty-card">找不到符合條件的生字。</div>';
-
-    main.innerHTML =
-      '<div class="section-heading"><h2>📘 跨日生字本（' + filtered.length + ' / ' + all.length + '）</h2></div>' +
-      '<div class="filter-bar">' +
-      '  <input id="vb-search" class="filter-input" type="search" placeholder="搜尋日文、假名或中文意思…" value="' + esc(vocabFilter.q) + '">' +
-      '  <select id="vb-level" class="filter-select">' +
-      '    <option value="ALL"' + (vocabFilter.level === "ALL" ? " selected" : "") + '>全部難度</option>' +
-      '    <option value="N5"' + (vocabFilter.level === "N5" ? " selected" : "") + '>N5 基礎</option>' +
-      '    <option value="N4"' + (vocabFilter.level === "N4" ? " selected" : "") + '>N4 核心</option>' +
-      '    <option value="N3"' + (vocabFilter.level === "N3" ? " selected" : "") + '>N3 進階</option>' +
-      '  </select>' +
-      '  <select id="vb-cat" class="filter-select">' +
-      '    <option value="ALL"' + (vocabFilter.category === "ALL" ? " selected" : "") + '>全部主題</option>' +
-      '    <option value="life"' + (vocabFilter.category === "life" ? " selected" : "") + '>🛒 生活消費</option>' +
-      '    <option value="work_travel"' + (vocabFilter.category === "work_travel" ? " selected" : "") + '>🚆 職場旅遊</option>' +
-      '    <option value="social"' + (vocabFilter.category === "social" ? " selected" : "") + '>💬 社群熱議</option>' +
-      '    <option value="culture"' + (vocabFilter.category === "culture" ? " selected" : "") + '>⛩️ 時事文化</option>' +
-      '    <option value="med_tech"' + (vocabFilter.category === "med_tech" ? " selected" : "") + '>🧬 醫療科技</option>' +
-      '    <option value="drama_anime"' + (vocabFilter.category === "drama_anime" ? " selected" : "") + '>🎬 日劇動漫</option>' +
-      '    <option value="review"' + (vocabFilter.category === "review" ? " selected" : "") + '>🏆 週總複習</option>' +
-      '  </select>' +
-      '  <button type="button" id="vb-verbs" class="mode-chip' + (vocabFilter.verbsOnly ? " is-active" : "") + '">僅動詞／搭配</button>' +
-      '</div>' +
-      cardsHtml;
-
-    document.getElementById("vb-search").addEventListener("input", function (e) {
-      vocabFilter.q = e.target.value;
-      renderVocabTab();
-    });
-    document.getElementById("vb-level").addEventListener("change", function (e) {
-      vocabFilter.level = e.target.value;
-      renderVocabTab();
-    });
-    document.getElementById("vb-cat").addEventListener("change", function (e) {
-      vocabFilter.category = e.target.value;
-      renderVocabTab();
-    });
-    document.getElementById("vb-verbs").addEventListener("click", function () {
-      vocabFilter.verbsOnly = !vocabFilter.verbsOnly;
-      renderVocabTab();
-    });
-
-    bindCommonBankEvents(main, renderVocabTab);
-  }
-
-  // -------------------------------------------------------------------------
-  // Tab 3: Grammar Bank
-  // -------------------------------------------------------------------------
-  function renderGrammarTab() {
-    var main = document.getElementById("main-content");
-    var prog = global.JP_V2_PROGRESS;
-    var all = getGrammarBank();
-
-    var filtered = all.filter(function (g) {
-      if (grammarFilter.level !== "ALL" && g.level !== grammarFilter.level) return false;
-      if (grammarFilter.category !== "ALL" && g.categoryCode !== grammarFilter.category) return false;
-      if (grammarFilter.q) {
-        var q = grammarFilter.q.toLowerCase();
-        var hay = (g.pattern + " " + g.meaning + " " + g.nuance).toLowerCase();
-        if (hay.indexOf(q) === -1) return false;
-      }
-      return true;
-    });
-
-    var cardsHtml = filtered.length
-      ? filtered.map(function (g) {
-          var tracked = prog.isTrackedSrs("grammar", g.id);
-          var contrastHtml = g.contrast
-            ? '<div class="contrast-box"><div class="contrast-title">⚖️ 易混淆對比：vs ' + esc(g.contrast.target) + '</div><div>' + esc(g.contrast.difference) + '</div></div>'
-            : "";
-          var exHtml = (g.examples || []).map(function (ex) {
-            return '<div class="example-box" style="margin-top:8px"><div style="display:flex;justify-content:space-between;gap:8px">' +
-              '<div class="example-ja">' + renderRuby(ex.ruby, ex.ja) + '</div>' +
-              '<button type="button" class="play-btn" style="flex-shrink:0" data-speak-text="' + esc(ex.ja) + '" data-speak-mp3="' + esc(ex.audioPath || "") + '">🔊</button>' +
-              '</div><div class="example-zh">' + esc(ex.zh) + '</div></div>';
-          }).join("");
-
-          return (
-            '<article class="card">' +
-            '  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
-            '    <div class="grammar-pattern">' + esc(g.pattern) + '</div>' +
-            '    <div style="display:flex;gap:8px;align-items:center">' +
-            '      <span class="tag-pill">' + esc(g.categoryIcon || "") + ' ' + esc(g.categoryName || "") + '</span>' +
-            '      <span class="lvl-badge lvl-' + esc(g.level) + '">' + esc(g.level) + '</span>' +
-            '      <button type="button" class="btn btn-sm ' + (tracked ? "btn-gold" : "btn-outline") + '" data-toggle-srs="grammar:' + esc(g.id) + '">' +
-            (tracked ? "⭐ SRS 中" : "＋ SRS") + '</button>' +
-            '    </div>' +
-            '  </div>' +
-            '  <div class="grammar-conn">接續：' + esc(g.connection) + '</div>' +
-            '  <div style="font-weight:800;margin:4px 0">' + esc(g.meaning) + '</div>' +
-            '  <div style="font-size:14px;color:var(--text-muted)">' + esc(g.nuance) + '</div>' +
-            contrastHtml + exHtml +
-            '</article>'
-          );
-        }).join("")
-      : '<div class="empty-card">找不到符合條件的文法點。</div>';
-
-    main.innerHTML =
-      '<div class="section-heading"><h2>⚖️ 跨日文法庫（' + filtered.length + ' / ' + all.length + '）</h2></div>' +
-      '<div class="filter-bar">' +
-      '  <input id="gb-search" class="filter-input" type="search" placeholder="搜尋文法句型或中文意思…" value="' + esc(grammarFilter.q) + '">' +
-      '  <select id="gb-level" class="filter-select">' +
-      '    <option value="ALL"' + (grammarFilter.level === "ALL" ? " selected" : "") + '>全部難度</option>' +
-      '    <option value="N5"' + (grammarFilter.level === "N5" ? " selected" : "") + '>N5 基礎</option>' +
-      '    <option value="N4"' + (grammarFilter.level === "N4" ? " selected" : "") + '>N4 核心</option>' +
-      '    <option value="N3"' + (grammarFilter.level === "N3" ? " selected" : "") + '>N3 進階</option>' +
-      '  </select>' +
-      '</div>' +
-      cardsHtml;
-
-    document.getElementById("gb-search").addEventListener("input", function (e) {
-      grammarFilter.q = e.target.value;
-      renderGrammarTab();
-    });
-    document.getElementById("gb-level").addEventListener("change", function (e) {
-      grammarFilter.level = e.target.value;
-      renderGrammarTab();
-    });
-
-    bindCommonBankEvents(main, renderGrammarTab);
-  }
-
-  function bindCommonBankEvents(container, rerender) {
-    var prog = global.JP_V2_PROGRESS;
-    container.querySelectorAll("[data-speak-text]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        if (!global.JP_V2_AUDIO) return;
-        global.JP_V2_AUDIO.play({
-          audioPath: btn.getAttribute("data-speak-mp3"),
-          text: btn.getAttribute("data-speak-text")
+      passageBox.querySelectorAll(".js-read-sent").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var s = r.sentences.find(function (x) { return x.id === btn.getAttribute("data-sid"); });
+          if (s) global.JP_AUDIO.play({ id: "reading_" + s.id, audioPath: s.audioPath, text: s.ja });
         });
       });
-    });
-    container.querySelectorAll("[data-toggle-srs]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var parts = btn.getAttribute("data-toggle-srs").split(":");
-        if (prog.isTrackedSrs(parts[0], parts[1])) {
-          prog.removeSrs(parts[0], parts[1]);
-          toast("已從 SRS 移除");
-        } else {
-          prog.enrollSrs(parts[0], parts[1], false);
-          toast("已加入 SRS 每日複習");
+
+      passageBox.querySelectorAll(".js-lookup-word").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var v = vocabById[btn.getAttribute("data-vid")];
+          if (v) openVocabLookupModal(v);
+        });
+      });
+
+      bindRecorderStrips(passageBox, audioMap);
+    }
+
+    container.innerHTML = '<div id="reading-passage-box"></div><h3 class="section-heading" style="font-size:17px;margin:16px 0 10px;">短文理解測驗（' + r.questions.length + ' 題）</h3><div id="reading-qs-box"></div>';
+    paintPassage();
+
+    var qBox = container.querySelector("#reading-qs-box");
+    r.questions.forEach(function (rq, idx) {
+      var wrap = document.createElement("div");
+      qBox.appendChild(wrap);
+      global.JP_QUIZ.mountChoiceCard(wrap, {
+        badge: "閱讀理解 " + (idx + 1),
+        level: rq.level,
+        promptHtml: esc(rq.promptZh),
+        options: rq.options,
+        answer: rq.answer,
+        explanation: rq.explanation,
+        onResult: function (ok) {
+          global.JP_PROGRESS.recordAttempt({
+            lessonDate: lesson.date,
+            section: "reading",
+            itemId: rq.id,
+            isCorrect: ok,
+            promptPreview: rq.promptZh,
+            linkedIds: rq.linkedIds
+          });
+          syncHeaderUI();
         }
-        updateHud();
-        rerender();
+      });
+    });
+  }
+
+  // ---- Step 5: Erin-Style Dialogue + 6 Interactive Listening Tasks ----
+  function renderListeningStep(container, lesson) {
+    var subMode = global.JP_PROGRESS.getPrefs().dialogueSubtitleMode || "full";
+    var audioMap = {};
+    lesson.dialogue.forEach(function (line) {
+      audioMap["dlg_" + line.id] = { id: "dlg_" + line.id, audioPath: line.audioPath, text: line.ja };
+    });
+
+    function paintDialogue() {
+      var dlgBox = container.querySelector("#dialogue-box");
+      var html = [];
+      html.push('<div class="shadow-toolbar">');
+      html.push('<div class="shadow-group"><button type="button" class="btn btn-primary btn-sm js-dlg-all">播放整段對話</button><button type="button" class="btn btn-sm js-dlg-stop">停止</button></div>');
+      html.push('<div class="seg-control" aria-label="字幕模式">');
+      [
+        { k: "blind", lbl: "無字幕" },
+        { k: "ja", lbl: "日文" },
+        { k: "ruby", lbl: "假名" },
+        { k: "full", lbl: "中譯" }
+      ].forEach(function (m) {
+        html.push('<button type="button" class="seg-btn js-submode' + (subMode === m.k ? " is-active" : "") + '" data-mode="' + m.k + '">' + m.lbl + '</button>');
+      });
+      html.push('</div></div>');
+
+      html.push('<div class="dialogue-list">');
+      lesson.dialogue.forEach(function (line) {
+        html.push('<div class="dialogue-row speaker-' + esc(line.speaker) + '" data-dlg-row="dlg_' + esc(line.id) + '">');
+        html.push('<div class="speaker-badge">' + esc(line.speaker) + '</div>');
+        html.push('<div class="dialogue-body">');
+        html.push('<div class="speaker-name">' + esc(line.speakerName) + '（' + (line.voice === "male" ? "男聲" : "女聲") + '）</div>');
+        if (subMode === "blind") {
+          html.push('<p style="margin:4px 0;color:var(--ink-muted);font-size:14px;">［盲聽練習中 — 請點擊右側喇叭收聽］</p>');
+        } else if (subMode === "ja") {
+          html.push('<p class="ex-ja" style="font-size:17px;">' + esc(line.ja) + '</p>');
+        } else if (subMode === "ruby") {
+          html.push('<p class="ex-ja jp-text" style="font-size:17px;">' + renderRuby(line.ruby) + '</p>');
+        } else {
+          html.push('<p class="ex-ja jp-text" style="font-size:17px;">' + renderRuby(line.ruby) + '</p>');
+          html.push('<p class="ex-zh">' + esc(line.zh) + '</p>');
+        }
+        html.push(buildRecorderStripHtml("dlg_" + line.id));
+        html.push('</div>');
+        html.push('<button type="button" class="speak-btn js-dlg-one" data-lid="' + esc(line.id) + '" title="朗讀此句">' + speakSvg() + '</button>');
+        html.push('</div>');
+      });
+      html.push('</div>');
+      dlgBox.innerHTML = html.join("");
+
+      dlgBox.querySelectorAll(".js-submode").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          subMode = btn.getAttribute("data-mode");
+          global.JP_PROGRESS.setPref("dialogueSubtitleMode", subMode);
+          paintDialogue();
+        });
+      });
+
+      dlgBox.querySelector(".js-dlg-all").addEventListener("click", function () {
+        var items = lesson.dialogue.map(function (l) {
+          return { id: "dlg_" + l.id, audioPath: l.audioPath, text: l.ja };
+        });
+        global.JP_AUDIO.playSequence(items, {
+          shadowing: false,
+          gapMs: 450,
+          onItemStart: function (item) {
+            dlgBox.querySelectorAll(".dialogue-row").forEach(function (el) {
+              el.classList.toggle("is-speaking", el.getAttribute("data-dlg-row") === item.id);
+            });
+          },
+          onComplete: function () {
+            dlgBox.querySelectorAll(".dialogue-row").forEach(function (el) { el.classList.remove("is-speaking"); });
+          }
+        });
+      });
+
+      dlgBox.querySelector(".js-dlg-stop").addEventListener("click", function () {
+        global.JP_AUDIO.stop();
+        dlgBox.querySelectorAll(".dialogue-row").forEach(function (el) { el.classList.remove("is-speaking"); });
+      });
+
+      dlgBox.querySelectorAll(".js-dlg-one").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var l = lesson.dialogue.find(function (x) { return x.id === btn.getAttribute("data-lid"); });
+          if (l) global.JP_AUDIO.play({ id: "dlg_" + l.id, audioPath: l.audioPath, text: l.ja });
+        });
+      });
+
+      bindRecorderStrips(dlgBox, audioMap);
+    }
+
+    container.innerHTML = '<h3 class="section-heading" style="font-size:17px;">情境對話（可切換四段字幕）</h3><div id="dialogue-box"></div><h3 class="section-heading" style="font-size:17px;margin:18px 0 10px;">互動聽力練習（' + lesson.listeningTasks.length + ' 題）</h3><div id="listening-tasks-box"></div>';
+    paintDialogue();
+
+    var ltBox = container.querySelector("#listening-tasks-box");
+    lesson.listeningTasks.forEach(function (lt, idx) {
+      var wrap = document.createElement("div");
+      ltBox.appendChild(wrap);
+      mountListeningTask(wrap, lesson, lt, idx + 1, function (ok) {
+        global.JP_PROGRESS.recordAttempt({
+          lessonDate: lesson.date,
+          section: "listening",
+          itemId: lt.id,
+          isCorrect: ok,
+          promptPreview: lt.promptZh,
+          linkedIds: lt.linkedIds
+        });
+        syncHeaderUI();
+      });
+    });
+  }
+
+  function mountListeningTask(container, lesson, lt, num, onResult) {
+    if (lt.type === "dialogue_comprehension") {
+      global.JP_QUIZ.mountChoiceCard(container, {
+        badge: "對話理解 " + num,
+        level: lt.level,
+        promptHtml: esc(lt.promptZh),
+        options: lt.options,
+        answer: lt.answer,
+        explanation: lt.explanation,
+        onResult: onResult
+      });
+    } else if (lt.type === "listening_cloze") {
+      global.JP_QUIZ.mountChoiceCard(container, {
+        badge: "聽辨填空 " + num,
+        level: lt.level,
+        audioOpts: { id: "lt_" + lt.id, audioPath: lt.audioPath, text: lt.audioJa },
+        promptHtml: esc(lt.clozeJa),
+        subHtml: esc(lt.promptZh),
+        revealRuby: lt.audioRuby,
+        options: lt.options,
+        answer: lt.answer,
+        explanation: lt.explanation,
+        onResult: onResult
+      });
+    } else if (lt.type === "audio_word_bank") {
+      global.JP_QUIZ.mountWordBankCard(container, {
+        badge: "聽音排句 " + num,
+        level: lt.level,
+        audioOnly: true,
+        audioOpts: { id: "lt_" + lt.id, audioPath: lt.audioPath, text: lt.targetJa },
+        promptZh: lt.promptZh,
+        targetJa: lt.targetJa,
+        targetRuby: lt.targetRuby,
+        answerTokens: lt.answerTokens,
+        distractors: lt.distractors,
+        explanation: lt.explanation,
+        onResult: onResult
+      });
+    }
+  }
+
+  // ---- Step 6: Irodori Guided Writing (3 Tasks) ----
+  function renderWritingStep(container, lesson, vocabById, grammarById) {
+    container.innerHTML =
+      '<div class="paper-sheet is-tinted" style="padding:12px 14px;margin-bottom:14px;">' +
+      '<strong>引導式寫作練習（' + lesson.writingTasks.length + ' 題）</strong>' +
+      '<div style="font-size:13px;color:var(--ink-secondary);">手機操作可選「半引導填空」，想挑戰完整造句可切至「自由造句輸入」，寫完可直接存進文法筆記本。</div>' +
+      '</div><div id="writing-tasks-box"></div>';
+
+    var wBox = container.querySelector("#writing-tasks-box");
+    lesson.writingTasks.forEach(function (wt) {
+      var wrap = document.createElement("div");
+      wBox.appendChild(wrap);
+      global.JP_QUIZ.mountWritingCard(wrap, {
+        task: wt,
+        grammarItem: grammarById[wt.targetGrammarId],
+        vocabItems: (wt.requiredVocabIds || []).map(function (id) { return vocabById[id]; }).filter(Boolean),
+        onResult: function (ok) {
+          global.JP_PROGRESS.recordAttempt({
+            lessonDate: lesson.date,
+            section: "writing",
+            itemId: wt.id,
+            isCorrect: ok,
+            promptPreview: wt.scenarioZh,
+            linkedIds: wt.linkedIds
+          });
+          syncHeaderUI();
+        },
+        onSaveSentence: function (sentence) {
+          global.JP_PROGRESS.appendNote("grammar", wt.targetGrammarId, "［自造句 " + lesson.date + "］" + sentence);
+          toast("已存入對應文法筆記！");
+        }
+      });
+    });
+  }
+
+  // ---- Step 7: Comprehensive 10 Exercises ----
+  function renderQuizStep(container, lesson) {
+    var answeredCount = 0;
+    var correctCount = 0;
+    var total = lesson.exercises.length;
+
+    container.innerHTML =
+      '<div class="shadow-toolbar"><div><strong>綜合練習（共 ' + total + ' 題）</strong><div id="quiz-score-line" style="font-size:13px;color:var(--ink-muted);">作答進度：0 / ' + total + '（答錯題目將自動排入未來 1 天～4 週回流複習）</div></div></div>' +
+      '<div id="quiz-list-box"></div>';
+
+    var listBox = container.querySelector("#quiz-list-box");
+    var scoreLine = container.querySelector("#quiz-score-line");
+
+    lesson.exercises.forEach(function (ex, idx) {
+      var wrap = document.createElement("div");
+      listBox.appendChild(wrap);
+      mountExercise(wrap, ex, idx + 1, function (ok) {
+        answeredCount++;
+        if (ok) correctCount++;
+        var pct = Math.round((correctCount / total) * 100);
+        scoreLine.textContent = "作答進度：" + answeredCount + " / " + total + " ・ 目前答對 " + correctCount + " 題（" + pct + "%）";
+        global.JP_PROGRESS.recordAttempt({
+          lessonDate: lesson.date,
+          section: "exercise",
+          itemId: ex.id,
+          isCorrect: ok,
+          promptPreview: ex.promptZh || ex.promptJa || ex.id,
+          linkedIds: ex.linkedIds
+        });
+        if (answeredCount === total) {
+          global.JP_PROGRESS.markStepDone(lesson.date, "quiz", { quizScore: pct });
+          toast("綜合練習完成！正確率 " + pct + "%，已蓋上完成印章。");
+        }
+        syncHeaderUI();
+      });
+    });
+  }
+
+  function mountExercise(container, ex, num, onResult) {
+    if (ex.type === "match_pairs") {
+      global.JP_QUIZ.mountMatchPairsCard(container, {
+        level: ex.level,
+        promptZh: "第 " + num + " 題：" + ex.promptZh,
+        pairs: ex.pairs,
+        explanation: ex.explanation,
+        onResult: onResult
+      });
+    } else if (ex.type === "cloze_choice") {
+      global.JP_QUIZ.mountChoiceCard(container, {
+        badge: "情境克漏字 " + num,
+        level: ex.level,
+        promptHtml: esc(ex.promptJa),
+        subHtml: esc(ex.promptZh),
+        audioOpts: { id: "ex_" + ex.id, audioPath: ex.audioPath, text: ex.audioJa },
+        options: ex.options,
+        answer: ex.answer,
+        explanation: ex.explanation,
+        onResult: onResult
+      });
+    } else if (ex.type === "word_bank") {
+      global.JP_QUIZ.mountWordBankCard(container, {
+        badge: "字卡組句 " + num,
+        level: ex.level,
+        audioOnly: false,
+        audioOpts: { id: "ex_" + ex.id, audioPath: ex.audioPath, text: ex.targetJa },
+        promptZh: ex.promptZh,
+        targetJa: ex.targetJa,
+        targetRuby: ex.targetRuby,
+        answerTokens: ex.answerTokens,
+        distractors: ex.distractors,
+        explanation: ex.explanation,
+        onResult: onResult
+      });
+    } else if (ex.type === "dialogue_reply") {
+      var ctxHtml = (ex.contextLines || []).map(function (c) {
+        return '<div style="margin-bottom:4px;"><strong>' + esc(c.speaker) + '：</strong>' + esc(c.ja) + ' <span style="font-size:13px;color:var(--ink-muted);">（' + esc(c.zh) + '）</span></div>';
+      }).join("");
+      global.JP_QUIZ.mountChoiceCard(container, {
+        badge: "對話接話 " + num,
+        level: ex.level,
+        promptHtml: ctxHtml,
+        subHtml: esc(ex.promptZh),
+        audioOpts: { id: "ex_" + ex.id, audioPath: ex.audioPath, text: ex.audioJa },
+        options: ex.options,
+        answer: ex.answer,
+        explanation: ex.explanation,
+        onResult: onResult
+      });
+    }
+  }
+
+  function bindBookmarkAndNoteControls(container) {
+    container.querySelectorAll(".js-bm").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var kind = btn.getAttribute("data-kind");
+        var id = btn.getAttribute("data-id");
+        var now = global.JP_PROGRESS.toggleBookmark(kind, id);
+        btn.classList.toggle("is-saved", now);
+        btn.querySelector("span").textContent = now ? "已收藏" : "收藏";
+        toast(now ? "已收藏至筆記本" : "已取消收藏");
+      });
+    });
+
+    container.querySelectorAll(".js-note-save").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var kind = btn.getAttribute("data-kind");
+        var id = btn.getAttribute("data-id");
+        var inp = container.querySelector('.js-note-inp[data-kind="' + kind + '"][data-id="' + id + '"]');
+        if (inp) {
+          global.JP_PROGRESS.setNote(kind, id, inp.value);
+          toast("已儲存筆記");
+        }
       });
     });
   }
 
   // -------------------------------------------------------------------------
-  // Tab 4: SM-2 SRS Flashcard Review
+  // Tab 2: Monthly Calendar & Missed Lesson Makeup
   // -------------------------------------------------------------------------
-  function resolveSrsEntry(rec) {
-    if (rec.kind === "vocab") {
-      return getVocabBank().find(function (v) { return v.id === rec.id; }) || null;
+  function renderCalendarTab(main) {
+    var idx = getIndex();
+    var lessonsByDate = {};
+    (idx.lessons || []).forEach(function (l) { lessonsByDate[l.date] = l; });
+    var allDates = Object.keys(lessonsByDate);
+    var missedDates = global.JP_PROGRESS.getMissedLessonDates(allDates);
+    var today = global.JP_PROGRESS.todayLocalIso();
+
+    var y = appState.calYear;
+    var m = appState.calMonth;
+    var firstDay = new Date(y, m, 1);
+    var startDow = (firstDay.getDay() + 6) % 7; // Monday = 0
+    var daysInMonth = new Date(y, m + 1, 0).getDate();
+
+    var html = [];
+    html.push('<section class="paper-sheet">');
+    html.push('<div class="cal-header">');
+    html.push('<div><h2 class="section-heading" style="margin:0;">學習月曆與補課</h2><p class="section-sub" style="margin:2px 0 0;">漏掉的日子隨時可以點進來補學，補完自動蓋上「補済」印章。</p></div>');
+    html.push('<button type="button" class="filter-chip js-cal-missed' + (appState.calOnlyMissed ? " is-active" : "") + '">只看未完成補課（' + missedDates.length + ' 天）</button>');
+    html.push('</div>');
+
+    if (appState.calOnlyMissed) {
+      if (!missedDates.length) {
+        html.push('<p style="color:var(--matcha);font-weight:600;">目前沒有漏掉未補的課程，太棒了！</p>');
+      } else {
+        html.push('<div class="card-stack">');
+        missedDates.forEach(function (dt) {
+          var l = lessonsByDate[dt];
+          var st = global.JP_PROGRESS.getLessonStatus(dt);
+          html.push('<div class="study-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">');
+          html.push('<div><div style="font-size:13px;color:var(--ink-muted);">' + esc(dt) + ' ・ ' + esc(l.categoryName) + '</div><strong>' + esc(l.titleZh) + '</strong></div>');
+          html.push('<div class="shadow-group"><span class="hanko-stamp ' + (st === "in_progress" ? "is-yamabuki" : "is-muted") + '">' + (st === "in_progress" ? "途" : "未") + '</span><button type="button" class="btn btn-primary btn-sm js-open-date" data-date="' + esc(dt) + '">前往補課</button></div>');
+          html.push('</div>');
+        });
+        html.push('</div>');
+      }
+    } else {
+      html.push('<div class="cal-header" style="margin-bottom:8px;">');
+      html.push('<button type="button" class="btn btn-sm js-cal-prev">← 上個月</button>');
+      html.push('<strong style="font-family:var(--font-serif);font-size:18px;">' + y + ' 年 ' + (m + 1) + ' 月</strong>');
+      html.push('<button type="button" class="btn btn-sm js-cal-next">下個月 →</button>');
+      html.push('</div>');
+
+      html.push('<div class="cal-grid">');
+      WEEKDAY_JA.forEach(function (d) { html.push('<div class="cal-dow">' + d + '</div>'); });
+      for (var i = 0; i < startDow; i++) html.push('<div class="cal-cell is-empty"></div>');
+
+      for (var day = 1; day <= daysInMonth; day++) {
+        var ds = y + "-" + String(m + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+        var lesson = lessonsByDate[ds];
+        var isToday = ds === today;
+
+        if (!lesson) {
+          html.push('<div class="cal-cell no-lesson' + (isToday ? " is-today" : "") + '"><span class="cal-day-num">' + day + '</span></div>');
+        } else {
+          var st = global.JP_PROGRESS.getLessonStatus(ds);
+          var stamp = '<span class="hanko-stamp is-indigo" style="min-width:24px;height:22px;font-size:11px;">課</span>';
+          if (st === "done") stamp = '<span class="hanko-stamp" style="min-width:24px;height:22px;font-size:11px;">済</span>';
+          else if (st === "makeup") stamp = '<span class="hanko-stamp" style="min-width:28px;height:22px;font-size:10px;">補済</span>';
+          else if (st === "in_progress") stamp = '<span class="hanko-stamp is-yamabuki" style="min-width:24px;height:22px;font-size:11px;">途</span>';
+          else if (st === "missed") stamp = '<span class="hanko-stamp is-muted" style="min-width:24px;height:22px;font-size:11px;">未</span>';
+
+          html.push('<button type="button" class="cal-cell js-open-date' + (isToday ? " is-today" : "") + '" data-date="' + ds + '" title="' + esc(lesson.titleZh) + '"><span class="cal-day-num">' + day + '</span>' + stamp + '</button>');
+        }
+      }
+      html.push('</div>');
+      html.push('<div class="card-meta-row" style="margin-top:12px;font-size:12px;color:var(--ink-muted);"><span>圖例：</span><span class="hanko-stamp" style="min-width:22px;height:20px;font-size:10px;">済</span><span>當日完成</span><span class="hanko-stamp" style="min-width:26px;height:20px;font-size:10px;">補済</span><span>補課完成</span><span class="hanko-stamp is-yamabuki" style="min-width:22px;height:20px;font-size:10px;">途</span><span>進行中</span><span class="hanko-stamp is-muted" style="min-width:22px;height:20px;font-size:10px;">未</span><span>可補課</span></div>');
     }
-    return getGrammarBank().find(function (g) { return g.id === rec.id; }) || null;
+    html.push('</section>');
+
+    // All published lessons archive list
+    html.push('<section class="paper-sheet"><h3 class="section-heading" style="font-size:17px;">全部已發布課程（' + idx.lessons.length + ' 課）</h3><div class="card-stack">');
+    (idx.lessons || []).forEach(function (l) {
+      var st = global.JP_PROGRESS.getLessonStatus(l.date);
+      var lbl = st === "done" ? "済" : (st === "makeup" ? "補済" : (st === "in_progress" ? "途" : (st === "missed" ? "未" : "新")));
+      var cls = st === "done" || st === "makeup" ? "" : (st === "in_progress" ? "is-yamabuki" : (st === "missed" ? "is-muted" : "is-indigo"));
+      html.push('<div class="study-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">');
+      html.push('<div><div style="font-size:12px;color:var(--ink-muted);">' + esc(l.date) + ' ・ ' + esc(l.categoryName) + ' ・ ' + l.vocabCount + '字 / ' + l.grammarCount + '文法</div><strong>' + esc(l.titleZh) + '</strong></div>');
+      html.push('<div class="shadow-group"><span class="hanko-stamp ' + cls + '">' + lbl + '</span><button type="button" class="btn btn-sm js-open-date" data-date="' + esc(l.date) + '">開啟</button></div>');
+      html.push('</div>');
+    });
+    html.push('</div></section>');
+
+    main.innerHTML = html.join("");
+
+    main.querySelector(".js-cal-missed").addEventListener("click", function () {
+      appState.calOnlyMissed = !appState.calOnlyMissed;
+      renderCalendarTab(main);
+    });
+    var prevBtn = main.querySelector(".js-cal-prev");
+    if (prevBtn) prevBtn.addEventListener("click", function () {
+      appState.calMonth--;
+      if (appState.calMonth < 0) { appState.calMonth = 11; appState.calYear--; }
+      renderCalendarTab(main);
+    });
+    var nextBtn = main.querySelector(".js-cal-next");
+    if (nextBtn) nextBtn.addEventListener("click", function () {
+      appState.calMonth++;
+      if (appState.calMonth > 11) { appState.calMonth = 0; appState.calYear++; }
+      renderCalendarTab(main);
+    });
+    main.querySelectorAll(".js-open-date").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        appState.currentDate = btn.getAttribute("data-date");
+        appState.currentStep = global.JP_PROGRESS.getLessonProgress(appState.currentDate).lastStep || "vocab";
+        appState.tab = "today";
+        renderCurrentView();
+      });
+    });
   }
 
-  function renderSrsTab() {
-    var main = document.getElementById("main-content");
-    var prog = global.JP_V2_PROGRESS;
-    var due = prog.getDueSrsItems().filter(function (r) { return Boolean(resolveSrsEntry(r)); });
-    var totalTracked = prog.getAllSrsItems().length;
+  // -------------------------------------------------------------------------
+  // Tab 3: Renshuu-Style Personal Vocab & Grammar Notebook + Flashcards
+  // -------------------------------------------------------------------------
+  function renderNotebookTab(main) {
+    var kind = appState.nbKind;
+    var rawList = kind === "vocab" ? getVocabBank() : getGrammarBank();
+    var q = appState.nbQuery.trim().toLowerCase();
+
+    var filtered = rawList.filter(function (item) {
+      if (appState.nbLevel !== "ALL" && item.level !== appState.nbLevel) return false;
+      if (appState.nbFilter === "bookmarked" && !global.JP_PROGRESS.isBookmarked(kind, item.id)) return false;
+      if (appState.nbFilter === "noted" && !global.JP_PROGRESS.getNote(kind, item.id)) return false;
+      if (appState.nbFilter === "frequent" && global.JP_PROGRESS.getErrorCount(kind, item.id) < 1) return false;
+      if (q) {
+        var hay = ((item.word || item.pattern || "") + " " + (item.reading || "") + " " + (item.meaning || "") + " " + global.JP_PROGRESS.getNote(kind, item.id)).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    var html = [];
+    html.push('<section class="paper-sheet">');
+    html.push('<div class="cal-header" style="flex-wrap:wrap;">');
+    html.push('<div><h2 class="section-heading" style="margin:0;">單字・文法筆記本</h2><p class="section-sub" style="margin:2px 0 0;">依目前使用者獨立儲存，可直接對篩選清單啟動閃卡或小測驗複習。</p></div>');
+    html.push('<div class="seg-control">');
+    html.push('<button type="button" class="seg-btn js-nb-kind' + (kind === "vocab" ? " is-active" : "") + '" data-kind="vocab">單字筆記（' + getVocabBank().length + '）</button>');
+    html.push('<button type="button" class="seg-btn js-nb-kind' + (kind === "grammar" ? " is-active" : "") + '" data-kind="grammar">文法筆記（' + getGrammarBank().length + '）</button>');
+    html.push('</div></div>');
+
+    html.push('<div class="filter-bar">');
+    [
+      { k: "all", lbl: "全部" },
+      { k: "bookmarked", lbl: "已收藏" },
+      { k: "noted", lbl: "有個人筆記" },
+      { k: "frequent", lbl: "曾答錯" }
+    ].forEach(function (f) {
+      html.push('<button type="button" class="filter-chip js-nb-filter' + (appState.nbFilter === f.k ? " is-active" : "") + '" data-f="' + f.k + '">' + f.lbl + '</button>');
+    });
+    ["ALL", "N5", "N4", "N3"].forEach(function (lv) {
+      html.push('<button type="button" class="filter-chip js-nb-level' + (appState.nbLevel === lv ? " is-active" : "") + '" data-lv="' + lv + '">' + (lv === "ALL" ? "全等級" : lv) + '</button>');
+    });
+    html.push('</div>');
+
+    html.push('<div class="shadow-group" style="justify-content:space-between;margin-bottom:14px;">');
+    html.push('<input type="search" id="nb-search-input" class="text-input" style="max-width:340px;" placeholder="搜尋日文、假名、中文或筆記內容..." value="' + esc(appState.nbQuery) + '">');
+    html.push('<div class="shadow-group">');
+    html.push('<button type="button" class="btn btn-primary btn-sm js-nb-flash"' + (!filtered.length ? " disabled" : "") + '>閃卡複習（' + filtered.length + '）</button>');
+    html.push('<button type="button" class="btn btn-sm js-nb-quiz"' + (filtered.length < 4 ? " disabled" : "") + '>筆記小測驗</button>');
+    html.push('</div></div>');
+
+    if (!filtered.length) {
+      html.push('<p style="color:var(--ink-muted);">目前篩選條件下沒有符合的項目。</p>');
+    } else {
+      html.push('<div class="card-stack">');
+      filtered.forEach(function (item) {
+        var saved = global.JP_PROGRESS.isBookmarked(kind, item.id);
+        var note = global.JP_PROGRESS.getNote(kind, item.id);
+        var errs = global.JP_PROGRESS.getErrorCount(kind, item.id);
+        html.push('<article class="study-card">');
+        html.push('<div class="card-head"><div>');
+        if (kind === "vocab") {
+          html.push('<h4 class="word-main jp-text" style="font-size:20px;">' + renderRuby(item.ruby) + '</h4><div class="word-reading">' + esc(item.reading) + '</div>');
+        } else {
+          html.push('<h4 class="grammar-pattern" style="font-size:18px;">' + esc(item.pattern) + '</h4><div class="grammar-conn">接續：' + esc(item.connection) + '</div>');
+        }
+        html.push('</div><div class="card-actions">');
+        html.push('<button type="button" class="speak-btn js-nb-speak" data-id="' + esc(item.id) + '">' + speakSvg() + '</button>');
+        html.push('<button type="button" class="bookmark-btn js-bm' + (saved ? " is-saved" : "") + '" data-kind="' + kind + '" data-id="' + esc(item.id) + '">' + BOOKMARK_SVG + '<span>' + (saved ? "已收藏" : "收藏") + '</span></button>');
+        html.push('</div></div>');
+
+        html.push('<div class="card-meta-row"><span class="tag-pill level-' + esc(item.level) + '">' + esc(item.level) + '</span><span class="tag-pill">' + esc(item.categoryName || "") + '</span>' + (errs > 0 ? '<span class="tag-pill tier-core">答錯 ' + errs + ' 次</span>' : '') + '</div>');
+        html.push('<div class="card-meaning">' + esc(item.meaning) + '</div>');
+        html.push('<div class="card-nuance">' + esc(item.nuance) + '</div>');
+        if (kind === "grammar" && item.demoRuby) {
+          html.push('<div class="linked-ex-box"><div class="ex-ja jp-text">' + renderRuby(item.demoRuby) + '</div><div class="ex-zh">' + esc(item.demoZh) + '</div></div>');
+        } else if (kind === "vocab" && item.sampleExample) {
+          html.push('<div class="linked-ex-box"><div class="ex-ja jp-text">' + renderRuby(item.sampleExample.ruby) + '</div><div class="ex-zh">' + esc(item.sampleExample.zh) + '</div></div>');
+        }
+
+        html.push('<div class="note-inline"><div class="note-input-row">');
+        html.push('<input type="text" class="text-input js-note-inp" data-kind="' + kind + '" data-id="' + esc(item.id) + '" placeholder="編輯個人筆記..." value="' + esc(note) + '">');
+        html.push('<button type="button" class="btn btn-sm js-note-save" data-kind="' + kind + '" data-id="' + esc(item.id) + '">儲存</button>');
+        html.push('</div></div>');
+        html.push('</article>');
+      });
+      html.push('</div>');
+    }
+
+    html.push('</section>');
+    main.innerHTML = html.join("");
+
+    main.querySelectorAll(".js-nb-kind").forEach(function (b) {
+      b.addEventListener("click", function () { appState.nbKind = b.getAttribute("data-kind"); renderNotebookTab(main); });
+    });
+    main.querySelectorAll(".js-nb-filter").forEach(function (b) {
+      b.addEventListener("click", function () { appState.nbFilter = b.getAttribute("data-f"); renderNotebookTab(main); });
+    });
+    main.querySelectorAll(".js-nb-level").forEach(function (b) {
+      b.addEventListener("click", function () { appState.nbLevel = b.getAttribute("data-lv"); renderNotebookTab(main); });
+    });
+    var searchInp = main.querySelector("#nb-search-input");
+    if (searchInp) {
+      searchInp.addEventListener("input", function () { appState.nbQuery = searchInp.value; renderNotebookTab(main); });
+    }
+    main.querySelectorAll(".js-nb-speak").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var found = filtered.find(function (x) { return x.id === b.getAttribute("data-id"); });
+        if (!found) return;
+        if (kind === "vocab") global.JP_AUDIO.play({ id: "vocab_" + found.id, audioPath: found.audioPath, text: found.word });
+        else global.JP_AUDIO.play({ id: "grammar_" + found.id + "_demo", audioPath: found.demoAudioPath, text: found.demoJa });
+      });
+    });
+    main.querySelector(".js-nb-flash").addEventListener("click", function () { openNotebookFlashcards(kind, filtered); });
+    main.querySelector(".js-nb-quiz").addEventListener("click", function () { openNotebookQuiz(kind, filtered); });
+    bindBookmarkAndNoteControls(main);
+  }
+
+  function openNotebookFlashcards(kind, items) {
+    var idx = 0;
+    var revealed = false;
+    function showCard() {
+      var item = items[idx];
+      var title = (kind === "vocab" ? "單字閃卡" : "文法閃卡") + "（" + (idx + 1) + " / " + items.length + "）";
+      var front = kind === "vocab"
+        ? '<div class="word-main jp-text" style="font-size:28px;margin:16px 0;">' + renderRuby(item.ruby) + '</div>'
+        : '<div class="grammar-pattern" style="font-size:24px;margin:16px 0;">' + esc(item.pattern) + '</div>';
+      var back = revealed
+        ? '<div class="linked-ex-box" style="margin:12px 0;"><div class="card-meaning">' + esc(item.meaning) + '</div><div class="card-nuance">' + esc(item.nuance) + '</div>' +
+          (global.JP_PROGRESS.getNote(kind, item.id) ? '<div style="margin-top:6px;font-size:13px;color:var(--indigo);">個人筆記：' + esc(global.JP_PROGRESS.getNote(kind, item.id)) + '</div>' : '') + '</div>'
+        : '<button type="button" class="btn btn-primary js-fc-reveal" style="width:100%;margin:12px 0;">翻面看意思與筆記</button>';
+
+      var body =
+        '<div style="text-align:center;">' + front +
+        '<button type="button" class="speak-btn js-fc-speak">' + speakSvg() + '<span>播放發音</span></button></div>' +
+        back +
+        '<div class="step-footer-nav">' +
+        '<button type="button" class="btn btn-sm js-fc-prev"' + (idx === 0 ? " disabled" : "") + '>上一張</button>' +
+        '<button type="button" class="btn btn-sm btn-primary js-fc-next">' + (idx < items.length - 1 ? "下一張 →" : "完成複習") + '</button>' +
+        '</div>';
+
+      openModal(title, body, function (box) {
+        box.querySelector(".js-fc-speak").addEventListener("click", function () {
+          if (kind === "vocab") global.JP_AUDIO.play({ audioPath: item.audioPath, text: item.word });
+          else global.JP_AUDIO.play({ audioPath: item.demoAudioPath, text: item.demoJa });
+        });
+        var rev = box.querySelector(".js-fc-reveal");
+        if (rev) rev.addEventListener("click", function () { revealed = true; showCard(); });
+        var prev = box.querySelector(".js-fc-prev");
+        if (prev) prev.addEventListener("click", function () { idx--; revealed = false; showCard(); });
+        box.querySelector(".js-fc-next").addEventListener("click", function () {
+          if (idx < items.length - 1) { idx++; revealed = false; showCard(); }
+          else { closeModal(); toast("完成 " + items.length + " 張筆記閃卡複習！"); }
+        });
+      });
+    }
+    showCard();
+  }
+
+  function openNotebookQuiz(kind, items) {
+    var pool = items.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 8);
+    var cur = 0;
+    var okCount = 0;
+
+    function nextQ() {
+      if (cur >= pool.length) {
+        openModal("筆記小測驗完成", '<p>本次共答對 <strong>' + okCount + ' / ' + pool.length + '</strong> 題！</p><button type="button" class="btn btn-primary js-nq-done">結束</button>', function (box) {
+          box.querySelector(".js-nq-done").addEventListener("click", closeModal);
+        });
+        return;
+      }
+      var target = pool[cur];
+      var distractors = items.filter(function (x) { return x.id !== target.id; }).sort(function () { return Math.random() - 0.5; }).slice(0, 3);
+      var opts = [target.meaning].concat(distractors.map(function (d) { return d.meaning; }));
+
+      openModal("筆記小測驗（" + (cur + 1) + " / " + pool.length + "）", '<div id="nq-slot"></div><div style="margin-top:12px;text-align:right;"><button type="button" class="btn btn-primary btn-sm js-nq-next is-hidden">下一題 →</button></div>', function (box) {
+        var nextBtn = box.querySelector(".js-nq-next");
+        global.JP_QUIZ.mountChoiceCard(box.querySelector("#nq-slot"), {
+          badge: kind === "vocab" ? "單字測驗" : "文法測驗",
+          level: target.level,
+          promptHtml: kind === "vocab" ? renderRuby(target.ruby) : esc(target.pattern),
+          audioOpts: kind === "vocab" ? { audioPath: target.audioPath, text: target.word } : { audioPath: target.demoAudioPath, text: target.demoJa },
+          options: opts,
+          answer: target.meaning,
+          explanation: target.nuance,
+          onResult: function (ok) {
+            if (ok) okCount++;
+            nextBtn.classList.remove("is-hidden");
+          }
+        });
+        nextBtn.addEventListener("click", function () { cur++; nextQ(); });
+      });
+    }
+    nextQ();
+  }
+
+  // -------------------------------------------------------------------------
+  // Tab 4: Multi-Week Active Mistake Recall Center
+  // -------------------------------------------------------------------------
+  function renderReviewTab(main) {
+    var due = global.JP_PROGRESS.getDueMistakes();
+    var upcoming = global.JP_PROGRESS.getUpcomingMistakes(28);
+    var frequent = global.JP_PROGRESS.getFrequentMistakes();
+    var mastered = global.JP_PROGRESS.getMasteredMistakes();
+
+    var html = [];
+    html.push('<div class="stat-strip">');
+    html.push('<div class="stat-tile"><div class="stat-val" style="color:var(--vermilion);">' + due.length + '</div><div class="stat-lbl">今日到期錯題</div></div>');
+    html.push('<div class="stat-tile"><div class="stat-val">' + upcoming.length + '</div><div class="stat-lbl">未來 4 週排程</div></div>');
+    html.push('<div class="stat-tile"><div class="stat-val">' + frequent.length + '</div><div class="stat-lbl">高頻易錯（≥2次）</div></div>');
+    html.push('<div class="stat-tile"><div class="stat-val" style="color:var(--matcha);">' + mastered.length + '</div><div class="stat-lbl">已掌握（卒業）</div></div>');
+    html.push('</div>');
+
+    html.push('<section class="paper-sheet">');
+    html.push('<div class="cal-header" style="flex-wrap:wrap;">');
+    html.push('<div><h2 class="section-heading" style="margin:0;">多週錯題自動回流複習</h2><p class="section-sub" style="margin:2px 0 0;">答錯的聽力、閱讀、寫作與測驗原題，會依「1 天 → 3 天 → 1 週 → 2 週 → 4 週」自動再現。</p></div>');
+    html.push('<button type="button" class="btn btn-vermilion js-run-due"' + (!due.length ? " disabled" : "") + '>開始今日到期複習（' + due.length + ' 題）</button>');
+    html.push('</div>');
 
     if (!due.length) {
-      main.innerHTML =
-        '<div class="empty-card">' +
-        '  <div style="font-size:48px;margin-bottom:8px">🌟</div>' +
-        '  <h2 style="margin:0 0 8px">今日 SRS 複習已全部完成！</h2>' +
-        '  <p style="margin-bottom:18px">目前共追蹤 <strong>' + totalTracked + '</strong> 筆項目。闖關時答錯的生字與文法會自動加入，也可以到生字本／文法庫手動收藏。</p>' +
-        '  <button type="button" id="srs-go-path" class="btn btn-primary">前往學習路徑</button>' +
-        '</div>';
-      document.getElementById("srs-go-path").addEventListener("click", function () {
-        switchTab("path");
-      });
-      return;
-    }
-
-    var rec = due[0];
-    var item = resolveSrsEntry(rec);
-    var preview = prog.previewSrsIntervals(rec.kind, rec.id);
-
-    var frontTitle = rec.kind === "vocab" ? item.word : item.pattern;
-    var frontAudio = rec.kind === "vocab" ? (item.audioPath || "") : (item.examples && item.examples[0] ? item.examples[0].audioPath || "" : "");
-    var frontSpeakText = rec.kind === "vocab" ? item.word : (item.examples && item.examples[0] ? item.examples[0].ja : item.pattern);
-
-    var backHtml = "";
-    if (srsState.revealed) {
-      var extra = rec.kind === "vocab"
-        ? '<div class="vocab-reading" style="margin-bottom:6px">' + esc(item.reading) + ' ・ ' + esc(item.pos) + '</div>' +
-          '<div class="vocab-meaning" style="margin-bottom:6px">' + esc(item.meaning) + '</div>' +
-          '<div class="vocab-nuance" style="margin-bottom:10px">' + esc(item.nuance) + '</div>' +
-          '<div class="example-box"><div class="example-ja">' + renderRuby(item.example.ruby, item.example.ja) + '</div><div class="example-zh">' + esc(item.example.zh) + '</div></div>'
-        : '<div class="grammar-conn">接續：' + esc(item.connection) + '</div>' +
-          '<div style="font-weight:800;margin:6px 0">' + esc(item.meaning) + '</div>' +
-          '<div style="font-size:14px;color:var(--text-muted);margin-bottom:10px">' + esc(item.nuance) + '</div>' +
-          (item.examples && item.examples[0]
-            ? '<div class="example-box"><div class="example-ja">' + renderRuby(item.examples[0].ruby, item.examples[0].ja) + '</div><div class="example-zh">' + esc(item.examples[0].zh) + '</div></div>'
-            : "");
-
-      backHtml =
-        '<div class="srs-answer-box">' +
-        extra +
-        '  <div class="srs-rating-grid">' +
-        '    <button type="button" class="btn btn-danger btn-sm" data-srs-rate="1">忘記（' + preview[1] + '天）</button>' +
-        '    <button type="button" class="btn btn-outline btn-sm" data-srs-rate="3">困難（' + preview[3] + '天）</button>' +
-        '    <button type="button" class="btn btn-blue btn-sm" data-srs-rate="4">記得（' + preview[4] + '天）</button>' +
-        '    <button type="button" class="btn btn-primary btn-sm" data-srs-rate="5">簡單（' + preview[5] + '天）</button>' +
-        '  </div>' +
-        '</div>';
+      html.push('<p style="color:var(--matcha);font-weight:600;">今日到期的錯題皆已清空！日常練習答錯的題目會自動排入此佇列。</p>');
     } else {
-      backHtml = '<div style="margin-top:20px"><button type="button" id="srs-reveal-btn" class="btn btn-primary btn-block">顯示答案與詳解</button></div>';
-    }
-
-    main.innerHTML =
-      '<div class="section-heading"><h2>🔁 SM-2 間隔重複複習</h2><span class="tag-pill">今日尚餘 ' + due.length + ' 張</span></div>' +
-      '<div class="srs-card">' +
-      '  <div style="display:flex;justify-content:center;gap:8px;align-items:center">' +
-      '    <span class="tag-pill">' + (rec.kind === "vocab" ? "📘 生字" : "⚖️ 文法") + '</span>' +
-      '    <span class="lvl-badge lvl-' + esc(item.level) + '">' + esc(item.level) + '</span>' +
-      '  </div>' +
-      '  <div class="srs-front-word">' + esc(frontTitle) + '</div>' +
-      '  <button type="button" id="srs-play-btn" class="play-btn">🔊 聆聽發音</button>' +
-      backHtml +
-      '</div>';
-
-    document.getElementById("srs-play-btn").addEventListener("click", function () {
-      if (global.JP_V2_AUDIO) global.JP_V2_AUDIO.play({ audioPath: frontAudio, text: frontSpeakText });
-    });
-
-    var revBtn = document.getElementById("srs-reveal-btn");
-    if (revBtn) {
-      revBtn.addEventListener("click", function () {
-        srsState.revealed = true;
-        renderSrsTab();
+      html.push('<div class="card-stack">');
+      due.forEach(function (m) {
+        html.push('<div class="study-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">');
+        html.push('<div><div class="card-meta-row" style="margin:0 0 4px;"><span class="tag-pill tier-core">' + esc(global.JP_PROGRESS.getStageLabel(m.stage)) + '</span><span class="tag-pill">來自 ' + esc(m.lessonDate) + '</span><span class="tag-pill">錯誤 ' + m.lapses + ' 次</span></div><div>' + esc(m.promptPreview || m.itemId) + '</div></div>');
+        html.push('<button type="button" class="btn btn-sm js-run-one-mistake" data-key="' + esc(m.key) + '">立即複習</button>');
+        html.push('</div>');
       });
+      html.push('</div>');
     }
+    html.push('</section>');
 
-    main.querySelectorAll("[data-srs-rate]").forEach(function (btn) {
+    // Upcoming 4-week schedule preview
+    html.push('<section class="paper-sheet"><h3 class="section-heading" style="font-size:17px;">未來 4 週回流排程預告</h3>');
+    if (!upcoming.length) {
+      html.push('<p class="section-sub" style="margin:0;">目前未來 4 週尚無排程錯題。</p>');
+    } else {
+      html.push('<div class="card-stack">');
+      upcoming.forEach(function (m) {
+        html.push('<div class="study-card" style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;">');
+        html.push('<div><strong>' + esc(m.nextDueDate) + '</strong> ・ <span class="tag-pill">' + esc(global.JP_PROGRESS.getStageLabel(m.stage)) + '</span> <span style="font-size:14px;">' + esc(m.promptPreview || m.itemId) + '</span></div>');
+        html.push('<button type="button" class="btn btn-sm js-run-one-mistake" data-key="' + esc(m.key) + '">提前練習</button>');
+        html.push('</div>');
+      });
+      html.push('</div>');
+    }
+    html.push('</section>');
+
+    main.innerHTML = html.join("");
+
+    main.querySelector(".js-run-due").addEventListener("click", function () { startMistakeRecallSession(due); });
+    main.querySelectorAll(".js-run-one-mistake").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var q = Number(btn.getAttribute("data-srs-rate"));
-        prog.reviewSrs(rec.kind, rec.id, q);
-        if (global.JP_V2_AUDIO) global.JP_V2_AUDIO.playSfx(q >= 3 ? "correct" : "wrong");
-        srsState.revealed = false;
-        updateHud();
-        renderSrsTab();
+        var key = btn.getAttribute("data-key");
+        var all = due.concat(upcoming);
+        var found = all.find(function (m) { return m.key === key; });
+        if (found) startMistakeRecallSession([found]);
       });
     });
   }
 
+  function startMistakeRecallSession(mistakeList) {
+    if (!mistakeList || !mistakeList.length) return;
+    var pos = 0;
+
+    function runItem() {
+      if (pos >= mistakeList.length) {
+        closeModal();
+        toast("已完成本輪錯題回流複習！");
+        syncHeaderUI();
+        renderCurrentView();
+        return;
+      }
+      var m = mistakeList[pos];
+      var title = "錯題回流複習（" + (pos + 1) + " / " + mistakeList.length + "）・" + global.JP_PROGRESS.getStageLabel(m.stage);
+
+      openModal(title, '<div class="loading-sheet">正在載入原題（' + esc(m.lessonDate) + '）…</div>');
+
+      loadLessonByDate(m.lessonDate).then(function (lesson) {
+        var bodyHtml =
+          '<div class="card-meta-row" style="margin-top:0;"><span class="tag-pill">原課日期：' + esc(m.lessonDate) + '</span><span class="tag-pill tier-core">已錯 ' + m.lapses + ' 次</span></div>' +
+          '<div id="recall-q-slot"></div>' +
+          '<div style="margin-top:12px;text-align:right;"><button type="button" class="btn btn-primary btn-sm js-rc-next is-hidden">下一題 →</button></div>';
+
+        openModal(title, bodyHtml, function (box) {
+          var slot = box.querySelector("#recall-q-slot");
+          var nextBtn = box.querySelector(".js-rc-next");
+          var doneCb = function (ok) {
+            var updated = global.JP_PROGRESS.recordReviewResult(m.key, ok);
+            if (updated) {
+              toast(updated.mastered ? "此題已完成 4 週驗證，正式掌握！" : (ok ? "答對！下次將於 " + updated.nextDueDate + " 再現" : "再次答錯，已重排明日複習"));
+            }
+            nextBtn.classList.remove("is-hidden");
+          };
+          nextBtn.addEventListener("click", function () { pos++; runItem(); });
+
+          if (m.section === "reading") {
+            var rq = (lesson.reading && lesson.reading.questions || []).find(function (q) { return q.id === m.itemId; });
+            if (rq) {
+              global.JP_QUIZ.mountChoiceCard(slot, { badge: "閱讀原題", level: rq.level, promptHtml: esc(rq.promptZh), options: rq.options, answer: rq.answer, explanation: rq.explanation, onResult: doneCb });
+              return;
+            }
+          } else if (m.section === "listening") {
+            var lt = (lesson.listeningTasks || []).find(function (t) { return t.id === m.itemId; });
+            if (lt) { mountListeningTask(slot, lesson, lt, pos + 1, doneCb); return; }
+          } else if (m.section === "writing") {
+            var wt = (lesson.writingTasks || []).find(function (w) { return w.id === m.itemId; });
+            if (wt) {
+              var vMap = {}; lesson.vocab.forEach(function (v) { vMap[v.id] = v; });
+              var gMap = {}; lesson.grammar.forEach(function (g) { gMap[g.id] = g; });
+              global.JP_QUIZ.mountWritingCard(slot, {
+                task: wt,
+                grammarItem: gMap[wt.targetGrammarId],
+                vocabItems: (wt.requiredVocabIds || []).map(function (id) { return vMap[id]; }).filter(Boolean),
+                onResult: doneCb
+              });
+              return;
+            }
+          } else {
+            var ex = (lesson.exercises || []).find(function (e) { return e.id === m.itemId; });
+            if (ex) { mountExercise(slot, ex, pos + 1, doneCb); return; }
+          }
+
+          slot.innerHTML = '<p>無法還原此原題，已跳過。</p>';
+          nextBtn.classList.remove("is-hidden");
+        });
+      }).catch(function (err) {
+        toast(err.message);
+        pos++;
+        runItem();
+      });
+    }
+
+    runItem();
+  }
+
   // -------------------------------------------------------------------------
-  // Tab 5: Settings & Cross-Device JSON Backup
+  // Tab 5: Plan A Multi-User Profile Manager, Records & JSON Backup
   // -------------------------------------------------------------------------
-  function renderSettingsTab() {
-    var main = document.getElementById("main-content");
-    var prog = global.JP_V2_PROGRESS;
-    var audio = global.JP_V2_AUDIO;
-    var prefs = prog.getPrefs();
-    var rate = audio ? audio.getRate() : 1.0;
+  function renderProfileTab(main) {
+    var profiles = global.JP_STORAGE.listProfiles();
+    var active = global.JP_STORAGE.getActiveProfile();
+    var stats = global.JP_PROGRESS.getDashboardStats();
 
-    main.innerHTML =
-      '<section class="card">' +
-      '  <h2 style="margin:0 0 8px">⚙️ 學習偏好設定</h2>' +
-      '  <div class="settings-row">' +
-      '    <div><strong>預設語音速度</strong><div style="font-size:13px;color:var(--text-muted)">MP3 與 Web Speech 備援同步套用</div></div>' +
-      '    <div class="speed-group">' +
-      [0.7, 0.85, 1.0, 1.15].map(function (r) {
-        return '<button type="button" class="speed-btn' + (rate === r ? " is-active" : "") + '" data-pref-rate="' + r + '">' + (r === 0.7 ? "🐢 0.7x" : r + "x") + '</button>';
-      }).join("") +
-      '    </div>' +
-      '  </div>' +
-      '  <div class="settings-row">' +
-      '    <div><strong>漢字振假名（Ruby）</strong><div style="font-size:13px;color:var(--text-muted)">例句與對話漢字上方顯示平假名</div></div>' +
-      '    <button type="button" id="pref-ruby-btn" class="btn btn-sm ' + (prefs.showRuby !== false ? "btn-primary" : "btn-outline") + '">' + (prefs.showRuby !== false ? "已開啟" : "已關閉") + '</button>' +
-      '  </div>' +
-      '  <div class="settings-row">' +
-      '    <div><strong>答題回饋音效</strong><div style="font-size:13px;color:var(--text-muted)">答對／答錯／通關輕量提示音</div></div>' +
-      '    <button type="button" id="pref-sfx-btn" class="btn btn-sm ' + (audio && audio.isSfxEnabled() ? "btn-primary" : "btn-outline") + '">' + (audio && audio.isSfxEnabled() ? "已開啟" : "已關閉") + '</button>' +
-      '  </div>' +
-      '</section>' +
+    function pct(obj) {
+      return obj && obj.total > 0 ? Math.round((obj.ok / obj.total) * 100) + "%（" + obj.ok + "/" + obj.total + "）" : "尚無作答";
+    }
 
-      '<section class="card">' +
-      '  <h2 style="margin:0 0 8px">💾 學習紀錄備份與跨裝置還原（JSON）</h2>' +
-      '  <p style="font-size:14px;color:var(--text-muted);margin-top:0">本站為純靜態架構，連續天數、XP、通關紀錄與 SRS 皆保存在瀏覽器 <code>localStorage</code>。您可隨時匯出 JSON 備份檔，在手機與電腦之間自由同步。</p>' +
-      '  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">' +
-      '    <button type="button" id="btn-export-json" class="btn btn-blue">⬇️ 匯出學習紀錄 JSON</button>' +
-      '    <label class="btn btn-outline" style="cursor:pointer">⬆️ 匯入學習紀錄 JSON<input id="input-import-json" type="file" accept=".json,application/json" style="display:none"></label>' +
-      '    <button type="button" id="btn-reset-all" class="btn btn-danger">🗑️ 重設所有紀錄</button>' +
-      '  </div>' +
-      '</section>';
+    var html = [];
+    // Multi-user switcher
+    html.push('<section class="paper-sheet">');
+    html.push('<h2 class="section-heading">使用者切換與管理（方案 A）</h2>');
+    html.push('<p class="section-sub">每位使用者的學習進度、月曆印章、個人筆記與錯題排程均獨立儲存，互不干擾。</p>');
+    html.push('<div class="card-stack" style="margin-bottom:14px;">');
+    profiles.forEach(function (p) {
+      var isAct = p.id === active.id;
+      html.push('<div class="study-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;' + (isAct ? "border-color:var(--indigo);background:var(--indigo-tint);" : "") + '">');
+      html.push('<div class="shadow-group"><span class="hanko-stamp ' + (isAct ? "" : "is-indigo") + '">' + esc(p.seal) + '</span><div><strong>' + esc(p.name) + '</strong>' + (isAct ? ' <span class="tag-pill tier-core">使用中</span>' : '') + '<div style="font-size:12px;color:var(--ink-muted);">目標等級：' + esc(p.targetLevel || "N4") + '</div></div></div>');
+      html.push('<div class="shadow-group">');
+      if (!isAct) html.push('<button type="button" class="btn btn-primary btn-sm js-switch-prof" data-pid="' + esc(p.id) + '">切換</button>');
+      if (profiles.length > 1) html.push('<button type="button" class="btn btn-sm js-del-prof" data-pid="' + esc(p.id) + '">刪除</button>');
+      html.push('</div></div>');
+    });
+    html.push('</div>');
 
-    main.querySelectorAll("[data-pref-rate]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        if (audio) audio.setRate(Number(btn.getAttribute("data-pref-rate")));
-        renderSettingsTab();
+    html.push('<div style="padding-top:12px;border-top:1px dashed var(--line);">');
+    html.push('<strong style="font-size:14px;">新增使用者</strong>');
+    html.push('<div class="shadow-group" style="margin-top:8px;">');
+    html.push('<input type="text" id="new-prof-name" class="text-input" style="max-width:180px;" placeholder="輸入暱稱（例：媽媽）">');
+    html.push('<select id="new-prof-seal" class="tool-btn">');
+    global.JP_STORAGE.DEFAULT_SEALS.forEach(function (s) { html.push('<option value="' + s + '">印章：' + s + '</option>'); });
+    html.push('</select>');
+    html.push('<select id="new-prof-level" class="tool-btn"><option value="N5">目標 N5</option><option value="N4" selected>目標 N4</option><option value="N3">目標 N3</option></select>');
+    html.push('<button type="button" class="btn btn-primary btn-sm js-add-prof">新增並切換</button>');
+    html.push('</div></div>');
+    html.push('</section>');
+
+    // Learning Records Dashboard
+    html.push('<div class="stat-strip">');
+    html.push('<div class="stat-tile"><div class="stat-val">' + stats.streak + '</div><div class="stat-lbl">連續學習天數</div></div>');
+    html.push('<div class="stat-tile"><div class="stat-val">' + stats.completedCount + '</div><div class="stat-lbl">完成課數（含補課 ' + stats.makeupCount + '）</div></div>');
+    html.push('<div class="stat-tile"><div class="stat-val">' + stats.bookmarkedCount + '</div><div class="stat-lbl">收藏字彙・文法</div></div>');
+    html.push('<div class="stat-tile"><div class="stat-val">' + stats.notesCount + '</div><div class="stat-lbl">個人筆記則數</div></div>');
+    html.push('</div>');
+
+    html.push('<section class="paper-sheet"><h3 class="section-heading" style="font-size:17px;">各項練習正確率</h3>');
+    html.push('<div class="card-stack">');
+    html.push('<div class="study-card" style="padding:10px 14px;display:flex;justify-content:space-between;"><span>短文閱讀理解</span><strong>' + pct(stats.skillStats.reading) + '</strong></div>');
+    html.push('<div class="study-card" style="padding:10px 14px;display:flex;justify-content:space-between;"><span>互動聽力練習</span><strong>' + pct(stats.skillStats.listening) + '</strong></div>');
+    html.push('<div class="study-card" style="padding:10px 14px;display:flex;justify-content:space-between;"><span>引導式寫作</span><strong>' + pct(stats.skillStats.writing) + '</strong></div>');
+    html.push('<div class="study-card" style="padding:10px 14px;display:flex;justify-content:space-between;"><span>綜合闖關練習</span><strong>' + pct(stats.skillStats.exercise) + '</strong></div>');
+    html.push('</div></section>');
+
+    // Recent Logs
+    html.push('<section class="paper-sheet"><h3 class="section-heading" style="font-size:17px;">近期學習紀錄</h3>');
+    if (!stats.recentLogs.length) {
+      html.push('<p class="section-sub" style="margin:0;">尚未有完成紀錄，開始今日課程或錯題複習後將自動寫入。</p>');
+    } else {
+      html.push('<div class="card-stack">');
+      stats.recentLogs.slice(0, 12).forEach(function (lg) {
+        html.push('<div style="padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px;display:flex;justify-content:space-between;gap:10px;"><span><strong>' + esc(lg.date) + '</strong> ・ ' + esc(lg.section) + '：' + esc(lg.detail || "") + '</span><span style="color:var(--ink-muted);font-size:12px;">' + esc(lg.lessonDate || "") + '</span></div>');
+      });
+      html.push('</div>');
+    }
+    html.push('</section>');
+
+    // JSON Backup for current user
+    html.push('<section class="paper-sheet"><h3 class="section-heading" style="font-size:17px;">跨裝置備份同步（目前使用者：' + esc(active.name) + '）</h3>');
+    html.push('<p class="section-sub">可將目前使用者的所有紀錄、筆記與錯題排程匯出為 JSON 檔，於手機或另一台電腦匯入續學。</p>');
+    html.push('<div class="shadow-group">');
+    html.push('<button type="button" class="btn btn-primary btn-sm js-export-json">匯出個人備份 JSON</button>');
+    html.push('<label class="btn btn-sm" style="cursor:pointer;">匯入備份 JSON<input type="file" id="import-json-file" accept=".json,application/json" style="display:none;"></label>');
+    html.push('</div></section>');
+
+    main.innerHTML = html.join("");
+
+    main.querySelectorAll(".js-switch-prof").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var prof = global.JP_STORAGE.switchProfile(b.getAttribute("data-pid"));
+        if (prof) {
+          toast("已切換使用者為「" + prof.name + "」");
+          syncHeaderUI();
+          renderProfileTab(main);
+        }
       });
     });
 
-    document.getElementById("pref-ruby-btn").addEventListener("click", function () {
-      prog.savePrefs({ showRuby: prefs.showRuby === false });
-      renderSettingsTab();
+    main.querySelectorAll(".js-del-prof").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (!window.confirm("確定要刪除此使用者的所有本機紀錄與筆記嗎？")) return;
+        global.JP_STORAGE.deleteProfile(b.getAttribute("data-pid"));
+        toast("已刪除使用者");
+        syncHeaderUI();
+        renderProfileTab(main);
+      });
     });
 
-    document.getElementById("pref-sfx-btn").addEventListener("click", function () {
-      if (audio) audio.setSfxEnabled(!audio.isSfxEnabled());
-      updateHud();
-      renderSettingsTab();
+    main.querySelector(".js-add-prof").addEventListener("click", function () {
+      var nm = main.querySelector("#new-prof-name").value;
+      var sl = main.querySelector("#new-prof-seal").value;
+      var lv = main.querySelector("#new-prof-level").value;
+      var created = global.JP_STORAGE.createProfile(nm, sl, lv);
+      toast("已建立並切換至「" + created.name + "」");
+      syncHeaderUI();
+      renderProfileTab(main);
     });
 
-    document.getElementById("btn-export-json").addEventListener("click", function () {
-      var blob = new Blob([prog.exportJson()], { type: "application/json;charset=utf-8" });
+    main.querySelector(".js-export-json").addEventListener("click", function () {
+      var dataStr = global.JP_PROGRESS.exportUserJson();
+      var blob = new Blob([dataStr], { type: "application/json" });
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
       a.href = url;
-      a.download = "jp_daily_duo_backup_" + new Date().toISOString().slice(0, 10) + ".json";
-      document.body.appendChild(a);
+      a.download = "jp_daily_" + active.name + "_" + global.JP_PROGRESS.todayLocalIso() + ".json";
       a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      toast("已下載學習紀錄備份檔！");
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      toast("已下載個人備份檔");
     });
 
-    document.getElementById("input-import-json").addEventListener("change", function (ev) {
-      var file = ev.target.files && ev.target.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function () {
-        try {
-          prog.importJson(String(reader.result || ""));
-          updateHud();
-          toast("學習紀錄已成功匯入還原！");
-          renderSettingsTab();
-        } catch (err) {
-          toast("匯入失敗：" + err.message);
-        }
-      };
-      reader.readAsText(file, "utf-8");
-    });
-
-    document.getElementById("btn-reset-all").addEventListener("click", function () {
-      if (global.confirm("確定要清除所有連續天數、XP、通關與 SRS 複習紀錄嗎？（建議先匯出 JSON 備份）")) {
-        prog.resetAll();
-        updateHud();
-        toast("已重設所有學習紀錄");
-        renderSettingsTab();
-      }
-    });
+    var fileInp = main.querySelector("#import-json-file");
+    if (fileInp) {
+      fileInp.addEventListener("change", function () {
+        var file = fileInp.files && fileInp.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            global.JP_PROGRESS.importUserJson(String(reader.result || ""));
+            toast("已成功匯入個人紀錄與筆記！");
+            syncHeaderUI();
+            renderProfileTab(main);
+          } catch (err) {
+            toast(err.message || "匯入失敗");
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      });
+    }
   }
 
   // -------------------------------------------------------------------------
-  // Router & Initialization
+  // Main Render Router & Event Bootstrap
   // -------------------------------------------------------------------------
-  function switchTab(tab) {
-    if (global.JP_V2_AUDIO) global.JP_V2_AUDIO.stop();
-    currentTab = tab;
-    activeLesson = null;
-    activeLessonDate = null;
-    srsState.revealed = false;
-    syncNavTabs();
-    if (tab === "path") renderPath();
-    else if (tab === "vocab") renderVocabTab();
-    else if (tab === "grammar") renderGrammarTab();
-    else if (tab === "srs") renderSrsTab();
-    else if (tab === "settings") renderSettingsTab();
+  function renderCurrentView() {
+    syncHeaderUI();
+    var main = document.getElementById("main-content");
+    if (!main) return;
+    if (appState.tab === "today") renderTodayTab(main);
+    else if (appState.tab === "calendar") renderCalendarTab(main);
+    else if (appState.tab === "notebook") renderNotebookTab(main);
+    else if (appState.tab === "review") renderReviewTab(main);
+    else if (appState.tab === "profile") renderProfileTab(main);
   }
 
   function init() {
+    // Sync header buttons
+    document.getElementById("brand-home-btn").addEventListener("click", function () {
+      appState.tab = "today";
+      renderCurrentView();
+    });
+
+    document.getElementById("toggle-ruby-btn").addEventListener("click", function () {
+      var cur = global.JP_PROGRESS.getPrefs().showRuby !== false;
+      global.JP_PROGRESS.setPref("showRuby", !cur);
+      syncHeaderUI();
+    });
+
+    document.getElementById("cycle-rate-btn").addEventListener("click", function () {
+      var r = global.JP_AUDIO.cycleRate();
+      syncHeaderUI();
+      toast("朗讀速度已切為 " + r + "x");
+    });
+
+    document.getElementById("profile-quick-btn").addEventListener("click", function () {
+      appState.tab = "profile";
+      renderCurrentView();
+    });
+
     document.querySelectorAll("[data-tab]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        switchTab(btn.getAttribute("data-tab"));
+        if (global.JP_AUDIO) global.JP_AUDIO.stop();
+        appState.tab = btn.getAttribute("data-tab");
+        renderCurrentView();
+        window.scrollTo({ top: 0, behavior: "instant" });
       });
     });
 
-    var homeBtn = document.getElementById("brand-home-btn");
-    if (homeBtn) homeBtn.addEventListener("click", function () { switchTab("path"); });
-
-    var sfxBtn = document.getElementById("hud-sfx-btn");
-    if (sfxBtn && global.JP_V2_AUDIO) {
-      sfxBtn.addEventListener("click", function () {
-        global.JP_V2_AUDIO.setSfxEnabled(!global.JP_V2_AUDIO.isSfxEnabled());
-        updateHud();
-        toast(global.JP_V2_AUDIO.isSfxEnabled() ? "已開啟答題音效" : "已靜音答題音效");
+    // Re-render active recorder strip on recorder state changes
+    if (global.JP_RECORDER) {
+      global.JP_RECORDER.subscribe(function () {
+        if (appState.tab === "today" && (appState.currentStep === "examples" || appState.currentStep === "reading" || appState.currentStep === "listening")) {
+          var main = document.getElementById("main-content");
+          var lesson = appState.lessonCache[appState.currentDate];
+          if (main && lesson) renderLessonWorkspace(main, lesson);
+        }
       });
     }
 
-    updateHud();
-    switchTab("path");
+    renderCurrentView();
   }
 
   if (document.readyState === "loading") {
@@ -928,8 +1844,5 @@
     init();
   }
 
-  global.JP_V2_APP = {
-    switchTab: switchTab,
-    openLesson: openLesson
-  };
+  global.JP_APP = { renderCurrentView: renderCurrentView };
 })(window);

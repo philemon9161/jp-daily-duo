@@ -1,4 +1,4 @@
-"""Pydantic v2 data contracts for jp_daily_duo (N5-N3 daily Duolingo lessons)."""
+"""Pydantic v2 data contracts for jp_daily_duo v3 (Japanese textbook-style N5-N3 daily lessons)."""
 
 from __future__ import annotations
 
@@ -12,18 +12,28 @@ from pipeline.config import (
     CATEGORY_CODE_TO_NAME,
     DATE_RE,
     EXERCISE_TYPE_BOUNDS,
-    GRAMMAR_EXAMPLES_COUNT,
     ISO_WEEK_RE,
+    LISTENING_TYPE_BOUNDS,
     MAX_DIALOGUE_LINES,
+    MAX_EXAMPLES,
     MAX_EXERCISES,
     MAX_GRAMMAR,
+    MAX_LISTENING_TASKS,
+    MAX_READING_SENTENCES,
     MAX_VOCAB,
+    MAX_WRITING_TASKS,
+    MIN_CORE_GRAMMAR,
     MIN_DIALOGUE_LINES,
+    MIN_EXAMPLES,
     MIN_EXERCISES,
     MIN_GRAMMAR,
     MIN_GRAMMAR_CONTRASTS,
+    MIN_LISTENING_TASKS,
+    MIN_READING_SENTENCES,
     MIN_VERB_COLLOCATIONS,
     MIN_VOCAB,
+    MIN_WRITING_TASKS,
+    READING_QUESTIONS_COUNT,
     SCHEMA_VERSION,
     date_to_iso_week,
     parse_date_str,
@@ -44,10 +54,16 @@ CategoryCodeLiteral = Literal[
 JlptLevelLiteral = Literal["N5", "N4", "N3"]
 VoiceLiteral = Literal["female", "male"]
 SpeakerLiteral = Literal["A", "B"]
+GrammarTierLiteral = Literal["core", "support"]
 
 VOCAB_ID_RE = re.compile(r"^v-[a-z0-9]+(?:-[a-z0-9]+)*$")
 GRAMMAR_ID_RE = re.compile(r"^g-[a-z0-9]+(?:-[a-z0-9]+)*$")
+EXAMPLE_ID_RE = re.compile(r"^E(0[1-9]|1[0-5])$")
+READING_SENT_ID_RE = re.compile(r"^R0[1-6]$")
+READING_Q_ID_RE = re.compile(r"^rq0[1-3]$")
 LINE_ID_RE = re.compile(r"^L0[1-9]$")
+LISTENING_ID_RE = re.compile(r"^lt0[1-6]$")
+WRITING_ID_RE = re.compile(r"^wt0[1-3]$")
 EXERCISE_ID_RE = re.compile(r"^q(0[1-9]|1[0-5])$")
 
 KANJI_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff々〆〇]")
@@ -69,7 +85,6 @@ def validate_ruby_matches_base(base_text: str, ruby_text: str, field_name: str =
     """Validate that `漢字《かな》` markup has valid kana readings and strips to base_text."""
     if not ruby_text or not ruby_text.strip():
         raise ValueError(f"{field_name} must not be empty.")
-    # Check unbalanced or nested brackets
     depth = 0
     for ch in ruby_text:
         if ch == "《":
@@ -95,7 +110,6 @@ def validate_ruby_matches_base(base_text: str, ruby_text: str, field_name: str =
             f"{field_name} stripped text {stripped!r} does not match base text {base_text!r}"
         )
 
-    # If base text contains kanji, ruby should annotate at least one reading
     if contains_kanji(base_text) and "《" not in ruby_text:
         raise ValueError(
             f"{field_name} is missing furigana 《...》 annotations for kanji text: {base_text!r}"
@@ -138,8 +152,17 @@ def find_quiz_leakage_reason(
     return None
 
 
+def _check_four_options(item_id: str, options: list[str], answer: str) -> list[str]:
+    stripped = [o.strip() for o in options]
+    if any(not o for o in stripped) or len(set(stripped)) != 4:
+        raise ValueError(f"{item_id}: options must be 4 unique non-empty strings")
+    if answer.strip() not in stripped:
+        raise ValueError(f"{item_id}: answer {answer!r} not in options")
+    return stripped
+
+
 # ---------------------------------------------------------------------------
-# Core Lesson Models
+# Core Content Models (Vocab, Grammar, Shared Example Pool, Reading, Dialogue)
 # ---------------------------------------------------------------------------
 class SourceLink(BaseModel):
     model_config = ConfigDict(extra="ignore")
@@ -154,28 +177,6 @@ class SourceLink(BaseModel):
         return validate_http_url(v)
 
 
-class ExampleSentence(BaseModel):
-    model_config = ConfigDict(extra="ignore")
-
-    ja: str = Field(min_length=1)
-    kana: str = Field(min_length=1)
-    ruby: str = Field(min_length=1)
-    zh: str = Field(min_length=1)
-    audioPath: str | None = None
-
-    @field_validator("kana")
-    @classmethod
-    def _check_kana_no_kanji(cls, v: str) -> str:
-        if contains_kanji(v):
-            raise ValueError(f"kana must not contain kanji: {v!r}")
-        return v
-
-    @model_validator(mode="after")
-    def _check_ruby(self) -> "ExampleSentence":
-        validate_ruby_matches_base(self.ja, self.ruby, "example.ruby")
-        return self
-
-
 class VocabItem(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
@@ -188,7 +189,7 @@ class VocabItem(BaseModel):
     level: JlptLevelLiteral
     meaning: str = Field(min_length=1)
     nuance: str = Field(min_length=4)
-    example: ExampleSentence
+    exampleIds: list[str] = Field(min_length=1)
     audioPath: str | None = None
 
     @field_validator("id")
@@ -225,15 +226,18 @@ class GrammarItem(BaseModel):
 
     id: str = Field(min_length=3)
     pattern: str = Field(min_length=1)
+    tier: GrammarTierLiteral = "core"
     level: JlptLevelLiteral
     connection: str = Field(min_length=2)
     meaning: str = Field(min_length=2)
     nuance: str = Field(min_length=8)
+    demoJa: str = Field(min_length=4)
+    demoKana: str = Field(min_length=4)
+    demoRuby: str = Field(min_length=4)
+    demoZh: str = Field(min_length=2)
+    demoAudioPath: str | None = None
     contrast: GrammarContrast | None = None
-    examples: list[ExampleSentence] = Field(
-        min_length=GRAMMAR_EXAMPLES_COUNT,
-        max_length=GRAMMAR_EXAMPLES_COUNT,
-    )
+    exampleIds: list[str] = Field(min_length=1)
 
     @field_validator("id")
     @classmethod
@@ -241,6 +245,137 @@ class GrammarItem(BaseModel):
         if not GRAMMAR_ID_RE.match(v):
             raise ValueError(f"Invalid grammar id {v!r} (expected ^g-[a-z0-9-]+$)")
         return v
+
+    @field_validator("demoKana")
+    @classmethod
+    def _check_demo_kana(cls, v: str) -> str:
+        if contains_kanji(v):
+            raise ValueError(f"grammar.demoKana must not contain kanji: {v!r}")
+        return v
+
+    @model_validator(mode="after")
+    def _check_demo_ruby(self) -> "GrammarItem":
+        validate_ruby_matches_base(self.demoJa, self.demoRuby, f"grammar[{self.id}].demoRuby")
+        return self
+
+
+class PoolExample(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    id: str = Field(min_length=3)
+    ja: str = Field(min_length=4)
+    kana: str = Field(min_length=4)
+    ruby: str = Field(min_length=4)
+    zh: str = Field(min_length=2)
+    level: JlptLevelLiteral
+    voice: VoiceLiteral = "female"
+    vocabIds: list[str] = Field(min_length=1)
+    grammarIds: list[str] = Field(default_factory=list)
+    audioPath: str | None = None
+
+    @field_validator("id")
+    @classmethod
+    def _check_id(cls, v: str) -> str:
+        if not EXAMPLE_ID_RE.match(v):
+            raise ValueError(f"Invalid example id {v!r} (expected E01..E15)")
+        return v
+
+    @field_validator("kana")
+    @classmethod
+    def _check_kana(cls, v: str) -> str:
+        if contains_kanji(v):
+            raise ValueError(f"example.kana must not contain kanji: {v!r}")
+        return v
+
+    @model_validator(mode="after")
+    def _check_ruby(self) -> "PoolExample":
+        validate_ruby_matches_base(self.ja, self.ruby, f"examples[{self.id}].ruby")
+        return self
+
+
+class ReadingSentence(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    id: str = Field(min_length=3)
+    ja: str = Field(min_length=4)
+    kana: str = Field(min_length=4)
+    ruby: str = Field(min_length=4)
+    zh: str = Field(min_length=2)
+    highlightVocabIds: list[str] = Field(default_factory=list)
+    audioPath: str | None = None
+
+    @field_validator("id")
+    @classmethod
+    def _check_id(cls, v: str) -> str:
+        if not READING_SENT_ID_RE.match(v):
+            raise ValueError(f"Invalid reading sentence id {v!r} (expected R01..R06)")
+        return v
+
+    @field_validator("kana")
+    @classmethod
+    def _check_kana(cls, v: str) -> str:
+        if contains_kanji(v):
+            raise ValueError(f"reading.kana must not contain kanji: {v!r}")
+        return v
+
+    @model_validator(mode="after")
+    def _check_ruby(self) -> "ReadingSentence":
+        validate_ruby_matches_base(self.ja, self.ruby, f"reading[{self.id}].ruby")
+        return self
+
+
+class ReadingQuestion(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    id: str = Field(min_length=4)
+    level: JlptLevelLiteral
+    promptZh: str = Field(min_length=4)
+    options: list[str] = Field(min_length=4, max_length=4)
+    answer: str = Field(min_length=1)
+    explanation: str = Field(min_length=8)
+    linkedIds: list[str] = Field(min_length=1)
+
+    @field_validator("id")
+    @classmethod
+    def _check_id(cls, v: str) -> str:
+        if not READING_Q_ID_RE.match(v):
+            raise ValueError(f"Invalid reading question id {v!r} (expected rq01..rq03)")
+        return v
+
+    @model_validator(mode="after")
+    def _check_question(self) -> "ReadingQuestion":
+        stripped = _check_four_options(self.id, self.options, self.answer)
+        leak = find_quiz_leakage_reason(self.promptZh, self.answer, stripped)
+        if leak:
+            raise ValueError(f"{self.id}: {leak}")
+        return self
+
+
+class ReadingPassage(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    titleJa: str = Field(min_length=3)
+    titleRuby: str = Field(min_length=3)
+    titleZh: str = Field(min_length=3)
+    sentences: list[ReadingSentence] = Field(
+        min_length=MIN_READING_SENTENCES,
+        max_length=MAX_READING_SENTENCES,
+    )
+    questions: list[ReadingQuestion] = Field(
+        min_length=READING_QUESTIONS_COUNT,
+        max_length=READING_QUESTIONS_COUNT,
+    )
+
+    @model_validator(mode="after")
+    def _check_reading(self) -> "ReadingPassage":
+        validate_ruby_matches_base(self.titleJa, self.titleRuby, "reading.titleRuby")
+        sids = [s.id for s in self.sentences]
+        if len(set(sids)) != len(sids):
+            raise ValueError(f"Duplicate reading sentence IDs: {sids}")
+        qids = [q.id for q in self.questions]
+        if len(set(qids)) != len(qids):
+            raise ValueError(f"Duplicate reading question IDs: {qids}")
+        return self
 
 
 class DialogueLine(BaseModel):
@@ -277,7 +412,171 @@ class DialogueLine(BaseModel):
 
 
 # ---------------------------------------------------------------------------
-# 5 Duolingo Interactive Exercise Types
+# Interactive Listening Tasks (3 types)
+# ---------------------------------------------------------------------------
+class ListeningTaskBase(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    id: str = Field(min_length=4)
+    level: JlptLevelLiteral
+    promptZh: str = Field(min_length=4)
+    explanation: str = Field(min_length=8)
+    linkedIds: list[str] = Field(min_length=1)
+
+    @field_validator("id")
+    @classmethod
+    def _check_id(cls, v: str) -> str:
+        if not LISTENING_ID_RE.match(v):
+            raise ValueError(f"Invalid listening task id {v!r} (expected lt01..lt06)")
+        return v
+
+
+class DialogueComprehensionTask(ListeningTaskBase):
+    type: Literal["dialogue_comprehension"] = "dialogue_comprehension"
+    focusLineIds: list[str] = Field(default_factory=list)
+    options: list[str] = Field(min_length=4, max_length=4)
+    answer: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _check_comp(self) -> "DialogueComprehensionTask":
+        stripped = _check_four_options(self.id, self.options, self.answer)
+        leak = find_quiz_leakage_reason(self.promptZh, self.answer, stripped)
+        if leak:
+            raise ValueError(f"{self.id}: {leak}")
+        return self
+
+
+class ListeningClozeTask(ListeningTaskBase):
+    type: Literal["listening_cloze"] = "listening_cloze"
+    clozeJa: str = Field(min_length=4)
+    clozeKana: str = Field(min_length=4)
+    audioJa: str = Field(min_length=4)
+    audioKana: str = Field(min_length=4)
+    audioRuby: str = Field(min_length=4)
+    audioVoice: VoiceLiteral = "female"
+    audioPath: str | None = None
+    options: list[str] = Field(min_length=4, max_length=4)
+    answer: str = Field(min_length=1)
+
+    @field_validator("clozeKana", "audioKana")
+    @classmethod
+    def _check_kana(cls, v: str) -> str:
+        if contains_kanji(v):
+            raise ValueError(f"listening_cloze kana must not contain kanji: {v!r}")
+        return v
+
+    @model_validator(mode="after")
+    def _check_lcloze(self) -> "ListeningClozeTask":
+        validate_ruby_matches_base(self.audioJa, self.audioRuby, f"{self.id}.audioRuby")
+        if not QUIZ_BLANK_RE.search(self.clozeJa):
+            raise ValueError(f"{self.id}: clozeJa must contain a blank like （　　）")
+        stripped = _check_four_options(self.id, self.options, self.answer)
+        leak = find_quiz_leakage_reason(self.clozeJa, self.answer, stripped)
+        if leak:
+            raise ValueError(f"{self.id}: {leak}")
+        return self
+
+
+class AudioWordBankTask(ListeningTaskBase):
+    type: Literal["audio_word_bank"] = "audio_word_bank"
+    audioVoice: VoiceLiteral = "male"
+    targetJa: str = Field(min_length=4)
+    targetKana: str = Field(min_length=4)
+    targetRuby: str = Field(min_length=4)
+    answerTokens: list[str] = Field(min_length=3, max_length=12)
+    distractors: list[str] = Field(min_length=1, max_length=2)
+    audioPath: str | None = None
+
+    @field_validator("targetKana")
+    @classmethod
+    def _check_kana(cls, v: str) -> str:
+        if contains_kanji(v):
+            raise ValueError(f"audio_word_bank targetKana must not contain kanji: {v!r}")
+        return v
+
+    @model_validator(mode="after")
+    def _check_awb(self) -> "AudioWordBankTask":
+        validate_ruby_matches_base(self.targetJa, self.targetRuby, f"{self.id}.targetRuby")
+        if any(not t or not t.strip() for t in self.answerTokens):
+            raise ValueError(f"{self.id}: answerTokens must not contain empty strings")
+        reconstructed = "".join(self.answerTokens)
+        if reconstructed != self.targetJa:
+            raise ValueError(
+                f"{self.id}: ''.join(answerTokens)={reconstructed!r} != targetJa={self.targetJa!r}"
+            )
+        if any(not d or not d.strip() for d in self.distractors):
+            raise ValueError(f"{self.id}: distractors must not contain empty strings")
+        if len(set(self.distractors)) != len(self.distractors):
+            raise ValueError(f"{self.id}: distractors must be unique")
+        overlap = set(self.answerTokens) & set(self.distractors)
+        if overlap:
+            raise ValueError(f"{self.id}: distractors overlap with answerTokens: {sorted(overlap)}")
+        return self
+
+
+ListeningTaskUnion = Annotated[
+    Union[DialogueComprehensionTask, ListeningClozeTask, AudioWordBankTask],
+    Field(discriminator="type"),
+]
+
+
+# ---------------------------------------------------------------------------
+# Guided Writing Task (Irodori-style dual-mode scaffolded writing)
+# ---------------------------------------------------------------------------
+class WritingTask(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    id: str = Field(min_length=4)
+    level: JlptLevelLiteral
+    scenarioZh: str = Field(min_length=8)
+    targetGrammarId: str = Field(min_length=3)
+    requiredVocabIds: list[str] = Field(min_length=1)
+    scaffoldJa: str = Field(min_length=4)
+    scaffoldHintZh: str = Field(min_length=6)
+    fillPromptJa: str = Field(min_length=4)
+    fillAnswers: list[str] = Field(min_length=1)
+    acceptedAnswers: list[str] = Field(min_length=2)
+    requiredPatterns: list[str] = Field(min_length=1)
+    modelJa: str = Field(min_length=4)
+    modelKana: str = Field(min_length=4)
+    modelRuby: str = Field(min_length=4)
+    modelZh: str = Field(min_length=2)
+    modelAudioPath: str | None = None
+    explanation: str = Field(min_length=8)
+    linkedIds: list[str] = Field(min_length=1)
+
+    @field_validator("id")
+    @classmethod
+    def _check_id(cls, v: str) -> str:
+        if not WRITING_ID_RE.match(v):
+            raise ValueError(f"Invalid writing task id {v!r} (expected wt01..wt03)")
+        return v
+
+    @field_validator("modelKana")
+    @classmethod
+    def _check_kana(cls, v: str) -> str:
+        if contains_kanji(v):
+            raise ValueError(f"writing.modelKana must not contain kanji: {v!r}")
+        return v
+
+    @model_validator(mode="after")
+    def _check_writing(self) -> "WritingTask":
+        validate_ruby_matches_base(self.modelJa, self.modelRuby, f"{self.id}.modelRuby")
+        if not QUIZ_BLANK_RE.search(self.fillPromptJa):
+            raise ValueError(f"{self.id}: fillPromptJa must contain a blank like （　　）")
+        if any(not a.strip() for a in self.fillAnswers):
+            raise ValueError(f"{self.id}: fillAnswers must not contain empty strings")
+        if any(not a.strip() for a in self.acceptedAnswers):
+            raise ValueError(f"{self.id}: acceptedAnswers must not contain empty strings")
+        if any(not p.strip() for p in self.requiredPatterns):
+            raise ValueError(f"{self.id}: requiredPatterns must not contain empty strings")
+        if self.modelJa.strip() not in [a.strip() for a in self.acceptedAnswers]:
+            raise ValueError(f"{self.id}: modelJa must be included in acceptedAnswers")
+        return self
+
+
+# ---------------------------------------------------------------------------
+# Comprehensive Practice Exercises (4 types)
 # ---------------------------------------------------------------------------
 class ExerciseBase(BaseModel):
     model_config = ConfigDict(extra="ignore")
@@ -326,38 +625,6 @@ class MatchPairsExercise(ExerciseBase):
         return self
 
 
-class ListeningChoiceExercise(ExerciseBase):
-    type: Literal["listening_choice"] = "listening_choice"
-    promptZh: str = Field(min_length=4)
-    audioJa: str = Field(min_length=2)
-    audioKana: str = Field(min_length=2)
-    audioRuby: str = Field(min_length=2)
-    audioVoice: VoiceLiteral = "female"
-    audioPath: str | None = None
-    options: list[str] = Field(min_length=4, max_length=4)
-    answer: str = Field(min_length=1)
-
-    @field_validator("audioKana")
-    @classmethod
-    def _check_kana(cls, v: str) -> str:
-        if contains_kanji(v):
-            raise ValueError(f"listening_choice audioKana must not contain kanji: {v!r}")
-        return v
-
-    @model_validator(mode="after")
-    def _check_listening(self) -> "ListeningChoiceExercise":
-        validate_ruby_matches_base(self.audioJa, self.audioRuby, f"{self.id}.audioRuby")
-        stripped = [o.strip() for o in self.options]
-        if any(not o for o in stripped) or len(set(stripped)) != 4:
-            raise ValueError(f"{self.id}: options must be 4 unique non-empty strings")
-        if self.answer.strip() not in stripped:
-            raise ValueError(f"{self.id}: answer {self.answer!r} not in options")
-        leak = find_quiz_leakage_reason(self.promptZh, self.answer, stripped)
-        if leak:
-            raise ValueError(f"{self.id}: {leak}")
-        return self
-
-
 class ClozeChoiceExercise(ExerciseBase):
     type: Literal["cloze_choice"] = "cloze_choice"
     promptJa: str = Field(min_length=4)
@@ -381,11 +648,7 @@ class ClozeChoiceExercise(ExerciseBase):
             raise ValueError(
                 f"{self.id}: cloze_choice promptJa must include a blank placeholder like （　　）"
             )
-        stripped = [o.strip() for o in self.options]
-        if any(not o for o in stripped) or len(set(stripped)) != 4:
-            raise ValueError(f"{self.id}: options must be 4 unique non-empty strings")
-        if self.answer.strip() not in stripped:
-            raise ValueError(f"{self.id}: answer {self.answer!r} not in options")
+        stripped = _check_four_options(self.id, self.options, self.answer)
         leak = find_quiz_leakage_reason(self.promptJa, self.answer, stripped)
         if leak:
             raise ValueError(f"{self.id}: {leak}")
@@ -457,11 +720,7 @@ class DialogueReplyExercise(ExerciseBase):
 
     @model_validator(mode="after")
     def _check_reply(self) -> "DialogueReplyExercise":
-        stripped = [o.strip() for o in self.options]
-        if any(not o for o in stripped) or len(set(stripped)) != 4:
-            raise ValueError(f"{self.id}: options must be 4 unique non-empty strings")
-        if self.answer.strip() not in stripped:
-            raise ValueError(f"{self.id}: answer {self.answer!r} not in options")
+        stripped = _check_four_options(self.id, self.options, self.answer)
         leak = find_quiz_leakage_reason(self.promptZh, self.answer, stripped)
         if leak:
             raise ValueError(f"{self.id}: {leak}")
@@ -471,7 +730,6 @@ class DialogueReplyExercise(ExerciseBase):
 ExerciseUnion = Annotated[
     Union[
         MatchPairsExercise,
-        ListeningChoiceExercise,
         ClozeChoiceExercise,
         WordBankExercise,
         DialogueReplyExercise,
@@ -481,7 +739,7 @@ ExerciseUnion = Annotated[
 
 
 # ---------------------------------------------------------------------------
-# DailyLesson Root Contract
+# DailyLesson v3 Root Contract
 # ---------------------------------------------------------------------------
 class DailyLesson(BaseModel):
     model_config = ConfigDict(extra="ignore")
@@ -494,11 +752,23 @@ class DailyLesson(BaseModel):
     categoryName: str = Field(min_length=1)
     titleZh: str = Field(min_length=4)
     subtitleJa: str = Field(min_length=4)
+    canDoZh: str = Field(min_length=8)
     backgroundZh: str = Field(min_length=20)
     sources: list[SourceLink] = Field(default_factory=list, max_length=3)
+
     vocab: list[VocabItem] = Field(min_length=MIN_VOCAB, max_length=MAX_VOCAB)
     grammar: list[GrammarItem] = Field(min_length=MIN_GRAMMAR, max_length=MAX_GRAMMAR)
+    examples: list[PoolExample] = Field(min_length=MIN_EXAMPLES, max_length=MAX_EXAMPLES)
+    reading: ReadingPassage
     dialogue: list[DialogueLine] = Field(min_length=MIN_DIALOGUE_LINES, max_length=MAX_DIALOGUE_LINES)
+    listeningTasks: list[ListeningTaskUnion] = Field(
+        min_length=MIN_LISTENING_TASKS,
+        max_length=MAX_LISTENING_TASKS,
+    )
+    writingTasks: list[WritingTask] = Field(
+        min_length=MIN_WRITING_TASKS,
+        max_length=MAX_WRITING_TASKS,
+    )
     exercises: list[ExerciseUnion] = Field(min_length=MIN_EXERCISES, max_length=MAX_EXERCISES)
     reviewMeta: dict[str, Any] | None = None
 
@@ -528,10 +798,13 @@ class DailyLesson(BaseModel):
         if self.categoryCode != "review" and len(self.sources) < 1:
             raise ValueError("Non-review daily lesson must include at least 1 news source link.")
 
-        # 4. Vocab uniqueness & verb/collocation minimum
+        # 4. Vocab uniqueness (IDs + surface words) & verb/collocation minimum
         vocab_ids = [v.id for v in self.vocab]
         if len(set(vocab_ids)) != len(vocab_ids):
             raise ValueError(f"Duplicate vocab IDs: {vocab_ids}")
+        vocab_words = [v.word.strip() for v in self.vocab]
+        if len(set(vocab_words)) != len(vocab_words):
+            raise ValueError(f"Duplicate vocab words within the same lesson: {vocab_words}")
         verb_count = sum(
             1
             for v in self.vocab
@@ -542,45 +815,109 @@ class DailyLesson(BaseModel):
                 f"Lesson must include at least {MIN_VERB_COLLOCATIONS} verbs or verb collocations (got {verb_count})."
             )
 
-        # 5. Grammar uniqueness & at least 1 contrast
+        # 5. Grammar uniqueness, core minimum & contrasts minimum
         grammar_ids = [g.id for g in self.grammar]
         if len(set(grammar_ids)) != len(grammar_ids):
             raise ValueError(f"Duplicate grammar IDs: {grammar_ids}")
+        core_count = sum(1 for g in self.grammar if g.tier == "core")
+        if core_count < MIN_CORE_GRAMMAR:
+            raise ValueError(f"Lesson must include at least {MIN_CORE_GRAMMAR} core grammar items (got {core_count}).")
         contrast_count = sum(1 for g in self.grammar if g.contrast is not None)
         if contrast_count < MIN_GRAMMAR_CONTRASTS:
             raise ValueError(
-                f"Lesson must include at least {MIN_GRAMMAR_CONTRASTS} grammar contrast comparison."
+                f"Lesson must include at least {MIN_GRAMMAR_CONTRASTS} grammar contrast comparisons (got {contrast_count})."
             )
 
-        # 6. Dialogue IDs unique & sequential
+        # 6. Shared examples pool uniqueness & referential integrity
+        example_ids = [e.id for e in self.examples]
+        if len(set(example_ids)) != len(example_ids):
+            raise ValueError(f"Duplicate example IDs: {example_ids}")
+        example_id_set = set(example_ids)
+        vocab_id_set = set(vocab_ids)
+        grammar_id_set = set(grammar_ids)
+        valid_targets = vocab_id_set | grammar_id_set
+
+        for v in self.vocab:
+            bad = [eid for eid in v.exampleIds if eid not in example_id_set]
+            if bad:
+                raise ValueError(f"Vocab {v.id} references unknown exampleIds: {bad}")
+        for g in self.grammar:
+            bad = [eid for eid in g.exampleIds if eid not in example_id_set]
+            if bad:
+                raise ValueError(f"Grammar {g.id} references unknown exampleIds: {bad}")
+        for ex_item in self.examples:
+            bad_v = [vid for vid in ex_item.vocabIds if vid not in vocab_id_set]
+            if bad_v:
+                raise ValueError(f"Example {ex_item.id} references unknown vocabIds: {bad_v}")
+            bad_g = [gid for gid in ex_item.grammarIds if gid not in grammar_id_set]
+            if bad_g:
+                raise ValueError(f"Example {ex_item.id} references unknown grammarIds: {bad_g}")
+
+        # 7. Reading passage highlightVocabIds & question linkedIds integrity
+        for sent in self.reading.sentences:
+            bad_hv = [vid for vid in sent.highlightVocabIds if vid not in vocab_id_set]
+            if bad_hv:
+                raise ValueError(f"Reading sentence {sent.id} has unknown highlightVocabIds: {bad_hv}")
+        for rq in self.reading.questions:
+            bad_rq = [lid for lid in rq.linkedIds if lid not in valid_targets]
+            if bad_rq:
+                raise ValueError(f"Reading question {rq.id} has unknown linkedIds: {bad_rq}")
+
+        # 8. Dialogue line IDs unique
         line_ids = [line.id for line in self.dialogue]
         if len(set(line_ids)) != len(line_ids):
             raise ValueError(f"Duplicate dialogue line IDs: {line_ids}")
+        line_id_set = set(line_ids)
 
-        # 7. Exercise IDs unique, all 5 types within bounds, linkedIds valid
+        # 9. Listening tasks bounds & integrity
+        lt_ids = [t.id for t in self.listeningTasks]
+        if len(set(lt_ids)) != len(lt_ids):
+            raise ValueError(f"Duplicate listening task IDs: {lt_ids}")
+        lt_counts: dict[str, int] = {k: 0 for k in LISTENING_TYPE_BOUNDS}
+        for task in self.listeningTasks:
+            lt_counts[task.type] = lt_counts.get(task.type, 0) + 1
+            unknown = [lid for lid in task.linkedIds if lid not in valid_targets]
+            if unknown:
+                raise ValueError(f"Listening task {task.id} has unknown linkedIds: {unknown}")
+            if isinstance(task, DialogueComprehensionTask) and task.focusLineIds:
+                bad_fl = [fl for fl in task.focusLineIds if fl not in line_id_set]
+                if bad_fl:
+                    raise ValueError(f"Listening task {task.id} has unknown focusLineIds: {bad_fl}")
+        for ltype, (lo, hi) in LISTENING_TYPE_BOUNDS.items():
+            cnt = lt_counts.get(ltype, 0)
+            if not (lo <= cnt <= hi):
+                raise ValueError(f"Listening task type {ltype!r} count must be in [{lo}, {hi}], got {cnt}")
+
+        # 10. Writing tasks integrity
+        wt_ids = [w.id for w in self.writingTasks]
+        if len(set(wt_ids)) != len(wt_ids):
+            raise ValueError(f"Duplicate writing task IDs: {wt_ids}")
+        for wt in self.writingTasks:
+            if wt.targetGrammarId not in grammar_id_set:
+                raise ValueError(f"Writing task {wt.id} references unknown targetGrammarId: {wt.targetGrammarId!r}")
+            bad_rv = [vid for vid in wt.requiredVocabIds if vid not in vocab_id_set]
+            if bad_rv:
+                raise ValueError(f"Writing task {wt.id} references unknown requiredVocabIds: {bad_rv}")
+            unknown = [lid for lid in wt.linkedIds if lid not in valid_targets]
+            if unknown:
+                raise ValueError(f"Writing task {wt.id} has unknown linkedIds: {unknown}")
+
+        # 11. Comprehensive exercises IDs unique, type bounds & linkedIds
         ex_ids = [ex.id for ex in self.exercises]
         if len(set(ex_ids)) != len(ex_ids):
             raise ValueError(f"Duplicate exercise IDs: {ex_ids}")
-
         counts: dict[str, int] = {k: 0 for k in EXERCISE_TYPE_BOUNDS}
         for ex in self.exercises:
             counts[ex.type] = counts.get(ex.type, 0) + 1
+            unknown = [lid for lid in ex.linkedIds if lid not in valid_targets]
+            if unknown:
+                raise ValueError(f"Exercise {ex.id} has unknown linkedIds: {unknown}")
         for ex_type, (lo, hi) in EXERCISE_TYPE_BOUNDS.items():
             cnt = counts.get(ex_type, 0)
             if not (lo <= cnt <= hi):
-                raise ValueError(
-                    f"Exercise type {ex_type!r} count must be in [{lo}, {hi}], got {cnt}"
-                )
+                raise ValueError(f"Exercise type {ex_type!r} count must be in [{lo}, {hi}], got {cnt}")
 
-        valid_targets = set(vocab_ids) | set(grammar_ids)
-        for ex in self.exercises:
-            unknown = [lid for lid in ex.linkedIds if lid not in valid_targets]
-            if unknown:
-                raise ValueError(
-                    f"Exercise {ex.id} has linkedIds not present in lesson vocab/grammar: {unknown}"
-                )
-
-        # 8. Mixed N5-N3 level check: should have at least 2 distinct levels across the lesson
+        # 12. Mixed N5-N3 level check
         all_levels = (
             {v.level for v in self.vocab}
             | {g.level for g in self.grammar}
@@ -595,7 +932,7 @@ class DailyLesson(BaseModel):
 
 
 # ---------------------------------------------------------------------------
-# Candidate & History Models
+# Candidate & History Models (Topics 12w, Vocab 365d, Grammar 60d)
 # ---------------------------------------------------------------------------
 class CandidateItem(BaseModel):
     model_config = ConfigDict(extra="ignore")
@@ -628,3 +965,40 @@ class HistoryTopicsFile(BaseModel):
     schemaVersion: str = Field(default=SCHEMA_VERSION)
     updatedAt: str = Field(default="")
     entries: list[HistoryEntry] = Field(default_factory=list)
+
+
+class HistoryVocabEntry(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    word: str
+    reading: str
+    lemma: str
+    firstDate: str
+    lastDate: str
+    dates: list[str] = Field(default_factory=list)
+
+
+class HistoryVocabFile(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    schemaVersion: str = Field(default=SCHEMA_VERSION)
+    updatedAt: str = Field(default="")
+    entries: list[HistoryVocabEntry] = Field(default_factory=list)
+
+
+class HistoryGrammarEntry(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    pattern: str
+    patternKey: str
+    firstDate: str
+    lastDate: str
+    dates: list[str] = Field(default_factory=list)
+
+
+class HistoryGrammarFile(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    schemaVersion: str = Field(default=SCHEMA_VERSION)
+    updatedAt: str = Field(default="")
+    entries: list[HistoryGrammarEntry] = Field(default_factory=list)

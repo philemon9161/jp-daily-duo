@@ -1,25 +1,26 @@
 /* ==========================================================================
-   jp_daily_duo — Hybrid Japanese Audio Engine (window.JP_V2_AUDIO)
-   MP3-first (edge-tts Nanami/Keita) + automatic Web Speech API fallback
-   Supports 0.7x / 0.85x / 1.0x / 1.15x with pitch preservation + Web Audio SFX
+   日々日本語 v3 — Hybrid Japanese Audio & Shadowing Engine (window.JP_AUDIO)
+   - MP3-first (edge-tts Nanami/Keita) + seamless Web Speech API fallback
+   - Pitch-preserving speed control (0.7x / 0.85x / 1.0x / 1.15x)
+   - Shadowing sequence playback with automatic repeat pause countdown & A-B loop
    ========================================================================== */
 (function (global) {
   "use strict";
 
   var ALLOWED_RATES = [0.7, 0.85, 1.0, 1.15];
-  var RATE_KEY = "jp_daily_duo:speech_rate";
-  var SFX_KEY = "jp_daily_duo:sfx_enabled";
+  var RATE_KEY = "jp_daily:v3:speech_rate";
 
   var currentRate = readRate();
-  var sfxEnabled = readSfx();
   var activeAudio = null;
   var playbackToken = 0;
   var currentId = null;
   var isPlaying = false;
-  var activeEngine = "idle"; // "mp3" | "speech" | "idle"
-  var listeners = [];
+  var isShadowPause = false;
+  var sequenceActive = false;
+  var pauseTimer = null;
+  var pauseInterval = null;
   var selectedVoice = null;
-  var audioCtx = null;
+  var listeners = [];
 
   function readRate() {
     try {
@@ -30,14 +31,6 @@
       }
     } catch (_e) {}
     return 1.0;
-  }
-
-  function readSfx() {
-    try {
-      var raw = global.localStorage && global.localStorage.getItem(SFX_KEY);
-      if (raw === "0") return false;
-    } catch (_e) {}
-    return true;
   }
 
   function notify() {
@@ -57,9 +50,8 @@
         return v && v.lang && v.lang.toLowerCase().indexOf("ja") === 0;
       });
       if (ja.length > 0) {
-        // Prefer Google / Microsoft / Kyoko / Nanami natural Japanese voices
         selectedVoice =
-          ja.find(function (v) { return /nanami|kyoko|google|natural/i.test(v.name || ""); }) || ja[0];
+          ja.find(function (v) { return /nanami|kyoko|google|natural|haruka/i.test(v.name || ""); }) || ja[0];
       }
     } catch (_e) {}
   }
@@ -73,8 +65,22 @@
     }
   }
 
+  function clearPauseTimers() {
+    if (pauseTimer) {
+      clearTimeout(pauseTimer);
+      pauseTimer = null;
+    }
+    if (pauseInterval) {
+      clearInterval(pauseInterval);
+      pauseInterval = null;
+    }
+    isShadowPause = false;
+  }
+
   function stop() {
     playbackToken++;
+    clearPauseTimers();
+    sequenceActive = false;
     if (activeAudio) {
       try {
         activeAudio.onended = null;
@@ -91,7 +97,6 @@
     } catch (_e) {}
     isPlaying = false;
     currentId = null;
-    activeEngine = "idle";
     notify();
   }
 
@@ -111,24 +116,21 @@
     return currentRate;
   }
 
-  function setSfxEnabled(flag) {
-    sfxEnabled = Boolean(flag);
-    try {
-      if (global.localStorage) global.localStorage.setItem(SFX_KEY, sfxEnabled ? "1" : "0");
-    } catch (_e) {}
-    notify();
-    return sfxEnabled;
+  function cycleRate() {
+    var idx = ALLOWED_RATES.indexOf(currentRate);
+    var next = ALLOWED_RATES[(idx + 1) % ALLOWED_RATES.length];
+    return setRate(next);
   }
 
   function speakWebSpeech(text, rate, token, onDone) {
+    var startedAt = Date.now();
     try {
       if (!global.speechSynthesis || typeof global.SpeechSynthesisUtterance !== "function") {
         if (token === playbackToken) {
           isPlaying = false;
           currentId = null;
-          activeEngine = "idle";
           notify();
-          if (onDone) onDone();
+          if (onDone) onDone(1500);
         }
         return;
       }
@@ -139,56 +141,42 @@
       utter.rate = rate;
       if (selectedVoice) utter.voice = selectedVoice;
 
-      activeEngine = "speech";
       isPlaying = true;
       notify();
 
-      utter.onend = function () {
+      var finish = function () {
         if (token !== playbackToken) return;
         isPlaying = false;
         currentId = null;
-        activeEngine = "idle";
         notify();
-        if (onDone) onDone();
+        if (onDone) onDone(Math.max(1200, Date.now() - startedAt));
       };
-      utter.onerror = function () {
-        if (token !== playbackToken) return;
-        isPlaying = false;
-        currentId = null;
-        activeEngine = "idle";
-        notify();
-        if (onDone) onDone();
-      };
+      utter.onend = finish;
+      utter.onerror = finish;
       global.speechSynthesis.speak(utter);
     } catch (_e) {
       if (token === playbackToken) {
         isPlaying = false;
         currentId = null;
-        activeEngine = "idle";
         notify();
-        if (onDone) onDone();
+        if (onDone) onDone(1500);
       }
     }
   }
 
-  function play(opts) {
-    opts = opts || {};
+  function playSingleInternal(opts, token, onDone) {
     var audioPath = opts.audioPath || "";
     var text = opts.text || "";
     var rate = typeof opts.rate === "number" ? opts.rate : currentRate;
-    var itemId = opts.id || null;
-    var onDone = typeof opts.onDone === "function" ? opts.onDone : null;
-
-    stop();
-    var token = playbackToken;
-    currentId = itemId;
+    currentId = opts.id || null;
 
     if (!audioPath) {
       if (text) speakWebSpeech(text, rate, token, onDone);
-      else if (onDone) onDone();
+      else if (onDone) onDone(1000);
       return;
     }
 
+    var startedAt = Date.now();
     try {
       var audio = new Audio(audioPath);
       audio.preload = "auto";
@@ -196,14 +184,10 @@
       if ("preservesPitch" in audio) audio.preservesPitch = true;
       if ("webkitPreservesPitch" in audio) audio.webkitPreservesPitch = true;
       if ("mozPreservesPitch" in audio) audio.mozPreservesPitch = true;
-
       activeAudio = audio;
-      activeEngine = "mp3";
-      isPlaying = true;
-      notify();
 
       var fellBack = false;
-      function fallbackToSpeech() {
+      var fallback = function () {
         if (fellBack || token !== playbackToken) return;
         fellBack = true;
         activeAudio = null;
@@ -212,140 +196,147 @@
         } else {
           isPlaying = false;
           currentId = null;
-          activeEngine = "idle";
           notify();
-          if (onDone) onDone();
+          if (onDone) onDone(1200);
         }
-      }
+      };
 
       audio.onended = function () {
         if (token !== playbackToken) return;
+        var durMs = (audio.duration && isFinite(audio.duration))
+          ? Math.round((audio.duration * 1000) / rate)
+          : Math.max(1200, Date.now() - startedAt);
         activeAudio = null;
         isPlaying = false;
         currentId = null;
-        activeEngine = "idle";
         notify();
-        if (onDone) onDone();
+        if (onDone) onDone(durMs);
       };
+      audio.onerror = fallback;
 
-      audio.onerror = fallbackToSpeech;
+      isPlaying = true;
+      notify();
 
-      var promise = audio.play();
-      if (promise && typeof promise.catch === "function") {
-        promise.catch(fallbackToSpeech);
+      var p = audio.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(fallback);
       }
     } catch (_e) {
       if (text) speakWebSpeech(text, rate, token, onDone);
-      else if (onDone) onDone();
+      else if (onDone) onDone(1200);
     }
+  }
+
+  function play(opts) {
+    opts = opts || {};
+    stop();
+    var token = playbackToken;
+    playSingleInternal(opts, token, function (durMs) {
+      if (typeof opts.onDone === "function") opts.onDone(durMs);
+    });
+  }
+
+  function playPromise(opts) {
+    return new Promise(function (resolve) {
+      play(Object.assign({}, opts, {
+        onDone: function (durMs) {
+          resolve(durMs);
+        }
+      }));
+    });
   }
 
   function playSequence(items, opts) {
     opts = opts || {};
-    if (!Array.isArray(items) || items.length === 0) return;
+    if (!Array.isArray(items) || !items.length) return;
     stop();
-    var seqToken = playbackToken;
-    var idx = 0;
+    var token = playbackToken;
+    sequenceActive = true;
 
-    function next() {
-      if (seqToken !== playbackToken || idx >= items.length) {
+    var shadowing = Boolean(opts.shadowing);
+    var pauseRatio = typeof opts.pauseRatio === "number" ? opts.pauseRatio : 1.3;
+    var minPauseMs = typeof opts.minPauseMs === "number" ? opts.minPauseMs : 2200;
+    var gapMs = typeof opts.gapMs === "number" ? opts.gapMs : 450;
+    var loopSingle = Boolean(opts.loopSingle);
+    var idx = typeof opts.startIndex === "number" ? opts.startIndex : 0;
+
+    function nextStep() {
+      if (token !== playbackToken || !sequenceActive) return;
+      if (idx >= items.length) {
+        sequenceActive = false;
+        isPlaying = false;
+        currentId = null;
+        notify();
         if (typeof opts.onComplete === "function") opts.onComplete();
         return;
       }
-      var item = items[idx++];
-      if (typeof opts.onStep === "function") opts.onStep(item, idx - 1);
-      play({
-        audioPath: item.audioPath,
-        text: item.text,
-        id: item.id,
-        rate: typeof opts.rate === "number" ? opts.rate : currentRate,
-        onDone: function () {
-          // Restore outer sequence token check by chaining directly
-          setTimeout(function () {
-            if (idx < items.length && isPlaying === false) {
-              // Start next item
-              next();
-            } else if (idx >= items.length && typeof opts.onComplete === "function") {
-              opts.onComplete();
+
+      var item = items[idx];
+      if (typeof opts.onItemStart === "function") opts.onItemStart(item, idx);
+
+      playSingleInternal(item, token, function (durMs) {
+        if (token !== playbackToken || !sequenceActive) return;
+        var waitMs = shadowing ? Math.max(minPauseMs, Math.round(durMs * pauseRatio)) : gapMs;
+
+        if (shadowing) {
+          isShadowPause = true;
+          notify();
+          var pauseStart = Date.now();
+          if (typeof opts.onPauseTick === "function") {
+            opts.onPauseTick(item, 0, waitMs);
+          }
+          pauseInterval = setInterval(function () {
+            if (token !== playbackToken) {
+              clearPauseTimers();
+              return;
             }
-          }, 260);
+            var elapsed = Date.now() - pauseStart;
+            var pct = Math.min(1, elapsed / waitMs);
+            if (typeof opts.onPauseTick === "function") {
+              opts.onPauseTick(item, pct, Math.max(0, waitMs - elapsed));
+            }
+          }, 100);
         }
+
+        pauseTimer = setTimeout(function () {
+          clearPauseTimers();
+          if (token !== playbackToken || !sequenceActive) return;
+          if (typeof opts.onPauseEnd === "function") opts.onPauseEnd(item);
+          if (!loopSingle) idx++;
+          nextStep();
+        }, waitMs);
       });
-      // Keep seqToken synchronized with play()'s incremented token
-      seqToken = playbackToken;
     }
 
-    next();
-  }
-
-  // Lightweight synthesized Duolingo-style feedback chimes (no external audio assets needed)
-  function playSfx(kind) {
-    if (!sfxEnabled) return;
-    try {
-      var Ctx = global.AudioContext || global.webkitAudioContext;
-      if (!Ctx) return;
-      if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-
-      var now = audioCtx.currentTime;
-      function tone(freq, startOffset, duration, type, gainPeak) {
-        var osc = audioCtx.createOscillator();
-        var gain = audioCtx.createGain();
-        osc.type = type || "sine";
-        osc.frequency.setValueAtTime(freq, now + startOffset);
-        gain.gain.setValueAtTime(0.001, now + startOffset);
-        gain.gain.exponentialRampToValueAtTime(gainPeak || 0.12, now + startOffset + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now + startOffset);
-        osc.stop(now + startOffset + duration + 0.02);
-      }
-
-      if (kind === "correct") {
-        tone(523.25, 0, 0.13, "triangle", 0.14); // C5
-        tone(659.25, 0.09, 0.2, "triangle", 0.16); // E5
-      } else if (kind === "wrong") {
-        tone(220, 0, 0.16, "sawtooth", 0.08);
-        tone(174.6, 0.11, 0.22, "sawtooth", 0.08);
-      } else if (kind === "complete") {
-        tone(523.25, 0, 0.14, "triangle", 0.14);
-        tone(659.25, 0.1, 0.14, "triangle", 0.14);
-        tone(783.99, 0.2, 0.16, "triangle", 0.15);
-        tone(1046.5, 0.32, 0.32, "triangle", 0.18);
-      } else if (kind === "tap") {
-        tone(440, 0, 0.05, "sine", 0.06);
-      }
-    } catch (_e) {}
+    nextStep();
   }
 
   function getState() {
     return {
       isPlaying: isPlaying,
+      isShadowPause: isShadowPause,
+      sequenceActive: sequenceActive,
       currentId: currentId,
-      engine: activeEngine,
       rate: currentRate,
-      sfxEnabled: sfxEnabled
+      allowedRates: ALLOWED_RATES.slice()
     };
   }
 
-  function onStateChange(fn) {
+  function subscribe(fn) {
     if (typeof fn === "function") listeners.push(fn);
+    return function () {
+      listeners = listeners.filter(function (f) { return f !== fn; });
+    };
   }
 
-  global.addEventListener("beforeunload", stop);
-
-  global.JP_V2_AUDIO = {
-    ALLOWED_RATES: ALLOWED_RATES.slice(),
-    getRate: function () { return currentRate; },
-    setRate: setRate,
-    isSfxEnabled: function () { return sfxEnabled; },
-    setSfxEnabled: setSfxEnabled,
-    getState: getState,
+  global.JP_AUDIO = {
     play: play,
+    playPromise: playPromise,
     playSequence: playSequence,
     stop: stop,
-    playSfx: playSfx,
-    onStateChange: onStateChange
+    setRate: setRate,
+    cycleRate: cycleRate,
+    getState: getState,
+    subscribe: subscribe
   };
 })(window);

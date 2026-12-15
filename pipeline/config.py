@@ -1,4 +1,4 @@
-"""Centralized configuration for jp_daily_duo pipeline."""
+"""Centralized configuration for jp_daily_duo v3 pipeline."""
 
 from __future__ import annotations
 
@@ -27,13 +27,17 @@ DATA_DIR: Final[Path] = PROJECT_ROOT / "data"
 LESSONS_DIR: Final[Path] = DATA_DIR / "lessons"
 RAW_LESSONS_DIR: Final[Path] = LESSONS_DIR / "raw"
 AUDIO_DIR: Final[Path] = DATA_DIR / "audio"
+
 HISTORY_TOPICS_PATH: Final[Path] = DATA_DIR / "history_topics.json"
+HISTORY_VOCAB_PATH: Final[Path] = DATA_DIR / "history_vocab.json"
+HISTORY_GRAMMAR_PATH: Final[Path] = DATA_DIR / "history_grammar.json"
+
 INDEX_JS_PATH: Final[Path] = DATA_DIR / "index.js"
 VOCAB_BANK_JS_PATH: Final[Path] = DATA_DIR / "vocab_bank.js"
 GRAMMAR_BANK_JS_PATH: Final[Path] = DATA_DIR / "grammar_bank.js"
 INDEX_HTML_PATH: Final[Path] = PROJECT_ROOT / "index.html"
 
-SCHEMA_VERSION: Final[str] = "2.0"
+SCHEMA_VERSION: Final[str] = "3.0"
 
 # ---------------------------------------------------------------------------
 # Timezone (Asia/Taipei, UTC+08:00) & date helpers
@@ -76,14 +80,14 @@ def date_to_iso_week(d: date) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 6+1 Daily Topic Schedule (Monday=0 .. Sunday=6)
+# 6+1 Daily Topic Schedule (Japanese traditional colors & kanji seals, zero emoji)
 # ---------------------------------------------------------------------------
 @dataclass(frozen=True)
 class TopicSpec:
     weekday: int
     code: str
     name: str
-    icon: str
+    seal: str
     color: str
     description: str
     uses_rss: bool = True
@@ -94,57 +98,57 @@ WEEKLY_TOPICS: Final[tuple[TopicSpec, ...]] = (
         weekday=0,
         code="life",
         name="生活消費",
-        icon="🛒",
-        color="#58CC02",
-        description="日本物價、超商超市、消費趨勢與飲食",
+        seal="暮",
+        color="#3E6B48",  # 抹茶綠
+        description="日本物價、超商超市、飲食與日常消費",
     ),
     TopicSpec(
         weekday=1,
         code="work_travel",
         name="職場旅遊",
-        icon="🚆",
-        color="#1CB0F6",
-        description="職場文化、通勤、日本交通與旅遊情境",
+        seal="旅",
+        color="#1F4E79",  # 藍染
+        description="職場溝通、通勤鐵道與日本旅遊情境",
     ),
     TopicSpec(
         weekday=2,
         code="social",
         name="社群熱議",
-        icon="💬",
-        color="#CE82FF",
-        description="日本 SNS 熱門話題與網路流行實用表現",
+        seal="話",
+        color="#6D4C6B",  # 葡萄鼠
+        description="日本社群討論與實用日常口語表現",
     ),
     TopicSpec(
         weekday=3,
         code="culture",
         name="時事文化",
-        icon="⛩️",
-        color="#FF9600",
-        description="社會時事、季節活動、傳統與現代文化",
+        seal="文",
+        color="#B86B27",  # 柿渋
+        description="社會時事、季節風物與現代日本文化",
     ),
     TopicSpec(
         weekday=4,
         code="med_tech",
         name="醫療科技",
-        icon="🧬",
-        color="#00CD9C",
-        description="健康睡眠、AI、數位服務與生活科技",
+        seal="技",
+        color="#2E6F73",  # 納戶
+        description="健康睡眠、數位服務與生活科技應用",
     ),
     TopicSpec(
         weekday=5,
         code="drama_anime",
         name="日劇動漫",
-        icon="🎬",
-        color="#FF4B4B",
-        description="作品新聞話題背景＋100% 原創生活對話（嚴禁引用劇中台詞）",
+        seal="劇",
+        color="#A63D33",  # 茜色
+        description="作品新聞話題背景與 100% 原創生活對話（不引用台詞）",
     ),
     TopicSpec(
         weekday=6,
         code="review",
-        name="週總複習 Boss 關",
-        icon="🏆",
-        color="#FFC800",
-        description="彙整本週一～六重點生字、文法與新變化題型組合成複習挑戰",
+        name="週總複習",
+        seal="復",
+        color="#C44536",  # 朱紅
+        description="彙整本週一至六重點生字、文法與易錯點進行綜合複習",
         uses_rss=False,
     ),
 )
@@ -172,38 +176,61 @@ def resolve_category_code(value: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# JLPT N5-N3 Mixed Difficulty & Lesson Bounds
+# JLPT N5-N3 Mixed Difficulty & v3 Daily Lesson Bounds
 # ---------------------------------------------------------------------------
 ALLOWED_JLPT_LEVELS: Final[tuple[str, ...]] = ("N5", "N4", "N3")
 
-MIN_VOCAB: Final[int] = 6
-MAX_VOCAB: Final[int] = 8
-MIN_VERB_COLLOCATIONS: Final[int] = 3
+MIN_VOCAB: Final[int] = 10
+MAX_VOCAB: Final[int] = 15
+TARGET_VOCAB: Final[int] = 15
+MIN_VERB_COLLOCATIONS: Final[int] = 4
 
-MIN_GRAMMAR: Final[int] = 2
-MAX_GRAMMAR: Final[int] = 2
-MIN_GRAMMAR_CONTRASTS: Final[int] = 1
-GRAMMAR_EXAMPLES_COUNT: Final[int] = 2
+MIN_GRAMMAR: Final[int] = 5
+MAX_GRAMMAR: Final[int] = 8
+TARGET_GRAMMAR: Final[int] = 8
+MIN_CORE_GRAMMAR: Final[int] = 2
+MIN_GRAMMAR_CONTRASTS: Final[int] = 2
+
+MIN_EXAMPLES: Final[int] = 10
+MAX_EXAMPLES: Final[int] = 15
+TARGET_EXAMPLES: Final[int] = 15
+
+MIN_READING_SENTENCES: Final[int] = 4
+MAX_READING_SENTENCES: Final[int] = 6
+READING_QUESTIONS_COUNT: Final[int] = 2
 
 MIN_DIALOGUE_LINES: Final[int] = 4
 MAX_DIALOGUE_LINES: Final[int] = 6
 
-MIN_EXERCISES: Final[int] = 10
-MAX_EXERCISES: Final[int] = 12
+MIN_LISTENING_TASKS: Final[int] = 4
+MAX_LISTENING_TASKS: Final[int] = 6
+LISTENING_TYPE_BOUNDS: Final[dict[str, tuple[int, int]]] = {
+    "dialogue_comprehension": (2, 2),
+    "listening_cloze": (1, 2),
+    "audio_word_bank": (1, 2),
+}
+
+MIN_WRITING_TASKS: Final[int] = 2
+MAX_WRITING_TASKS: Final[int] = 3
+
+MIN_EXERCISES: Final[int] = 8
+MAX_EXERCISES: Final[int] = 10
 EXERCISE_TYPE_BOUNDS: Final[dict[str, tuple[int, int]]] = {
-    "match_pairs": (1, 2),
-    "listening_choice": (2, 2),
+    "match_pairs": (2, 2),
     "cloze_choice": (3, 3),
     "word_bank": (2, 3),
-    "dialogue_reply": (2, 2),
+    "dialogue_reply": (1, 2),
 }
 
 # ---------------------------------------------------------------------------
 # RSS & Deduplication Settings
 # ---------------------------------------------------------------------------
 HISTORY_AVOID_WEEKS: Final[int] = 12
+VOCAB_DEDUP_DAYS: Final[int] = 365
+GRAMMAR_DEDUP_DAYS: Final[int] = 60
+
 RSS_TIMEOUT_SECONDS: Final[int] = 15
-RSS_USER_AGENT: Final[str] = "jp-daily-duo/2.0 (+https://github.com/philemon9161/jp_daily_duo)"
+RSS_USER_AGENT: Final[str] = "jp-daily-duo/3.0 (+https://github.com/philemon9161/jp-daily-duo)"
 
 # ---------------------------------------------------------------------------
 # edge-tts Voice Settings (Japanese Neural Voices)

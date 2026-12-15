@@ -3,115 +3,124 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#58CC02">
-  <title>日語每日闖關｜jp_daily_duo（N5–N3 時事微學習）</title>
-  <meta name="description" content="Duolingo 風格每日日語微學習網站：6+1 日本時事主題、N5–N3 混合難度、男女聲真人級 MP3 + Web Speech 備援、5 種互動闖關題型與 SM-2 SRS 複習。">
+  <meta name="theme-color" content="#1F4E79">
+  <title>日々日本語｜每日時事日語學習帖（N5–N3）</title>
+  <meta name="description" content="日式教材風格每日日語微學習：每日 15 生字、8 文法、15 例句、短文閱讀、互動聽力、引導寫作、跟讀錄音對照、月曆補課與多週錯題自動回流。">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div id="app" class="app-shell">
-    <!-- Top Gamified HUD Header -->
-    <header class="top-hud">
-      <div class="hud-inner">
-        <button type="button" id="brand-home-btn" class="brand-btn" aria-label="回到學習路徑">
-          <span class="brand-badge" aria-hidden="true">日</span>
-          <span class="brand-info">
-            <span class="brand-title">日語每日闖關</span>
-            <span class="brand-sub">jp_daily_duo ・ N5–N3</span>
+    <!-- Top Editorial Utility Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <button type="button" id="brand-home-btn" class="brand-lockup" aria-label="回到今日課程">
+          <span class="brand-hanko" aria-hidden="true">日</span>
+          <span class="brand-text">
+            <span class="brand-title">日々日本語</span>
+            <span class="brand-meta">N5–N3 毎日学習帖</span>
           </span>
         </button>
 
-        <div class="hud-stats" aria-label="學習成就統計">
-          <div class="stat-pill stat-streak" title="連續學習天數">
-            <span aria-hidden="true">🔥</span>
-            <span id="hud-streak">0</span>
-          </div>
-          <div class="stat-pill stat-xp" title="累積經驗值 XP">
-            <span aria-hidden="true">⚡</span>
-            <span id="hud-xp">0</span>
-          </div>
-          <button type="button" id="hud-sfx-btn" class="icon-chip" title="切換答題音效" aria-label="切換答題音效">🔊</button>
+        <div class="header-controls" aria-label="閱讀與朗讀快捷工具">
+          <button type="button" id="toggle-ruby-btn" class="tool-btn is-on" aria-pressed="true" title="開關漢字振假名">
+            <span class="tool-label">ふりがな</span>
+            <span id="ruby-state-badge" class="tool-state">ON</span>
+          </button>
+
+          <button type="button" id="cycle-rate-btn" class="tool-btn" title="切換語音朗讀速度">
+            <span class="tool-label">速度</span>
+            <span id="rate-state-badge" class="tool-state">1.0x</span>
+          </button>
+
+          <button type="button" id="profile-quick-btn" class="profile-chip" title="切換使用者">
+            <span id="header-profile-seal" class="mini-hanko">青</span>
+            <span id="header-profile-name" class="profile-chip-name">学習者</span>
+          </button>
         </div>
       </div>
 
-      <!-- Desktop Navigation Bar -->
-      <nav class="primary-nav" aria-label="主要導覽">
-        <button type="button" class="nav-tab is-active" data-tab="path">
-          <span class="nav-icon" aria-hidden="true">🗺️</span>
-          <span>學習路徑</span>
+      <!-- Desktop Horizontal Section Nav -->
+      <nav class="desktop-nav" aria-label="主要導覽">
+        <button type="button" class="nav-link is-active" data-tab="today">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5V21.5M8 7h8M8 11h6"/></svg>
+          <span>今日課程</span>
         </button>
-        <button type="button" class="nav-tab" data-tab="vocab">
-          <span class="nav-icon" aria-hidden="true">📘</span>
-          <span>生字本</span>
+        <button type="button" class="nav-link" data-tab="calendar">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+          <span>月曆補課</span>
+          <span id="nav-missed-badge" class="count-dot is-hidden">0</span>
         </button>
-        <button type="button" class="nav-tab" data-tab="grammar">
-          <span class="nav-icon" aria-hidden="true">⚖️</span>
-          <span>文法庫</span>
+        <button type="button" class="nav-link" data-tab="notebook">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v16l-6.5-3.5L6 21V5a2 2 0 0 1 2-2z"/></svg>
+          <span>筆記本</span>
         </button>
-        <button type="button" class="nav-tab" data-tab="srs">
-          <span class="nav-icon" aria-hidden="true">🔁</span>
-          <span>SRS 複習</span>
-          <span id="nav-srs-badge" class="badge-pill is-hidden">0</span>
+        <button type="button" class="nav-link" data-tab="review">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>錯題複習</span>
+          <span id="nav-review-badge" class="count-dot is-hidden">0</span>
         </button>
-        <button type="button" class="nav-tab" data-tab="settings">
-          <span class="nav-icon" aria-hidden="true">⚙️</span>
-          <span>備份設定</span>
+        <button type="button" class="nav-link" data-tab="profile">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+          <span>我的紀錄</span>
         </button>
       </nav>
     </header>
 
-    <!-- Main Dynamic Workspace -->
-    <main id="main-content" class="main-content" aria-live="polite">
-      <div class="loading-box">正在載入今日日語關卡…</div>
+    <!-- Main Workspace -->
+    <main id="main-content" class="main-workspace" aria-live="polite">
+      <div class="loading-sheet">正在載入今日日語學習帖…</div>
     </main>
 
-    <!-- Mobile Bottom Tab Bar -->
-    <nav class="mobile-bottom-nav" aria-label="行動版導覽">
-      <button type="button" class="m-nav-btn is-active" data-tab="path">
-        <span aria-hidden="true">🗺️</span>
-        <span>路徑</span>
+    <!-- Mobile Bottom Single-Hand Tab Bar -->
+    <nav class="mobile-tabbar" aria-label="行動版導覽">
+      <button type="button" class="m-tab is-active" data-tab="today">
+        <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5V21.5M8 7h8M8 11h6"/></svg>
+        <span>今日</span>
       </button>
-      <button type="button" class="m-nav-btn" data-tab="vocab">
-        <span aria-hidden="true">📘</span>
-        <span>生字</span>
+      <button type="button" class="m-tab" data-tab="calendar">
+        <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+        <span>月曆</span>
+        <span id="m-missed-badge" class="m-dot is-hidden">0</span>
       </button>
-      <button type="button" class="m-nav-btn" data-tab="grammar">
-        <span aria-hidden="true">⚖️</span>
-        <span>文法</span>
+      <button type="button" class="m-tab" data-tab="notebook">
+        <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v16l-6.5-3.5L6 21V5a2 2 0 0 1 2-2z"/></svg>
+        <span>筆記</span>
       </button>
-      <button type="button" class="m-nav-btn" data-tab="srs">
-        <span aria-hidden="true">🔁</span>
+      <button type="button" class="m-tab" data-tab="review">
+        <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
         <span>複習</span>
-        <span id="m-nav-srs-badge" class="m-badge is-hidden">0</span>
+        <span id="m-review-badge" class="m-dot is-hidden">0</span>
       </button>
-      <button type="button" class="m-nav-btn" data-tab="settings">
-        <span aria-hidden="true">⚙️</span>
-        <span>設定</span>
+      <button type="button" class="m-tab" data-tab="profile">
+        <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        <span>我的</span>
       </button>
     </nav>
   </div>
 
-  <!-- Full-Screen Duolingo Quiz Overlay -->
-  <div id="quiz-overlay" class="quiz-overlay is-hidden" role="dialog" aria-modal="true" aria-label="每日互動闖關"></div>
+  <!-- Lightbox / Modal Container (Word Popover, Flashcard Review, Profile Switcher) -->
+  <div id="modal-root" class="modal-backdrop is-hidden" role="dialog" aria-modal="true"></div>
 
   <!-- Toast Container -->
-  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <div id="toast-root" class="toast-stack" aria-live="polite"></div>
 
   <noscript>
-    <div class="noscript-banner">
-      本網站需要啟用 JavaScript 才能使用互動闖關、MP3／語音朗讀與 SRS 複習功能。
+    <div class="noscript-notice">
+      本網站需要啟用 JavaScript 才能進行日語朗讀、跟讀錄音、互動練習與個人筆記同步。
     </div>
   </noscript>
 
   <!-- DATA_VERSION -->
-  <script src="data/index.js?v=20261215185732"></script>
-  <script src="data/vocab_bank.js?v=20261215185732"></script>
-  <script src="data/grammar_bank.js?v=20261215185732"></script>
+  <script src="data/index.js?v=20261216003456"></script>
+  <script src="data/vocab_bank.js?v=20261216003456"></script>
+  <script src="data/grammar_bank.js?v=20261216003456"></script>
   <!-- /DATA_VERSION -->
 
-  <script src="js/audio.js"></script>
+  <script src="js/storage.js"></script>
   <script src="js/progress.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/recorder.js"></script>
   <script src="js/quiz_engine.js"></script>
   <script src="js/app.js"></script>
 </body>

@@ -1,11 +1,13 @@
-"""Layer-1 Hard Programmatic Validator for jp_daily_duo.
+"""Layer-1 Hard Programmatic Validator for jp_daily_duo v3.
 
 Validates:
-1. Pydantic v2 schema contract (bounds, IDs, ruby integrity, word_bank token reconstruction, anti-leakage).
-2. Pure Simplified Chinese character check on Chinese fields only (protecting 「...」/『...』 quotes).
-3. Mainland Chinese terminology blocklist check on Chinese fields only (no blind OpenCC rewriting).
-4. Unquoted Japanese hiragana drift detection on Chinese explanation/meaning/translation fields.
-5. SudachiPy reading cross-check + polyphonic kanji watchlist notes for the Proofreader Subagent.
+1. Pydantic v2 schema contract (v3 bounds: 10-15 vocab, 5-8 grammar, 10-15 examples, reading, listening, writing, exercises).
+2. 365-day vocabulary deduplication (normalized via SudachiPy dictionary form / lemma, skipping Sunday review).
+3. 60-day grammar pattern deduplication (skipping Sunday review).
+4. Pure Simplified Chinese character check on Chinese fields only (protecting 「...」/『...』 quotes).
+5. Mainland Chinese terminology blocklist check on Chinese fields only (no blind OpenCC rewriting).
+6. Unquoted Japanese hiragana drift detection on Chinese fields.
+7. SudachiPy reading cross-check + polyphonic kanji watchlist notes for the Proofreader Subagent.
 """
 
 from __future__ import annotations
@@ -15,6 +17,7 @@ import json
 import re
 import sys
 from dataclasses import dataclass, field
+from datetime import timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any, Sequence
@@ -25,7 +28,14 @@ _ROOT = str(Path(__file__).resolve().parent.parent)
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
-from pipeline.schemas import DailyLesson
+from pipeline.config import (
+    GRAMMAR_DEDUP_DAYS,
+    HISTORY_GRAMMAR_PATH,
+    HISTORY_VOCAB_PATH,
+    VOCAB_DEDUP_DAYS,
+    parse_date_str,
+)
+from pipeline.schemas import DailyLesson, HistoryGrammarFile, HistoryVocabFile
 
 # ---------------------------------------------------------------------------
 # Quote stripping & Japanese drift regexes
@@ -33,7 +43,7 @@ from pipeline.schemas import DailyLesson
 _JP_QUOTE_RE = re.compile(r"「[^「」]*」|『[^『』]*』")
 _HIRAGANA_RE = re.compile(r"[\u3041-\u3096]")
 _PUNCT_SPACE_RE = re.compile(
-    r"[\s\u3000、。，．！？!?「」『』【】（）()\[\]・…―—–\-～~：:;；\"'‘’“”,.　]+"
+    r"[\s\u3000、。，．！？!?「」『』【】（）()\[\]・…―—–\-～〜~：:;；\"'‘’“”,.　]+"
 )
 _ASCII_ALNUM_RE = re.compile(r"[A-Za-z0-9Ａ-Ｚａ-ｚ０-９]+")
 
@@ -176,6 +186,35 @@ def normalize_kana_for_compare(text: str) -> str:
     return hira.replace("づ", "ず").replace("ぢ", "じ").replace("ー", "")
 
 
+def normalize_vocab_lemma(word: str) -> str:
+    """Normalize a Japanese word/collocation to its SudachiPy dictionary form (lemma)."""
+    cleaned = re.sub(r"[\s\u3000・～〜~（）()]+", "", word.strip())
+    if not cleaned:
+        return ""
+    tokenizer, split_mode = _get_sudachi()
+    if tokenizer is None:
+        return cleaned
+    try:
+        morphemes = list(tokenizer.tokenize(cleaned, split_mode))
+        parts: list[str] = []
+        for m in morphemes:
+            pos = m.part_of_speech()
+            # Drop polite auxiliary ます/です so 食べます and 食べる collapse to 食べる
+            if pos and pos[0] == "助動詞" and m.dictionary_form() in ("ます", "です", "た"):
+                continue
+            parts.append(m.dictionary_form() or m.surface())
+        result = "".join(parts).strip()
+        return result or cleaned
+    except Exception:
+        return cleaned
+
+
+def normalize_grammar_key(pattern: str) -> str:
+    """Normalize a grammar pattern string for 60-day deduplication."""
+    cleaned = _PUNCT_SPACE_RE.sub("", pattern.strip())
+    return cleaned.lower()
+
+
 def find_pure_simplified_chars(text: str) -> list[str]:
     unquoted = strip_japanese_quotes(text)
     return sorted({ch for ch in unquoted if ch in PURE_SIMPLIFIED_CHARS})
@@ -208,6 +247,134 @@ class ValidationReport:
         }
 
 
+# ---------------------------------------------------------------------------
+# 365-Day Vocab & 60-Day Grammar History Checks
+# ---------------------------------------------------------------------------
+def check_vocab_history_duplicates(
+    lesson: DailyLesson,
+    history_vocab_path: Path = HISTORY_VOCAB_PATH,
+    dedup_days: int = VOCAB_DEDUP_DAYS,
+) -> list[str]:
+    """Return hard errors if any vocab word/lemma appeared in the past `dedup_days` days."""
+    if lesson.categoryCode == "review":
+        return []
+
+    errors: list[str] = []
+    # 1. Check duplicate lemmas within the same lesson
+    seen_lemmas: dict[str, str] = {}
+    for v in lesson.vocab:
+        lemma = normalize_vocab_lemma(v.word)
+        if lemma in seen_lemmas:
+            errors.append(
+                f"vocab[{v.id}]: 當日生字「{v.word}」（辭書形：{lemma}）與「{seen_lemmas[lemma]}」重複。"
+            )
+        else:
+            seen_lemmas[lemma] = v.word
+
+    if not history_vocab_path.exists():
+        return errors
+
+    try:
+        hist = HistoryVocabFile.model_validate(json.loads(history_vocab_path.read_text(encoding="utf-8")))
+    except Exception:
+        return errors
+
+    target_d = parse_date_str(lesson.date)
+    cutoff = target_d - timedelta(days=dedup_days)
+
+    recent_by_lemma: dict[str, tuple[str, str]] = {}
+    recent_by_word: dict[str, str] = {}
+    for entry in hist.entries:
+        other_dates = [d for d in entry.dates if d != lesson.date]
+        recent_dates = []
+        for ds in other_dates:
+            try:
+                ed = parse_date_str(ds)
+            except ValueError:
+                continue
+            if cutoff <= ed <= target_d:
+                recent_dates.append(ds)
+        if recent_dates:
+            latest = max(recent_dates)
+            recent_by_word[entry.word.strip()] = latest
+            if entry.lemma:
+                recent_by_lemma[entry.lemma] = (entry.word, latest)
+
+    for v in lesson.vocab:
+        w = v.word.strip()
+        lemma = normalize_vocab_lemma(w)
+        if w in recent_by_word:
+            errors.append(
+                f"vocab[{v.id}]: 生字「{w}」已於 {recent_by_word[w]} 出現過（違反 {dedup_days} 天內不重複規定），請更換新詞。"
+            )
+        elif lemma in recent_by_lemma:
+            prev_word, prev_date = recent_by_lemma[lemma]
+            errors.append(
+                f"vocab[{v.id}]: 生字「{w}」（辭書形：{lemma}）與 {prev_date} 已出現的「{prev_word}」重複（{dedup_days} 天去重），請更換新詞。"
+            )
+
+    return errors
+
+
+def check_grammar_history_duplicates(
+    lesson: DailyLesson,
+    history_grammar_path: Path = HISTORY_GRAMMAR_PATH,
+    dedup_days: int = GRAMMAR_DEDUP_DAYS,
+) -> list[str]:
+    """Return hard errors if any grammar pattern appeared in the past `dedup_days` days."""
+    if lesson.categoryCode == "review":
+        return []
+
+    errors: list[str] = []
+    seen_keys: dict[str, str] = {}
+    for g in lesson.grammar:
+        gk = normalize_grammar_key(g.pattern)
+        if gk in seen_keys:
+            errors.append(
+                f"grammar[{g.id}]: 當日文法「{g.pattern}」與「{seen_keys[gk]}」重複。"
+            )
+        else:
+            seen_keys[gk] = g.pattern
+
+    if not history_grammar_path.exists():
+        return errors
+
+    try:
+        hist = HistoryGrammarFile.model_validate(json.loads(history_grammar_path.read_text(encoding="utf-8")))
+    except Exception:
+        return errors
+
+    target_d = parse_date_str(lesson.date)
+    cutoff = target_d - timedelta(days=dedup_days)
+
+    recent_by_key: dict[str, tuple[str, str]] = {}
+    for entry in hist.entries:
+        other_dates = [d for d in entry.dates if d != lesson.date]
+        recent_dates = []
+        for ds in other_dates:
+            try:
+                ed = parse_date_str(ds)
+            except ValueError:
+                continue
+            if cutoff <= ed <= target_d:
+                recent_dates.append(ds)
+        if recent_dates:
+            recent_by_key[entry.patternKey] = (entry.pattern, max(recent_dates))
+
+    for g in lesson.grammar:
+        gk = normalize_grammar_key(g.pattern)
+        if gk in recent_by_key:
+            prev_pat, prev_date = recent_by_key[gk]
+            errors.append(
+                f"grammar[{g.id}]: 文法「{g.pattern}」與 {prev_date} 的「{prev_pat}」重複（違反 {dedup_days} 天內不重複規定），請更換其他文法。"
+            )
+
+    return errors
+
+
+# ---------------------------------------------------------------------------
+# Chinese Fields & JA/Kana Pair Iterators
+# ---------------------------------------------------------------------------
 def _iter_zh_fields(lesson: dict[str, Any]) -> list[tuple[str, str, bool]]:
     """Return (field_path, text, strict_no_hiragana) tuples for all Chinese fields."""
     fields: list[tuple[str, str, bool]] = []
@@ -217,32 +384,54 @@ def _iter_zh_fields(lesson: dict[str, Any]) -> list[tuple[str, str, bool]]:
             fields.append((path, val, strict_no_hira))
 
     _add("titleZh", lesson.get("titleZh"), True)
+    _add("canDoZh", lesson.get("canDoZh"), True)
     _add("backgroundZh", lesson.get("backgroundZh"), True)
 
     for i, v in enumerate(lesson.get("vocab") or []):
         if isinstance(v, dict):
             _add(f"vocab[{i}].meaning", v.get("meaning"), True)
             _add(f"vocab[{i}].nuance", v.get("nuance"), True)
-            ex = v.get("example")
-            if isinstance(ex, dict):
-                _add(f"vocab[{i}].example.zh", ex.get("zh"), True)
 
     for i, g in enumerate(lesson.get("grammar") or []):
         if isinstance(g, dict):
-            # connection may legitimately mention Japanese particles/forms without quotes, so strict_no_hira=False
             _add(f"grammar[{i}].connection", g.get("connection"), False)
             _add(f"grammar[{i}].meaning", g.get("meaning"), True)
             _add(f"grammar[{i}].nuance", g.get("nuance"), True)
+            _add(f"grammar[{i}].demoZh", g.get("demoZh"), True)
             contrast = g.get("contrast")
             if isinstance(contrast, dict):
                 _add(f"grammar[{i}].contrast.difference", contrast.get("difference"), True)
-            for j, ex in enumerate(g.get("examples") or []):
-                if isinstance(ex, dict):
-                    _add(f"grammar[{i}].examples[{j}].zh", ex.get("zh"), True)
+
+    for i, ex in enumerate(lesson.get("examples") or []):
+        if isinstance(ex, dict):
+            _add(f"examples[{i}].zh", ex.get("zh"), True)
+
+    reading = lesson.get("reading")
+    if isinstance(reading, dict):
+        _add("reading.titleZh", reading.get("titleZh"), True)
+        for i, sent in enumerate(reading.get("sentences") or []):
+            if isinstance(sent, dict):
+                _add(f"reading.sentences[{i}].zh", sent.get("zh"), True)
+        for i, q in enumerate(reading.get("questions") or []):
+            if isinstance(q, dict):
+                _add(f"reading.questions[{i}].promptZh", q.get("promptZh"), True)
+                _add(f"reading.questions[{i}].explanation", q.get("explanation"), True)
 
     for i, line in enumerate(lesson.get("dialogue") or []):
         if isinstance(line, dict):
             _add(f"dialogue[{i}].zh", line.get("zh"), True)
+
+    for i, lt in enumerate(lesson.get("listeningTasks") or []):
+        if isinstance(lt, dict):
+            _add(f"listeningTasks[{i}].promptZh", lt.get("promptZh"), True)
+            _add(f"listeningTasks[{i}].explanation", lt.get("explanation"), True)
+
+    for i, wt in enumerate(lesson.get("writingTasks") or []):
+        if isinstance(wt, dict):
+            _add(f"writingTasks[{i}].scenarioZh", wt.get("scenarioZh"), True)
+            _add(f"writingTasks[{i}].scaffoldHintZh", wt.get("scaffoldHintZh"), False)
+            _add(f"writingTasks[{i}].modelZh", wt.get("modelZh"), True)
+            _add(f"writingTasks[{i}].explanation", wt.get("explanation"), True)
 
     for i, ex in enumerate(lesson.get("exercises") or []):
         if isinstance(ex, dict):
@@ -263,16 +452,23 @@ def _iter_ja_kana_pairs(lesson: DailyLesson) -> list[tuple[str, str, str]]:
     pairs: list[tuple[str, str, str]] = []
     for v in lesson.vocab:
         pairs.append((f"vocab.{v.id}.word", v.word, v.reading))
-        pairs.append((f"vocab.{v.id}.example", v.example.ja, v.example.kana))
     for g in lesson.grammar:
-        for idx, ex in enumerate(g.examples):
-            pairs.append((f"grammar.{g.id}.examples[{idx}]", ex.ja, ex.kana))
+        pairs.append((f"grammar.{g.id}.demo", g.demoJa, g.demoKana))
+    for ex_item in lesson.examples:
+        pairs.append((f"examples.{ex_item.id}", ex_item.ja, ex_item.kana))
+    for sent in lesson.reading.sentences:
+        pairs.append((f"reading.{sent.id}", sent.ja, sent.kana))
     for line in lesson.dialogue:
         pairs.append((f"dialogue.{line.id}", line.ja, line.kana))
+    for lt in lesson.listeningTasks:
+        if lt.type == "listening_cloze":
+            pairs.append((f"listeningTasks.{lt.id}.audio", lt.audioJa, lt.audioKana))
+        elif lt.type == "audio_word_bank":
+            pairs.append((f"listeningTasks.{lt.id}.target", lt.targetJa, lt.targetKana))
+    for wt in lesson.writingTasks:
+        pairs.append((f"writingTasks.{wt.id}.model", wt.modelJa, wt.modelKana))
     for ex in lesson.exercises:
-        if ex.type == "listening_choice":
-            pairs.append((f"exercises.{ex.id}.audio", ex.audioJa, ex.audioKana))
-        elif ex.type == "word_bank":
+        if ex.type == "word_bank":
             pairs.append((f"exercises.{ex.id}.target", ex.targetJa, ex.targetKana))
         elif ex.type == "dialogue_reply":
             for idx, turn in enumerate(ex.contextLines):
@@ -298,7 +494,6 @@ def _sudachi_check_pair(
     for m in morphemes:
         surface = m.surface()
         reading = m.reading_form()
-        # Handle particle は/へ/を phonetic spellings softly via normalization below
         if surface == "は" and "助詞" in m.part_of_speech():
             sudachi_parts.append("は")
         elif surface == "へ" and "助詞" in m.part_of_speech():
@@ -326,7 +521,6 @@ def _sudachi_check_pair(
     sudachi_norm = normalize_kana_for_compare("".join(sudachi_parts))
     provided_norm = normalize_kana_for_compare(kana)
 
-    # Also allow particle は↔わ / へ↔え minor difference
     sudachi_soft = sudachi_norm.replace("は", "わ").replace("へ", "え")
     provided_soft = provided_norm.replace("は", "わ").replace("へ", "え")
 
@@ -335,7 +529,6 @@ def _sudachi_check_pair(
             SequenceMatcher(None, sudachi_norm, provided_norm).ratio(),
             SequenceMatcher(None, sudachi_soft, provided_soft).ratio(),
         )
-        # Strict threshold catches hallucinated readings like びようかいでん / つかいかせ
         threshold = 0.72 if len(sudachi_norm) <= 6 else 0.80
         if ratio < threshold:
             errors.append(
@@ -346,8 +539,13 @@ def _sudachi_check_pair(
     return errors, notes
 
 
-def validate_lesson_dict(lesson_data: dict[str, Any]) -> ValidationReport:
-    """Run all Layer-1 hard programmatic checks on a raw lesson dict."""
+def validate_lesson_dict(
+    lesson_data: dict[str, Any],
+    *,
+    history_vocab_path: Path = HISTORY_VOCAB_PATH,
+    history_grammar_path: Path = HISTORY_GRAMMAR_PATH,
+) -> ValidationReport:
+    """Run all Layer-1 hard programmatic checks on a raw v3 lesson dict."""
     hard_errors: list[str] = []
     warnings: list[str] = []
     pronunciation_notes: list[dict[str, Any]] = []
@@ -362,7 +560,16 @@ def validate_lesson_dict(lesson_data: dict[str, Any]) -> ValidationReport:
             msg = err.get("msg", "validation error")
             hard_errors.append(f"Schema[{loc}]: {msg}")
 
-    # 2. Chinese field checks (Taiwan Traditional Chinese, no Mainland terms, no unquoted Japanese drift)
+    # 2. 365-day vocab dedup & 60-day grammar dedup
+    if lesson_model is not None:
+        hard_errors.extend(
+            check_vocab_history_duplicates(lesson_model, history_vocab_path=history_vocab_path)
+        )
+        hard_errors.extend(
+            check_grammar_history_duplicates(lesson_model, history_grammar_path=history_grammar_path)
+        )
+
+    # 3. Chinese field checks
     for field_path, text, strict_no_hira in _iter_zh_fields(lesson_data):
         simp = find_pure_simplified_chars(text)
         if simp:
@@ -382,7 +589,7 @@ def validate_lesson_dict(lesson_data: dict[str, Any]) -> ValidationReport:
                     "疑為語種漂移；日文舉例請用「」括起，說明文字請用台灣繁體中文。"
                 )
 
-    # 3. SudachiPy reading cross-check & polyphonic notes
+    # 4. SudachiPy reading cross-check & polyphonic notes
     tokenizer, split_mode = _get_sudachi()
     sudachi_ok = tokenizer is not None
     if lesson_model is not None and sudachi_ok:
@@ -409,14 +616,20 @@ def validate_lesson_dict(lesson_data: dict[str, Any]) -> ValidationReport:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Validate a jp_daily_duo DailyLesson JSON file.")
+    parser = argparse.ArgumentParser(description="Validate a jp_daily_duo v3 DailyLesson JSON file.")
     parser.add_argument("--input", required=True, help="Path to raw DailyLesson JSON")
     parser.add_argument("--report-out", default=None, help="Optional path to write JSON validation report")
+    parser.add_argument("--history-vocab", default=str(HISTORY_VOCAB_PATH), help="Path to history_vocab.json")
+    parser.add_argument("--history-grammar", default=str(HISTORY_GRAMMAR_PATH), help="Path to history_grammar.json")
     args = parser.parse_args(argv)
 
     in_path = Path(args.input)
     data = json.loads(in_path.read_text(encoding="utf-8"))
-    report = validate_lesson_dict(data)
+    report = validate_lesson_dict(
+        data,
+        history_vocab_path=Path(args.history_vocab),
+        history_grammar_path=Path(args.history_grammar),
+    )
 
     if args.report_out:
         out_path = Path(args.report_out)

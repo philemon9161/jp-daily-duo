@@ -1,22 +1,16 @@
-"""Antigravity `run_workflow` orchestration script for daily jp_daily_duo generation.
-
-Run via Antigravity's `run_workflow` tool:
-  run_workflow(
-      ScriptPath="<workspace>/pipeline/workflow_daily.py",
-      Args={"date": "2026-12-15", "category": None},
-      Description="Generate daily Japanese Duolingo lesson with Gemini 4 Hydrogen"
-  )
+"""Antigravity `run_workflow` orchestration script for daily jp_daily_duo v3 generation.
 
 Pipeline stages:
-1. Local Python: fetch_candidates.py (23 public Japanese RSS + 12-week history dedup)
-2. Researcher Subagent (Gemini 4 Hydrogen / model="flash"): pick topic + enrich context
-3. Author Subagent (Gemini 4 Hydrogen / model="flash"): author DailyLesson JSON
+1. Local Python: fetch_candidates.py (23 public Japanese RSS + 12w topic + 365d vocab + 60d grammar dedup)
+2. Researcher Subagent (Gemini 4 Hydrogen / model="flash"): pick topic + Can-do goal + writing scenarios
+3a. Author Core Subagent (model="flash"): 15 vocab + 8 grammar + 15 shared examples + reading + 6 dialogue lines
+3b. Author Practice Subagent (model="flash"): 6 listening tasks + 3 guided writing tasks + 10 exercises
 4. Loop (up to 2 revise rounds):
-   - Local Python: validator.py (Pydantic + Taiwan zh-TW + word_bank + SudachiPy polyphonic notes)
-   - Independent Proofreader Subagent (model="flash"): review grammar/naturalness/readings/unique answer
+   - Local Python: validator.py (v3 Pydantic + 365d vocab dedup + 60d grammar dedup + Taiwan zh-TW + SudachiPy)
+   - Independent Proofreader Subagent (model="flash")
    - Revise Subagent (model="flash") if any hard errors or Proofreader REVISE
 5. Local Python: tts_builder.py (edge-tts Nanami/Keita MP3 with cache & fallback)
-6. Local Python: build_site_data.py (compile static JS bundles + update index.html version)
+6. Local Python: build_site_data.py (compile static v3 JS bundles + update 365d/60d histories + index.html version)
 """
 
 import json
@@ -49,9 +43,9 @@ def run_uv(cmd_args):
 
 
 # ---------------------------------------------------------------------------
-# Phase 1: Local RSS fetch + 12-week history deduplication
+# Phase 1: Local RSS fetch + 12w topic / 365d vocab / 60d grammar avoid lists
 # ---------------------------------------------------------------------------
-phase("1. Fetch RSS Candidates")
+phase("1. Fetch RSS Candidates & Avoid Lists")
 fetch_cmd = ["pipeline/fetch_candidates.py"]
 if target_date:
     fetch_cmd += ["--date", target_date]
@@ -72,10 +66,15 @@ lesson_date = candidates_data["date"]
 lesson_week = candidates_data["week"]
 lesson_weekday = candidates_data.get("weekday", 0)
 category_code = candidates_data["categoryCode"]
-log(f"Target lesson: date={lesson_date}, week={lesson_week}, category={category_code}")
+avoid_vocab = candidates_data.get("avoidVocab365d", [])
+avoid_grammar = candidates_data.get("avoidGrammar60d", [])
+log(
+    f"Target lesson: date={lesson_date}, week={lesson_week}, category={category_code}, "
+    f"avoid_vocab={len(avoid_vocab)}, avoid_grammar={len(avoid_grammar)}"
+)
 
 # ---------------------------------------------------------------------------
-# Phase 2: Researcher Subagent (Gemini 4 Hydrogen)
+# Phase 2: Researcher Subagent
 # ---------------------------------------------------------------------------
 phase("2. Researcher Subagent (Gemini 4 Hydrogen)")
 researcher_sys = (prompts_dir / "researcher.md").read_text(encoding="utf-8")
@@ -95,25 +94,57 @@ research_brief = await agent(
 log(f"Selected topic: {research_brief.get('titleZh', 'N/A')}")
 
 # ---------------------------------------------------------------------------
-# Phase 3: Author Subagent (Gemini 4 Hydrogen)
+# Phase 3a: Author Core Subagent (15 vocab + 8 grammar + 15 examples + reading + dialogue)
 # ---------------------------------------------------------------------------
-phase("3. Author Subagent (Gemini 4 Hydrogen)")
-author_sys = (prompts_dir / "author.md").read_text(encoding="utf-8")
-lesson_draft = await agent(
+phase("3a. Author Core Subagent (15 Vocab / 8 Grammar / 15 Examples / Reading / Dialogue)")
+author_core_sys = (prompts_dir / "author_core.md").read_text(encoding="utf-8")
+core_draft = await agent(
     prompt=(
-        f"{author_sys}\n\n"
+        f"{author_core_sys}\n\n"
         f"## 當日固定中繼資料（請完全照填）\n"
-        f"- schemaVersion: \"2.0\"\n"
+        f"- schemaVersion: \"3.0\"\n"
         f"- date: \"{lesson_date}\"\n"
         f"- week: \"{lesson_week}\"\n"
         f"- weekday: {lesson_weekday}\n"
         f"- categoryCode: \"{category_code}\"\n\n"
+        f"## 近 365 天已出現生字（嚴禁重複）\n```json\n{json.dumps(avoid_vocab, ensure_ascii=False)}\n```\n\n"
+        f"## 近 60 天已出現文法（嚴禁重複）\n```json\n{json.dumps(avoid_grammar, ensure_ascii=False)}\n```\n\n"
         f"## Researcher 選題簡報\n```json\n{json.dumps(research_brief, ensure_ascii=False, indent=2)}\n```\n"
     ),
     schema={"type": "object"},
-    role=f"Author ({lesson_date} {category_code})",
+    role=f"Author Core ({lesson_date})",
     model="flash",
 )
+(work_dir / f"{lesson_date}_core.json").write_text(
+    json.dumps(core_draft, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+)
+log(
+    f"Core authored: vocab={len(core_draft.get('vocab', []))}, "
+    f"grammar={len(core_draft.get('grammar', []))}, "
+    f"examples={len(core_draft.get('examples', []))}"
+)
+
+# ---------------------------------------------------------------------------
+# Phase 3b: Author Practice Subagent (6 listening + 3 writing + 10 exercises)
+# ---------------------------------------------------------------------------
+phase("3b. Author Practice Subagent (Listening / Guided Writing / Exercises)")
+author_practice_sys = (prompts_dir / "author_practice.md").read_text(encoding="utf-8")
+practice_draft = await agent(
+    prompt=(
+        f"{author_practice_sys}\n\n"
+        f"## Researcher 寫作情境建議\n```json\n{json.dumps(research_brief.get('writingScenarios', []), ensure_ascii=False, indent=2)}\n```\n\n"
+        f"## Core 教材 JSON（請嚴格引用其中的 vocab / grammar / dialogue ID）\n"
+        f"```json\n{json.dumps(core_draft, ensure_ascii=False, indent=2)}\n```\n"
+    ),
+    schema={"type": "object"},
+    role=f"Author Practice ({lesson_date})",
+    model="flash",
+)
+
+lesson_draft = dict(core_draft)
+lesson_draft["listeningTasks"] = practice_draft.get("listeningTasks", [])
+lesson_draft["writingTasks"] = practice_draft.get("writingTasks", [])
+lesson_draft["exercises"] = practice_draft.get("exercises", [])
 
 # ---------------------------------------------------------------------------
 # Phase 4: Local Hard Validator + Independent Proofreader + Revise Loop
@@ -138,7 +169,9 @@ for attempt in range(max_revise_rounds + 1):
 
     if not val_report["valid"]:
         if attempt >= max_revise_rounds:
-            raise RuntimeError(f"Hard validation still failing after {max_revise_rounds} rounds: {val_report['hardErrors']}")
+            raise RuntimeError(
+                f"Hard validation still failing after {max_revise_rounds} rounds: {val_report['hardErrors']}"
+            )
         lesson_draft = await agent(
             prompt=(
                 f"{revise_sys}\n\n"
@@ -162,12 +195,26 @@ for attempt in range(max_revise_rounds + 1):
             "properties": {
                 "verdict": {"type": "string", "enum": ["PASS", "REVISE"]},
                 "summaryZh": {"type": "string"},
-                "issues": {"type": "array"},
+                "issues": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "path": {"type": "string"},
+                            "severity": {"type": "string"},
+                            "problemZh": {"type": "string"},
+                            "suggestion": {"type": "string"},
+                        },
+                    },
+                },
             },
             "required": ["verdict", "summaryZh", "issues"],
         },
         role=f"Proofreader (R{attempt})",
         model="flash",
+    )
+    (work_dir / f"{lesson_date}_review.json").write_text(
+        json.dumps(review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     log(f"[Round {attempt}] Proofreader verdict={review.get('verdict')} | {review.get('summaryZh')}")
 
@@ -182,21 +229,21 @@ for attempt in range(max_revise_rounds + 1):
         break
 
     if attempt >= max_revise_rounds:
-        raise RuntimeError(f"Proofreader did not approve after {max_revise_rounds} rounds: {review}")
+        raise RuntimeError(f"Proofreader still rejected after {max_revise_rounds} rounds: {review}")
 
     lesson_draft = await agent(
         prompt=(
             f"{revise_sys}\n\n"
-            f"## 獨立校對官退稿意見\n```json\n{json.dumps(review, ensure_ascii=False, indent=2)}\n```\n\n"
+            f"## Proofreader 校對修改建議\n```json\n{json.dumps(review, ensure_ascii=False, indent=2)}\n```\n\n"
             f"## 目前版本 DailyLesson JSON\n```json\n{json.dumps(lesson_draft, ensure_ascii=False, indent=2)}\n```\n"
         ),
         schema={"type": "object"},
-        role=f"Revise Proofreader Feedback (R{attempt + 1})",
+        role=f"Revise Proofreader (R{attempt + 1})",
         model="flash",
     )
 
 if not approved:
-    raise RuntimeError("Lesson did not pass approval gate.")
+    raise RuntimeError("Lesson was not approved.")
 
 final_raw_path = raw_dir / f"{lesson_date}.json"
 final_raw_path.write_text(
@@ -204,15 +251,31 @@ final_raw_path.write_text(
 )
 
 # ---------------------------------------------------------------------------
-# Phase 5 & 6: edge-tts Audio Synthesis + Build Static Site Data
+# Phase 5: Local edge-tts MP3 Synthesis
 # ---------------------------------------------------------------------------
-phase("5. Synthesize edge-tts MP3 & Build Site Data")
-rc_tts, out_tts, err_tts = run_uv(["pipeline/tts_builder.py", "--date", lesson_date])
-log(out_tts.strip() or err_tts.strip())
+phase("5. Synthesize edge-tts MP3 Audio")
+rc, out, err = run_uv(["pipeline/tts_builder.py", "--date", lesson_date])
+log(out.strip() or err.strip())
+if rc != 0:
+    raise RuntimeError(f"tts_builder failed: {err}")
 
-rc_build, out_build, err_build = run_uv(["pipeline/build_site_data.py"])
-log(out_build.strip() or err_build.strip())
-if rc_build != 0:
-    raise RuntimeError(f"build_site_data failed: {err_build}")
+# ---------------------------------------------------------------------------
+# Phase 6: Compile Static Site Data + Update 365d/60d Histories
+# ---------------------------------------------------------------------------
+phase("6. Build Static Site Data & Histories")
+rc, out, err = run_uv(["pipeline/build_site_data.py"])
+log(out.strip() or err.strip())
+if rc != 0:
+    raise RuntimeError(f"build_site_data failed: {err}")
 
-print(f"DONE: {lesson_date} ({category_code}) built successfully.")
+return {
+    "date": lesson_date,
+    "categoryCode": category_code,
+    "titleZh": lesson_draft.get("titleZh"),
+    "vocabCount": len(lesson_draft.get("vocab", [])),
+    "grammarCount": len(lesson_draft.get("grammar", [])),
+    "exampleCount": len(lesson_draft.get("examples", [])),
+    "listeningCount": len(lesson_draft.get("listeningTasks", [])),
+    "writingCount": len(lesson_draft.get("writingTasks", [])),
+    "exerciseCount": len(lesson_draft.get("exercises", [])),
+}

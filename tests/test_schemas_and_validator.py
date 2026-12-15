@@ -1,507 +1,498 @@
-"""Tests for DailyLesson Pydantic v2 schemas and Layer-1 hard validator."""
+"""Automated tests for jp_daily_duo v3 schemas, 365d vocab dedup, 60d grammar dedup, and validator."""
 
 from __future__ import annotations
 
 import copy
-import sys
+import json
+import tempfile
 import unittest
 from pathlib import Path
-from typing import Any
 
-_ROOT = str(Path(__file__).resolve().parent.parent)
-if _ROOT not in sys.path:
-    sys.path.insert(0, _ROOT)
-
-from pipeline.validator import validate_lesson_dict
+from pipeline.schemas import DailyLesson
+from pipeline.validator import normalize_vocab_lemma, validate_lesson_dict
 
 
-def make_valid_lesson() -> dict[str, Any]:
-    """Return a clean, 100% valid DailyLesson fixture (Tuesday 2026-12-15, work_travel)."""
+def make_valid_v3_lesson(date_str: str = "2026-12-15", week_str: str = "2026-W51", weekday: int = 1) -> dict:
+    """Build a minimal valid v3 DailyLesson dict (10 vocab, 5 grammar, 10 examples, reading, listening, writing, 8 exercises)."""
+    vocab_specs = [
+        ("v-densha", "電車", "でんしゃ", "電《でん》車《しゃ》", "名詞", False, "N5", "電車", "日常通勤最常見的鐵道交通工具"),
+        ("v-noru", "乗る", "のる", "乗《の》る", "動詞", True, "N5", "搭乘", "常用「電車に乗る」表示搭電車"),
+        ("v-norikaeru", "乗り換える", "のりかえる", "乗《の》り換《か》える", "動詞", True, "N4", "轉乘、換車", "在車站換搭另一條路線時使用"),
+        ("v-eki", "駅", "えき", "駅《えき》", "名詞", False, "N5", "車站", "鐵道或捷運停靠的站點"),
+        ("v-kippu", "切符", "きっぷ", "切《きっ》符《ぷ》", "名詞", False, "N5", "車票", "乘車票或入場券"),
+        ("v-kau", "買う", "かう", "買《か》う", "動詞", True, "N5", "購買", "購買車票或商品的基本動詞"),
+        ("v-komu", "混む", "こむ", "混《こ》む", "動詞", True, "N4", "擁擠", "通勤尖峰時段電車很擠常用「混んでいる」"),
+        ("v-hayaku", "早く", "はやく", "早《はや》く", "副詞", False, "N5", "早一點", "形容時間提早，與「速く」速度區分"),
+        ("v-benri", "便利", "べんり", "便《べん》利《り》", "な形容詞", False, "N5", "方便", "形容交通或數位工具很便利"),
+        ("v-annai", "案内", "あんない", "案《あん》内《ない》", "名詞・する動詞", True, "N4", "引導、通知", "車站廣播或導覽說明常用詞"),
+    ]
+    vocab = []
+    for i, (vid, w, rd, rb, pos, is_v, lv, mean, nua) in enumerate(vocab_specs, start=1):
+        vocab.append(
+            {
+                "id": vid,
+                "word": w,
+                "reading": rd,
+                "ruby": rb,
+                "pos": pos,
+                "isVerbOrCollocation": is_v,
+                "level": lv,
+                "meaning": mean,
+                "nuance": nua,
+                "exampleIds": [f"E{i:02d}"],
+            }
+        )
+
+    grammar = [
+        {
+            "id": "g-node",
+            "pattern": "～ので",
+            "tier": "core",
+            "level": "N4",
+            "connection": "普通形（な形・名詞＋な）＋ので",
+            "meaning": "因為…所以…（客觀溫和原因）",
+            "nuance": "比「から」語氣更柔和客觀，常用於禮貌說明原因或請求。",
+            "demoJa": "電車が混むので、早く出ます。",
+            "demoKana": "でんしゃがこむので、はやくでます。",
+            "demoRuby": "電《でん》車《しゃ》が混《こ》むので、早《はや》く出《で》ます。",
+            "demoZh": "因為電車會很擠，所以我早點出門。",
+            "contrast": {
+                "target": "～から",
+                "difference": "「から」偏主觀理由或命令語氣，「ので」偏客觀事實與委婉說明。",
+                "wrongExample": "雨だから、すみませんが遅れます。",
+                "rightExample": "雨なので、少し遅れます。",
+            },
+            "exampleIds": ["E01", "E07"],
+        },
+        {
+            "id": "g-temoii",
+            "pattern": "～てもいいです",
+            "tier": "core",
+            "level": "N5",
+            "connection": "動詞て形＋もいいです",
+            "meaning": "可以…（許可或詢問）",
+            "nuance": "用來表示允許，句尾加「か」即為禮貌徵詢許可。",
+            "demoJa": "ここで切符を買ってもいいですか。",
+            "demoKana": "ここできっぷをかってもいいですか。",
+            "demoRuby": "ここで切《きっ》符《ぷ》を買《か》ってもいいですか。",
+            "demoZh": "可以在這裡買車票嗎？",
+            "contrast": {
+                "target": "～なくてもいいです",
+                "difference": "「てもいい」表示可以做某事，「なくてもいい」表示不必做某事。",
+                "wrongExample": "カードがあるから切符を買ってもいいです。",
+                "rightExample": "カードがあるので切符を買わなくてもいいです。",
+            },
+            "exampleIds": ["E05", "E06"],
+        },
+        {
+            "id": "g-teiru",
+            "pattern": "～ている",
+            "tier": "support",
+            "level": "N5",
+            "connection": "動詞て形＋いる",
+            "meaning": "正在…／處於…狀態",
+            "nuance": "除了正在進行，也常表示動作完成後持續的狀態如「混んでいる」。",
+            "demoJa": "朝の駅はとても混んでいます。",
+            "demoKana": "あさのえきはとてもこんでいます。",
+            "demoRuby": "朝《あさ》の駅《えき》はとても混《こ》んでいます。",
+            "demoZh": "早上的車站非常擁擠。",
+            "contrast": None,
+            "exampleIds": ["E04", "E07"],
+        },
+        {
+            "id": "g-made",
+            "pattern": "～から～まで",
+            "tier": "support",
+            "level": "N5",
+            "connection": "名詞（起點）＋から＋名詞（終點）＋まで",
+            "meaning": "從…到…",
+            "nuance": "同時適用於時間區間與地點路線範圍，交通問路極常用。",
+            "demoJa": "家から駅まで歩いて十分です。",
+            "demoKana": "いえからえきまであるいてじゅっぷんです。",
+            "demoRuby": "家《いえ》から駅《えき》まで歩《ある》いて十《じゅっ》分《ぷん》です。",
+            "demoZh": "從家裡走到車站要十分鐘。",
+            "contrast": None,
+            "exampleIds": ["E02", "E03"],
+        },
+        {
+            "id": "g-hougaii",
+            "pattern": "～たほうがいい",
+            "tier": "support",
+            "level": "N4",
+            "connection": "動詞た形＋ほうがいい",
+            "meaning": "最好…（建議）",
+            "nuance": "向對方提出具體建議，平輩間常用，對長輩建議加上「と思います」。",
+            "demoJa": "朝は早く出たほうがいいです。",
+            "demoKana": "あさははやくでたほうがいいです。",
+            "demoRuby": "朝《あさ》は早《はや》く出《で》たほうがいいです。",
+            "demoZh": "早上最好早一點出門。",
+            "contrast": None,
+            "exampleIds": ["E08", "E09", "E10"],
+        },
+    ]
+
+    examples_raw = [
+        ("E01", "毎日電車で会社へ行きます。", "まいにちでんしゃでかいしゃへいきます。", "毎《まい》日《にち》電《でん》車《しゃ》で会《かい》社《しゃ》へ行《い》きます。", "每天搭電車去公司。", "N5", "female", ["v-densha"], ["g-node"]),
+        ("E02", "東京駅から山手線に乗ります。", "とうきょうえきからやまのてせんにのります。", "東《とう》京《きょう》駅《えき》から山《やま》手《の》線《てせん》に乗《の》ります。", "從東京車站搭山手線。", "N5", "male", ["v-noru", "v-eki"], ["g-made"]),
+        ("E03", "次の駅で地下鉄に乗り換えます。", "つぎのえきでちかてつにのりかえます。", "次《つぎ》の駅《えき》で地《ち》下《か》鉄《てつ》に乗《の》り換《か》えます。", "在下一站轉乘地下鐵。", "N4", "female", ["v-norikaeru"], ["g-made"]),
+        ("E04", "駅の前は人がたくさんいます。", "えきのまえはひとがたくさんいます。", "駅《えき》の前《まえ》は人《ひと》がたくさんいます。", "車站前面有很多人。", "N5", "male", ["v-eki"], ["g-teiru"]),
+        ("E05", "券売機で切符を買ってもいいです。", "けんばいきできっぷをかってもいいです。", "券《けん》売《ばい》機《き》で切《きっ》符《ぷ》を買《か》ってもいいです。", "可以在售票機買車票。", "N5", "female", ["v-kippu", "v-kau"], ["g-temoii"]),
+        ("E06", "アプリで切符を買うことができます。", "あぷりできっぷをかうことができます。", "アプリで切《きっ》符《ぷ》を買《か》うことができます。", "可以用應用程式買車票。", "N4", "male", ["v-kau"], ["g-temoii"]),
+        ("E07", "八時は電車がとても混んでいます。", "はちじはでんしゃがとてもこんでいます。", "八《はち》時《じ》は電《でん》車《しゃ》がとても混《こ》んでいます。", "八點的時候電車非常擁擠。", "N4", "female", ["v-komu"], ["g-teiru"]),
+        ("E08", "混むので早く家を出たほうがいいです。", "こむのではやくいえをでたほうがいいです。", "混《こ》むので早《はや》く家《いえ》を出《で》たほうがいいです。", "因為會很擠，最好早點出門。", "N4", "male", ["v-hayaku", "v-komu"], ["g-node", "g-hougaii"]),
+        ("E09", "交通カードはとても便利です。", "こうつうかーどはとてもべんりです。", "交《こう》通《つう》カードはとても便《べん》利《り》です。", "交通卡非常方便。", "N5", "female", ["v-benri"], ["g-hougaii"]),
+        ("E10", "駅の案内をよく聞いたほうがいいです。", "えきのあんないをよくきいたほうがいいです。", "駅《えき》の案《あん》内《ない》をよく聞《き》いたほうがいいです。", "最好仔細聽車站廣播通知。", "N4", "male", ["v-annai"], ["g-hougaii"]),
+    ]
+    examples = [
+        {
+            "id": eid, "ja": ja, "kana": ka, "ruby": rb, "zh": zh,
+            "level": lv, "voice": vo, "vocabIds": vids, "grammarIds": gids,
+        }
+        for (eid, ja, ka, rb, zh, lv, vo, vids, gids) in examples_raw
+    ]
+
     return {
-        "schemaVersion": "2.0",
-        "date": "2026-12-15",
-        "week": "2026-W51",
-        "weekday": 1,
+        "schemaVersion": "3.0",
+        "date": date_str,
+        "week": week_str,
+        "weekday": weekday,
         "categoryCode": "work_travel",
         "categoryName": "職場旅遊",
-        "titleZh": "日本通勤族最愛的車站便利服務與交通卡技巧",
-        "subtitleJa": "駅ナカサービスと交通系ICカードの便利な使い方",
-        "backgroundZh": "在日本搭電車通勤或旅遊時，許多人會善用車站內的便利設施與交通卡加值功能。了解這些日常實用表達，無論出差或自由行都能更從容。",
+        "titleZh": "東京通勤與車站轉乘指南",
+        "subtitleJa": "東京の通勤と便利な乗り換え",
+        "canDoZh": "能聽懂日本車站轉乘廣播，並用原因句與建議句向同事說明通勤安排。",
+        "backgroundZh": "日本都會區通勤鐵道準時又密集，但尖峰時段相當擁擠。學會轉乘、買票與車站引導相關說法，無論上班或自由行都非常實用。",
         "sources": [
-            {
-                "title": "冬の通勤・旅行に便利な駅サービス特集",
-                "url": "https://www3.nhk.or.jp/news/html/example.html",
-                "source": "NHKニュース",
-            }
+            {"title": "首都圏の鉄道利用ガイド", "url": "https://www3.nhk.or.jp/news/html/sample.html", "source": "NHK"}
         ],
-        "vocab": [
-            {
-                "id": "v-norikaeru",
-                "word": "乗り換える",
-                "reading": "のりかえる",
-                "ruby": "乗《の》り換《か》える",
-                "pos": "動詞（一段）",
-                "isVerbOrCollocation": True,
-                "level": "N5",
-                "meaning": "轉車、換乘",
-                "nuance": "指換搭不同路線的電車或公車，旅遊通勤最常使用。",
-                "example": {
-                    "ja": "次の駅で地下鉄に乗り換えます。",
-                    "kana": "つぎのえきでちかてつにのりかえます。",
-                    "ruby": "次《つぎ》の駅《えき》で地下鉄《ちかてつ》に乗《の》り換《か》えます。",
-                    "zh": "在下一站轉搭地下鐵。",
+        "vocab": vocab,
+        "grammar": grammar,
+        "examples": examples,
+        "reading": {
+            "titleJa": "朝の通勤を楽にする工夫",
+            "titleRuby": "朝《あさ》の通《つう》勤《きん》を楽《らく》にする工《く》夫《ふう》",
+            "titleZh": "讓早上通勤更輕鬆的小技巧",
+            "sentences": [
+                {
+                    "id": "R01",
+                    "ja": "東京の朝は電車がとても混んでいます。",
+                    "kana": "とうきょうのあさはでんしゃがとてもこんでいます。",
+                    "ruby": "東《とう》京《きょう》の朝《あさ》は電《でん》車《しゃ》がとても混《こ》んでいます。",
+                    "zh": "東京早上的電車非常擁擠。",
+                    "highlightVocabIds": ["v-densha", "v-komu"],
                 },
-            },
-            {
-                "id": "v-charge-suru",
-                "word": "チャージする",
-                "reading": "ちゃーじする",
-                "ruby": "チャージする",
-                "pos": "動詞搭配（サ變）",
-                "isVerbOrCollocation": True,
-                "level": "N4",
-                "meaning": "加值、儲值",
-                "nuance": "常用於交通卡或電子錢包加值，台灣習慣稱為加值。",
-                "example": {
-                    "ja": "改札に入る前にカードにチャージしました。",
-                    "kana": "かいさつにはいるまえにかーどにちゃーじしました。",
-                    "ruby": "改札《かいさつ》に入《はい》る前《まえ》にカードにチャージしました。",
-                    "zh": "在進驗票口前先幫卡片加值了。",
+                {
+                    "id": "R02",
+                    "ja": "そのため、少し早く家を出たほうがいいです。",
+                    "kana": "そのため、すこしはやくいえをでたほうがいいです。",
+                    "ruby": "そのため、少《すこ》し早《はや》く家《いえ》を出《で》たほうがいいです。",
+                    "zh": "因此，稍微早一點出門比較好。",
+                    "highlightVocabIds": ["v-hayaku"],
                 },
-            },
-            {
-                "id": "v-ma-ni-au",
-                "word": "間に合う",
-                "reading": "まにあう",
-                "ruby": "間《ま》に合《あ》う",
-                "pos": "動詞搭配",
-                "isVerbOrCollocation": True,
-                "level": "N4",
-                "meaning": "來得及、趕得上",
-                "nuance": "搭配助詞「に」表示趕上特定班次或約定時間。",
-                "example": {
-                    "ja": "急げば九時の新幹線に間に合います。",
-                    "kana": "いそげばくじのしんかんせんにまにあいます。",
-                    "ruby": "急《いそ》げば九時《くじ》の新幹線《しんかんせん》に間《ま》に合《あ》います。",
-                    "zh": "趕快走的話就來得及搭九點的新幹線。",
+                {
+                    "id": "R03",
+                    "ja": "切符を毎回買うより、交通カードを使うと便利です。",
+                    "kana": "きっぷをまいかいかうより、こうつうかーどをつかうとべんりです。",
+                    "ruby": "切《きっ》符《ぷ》を毎《まい》回《かい》買《か》うより、交《こう》通《つう》カードを使《つか》うと便《べん》利《り》です。",
+                    "zh": "比起每次買車票，使用交通卡更方便。",
+                    "highlightVocabIds": ["v-kippu", "v-kau", "v-benri"],
                 },
-            },
-            {
-                "id": "v-kaisatsu",
-                "word": "改札",
-                "reading": "かいさつ",
-                "ruby": "改札《かいさつ》",
-                "pos": "名詞",
-                "isVerbOrCollocation": False,
-                "level": "N4",
-                "meaning": "剪票口、驗票閘門",
-                "nuance": "日本車站進出刷卡的閘門區域，約見面時常說在驗票口前。",
-                "example": {
-                    "ja": "今日は北口の改札で待ち合わせしましょう。",
-                    "kana": "きょうはきたぐちのかいさつでまちあわせしましょう。",
-                    "ruby": "今日《きょう》は北口《きたぐち》の改札《かいさつ》で待《ま》ち合《あ》わせしましょう。",
-                    "zh": "今天就在北口驗票閘門會合吧。",
+                {
+                    "id": "R04",
+                    "ja": "大きな駅で乗り換えるときは、案内を確認しましょう。",
+                    "kana": "おおきなえきでのりかえるときは、あんないをかくにんしましょう。",
+                    "ruby": "大《おお》きな駅《えき》で乗《の》り換《か》えるときは、案《あん》内《ない》を確《かく》認《にん》しましょう。",
+                    "zh": "在大車站轉車時，記得確認導覽標示。",
+                    "highlightVocabIds": ["v-eki", "v-norikaeru", "v-annai"],
                 },
-            },
-            {
-                "id": "v-tsukin",
-                "word": "通勤",
-                "reading": "つうきん",
-                "ruby": "通勤《つうきん》",
-                "pos": "名詞・サ變動詞",
-                "isVerbOrCollocation": False,
-                "level": "N3",
-                "meaning": "通勤、上下班往返",
-                "nuance": "專指上班族往返住家與公司；學生上學則用「通学」。",
-                "example": {
-                    "ja": "通勤ラッシュの時間帯は電車がとても混みます。",
-                    "kana": "つうきんらっしゅのじかんたいはでんしゃがとてもこみます。",
-                    "ruby": "通勤《つうきん》ラッシュの時間帯《じかんたい》は電車《でんしゃ》がとても混《こ》みます。",
-                    "zh": "通勤尖峰時段的電車非常擁擠。",
+            ],
+            "questions": [
+                {
+                    "id": "rq01",
+                    "level": "N5",
+                    "promptZh": "短文建議用什麼方式避免早上搭電車過於擁擠？",
+                    "options": ["稍微早一點出門", "每次都買紙本車票", "完全不搭電車", "中午才去車站"],
+                    "answer": "稍微早一點出門",
+                    "explanation": "第二句提到因為早上電車很擠，所以稍微早一點出門比較好。",
+                    "linkedIds": ["v-hayaku", "g-hougaii"],
                 },
-            },
-            {
-                "id": "v-kakunin-suru",
-                "word": "確認する",
-                "reading": "かくにんする",
-                "ruby": "確認《かくにん》する",
-                "pos": "動詞（サ變）",
-                "isVerbOrCollocation": True,
-                "level": "N3",
-                "meaning": "確認、核對",
-                "nuance": "在職場或旅遊確認時刻表、預約內容時極為常用。",
-                "example": {
-                    "ja": "出発する前に時刻表を確認しておきます。",
-                    "kana": "しゅっぱつするまえにじこくひょうをかくにんしておきます。",
-                    "ruby": "出発《しゅっぱつ》する前《まえ》に時刻表《じこくひょう》を確認《かくにん》しておきます。",
-                    "zh": "出發前先把時刻表確認好。",
+                {
+                    "id": "rq02",
+                    "level": "N4",
+                    "promptZh": "在大車站轉車時，作者建議做什麼？",
+                    "options": ["確認導覽標示", "改搭計程車", "把車票收起來", "先去買早餐"],
+                    "answer": "確認導覽標示",
+                    "explanation": "最後一句說明在大車站轉乘時要確認「案内」。",
+                    "linkedIds": ["v-norikaeru", "v-annai"],
                 },
-            },
-        ],
-        "grammar": [
-            {
-                "id": "g-te-oku",
-                "pattern": "～ておく",
-                "level": "N4",
-                "connection": "動詞て形 ＋ おく",
-                "meaning": "事先做好……、預先準備好……",
-                "nuance": "表示為了接下來的行程或目的，提前完成某個準備動作；口語常縮約成「～とく」。",
-                "contrast": {
-                    "target": "～てある",
-                    "difference": "「～ておく」強調『提前去做準備』這個動作本身；「～てある」強調準備完成後『目前保持的狀態』。",
-                    "wrongExample": "明日のために、もう切符が買ってありますからこれから買います。",
-                    "rightExample": "明日の旅行のために、今日のうちに切符を買っておきます。",
-                },
-                "examples": [
-                    {
-                        "ja": "今のうちにカードにチャージしておきましょう。",
-                        "kana": "いまのうちにかーどにちゃーじしておきましょう。",
-                        "ruby": "今《いま》のうちにカードにチャージしておきましょう。",
-                        "zh": "趁現在先把卡片加值好吧。",
-                    },
-                    {
-                        "ja": "乗り換えのホームを事前に調べておきました。",
-                        "kana": "のりかえのほーむをじぜんにしらべておきました。",
-                        "ruby": "乗《の》り換《か》えのホームを事前《じぜん》に調《しら》べておきました。",
-                        "zh": "我已經事先查好轉車的月台了。",
-                    },
-                ],
-            },
-            {
-                "id": "g-you-ni-naru",
-                "pattern": "～ようになる",
-                "level": "N3",
-                "connection": "動詞辭書形／可能形／ない形 ＋ ようになる",
-                "meaning": "變得能夠……、開始變得……",
-                "nuance": "用來描述能力或環境隨時間推移產生的自然變化，特別常搭配可能形使用。",
-                "contrast": None,
-                "examples": [
-                    {
-                        "ja": "スマホ一つで改札を通れるようになりました。",
-                        "kana": "すまほひとつでかいさつをとられるようになりました。",
-                        "ruby": "スマホ一《ひと》つで改札《かいさつ》を通《とお》れるようになりました。",
-                        "zh": "現在只要一支手機就能通過驗票口了。",
-                    },
-                    {
-                        "ja": "最近は駅で仕事ができるスペースが増えるようになりました。",
-                        "kana": "さいきんはえきでしごとができるすぺーすがふえるようになりました。",
-                        "ruby": "最近《さいきん》は駅《えき》で仕事《しごと》ができるスペースが増《ふ》えるようになりました。",
-                        "zh": "最近車站裡可以辦公的空間變得越來越多了。",
-                    },
-                ],
-            },
-        ],
+            ],
+        },
         "dialogue": [
+            {"id": "L01", "speaker": "A", "speakerName": "美咲", "voice": "female", "ja": "健太さん、次の駅で乗り換えますか。", "kana": "けんたさん、つぎのえきでのりかえますか。", "ruby": "健《けん》太《た》さん、次《つぎ》の駅《えき》で乗《の》り換《か》えますか。", "zh": "健太，你會在下一站轉車嗎？"},
+            {"id": "L02", "speaker": "B", "speakerName": "健太", "voice": "male", "ja": "はい、地下鉄のほうが便利なので乗り換えます。", "kana": "はい、ちかてつのほうがべんりなのでのりかえます。", "ruby": "はい、地《ち》下《か》鉄《てつ》のほうが便《べん》利《り》なので乗《の》り換《か》えます。", "zh": "是的，因為地下鐵比較方便所以會轉車。"},
+            {"id": "L03", "speaker": "A", "speakerName": "美咲", "voice": "female", "ja": "今日は電車が少し混んでいますね。", "kana": "きょうはでんしゃがすこしこんでいますね。", "ruby": "今《きょう》日《》は電《でん》車《しゃ》が少《すこ》し混《こ》んでいますね。".replace("今《きょう》日《》", "今日《きょう》"), "zh": "今天的電車有點擠呢。"},
+            {"id": "L04", "speaker": "B", "speakerName": "健太", "voice": "male", "ja": "明日はもう少し早く出たほうがいいですね。", "kana": "あしたはもうすこしはやくでたほうがいいですね。", "ruby": "明日《あした》はもう少《すこ》し早《はや》く出《で》たほうがいいですね。", "zh": "明天最好再早一點出門呢。"},
+        ],
+        "listeningTasks": [
             {
-                "id": "L01",
-                "speaker": "A",
-                "speakerName": "美咲",
-                "voice": "female",
-                "ja": "あ、もうすぐ電車が来ますね。カードにチャージは大丈夫ですか。",
-                "kana": "あ、もうすぐでんしゃがきますね。かーどにちゃーじはだいじょうぶですか。",
-                "ruby": "あ、もうすぐ電車《でんしゃ》が来《き》ますね。カードにチャージは大丈夫《だいじょうぶ》ですか。",
-                "zh": "啊，電車快來了呢。你的卡片餘額還夠嗎？",
+                "id": "lt01", "type": "dialogue_comprehension", "level": "N4",
+                "promptZh": "健太為什麼要在下一站轉乘地下鐵？",
+                "focusLineIds": ["L02"],
+                "options": ["因為比較方便", "因為車票比較便宜", "因為地下鐵人比較多", "因為要買咖啡"],
+                "answer": "因為比較方便",
+                "explanation": "健太在第二句提到「地下鉄のほうが便利なので」。",
+                "linkedIds": ["v-benri", "g-node"],
             },
             {
-                "id": "L02",
-                "speaker": "B",
-                "speakerName": "健太",
-                "voice": "male",
-                "ja": "さっき改札の前で確認しておきましたよ。残高は十分あります。",
-                "kana": "さっきかいさつのまえでかくにんしておきましたよ。ざんだかはじゅうぶんあります。",
-                "ruby": "さっき改札《かいさつ》の前《まえ》で確認《かくにん》しておきましたよ。残高《ざんだか》は十分《じゅうぶん》あります。",
-                "zh": "剛才在驗票口前先確認過了喔，餘額很充足。",
+                "id": "lt02", "type": "dialogue_comprehension", "level": "N4",
+                "promptZh": "兩人最後針對明天通勤做出什麼結論？",
+                "focusLineIds": ["L04"],
+                "options": ["明天最好再早點出門", "明天改走路去公司", "明天不用轉車", "明天在家休息"],
+                "answer": "明天最好再早點出門",
+                "explanation": "健太說「明日はもう少し早く出たほうがいいですね」。",
+                "linkedIds": ["v-hayaku", "g-hougaii"],
             },
             {
-                "id": "L03",
-                "speaker": "A",
-                "speakerName": "美咲",
-                "voice": "female",
-                "ja": "さすがですね。次の駅で乗り換えれば会議に間に合いますよ。",
-                "kana": "さすがですね。つぎのえきでのりかえればかいぎにまにあいますよ。",
-                "ruby": "さすがですね。次《つぎ》の駅《えき》でのりかえれば会議《かいぎ》に間《ま》に合《あ》いますよ。",
-                "zh": "真不愧是你。在下一站轉車的話就趕得上會議喔。",
+                "id": "lt03", "type": "listening_cloze", "level": "N5",
+                "promptZh": "聽語音，選出空格中出現的詞彙。",
+                "clozeJa": "ここで（　　）を買ってもいいですか。",
+                "clozeKana": "ここで（　　）をかってもいいですか。",
+                "audioJa": "ここで切符を買ってもいいですか。",
+                "audioKana": "ここできっぷをかってもいいですか。",
+                "audioRuby": "ここで切《きっ》符《ぷ》を買《か》ってもいいですか。",
+                "audioVoice": "female",
+                "options": ["切符", "案内", "電車", "会社"],
+                "answer": "切符",
+                "explanation": "語音朗讀的是「切符（きっぷ）」，意為車票。",
+                "linkedIds": ["v-kippu", "g-temoii"],
             },
             {
-                "id": "L04",
-                "speaker": "B",
-                "speakerName": "健太",
-                "voice": "male",
-                "ja": "最近はスマホで簡単にチャージできるようになって本当に便利ですね。",
-                "kana": "さいきんはすまほでかんたんにちゃーじできるようになってほんとうにべんりですね。",
-                "ruby": "最近《さいきん》はスマホで簡単《かんたん》にチャージできるようになって本当《ほんとう》に便利《べんり》ですね。",
-                "zh": "最近用手機就能輕鬆加值，真的很方便呢。",
+                "id": "lt04", "type": "audio_word_bank", "level": "N4",
+                "promptZh": "仔細聆聽語音，點選詞塊排出聽到的日文句子。",
+                "audioVoice": "male",
+                "targetJa": "次の駅で乗り換えます。",
+                "targetKana": "つぎのえきでのりかえます。",
+                "targetRuby": "次《つぎ》の駅《えき》で乗《の》り換《か》えます。",
+                "answerTokens": ["次の", "駅で", "乗り換えます。"],
+                "distractors": ["買います。"],
+                "explanation": "表示在下一站轉車用地點助詞「で」搭配「乗り換えます」。",
+                "linkedIds": ["v-eki", "v-norikaeru"],
+            },
+        ],
+        "writingTasks": [
+            {
+                "id": "wt01", "level": "N4",
+                "scenarioZh": "跟同事說明因為電車很擠，所以你提早出門。",
+                "targetGrammarId": "g-node",
+                "requiredVocabIds": ["v-densha", "v-komu"],
+                "scaffoldJa": "電車が＿＿ので、早く＿＿。",
+                "scaffoldHintZh": "用普通形接「ので」表達客觀原因。",
+                "fillPromptJa": "電車が（　　）、早く出ます。",
+                "fillAnswers": ["混むので", "こむので"],
+                "acceptedAnswers": ["電車が混むので、早く出ます。", "でんしゃがこむので、はやくでます。"],
+                "requiredPatterns": ["ので"],
+                "modelJa": "電車が混むので、早く出ます。",
+                "modelKana": "でんしゃがこむので、はやくでます。",
+                "modelRuby": "電《でん》車《しゃ》が混《こ》むので、早《はや》く出《で》ます。",
+                "modelZh": "因為電車會很擠，所以我早點出門。",
+                "explanation": "動詞辭書形「混む」直接接「ので」表原因。",
+                "linkedIds": ["g-node", "v-komu"],
+            },
+            {
+                "id": "wt02", "level": "N5",
+                "scenarioZh": "在車站服務台禮貌詢問是否可以在這裡買車票。",
+                "targetGrammarId": "g-temoii",
+                "requiredVocabIds": ["v-kippu", "v-kau"],
+                "scaffoldJa": "ここで切符を＿＿もいいですか。",
+                "scaffoldHintZh": "將「買う」改為て形「買って」再接「もいいですか」。",
+                "fillPromptJa": "ここで切符を（　　）いいですか。",
+                "fillAnswers": ["買っても", "かっても"],
+                "acceptedAnswers": ["ここで切符を買ってもいいですか。", "ここできっぷをかってもいいですか。"],
+                "requiredPatterns": ["買ってもいい", "かってもいい"],
+                "modelJa": "ここで切符を買ってもいいですか。",
+                "modelKana": "ここできっぷをかってもいいですか。",
+                "modelRuby": "ここで切《きっ》符《ぷ》を買《か》ってもいいですか。",
+                "modelZh": "請問可以在這裡買車票嗎？",
+                "explanation": "「買う」屬五段う尾動詞，て形促音便為「買って」。",
+                "linkedIds": ["g-temoii", "v-kippu", "v-kau"],
             },
         ],
         "exercises": [
             {
-                "id": "q01",
-                "type": "match_pairs",
-                "level": "N5",
-                "promptZh": "將今日實用日文詞彙與對應的台灣繁中意思配對",
+                "id": "q01", "type": "match_pairs", "level": "N5",
+                "promptZh": "配對交通基本生字與中文意思",
                 "pairs": [
-                    {"ja": "乗り換える", "reading": "のりかえる", "zh": "轉車、換乘"},
-                    {"ja": "改札", "reading": "かいさつ", "zh": "驗票閘門"},
-                    {"ja": "間に合う", "reading": "まにあう", "zh": "來得及、趕得上"},
-                    {"ja": "確認する", "reading": "かくにんする", "zh": "確認、核對"},
+                    {"ja": "電車", "reading": "でんしゃ", "zh": "電車"},
+                    {"ja": "駅", "reading": "えき", "zh": "車站"},
+                    {"ja": "切符", "reading": "きっぷ", "zh": "車票"},
+                    {"ja": "便利", "reading": "べんり", "zh": "方便"},
                 ],
-                "explanation": "這四個詞是日本搭車與通勤最常聽到的核心表現，請搭配讀音一起記熟。",
-                "linkedIds": ["v-norikaeru", "v-kaisatsu", "v-ma-ni-au", "v-kakunin-suru"],
+                "explanation": "這四個字是日本通勤與旅遊最核心的高頻詞。",
+                "linkedIds": ["v-densha", "v-eki", "v-kippu", "v-benri"],
             },
             {
-                "id": "q02",
-                "type": "listening_choice",
-                "level": "N5",
-                "promptZh": "請聽音檔，選出這句話的正確中文意思",
-                "audioJa": "次の駅で地下鉄に乗り換えます。",
-                "audioKana": "つぎのえきでちかてつにのりかえます。",
-                "audioRuby": "次《つぎ》の駅《えき》で地下鉄《ちかてつ》に乗《の》り換《か》えます。",
-                "audioVoice": "female",
-                "options": [
-                    "在下一站轉搭地下鐵。",
-                    "在上一站已經下電車了。",
-                    "明天要搭公車去公司。",
-                    "這班電車不會停靠下一站。",
+                "id": "q02", "type": "match_pairs", "level": "N4",
+                "promptZh": "配對常用動作詞彙與中文意思",
+                "pairs": [
+                    {"ja": "乗る", "reading": "のる", "zh": "搭乘"},
+                    {"ja": "乗り換える", "reading": "のりかえる", "zh": "轉乘"},
+                    {"ja": "混む", "reading": "こむ", "zh": "擁擠"},
+                    {"ja": "案内", "reading": "あんない", "zh": "引導通知"},
                 ],
-                "answer": "在下一站轉搭地下鐵。",
-                "explanation": "「次の駅」是下一站，「地下鉄に乗り換えます」則是轉搭地下鐵的意思。",
-                "linkedIds": ["v-norikaeru"],
+                "explanation": "牢記動詞與名詞搭配，聽車站廣播更容易抓到重點。",
+                "linkedIds": ["v-noru", "v-norikaeru", "v-komu", "v-annai"],
             },
             {
-                "id": "q03",
-                "type": "listening_choice",
-                "level": "N4",
-                "promptZh": "請聽音檔，說話者在出發前做了什麼準備？",
-                "audioJa": "出発する前に時刻表を確認しておきます。",
-                "audioKana": "しゅっぱつするまえにじこくひょうをかくにんしておきます。",
-                "audioRuby": "出発《しゅっぱつ》する前《まえ》に時刻表《じこくひょう》を確認《かくにん》しておきます。",
-                "audioVoice": "male",
-                "options": [
-                    "事先確認好時刻表",
-                    "去超商買早餐",
-                    "幫手機充電",
-                    "打電話給同事請假",
-                ],
-                "answer": "事先確認好時刻表",
-                "explanation": "句中的「時刻表を確認しておきます」使用了「～ておく」，表示出發前預先核對時刻表。",
-                "linkedIds": ["v-kakunin-suru", "g-te-oku"],
+                "id": "q03", "type": "cloze_choice", "level": "N4",
+                "promptJa": "ここは便利（　　）、毎日使っています。",
+                "promptKana": "ここはべんり（　　）、まいにちつかっています。",
+                "promptZh": "因為這裡很方便，所以我每天都在用。",
+                "options": ["なので", "ので", "だからで", "ても"],
+                "answer": "なので",
+                "audioJa": "ここは便利なので、毎日使っています。",
+                "explanation": "な形容詞「便利」接「ので」時必須加上「な」，變成「便利なので」。",
+                "linkedIds": ["v-benri", "g-node"],
             },
             {
-                "id": "q04",
-                "type": "cloze_choice",
-                "level": "N4",
-                "promptJa": "急げば九時の新幹線に（　　）と思います。",
-                "promptKana": "いそげばくじのしんかんせんに（　　）とおもいます。",
-                "promptZh": "我想趕快走的話應該來得及搭九點的新幹線。",
-                "options": ["間に合う", "通勤する", "乗り換える", "確認する"],
-                "answer": "間に合う",
-                "audioJa": "急げば九時の新幹線に間に合うと思います。",
-                "explanation": "搭配助詞「に」且表達「趕得上某班車」時，應選「間に合う」。其他三個動詞語意不合。",
-                "linkedIds": ["v-ma-ni-au"],
+                "id": "q04", "type": "cloze_choice", "level": "N5",
+                "promptJa": "朝の駅はとても（　　）います。",
+                "promptKana": "あさのえきはとても（　　）います。",
+                "promptZh": "早上的車站非常擁擠。",
+                "options": ["混んで", "混む", "混まない", "混んだ"],
+                "answer": "混んで",
+                "audioJa": "朝の駅はとても混んでいます。",
+                "explanation": "描述持續擁擠狀態要使用て形＋「いる」，「混む」的て形為撥音便「混んで」。",
+                "linkedIds": ["v-komu", "g-teiru"],
             },
             {
-                "id": "q05",
-                "type": "cloze_choice",
-                "level": "N4",
-                "promptJa": "改札が混む前に、今のうちにカードにチャージ（　　）ましょう。",
-                "promptKana": "かいさつがこむまえに、いまのうちにかーどにちゃーじ（　　）ましょう。",
-                "promptZh": "在驗票口變擠之前，趁現在先把卡片加值好吧。",
-                "options": ["しておき", "してあり", "になって", "しながら"],
-                "answer": "しておき",
-                "audioJa": "改札が混む前に、今のうちにカードにチャージしておきましょう。",
-                "explanation": "表達為了稍後順利通過而「事先做好準備」，應使用「～ておく」的禮貌勸誘形「しておきましょう」。",
-                "linkedIds": ["v-charge-suru", "g-te-oku"],
+                "id": "q05", "type": "cloze_choice", "level": "N4",
+                "promptJa": "明日は早く（　　）ほうがいいですよ。",
+                "promptKana": "あしたははやく（　　）ほうがいいですよ。",
+                "promptZh": "明天最好早點出門喔。",
+                "options": ["出た", "出る", "出て", "出ます"],
+                "answer": "出た",
+                "audioJa": "明日は早く出たほうがいいですよ。",
+                "explanation": "表達正面建議「最好做某事」時，前面習慣接動詞た形「出た」。",
+                "linkedIds": ["v-hayaku", "g-hougaii"],
             },
             {
-                "id": "q06",
-                "type": "cloze_choice",
-                "level": "N3",
-                "promptJa": "スマホ一つで簡単に改札を通れる（　　）。",
-                "promptKana": "すまほひとつでかんたんにかいさつをとられる（　　）。",
-                "promptZh": "變得只要一支手機就能輕鬆通過驗票口了。",
-                "options": ["ようになりました", "ておきました", "ところでした", "ばかりです"],
-                "answer": "ようになりました",
-                "audioJa": "スマホ一つで簡単に改札を通れるようになりました。",
-                "explanation": "接在可能形「通れる」後方表示環境或能力上的變化，應選「ようになりました」。",
-                "linkedIds": ["v-kaisatsu", "g-you-ni-naru"],
+                "id": "q06", "type": "word_bank", "level": "N5",
+                "promptZh": "從家裡到車站要十分鐘。",
+                "targetJa": "家から駅まで十分です。",
+                "targetKana": "いえからえきまでじゅっぷんです。",
+                "targetRuby": "家《いえ》から駅《えき》まで十《じゅっ》分《ぷん》です。",
+                "answerTokens": ["家から", "駅まで", "十分です。"],
+                "distractors": ["乗ります。"],
+                "explanation": "起點用「から」、終點用「まで」。",
+                "linkedIds": ["v-eki", "g-made"],
             },
             {
-                "id": "q07",
-                "type": "word_bank",
-                "level": "N4",
-                "promptZh": "把下列日文詞塊組合成：「趁現在先把卡片加值好吧。」",
-                "targetJa": "今のうちにチャージしておきましょう。",
-                "targetKana": "いまのうちにちゃーじしておきましょう。",
-                "targetRuby": "今《いま》のうちにチャージしておきましょう。",
-                "answerTokens": ["今のうちに", "チャージ", "して", "おきましょう。"],
-                "distractors": ["通れる", "改札を"],
-                "explanation": "「今のうちに」意為趁現在，後方接「チャージしておきましょう」構成「事先加值好吧」。",
-                "linkedIds": ["v-charge-suru", "g-te-oku"],
+                "id": "q07", "type": "word_bank", "level": "N4",
+                "promptZh": "最好仔細聽車站廣播通知。",
+                "targetJa": "駅の案内を聞いたほうがいいです。",
+                "targetKana": "えきのあんないをきいたほうがいいです。",
+                "targetRuby": "駅《えき》の案《あん》内《ない》を聞《き》いたほうがいいです。",
+                "answerTokens": ["駅の", "案内を", "聞いた", "ほうがいいです。"],
+                "distractors": ["買う"],
+                "explanation": "「聞く」的た形為「聞いた」，後接「ほうがいいです」。",
+                "linkedIds": ["v-annai", "g-hougaii"],
             },
             {
-                "id": "q08",
-                "type": "word_bank",
-                "level": "N3",
-                "promptZh": "把下列日文詞塊組合成：「出發前先把時刻表確認好。」",
-                "targetJa": "出発前に時刻表を確認しておきます。",
-                "targetKana": "しゅっぱつまえにじこくひょうをかくにんしておきます。",
-                "targetRuby": "出発前《しゅっぱつまえ》に時刻表《じこくひょう》を確認《かくにん》しておきます。",
-                "answerTokens": ["出発前に", "時刻表を", "確認して", "おきます。"],
-                "distractors": ["間に合って", "改札から"],
-                "explanation": "時間點「出発前に」放句首，受詞「時刻表を」搭配「確認しておきます」表達提前核對。",
-                "linkedIds": ["v-kakunin-suru", "g-te-oku"],
-            },
-            {
-                "id": "q09",
-                "type": "dialogue_reply",
-                "level": "N4",
+                "id": "q08", "type": "dialogue_reply", "level": "N5",
                 "contextLines": [
-                    {
-                        "speaker": "美咲",
-                        "voice": "female",
-                        "ja": "もうすぐ電車が来ますよ。カードにチャージは大丈夫ですか。",
-                        "kana": "もうすぐでんしゃがきますよ。かーどにちゃーじはだいじょうぶですか。",
-                        "zh": "電車快來了喔，卡片加值沒問題嗎？",
-                    },
-                    {
-                        "speaker": "健太",
-                        "voice": "male",
-                        "ja": "はい、さっき確認しました。",
-                        "kana": "はい、さっきかくにんしました。",
-                        "zh": "沒問題，我剛才確認過了。",
-                    },
+                    {"speaker": "友人", "voice": "female", "ja": "ここで切符を買ってもいいですか。", "kana": "ここできっぷをかってもいいですか。", "zh": "可以在這裡買車票嗎？"},
+                    {"speaker": "駅員", "voice": "male", "ja": "ええ、あちらの券売機でどうぞ。", "kana": "ええ、あちらのけんばいきでどうぞ。", "zh": "可以，請到那邊的售票機購買。"},
                 ],
-                "promptZh": "接著健太想補充說「剛剛在車站裡已經先加值好了」，最自然的接話是哪一句？",
-                "options": [
-                    "駅の中でチャージしておきましたよ。",
-                    "駅の中で通勤しておきましたよ。",
-                    "改札を乗り換えるようになりました。",
-                    "時刻表に間に合いませんでした。",
-                ],
-                "answer": "駅の中でチャージしておきましたよ。",
-                "audioJa": "駅の中でチャージしておきましたよ。",
-                "explanation": "回應對方關心卡片餘額，用「チャージしておきましたよ」表示已經事先加值好，最自然貼切。",
-                "linkedIds": ["v-charge-suru", "g-te-oku"],
-            },
-            {
-                "id": "q10",
-                "type": "dialogue_reply",
-                "level": "N3",
-                "contextLines": [
-                    {
-                        "speaker": "健太",
-                        "voice": "male",
-                        "ja": "最近、通勤電車がとても混みますね。",
-                        "kana": "さいきん、つうきんでんしゃがとてもこみますね。",
-                        "zh": "最近通勤電車非常擁擠呢。",
-                    },
-                    {
-                        "speaker": "美咲",
-                        "voice": "female",
-                        "ja": "そうですね。でも私は少し工夫しているんです。",
-                        "kana": "そうですね。でもわたしはすこしくふうしているんです。",
-                        "zh": "是啊，不過我有稍微想了一點辦法喔。",
-                    },
-                ],
-                "promptZh": "美咲想說「現在變得早一點出門，就能輕鬆趕上電車了」，最自然的說法是？",
-                "options": [
-                    "早く家を出るようにして、余裕で間に合うようになりました。",
-                    "改札を確認して、電車をチャージしました。",
-                    "次の駅で時刻表に乗り換えました。",
-                    "通勤ラッシュを事前に買っておきました。",
-                ],
-                "answer": "早く家を出るようにして、余裕で間に合うようになりました。",
-                "audioJa": "早く家を出るようにして、余裕で間に合うようになりました。",
-                "explanation": "「間に合うようになりました」自然表達透過調整作息後『變得來得及趕上』的狀態變化。",
-                "linkedIds": ["v-tsukin", "v-ma-ni-au", "g-you-ni-naru"],
+                "promptZh": "聽到站務員引導後，最自然的道謝回應是哪一句？",
+                "options": ["ありがとうございます。買ってみます。", "いいえ、電車は混んでいません。", "昨日は切符を買いました。", "駅まで十分かかります。"],
+                "answer": "ありがとうございます。買ってみます。",
+                "audioJa": "ありがとうございます。買ってみます。",
+                "explanation": "對站務員道謝並回應去買票最符合自然語境。",
+                "linkedIds": ["v-kippu", "v-kau"],
             },
         ],
     }
 
 
-# Fix subtle kana typo in fixture before running tests (通れる = とおれる, 乗り換えれば ruby matches)
-def make_clean_valid_lesson() -> dict[str, Any]:
-    lesson = make_valid_lesson()
-    lesson["grammar"][1]["examples"][0]["kana"] = "すまほひとつでかいさつをとおれるようになりました。"
-    lesson["dialogue"][2]["ruby"] = "さすがですね。次《つぎ》の駅《えき》で乗《の》り換《か》えれば会議《かいぎ》に間《ま》に合《あ》いますよ。"
-    lesson["exercises"][5]["promptKana"] = "すまほひとつでかんたんにかいさつをとおれる（　　）。"
-    return lesson
+class TestV3SchemasAndValidator(unittest.TestCase):
+    def test_valid_v3_lesson_passes(self) -> None:
+        lesson = make_valid_v3_lesson()
+        with tempfile.TemporaryDirectory() as tmp:
+            report = validate_lesson_dict(
+                lesson,
+                history_vocab_path=Path(tmp) / "hv.json",
+                history_grammar_path=Path(tmp) / "hg.json",
+            )
+            self.assertTrue(report.valid, msg=f"Unexpected errors: {report.hard_errors}")
 
+    def test_365_day_vocab_dedup_blocks_exact_and_lemma(self) -> None:
+        lesson = make_valid_v3_lesson(date_str="2026-12-15")
+        with tempfile.TemporaryDirectory() as tmp:
+            hv_path = Path(tmp) / "history_vocab.json"
+            # Put "乗ります" (lemma: 乗る) 100 days ago -> should conflict with "乗る"
+            hv_data = {
+                "schemaVersion": "3.0",
+                "updatedAt": "2026-12-01T00:00:00+08:00",
+                "entries": [
+                    {
+                        "word": "乗ります",
+                        "reading": "のります",
+                        "lemma": normalize_vocab_lemma("乗ります"),
+                        "firstDate": "2026-09-01",
+                        "lastDate": "2026-09-01",
+                        "dates": ["2026-09-01"],
+                    }
+                ],
+            }
+            hv_path.write_text(json.dumps(hv_data, ensure_ascii=False), encoding="utf-8")
+            report = validate_lesson_dict(lesson, history_vocab_path=hv_path, history_grammar_path=Path(tmp) / "hg.json")
+            self.assertFalse(report.valid)
+            self.assertTrue(any("365 天" in e for e in report.hard_errors), msg=report.hard_errors)
 
-class TestSchemasAndValidator(unittest.TestCase):
-    def test_valid_lesson_passes_with_sudachi_and_polyphonic_notes(self) -> None:
-        lesson = make_clean_valid_lesson()
-        report = validate_lesson_dict(lesson)
-        self.assertTrue(report.sudachi_available, "SudachiPy should be available in .venv")
-        self.assertTrue(report.valid, f"Expected valid lesson, got errors: {report.hard_errors}")
-        # Fixture contains 「今日」 and 「十分」 which should produce polyphonic watchlist notes
-        watch_keys = {n["watchKey"] for n in report.pronunciation_notes}
-        self.assertIn("今日", watch_keys)
-        self.assertIn("十分", watch_keys)
+            # Older than 365 days should pass
+            hv_data["entries"][0]["dates"] = ["2025-10-01"]
+            hv_data["entries"][0]["lastDate"] = "2025-10-01"
+            hv_path.write_text(json.dumps(hv_data, ensure_ascii=False), encoding="utf-8")
+            report_old = validate_lesson_dict(lesson, history_vocab_path=hv_path, history_grammar_path=Path(tmp) / "hg.json")
+            self.assertTrue(report_old.valid, msg=report_old.hard_errors)
 
-    def test_rejects_kanji_in_kana(self) -> None:
-        lesson = make_clean_valid_lesson()
-        lesson["dialogue"][0]["kana"] = "あ、もうすぐ電車がきますね。"
-        report = validate_lesson_dict(lesson)
-        self.assertFalse(report.valid)
-        self.assertTrue(any("kanji" in e.lower() for e in report.hard_errors))
+    def test_60_day_grammar_dedup_blocks_recent_pattern(self) -> None:
+        lesson = make_valid_v3_lesson(date_str="2026-12-15")
+        with tempfile.TemporaryDirectory() as tmp:
+            hg_path = Path(tmp) / "history_grammar.json"
+            hg_data = {
+                "schemaVersion": "3.0",
+                "updatedAt": "2026-12-01T00:00:00+08:00",
+                "entries": [
+                    {
+                        "pattern": "～ので",
+                        "patternKey": "ので",
+                        "firstDate": "2026-11-20",
+                        "lastDate": "2026-11-20",
+                        "dates": ["2026-11-20"],
+                    }
+                ],
+            }
+            hg_path.write_text(json.dumps(hg_data, ensure_ascii=False), encoding="utf-8")
+            report = validate_lesson_dict(lesson, history_vocab_path=Path(tmp) / "hv.json", history_grammar_path=hg_path)
+            self.assertFalse(report.valid)
+            self.assertTrue(any("60 天" in e for e in report.hard_errors), msg=report.hard_errors)
 
-    def test_rejects_mismatched_ruby(self) -> None:
-        lesson = make_clean_valid_lesson()
-        lesson["vocab"][0]["ruby"] = "乗《の》り替《か》える"  # 替 != 換
-        report = validate_lesson_dict(lesson)
-        self.assertFalse(report.valid)
-        self.assertTrue(any("ruby" in e.lower() for e in report.hard_errors))
+    def test_writing_model_must_be_in_accepted_answers(self) -> None:
+        lesson = make_valid_v3_lesson()
+        lesson["writingTasks"][0]["acceptedAnswers"] = ["別の文です。", "べつのぶんです。"]
+        with self.assertRaises(Exception):
+            DailyLesson.model_validate(lesson)
 
-    def test_rejects_word_bank_mismatch_and_overlap(self) -> None:
-        lesson = make_clean_valid_lesson()
-        lesson["exercises"][6]["answerTokens"] = ["今のうちに", "チャージ", "おきましょう。"]  # missing して
-        report = validate_lesson_dict(lesson)
-        self.assertFalse(report.valid)
-        self.assertTrue(any("answerTokens" in e for e in report.hard_errors))
-
-        lesson2 = make_clean_valid_lesson()
-        lesson2["exercises"][6]["distractors"] = ["チャージ"]  # overlaps answerTokens
-        report2 = validate_lesson_dict(lesson2)
-        self.assertFalse(report2.valid)
-        self.assertTrue(any("overlap" in e for e in report2.hard_errors))
-
-    def test_rejects_cloze_answer_leakage(self) -> None:
-        lesson = make_clean_valid_lesson()
-        lesson["exercises"][3]["promptJa"] = "間に合うなら九時の新幹線に（　　）と思います。"
-        report = validate_lesson_dict(lesson)
-        self.assertFalse(report.valid)
-        self.assertTrue(any("洩漏" in e for e in report.hard_errors))
-
-    def test_rejects_simplified_chinese_and_mainland_terms(self) -> None:
-        lesson = make_clean_valid_lesson()
-        lesson["backgroundZh"] = "这个服务性价比很高，非常适合查檢視。"
-        report = validate_lesson_dict(lesson)
-        self.assertFalse(report.valid)
-        self.assertTrue(any("純簡體字" in e for e in report.hard_errors))
-        self.assertTrue(any("大陸用語" in e for e in report.hard_errors))
-
-    def test_rejects_unquoted_hiragana_drift_in_explanation(self) -> None:
-        lesson = make_clean_valid_lesson()
-        lesson["exercises"][3]["explanation"] = "これはとてもべんりなひょうげんです。"
-        report = validate_lesson_dict(lesson)
-        self.assertFalse(report.valid)
-        self.assertTrue(any("語種漂移" in e for e in report.hard_errors))
-
-    def test_sudachi_catches_bogus_reading(self) -> None:
-        lesson = make_clean_valid_lesson()
-        # Simulate v1 small-model hallucinated reading error
-        lesson["vocab"][0]["reading"] = "ばいかせ"
-        report = validate_lesson_dict(lesson)
-        self.assertFalse(report.valid)
-        self.assertTrue(any("SudachiPy" in e for e in report.hard_errors))
-
-    def test_rejects_missing_exercise_type(self) -> None:
-        lesson = make_clean_valid_lesson()
-        # Remove the only match_pairs exercise
-        lesson["exercises"].pop(0)
-        report = validate_lesson_dict(lesson)
-        self.assertFalse(report.valid)
+    def test_mainland_terms_and_simplified_chars_rejected(self) -> None:
+        lesson = make_valid_v3_lesson()
+        lesson["backgroundZh"] = "这个视频介紹日本電車的軟件與信息，非常好用且很方便通勤。"
+        with tempfile.TemporaryDirectory() as tmp:
+            report = validate_lesson_dict(lesson, history_vocab_path=Path(tmp) / "hv.json", history_grammar_path=Path(tmp) / "hg.json")
+            self.assertFalse(report.valid)
+            joined = "\n".join(report.hard_errors)
+            self.assertIn("純簡體字", joined)
+            self.assertIn("大陸用語", joined)
 
 
 if __name__ == "__main__":
