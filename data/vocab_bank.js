@@ -580,5 +580,317 @@ window.JP_V3_VOCAB = [
       ],
       "audioPath": "data/audio/2026-12-15/example_E10.mp3"
     }
+  },
+  {
+    "id": "v-gentei",
+    "word": "限定",
+    "reading": "げんてい",
+    "ruby": "限《げん》定《てい》",
+    "pos": "名詞・する動詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "限定、限量",
+    "nuance": "表示數量、期間或對象有所限制；日本常見「期間限定」或「数量限定」，與動漫聯名時特別吸引搶購。",
+    "exampleIds": [
+      "E01",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-16/vocab_v-gentei.mp3",
+    "dates": [
+      "2026-12-16"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "最近は限定商品をアプリで抽選販売するようにしています。",
+      "kana": "さいきんはげんていしょうひんをアプリでちゅうせんはんばいするようにしています。",
+      "ruby": "最《さい》近《きん》は限《げん》定《てい》商《しょう》品《ひん》をアプリで抽《ちゅう》選《せん》販《はん》売《ばい》するようにしています。",
+      "zh": "最近店家設法將限定商品改用應用程式進行抽籤販售。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-gentei",
+        "v-chusen"
+      ],
+      "grammarIds": [
+        "g-you-ni-suru"
+      ],
+      "audioPath": "data/audio/2026-12-16/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-chusen",
+    "word": "抽選",
+    "reading": "ちゅうせん",
+    "ruby": "抽《ちゅう》選《せん》",
+    "pos": "名詞・する動詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "抽籤、抽選",
+    "nuance": "以隨機抽籤的方式決定購買資格或中獎者，熱門聯名商品或演唱會門票常採「事前抽選（事前抽籤）」制。",
+    "exampleIds": [
+      "E01",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-16/vocab_v-chusen.mp3",
+    "dates": [
+      "2026-12-16"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "最近は限定商品をアプリで抽選販売するようにしています。",
+      "kana": "さいきんはげんていしょうひんをアプリでちゅうせんはんばいするようにしています。",
+      "ruby": "最《さい》近《きん》は限《げん》定《てい》商《しょう》品《ひん》をアプリで抽《ちゅう》選《せん》販《はん》売《ばい》するようにしています。",
+      "zh": "最近店家設法將限定商品改用應用程式進行抽籤販售。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-gentei",
+        "v-chusen"
+      ],
+      "grammarIds": [
+        "g-you-ni-suru"
+      ],
+      "audioPath": "data/audio/2026-12-16/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-tenbai",
+    "word": "転売",
+    "reading": "てんばい",
+    "ruby": "転《てん》売《ばい》",
+    "pos": "名詞・する動詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "轉賣、轉售",
+    "nuance": "指買入商品後再轉售給他人，在新聞與社群討論中多指以高價賺取差價的黃牛轉賣行為。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-16/vocab_v-tenbai.mp3",
+    "dates": [
+      "2026-12-16"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "高い値段での転売を防ぐため、一人一つまでしか買えないようにしました。",
+      "kana": "たかいねだんでのてんばいをふせぐため、ひとりひとつまでしかかえないようにしました。",
+      "ruby": "高《たか》い値《ね》段《だん》での転《てん》売《ばい》を防《ふせ》ぐため、一《ひと》人《り》一《ひと》つまでしか買《か》えないようにしました。",
+      "zh": "為了防止高價轉賣，設法限制每人只能購買一個。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-tenbai",
+        "v-fusegu"
+      ],
+      "grammarIds": [
+        "g-you-ni-suru"
+      ],
+      "audioPath": "data/audio/2026-12-16/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-moushikomu",
+    "word": "申し込む",
+    "reading": "もうしこむ",
+    "ruby": "申《もう》し込《こ》む",
+    "pos": "五段動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "申請、報名、登記",
+    "nuance": "用於向店家、公司或活動主辦方提出參加或購買申請，例如透過官方應用程式登記抽籤。",
+    "exampleIds": [
+      "E03",
+      "E04",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-16/vocab_v-moushikomu.mp3",
+    "dates": [
+      "2026-12-16"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "忘れないうちに、期限までにアプリで申し込んでおきます。",
+      "kana": "わすれないうちに、きげんまでにアプリでもうしこんでおきます。",
+      "ruby": "忘《わす》れないうちに、期《き》限《げん》までにアプリで申《もう》し込《こ》んでおきます。",
+      "zh": "趁還沒忘記前，先在截止期限前透過應用程式報名好。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-moushikomu",
+        "v-kigen"
+      ],
+      "grammarIds": [
+        "g-te-oku"
+      ],
+      "audioPath": "data/audio/2026-12-16/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-fusegu",
+    "word": "防ぐ",
+    "reading": "ふせぐ",
+    "ruby": "防《ふせ》ぐ",
+    "pos": "五段動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "防止、防範、阻止",
+    "nuance": "事前採取對策以避免問題或不良後果發生，例如防止黃牛轉賣（「転売を防ぐ」）或避免現場混亂。",
+    "exampleIds": [
+      "E02",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-16/vocab_v-fusegu.mp3",
+    "dates": [
+      "2026-12-16"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "高い値段での転売を防ぐため、一人一つまでしか買えないようにしました。",
+      "kana": "たかいねだんでのてんばいをふせぐため、ひとりひとつまでしかかえないようにしました。",
+      "ruby": "高《たか》い値《ね》段《だん》での転《てん》売《ばい》を防《ふせ》ぐため、一《ひと》人《り》一《ひと》つまでしか買《か》えないようにしました。",
+      "zh": "為了防止高價轉賣，設法限制每人只能購買一個。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-tenbai",
+        "v-fusegu"
+      ],
+      "grammarIds": [
+        "g-you-ni-suru"
+      ],
+      "audioPath": "data/audio/2026-12-16/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-narabu",
+    "word": "並ぶ",
+    "reading": "ならぶ",
+    "ruby": "並《なら》ぶ",
+    "pos": "五段動詞（自動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "排隊、排列",
+    "nuance": "指人排成一列等候，或物品整齊陳列；熱門商品開賣前，店門口常出現「朝から並ぶ（從早上開始排隊）」的景象。",
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-16/vocab_v-narabu.mp3",
+    "dates": [
+      "2026-12-16"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "朝早くから店に並ばずに、アプリで申し込めます。",
+      "kana": "あさはやくからみせにならばずに、アプリでもうしこめます。",
+      "ruby": "朝《あさ》早《はや》くから店《みせ》に並《なら》ばずに、アプリで申《もう》し込《こ》めます。",
+      "zh": "不用一大早就在店門口排隊，就能透過應用程式報名。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-narabu",
+        "v-moushikomu"
+      ],
+      "grammarIds": [
+        "g-zuni"
+      ],
+      "audioPath": "data/audio/2026-12-16/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-konzatsu",
+    "word": "混雑",
+    "reading": "こんざつ",
+    "ruby": "混《こん》雑《ざつ》",
+    "pos": "名詞・する動詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "擁擠、混亂",
+    "nuance": "多指車站、道路或門市因人潮過多而出現擁擠與秩序混亂的狀況。",
+    "exampleIds": [
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-16/vocab_v-konzatsu.mp3",
+    "dates": [
+      "2026-12-16"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "店は混雑を防ぐため、受け取り時間も分けるようにしている。",
+      "kana": "みせはこんざつをふせぐため、うけとりじかんもわけるようにしている。",
+      "ruby": "店《みせ》は混《こん》雑《ざつ》を防《ふせ》ぐため、受《う》け取《と》り時《じ》間《かん》も分《わ》けるようにしている。",
+      "zh": "店家為了防止擁擠混亂，也設法把領取時間分開。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-konzatsu",
+        "v-fusegu"
+      ],
+      "grammarIds": [
+        "g-you-ni-suru"
+      ],
+      "audioPath": "data/audio/2026-12-16/example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-kigen",
+    "word": "期限",
+    "reading": "きげん",
+    "ruby": "期《き》限《げん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "期限、截止日期",
+    "nuance": "指申請、付款或領取商品的最終截止時間，常搭配「期限までに（在期限前）」或「期限が切れる（過期）」。",
+    "exampleIds": [
+      "E03",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-16/vocab_v-kigen.mp3",
+    "dates": [
+      "2026-12-16"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "忘れないうちに、期限までにアプリで申し込んでおきます。",
+      "kana": "わすれないうちに、きげんまでにアプリでもうしこんでおきます。",
+      "ruby": "忘《わす》れないうちに、期《き》限《げん》までにアプリで申《もう》し込《こ》んでおきます。",
+      "zh": "趁還沒忘記前，先在截止期限前透過應用程式報名好。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-moushikomu",
+        "v-kigen"
+      ],
+      "grammarIds": [
+        "g-te-oku"
+      ],
+      "audioPath": "data/audio/2026-12-16/example_E03.mp3"
+    }
   }
 ];

@@ -48,6 +48,37 @@ class TestV3FrontendSmoke(unittest.TestCase):
             proc = subprocess.run([node, "--check", str(js_file)], capture_output=True, text=True)
             self.assertEqual(proc.returncode, 0, msg=f"Syntax error in {js_file.name}: {proc.stderr}")
 
+    def test_render_ruby_aligns_strictly_over_kanji(self) -> None:
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node not installed")
+        js_code = (
+            "global.window = global;"
+            "require('./js/quiz_engine.js');"
+            "const out = window.JP_QUIZ.renderRuby('のパーティー用《よう》に探《さが》していたお詫《わ》び');"
+            "if (out !== 'のパーティー<ruby>用<rt>よう</rt></ruby>に<ruby>探<rt>さが</rt></ruby>していたお<ruby>詫<rt>わ</rt></ruby>び') {"
+            "  console.error('MISMATCH:', out); process.exit(1);"
+            "}"
+        )
+        proc = subprocess.run([node, "-e", js_code], cwd=str(PROJECT_ROOT), capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+
+    def test_live_day2_lesson_validates_as_v31_compact_spec(self) -> None:
+        raw_path = RAW_LESSONS_DIR / "2026-12-16.json"
+        if not raw_path.exists():
+            self.skipTest("2026-12-16.json not generated yet")
+        data = json.loads(raw_path.read_text(encoding="utf-8"))
+        self.assertEqual(data.get("schemaVersion"), "3.1")
+        report = validate_lesson_dict(data)
+        self.assertTrue(report.valid, msg=f"Live 2026-12-16 failed validation: {report.hard_errors}")
+        self.assertTrue(6 <= len(data["vocab"]) <= 9)
+        self.assertTrue(2 <= len(data["grammar"]) <= 3)
+        self.assertTrue(6 <= len(data["examples"]) <= 9)
+        for rq in data["reading"]["questions"]:
+            self.assertTrue(rq.get("optionsJa"))
+        for wt in data["writingTasks"]:
+            self.assertTrue(2 <= len(wt.get("fillBlanks", [])) <= 3)
+
     def test_live_day1_lesson_validates_as_v3_full_capacity(self) -> None:
         raw_path = RAW_LESSONS_DIR / "2026-12-15.json"
         if not raw_path.exists():

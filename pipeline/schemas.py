@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from pipeline.config import (
     CATEGORY_CODE_TO_NAME,
     DATE_RE,
+    DEFAULT_DIFFICULTY,
     EXERCISE_TYPE_BOUNDS,
     ISO_WEEK_RE,
     LISTENING_TYPE_BOUNDS,
@@ -21,6 +22,7 @@ from pipeline.config import (
     MAX_LISTENING_TASKS,
     MAX_READING_SENTENCES,
     MAX_VOCAB,
+    MAX_WRITING_BLANKS,
     MAX_WRITING_TASKS,
     MIN_CORE_GRAMMAR,
     MIN_DIALOGUE_LINES,
@@ -32,6 +34,7 @@ from pipeline.config import (
     MIN_READING_SENTENCES,
     MIN_VERB_COLLOCATIONS,
     MIN_VOCAB,
+    MIN_WRITING_BLANKS,
     MIN_WRITING_TASKS,
     READING_QUESTIONS_COUNT,
     SCHEMA_VERSION,
@@ -51,7 +54,8 @@ CategoryCodeLiteral = Literal[
     "drama_anime",
     "review",
 ]
-JlptLevelLiteral = Literal["N5", "N4", "N3"]
+JlptLevelLiteral = Literal["N5", "N4", "N3", "N2"]
+DifficultyLiteral = Literal["beginner", "intermediate", "advanced"]
 VoiceLiteral = Literal["female", "male"]
 SpeakerLiteral = Literal["A", "B"]
 GrammarTierLiteral = Literal["core", "support"]
@@ -221,6 +225,34 @@ class GrammarContrast(BaseModel):
     rightExample: str | None = None
 
 
+def clean_grammar_pattern_for_tts(pattern: str) -> str:
+    """Strip tilde/placeholder markers so TTS speaks only the core grammar pattern."""
+    cleaned = re.sub(r"[～〜~・／/（）()\[\]［］＿_]+", " ", pattern)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    return cleaned or pattern.strip()
+
+
+def _check_bilingual_ja_fields(
+    item_id: str,
+    prompt_ja: str | None,
+    prompt_ruby: str | None,
+    options_ja: list[str] | None,
+    options_ruby: list[str] | None,
+    answer_ja: str | None,
+) -> None:
+    if prompt_ja is not None and prompt_ruby is not None:
+        validate_ruby_matches_base(prompt_ja, prompt_ruby, f"{item_id}.promptRuby")
+    if options_ja is not None:
+        if answer_ja is None or not answer_ja.strip():
+            raise ValueError(f"{item_id}: answerJa is required when optionsJa is provided")
+        _check_four_options(f"{item_id}.optionsJa", options_ja, answer_ja)
+        if options_ruby is not None:
+            if len(options_ruby) != 4:
+                raise ValueError(f"{item_id}: optionsRuby must have 4 items matching optionsJa")
+            for idx, (base_opt, rb_opt) in enumerate(zip(options_ja, options_ruby)):
+                validate_ruby_matches_base(base_opt, rb_opt, f"{item_id}.optionsRuby[{idx}]")
+
+
 class GrammarItem(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
@@ -231,6 +263,7 @@ class GrammarItem(BaseModel):
     connection: str = Field(min_length=2)
     meaning: str = Field(min_length=2)
     nuance: str = Field(min_length=8)
+    patternAudioPath: str | None = None
     demoJa: str = Field(min_length=4)
     demoKana: str = Field(min_length=4)
     demoRuby: str = Field(min_length=4)
@@ -330,8 +363,13 @@ class ReadingQuestion(BaseModel):
     id: str = Field(min_length=4)
     level: JlptLevelLiteral
     promptZh: str = Field(min_length=4)
+    promptJa: str | None = None
+    promptRuby: str | None = None
     options: list[str] = Field(min_length=4, max_length=4)
     answer: str = Field(min_length=1)
+    optionsJa: list[str] | None = None
+    optionsRuby: list[str] | None = None
+    answerJa: str | None = None
     explanation: str = Field(min_length=8)
     linkedIds: list[str] = Field(min_length=1)
 
@@ -348,6 +386,14 @@ class ReadingQuestion(BaseModel):
         leak = find_quiz_leakage_reason(self.promptZh, self.answer, stripped)
         if leak:
             raise ValueError(f"{self.id}: {leak}")
+        _check_bilingual_ja_fields(
+            self.id,
+            self.promptJa,
+            self.promptRuby,
+            self.optionsJa,
+            self.optionsRuby,
+            self.answerJa,
+        )
         return self
 
 
@@ -434,8 +480,13 @@ class ListeningTaskBase(BaseModel):
 class DialogueComprehensionTask(ListeningTaskBase):
     type: Literal["dialogue_comprehension"] = "dialogue_comprehension"
     focusLineIds: list[str] = Field(default_factory=list)
+    promptJa: str | None = None
+    promptRuby: str | None = None
     options: list[str] = Field(min_length=4, max_length=4)
     answer: str = Field(min_length=1)
+    optionsJa: list[str] | None = None
+    optionsRuby: list[str] | None = None
+    answerJa: str | None = None
 
     @model_validator(mode="after")
     def _check_comp(self) -> "DialogueComprehensionTask":
@@ -443,6 +494,14 @@ class DialogueComprehensionTask(ListeningTaskBase):
         leak = find_quiz_leakage_reason(self.promptZh, self.answer, stripped)
         if leak:
             raise ValueError(f"{self.id}: {leak}")
+        _check_bilingual_ja_fields(
+            self.id,
+            self.promptJa,
+            self.promptRuby,
+            self.optionsJa,
+            self.optionsRuby,
+            self.answerJa,
+        )
         return self
 
 
@@ -534,7 +593,8 @@ class WritingTask(BaseModel):
     scaffoldJa: str = Field(min_length=4)
     scaffoldHintZh: str = Field(min_length=6)
     fillPromptJa: str = Field(min_length=4)
-    fillAnswers: list[str] = Field(min_length=1)
+    fillAnswers: list[str] = Field(default_factory=list)
+    fillBlanks: list[list[str]] | None = None
     acceptedAnswers: list[str] = Field(min_length=2)
     requiredPatterns: list[str] = Field(min_length=1)
     modelJa: str = Field(min_length=4)
@@ -562,10 +622,26 @@ class WritingTask(BaseModel):
     @model_validator(mode="after")
     def _check_writing(self) -> "WritingTask":
         validate_ruby_matches_base(self.modelJa, self.modelRuby, f"{self.id}.modelRuby")
-        if not QUIZ_BLANK_RE.search(self.fillPromptJa):
-            raise ValueError(f"{self.id}: fillPromptJa must contain a blank like （　　）")
-        if any(not a.strip() for a in self.fillAnswers):
-            raise ValueError(f"{self.id}: fillAnswers must not contain empty strings")
+        blanks_found = QUIZ_BLANK_RE.findall(self.fillPromptJa)
+        if not blanks_found:
+            raise ValueError(f"{self.id}: fillPromptJa must contain at least one blank like （　　）")
+        if self.fillBlanks is not None:
+            if not (1 <= len(self.fillBlanks) <= MAX_WRITING_BLANKS):
+                raise ValueError(
+                    f"{self.id}: fillBlanks must contain 1..{MAX_WRITING_BLANKS} blanks, got {len(self.fillBlanks)}"
+                )
+            if len(blanks_found) != len(self.fillBlanks):
+                raise ValueError(
+                    f"{self.id}: fillPromptJa has {len(blanks_found)} blanks but fillBlanks has {len(self.fillBlanks)} entries"
+                )
+            for idx, opts in enumerate(self.fillBlanks):
+                if not opts or any(not a.strip() for a in opts):
+                    raise ValueError(f"{self.id}: fillBlanks[{idx}] must have non-empty acceptable answers")
+            if not self.fillAnswers:
+                self.fillAnswers = list(self.fillBlanks[0])
+        else:
+            if not self.fillAnswers or any(not a.strip() for a in self.fillAnswers):
+                raise ValueError(f"{self.id}: either fillBlanks or non-empty fillAnswers is required")
         if any(not a.strip() for a in self.acceptedAnswers):
             raise ValueError(f"{self.id}: acceptedAnswers must not contain empty strings")
         if any(not p.strip() for p in self.requiredPatterns):
@@ -612,7 +688,7 @@ class MatchPair(BaseModel):
 class MatchPairsExercise(ExerciseBase):
     type: Literal["match_pairs"] = "match_pairs"
     promptZh: str = Field(default="將日文詞彙與對應的中文意思配對")
-    pairs: list[MatchPair] = Field(min_length=4, max_length=5)
+    pairs: list[MatchPair] = Field(min_length=4, max_length=9)
 
     @model_validator(mode="after")
     def _check_unique_pairs(self) -> "MatchPairsExercise":
@@ -745,6 +821,7 @@ class DailyLesson(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
     schemaVersion: str = Field(default=SCHEMA_VERSION)
+    difficulty: DifficultyLiteral = Field(default=DEFAULT_DIFFICULTY)
     date: str = Field(min_length=10, max_length=10)
     week: str = Field(min_length=8, max_length=8)
     weekday: int = Field(ge=0, le=6)
@@ -756,9 +833,9 @@ class DailyLesson(BaseModel):
     backgroundZh: str = Field(min_length=20)
     sources: list[SourceLink] = Field(default_factory=list, max_length=3)
 
-    vocab: list[VocabItem] = Field(min_length=MIN_VOCAB, max_length=MAX_VOCAB)
-    grammar: list[GrammarItem] = Field(min_length=MIN_GRAMMAR, max_length=MAX_GRAMMAR)
-    examples: list[PoolExample] = Field(min_length=MIN_EXAMPLES, max_length=MAX_EXAMPLES)
+    vocab: list[VocabItem] = Field(min_length=MIN_VOCAB, max_length=15)
+    grammar: list[GrammarItem] = Field(min_length=MIN_GRAMMAR, max_length=8)
+    examples: list[PoolExample] = Field(min_length=MIN_EXAMPLES, max_length=15)
     reading: ReadingPassage
     dialogue: list[DialogueLine] = Field(min_length=MIN_DIALOGUE_LINES, max_length=MAX_DIALOGUE_LINES)
     listeningTasks: list[ListeningTaskUnion] = Field(
@@ -797,6 +874,38 @@ class DailyLesson(BaseModel):
         # 3. Non-review lessons must include 1-3 source links
         if self.categoryCode != "review" and len(self.sources) < 1:
             raise ValueError("Non-review daily lesson must include at least 1 news source link.")
+
+        # 3b. v3.1 strict compact bounds, bilingual comprehension Qs & multi-blank writing
+        is_legacy_v30 = self.schemaVersion == "3.0"
+        if not is_legacy_v30:
+            if not (MIN_VOCAB <= len(self.vocab) <= MAX_VOCAB):
+                raise ValueError(
+                    f"v3.1 lesson vocab count must be in [{MIN_VOCAB}, {MAX_VOCAB}], got {len(self.vocab)}"
+                )
+            if not (MIN_GRAMMAR <= len(self.grammar) <= MAX_GRAMMAR):
+                raise ValueError(
+                    f"v3.1 lesson grammar count must be in [{MIN_GRAMMAR}, {MAX_GRAMMAR}], got {len(self.grammar)}"
+                )
+            if not (MIN_EXAMPLES <= len(self.examples) <= MAX_EXAMPLES):
+                raise ValueError(
+                    f"v3.1 lesson examples count must be in [{MIN_EXAMPLES}, {MAX_EXAMPLES}], got {len(self.examples)}"
+                )
+            for rq in self.reading.questions:
+                if not rq.promptJa or not rq.optionsJa or not rq.answerJa:
+                    raise ValueError(
+                        f"v3.1 reading question {rq.id} must include bilingual fields (promptJa, optionsJa, answerJa)"
+                    )
+            for lt in self.listeningTasks:
+                if isinstance(lt, DialogueComprehensionTask):
+                    if not lt.promptJa or not lt.optionsJa or not lt.answerJa:
+                        raise ValueError(
+                            f"v3.1 dialogue_comprehension {lt.id} must include bilingual fields (promptJa, optionsJa, answerJa)"
+                        )
+            for wt in self.writingTasks:
+                if not wt.fillBlanks or not (MIN_WRITING_BLANKS <= len(wt.fillBlanks) <= MAX_WRITING_BLANKS):
+                    raise ValueError(
+                        f"v3.1 writing task {wt.id} must include {MIN_WRITING_BLANKS}-{MAX_WRITING_BLANKS} fillBlanks"
+                    )
 
         # 4. Vocab uniqueness (IDs + surface words) & verb/collocation minimum
         vocab_ids = [v.id for v in self.vocab]

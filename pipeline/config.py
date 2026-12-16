@@ -37,7 +37,7 @@ VOCAB_BANK_JS_PATH: Final[Path] = DATA_DIR / "vocab_bank.js"
 GRAMMAR_BANK_JS_PATH: Final[Path] = DATA_DIR / "grammar_bank.js"
 INDEX_HTML_PATH: Final[Path] = PROJECT_ROOT / "index.html"
 
-SCHEMA_VERSION: Final[str] = "3.0"
+SCHEMA_VERSION: Final[str] = "3.1"
 
 # ---------------------------------------------------------------------------
 # Timezone (Asia/Taipei, UTC+08:00) & date helpers
@@ -176,24 +176,46 @@ def resolve_category_code(value: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# JLPT N5-N3 Mixed Difficulty & v3 Daily Lesson Bounds
+# JLPT N5-N2 Difficulty Tiers & v3.1 Compact Daily Lesson Bounds
 # ---------------------------------------------------------------------------
-ALLOWED_JLPT_LEVELS: Final[tuple[str, ...]] = ("N5", "N4", "N3")
+ALLOWED_JLPT_LEVELS: Final[tuple[str, ...]] = ("N5", "N4", "N3", "N2")
 
-MIN_VOCAB: Final[int] = 10
-MAX_VOCAB: Final[int] = 15
-TARGET_VOCAB: Final[int] = 15
-MIN_VERB_COLLOCATIONS: Final[int] = 4
+DIFFICULTY_SPECS: Final[dict[str, dict[str, object]]] = {
+    "beginner": {
+        "code": "beginner",
+        "label": "初級",
+        "jlpt": ("N5", "N4"),
+        "description": "基礎日常生字、短句與生活對話（N5–N4）",
+    },
+    "intermediate": {
+        "code": "intermediate",
+        "label": "中級",
+        "jlpt": ("N4", "N3"),
+        "description": "實務生活與職場時事應用（N4–N3）",
+    },
+    "advanced": {
+        "code": "advanced",
+        "label": "高級",
+        "jlpt": ("N3", "N2"),
+        "description": "新聞書面表現、進階文法與自然長句（N3–N2）",
+    },
+}
+DEFAULT_DIFFICULTY: Final[str] = "intermediate"
 
-MIN_GRAMMAR: Final[int] = 5
-MAX_GRAMMAR: Final[int] = 8
-TARGET_GRAMMAR: Final[int] = 8
-MIN_CORE_GRAMMAR: Final[int] = 2
-MIN_GRAMMAR_CONTRASTS: Final[int] = 2
+MIN_VOCAB: Final[int] = 6
+MAX_VOCAB: Final[int] = 9
+TARGET_VOCAB: Final[int] = 8
+MIN_VERB_COLLOCATIONS: Final[int] = 2
 
-MIN_EXAMPLES: Final[int] = 10
-MAX_EXAMPLES: Final[int] = 15
-TARGET_EXAMPLES: Final[int] = 15
+MIN_GRAMMAR: Final[int] = 2
+MAX_GRAMMAR: Final[int] = 3
+TARGET_GRAMMAR: Final[int] = 3
+MIN_CORE_GRAMMAR: Final[int] = 1
+MIN_GRAMMAR_CONTRASTS: Final[int] = 1
+
+MIN_EXAMPLES: Final[int] = 6
+MAX_EXAMPLES: Final[int] = 9
+TARGET_EXAMPLES: Final[int] = 8
 
 MIN_READING_SENTENCES: Final[int] = 4
 MAX_READING_SENTENCES: Final[int] = 6
@@ -202,23 +224,25 @@ READING_QUESTIONS_COUNT: Final[int] = 2
 MIN_DIALOGUE_LINES: Final[int] = 4
 MAX_DIALOGUE_LINES: Final[int] = 6
 
-MIN_LISTENING_TASKS: Final[int] = 4
+MIN_LISTENING_TASKS: Final[int] = 3
 MAX_LISTENING_TASKS: Final[int] = 6
 LISTENING_TYPE_BOUNDS: Final[dict[str, tuple[int, int]]] = {
-    "dialogue_comprehension": (2, 2),
+    "dialogue_comprehension": (1, 2),
     "listening_cloze": (1, 2),
     "audio_word_bank": (1, 2),
 }
 
 MIN_WRITING_TASKS: Final[int] = 2
 MAX_WRITING_TASKS: Final[int] = 3
+MIN_WRITING_BLANKS: Final[int] = 2
+MAX_WRITING_BLANKS: Final[int] = 3
 
-MIN_EXERCISES: Final[int] = 8
+MIN_EXERCISES: Final[int] = 5
 MAX_EXERCISES: Final[int] = 10
 EXERCISE_TYPE_BOUNDS: Final[dict[str, tuple[int, int]]] = {
-    "match_pairs": (2, 2),
-    "cloze_choice": (3, 3),
-    "word_bank": (2, 3),
+    "match_pairs": (1, 2),
+    "cloze_choice": (2, 3),
+    "word_bank": (1, 3),
     "dialogue_reply": (1, 2),
 }
 

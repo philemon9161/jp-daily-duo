@@ -210,12 +210,13 @@ def build_site_data(
             {v.level for v in lesson.vocab}
             | {g.level for g in lesson.grammar}
             | {e.level for e in lesson.exercises},
-            key=lambda lv: ("N5", "N4", "N3").index(lv),
+            key=lambda lv: ("N5", "N4", "N3", "N2").index(lv),
         )
         summary = {
             "date": lesson.date,
             "week": lesson.week,
             "weekday": lesson.weekday,
+            "difficulty": lesson.difficulty,
             "categoryCode": lesson.categoryCode,
             "categoryName": lesson.categoryName,
             "categorySeal": topic.seal,

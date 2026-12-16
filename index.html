@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#1F4E79">
-  <title>日々日本語｜每日時事日語學習帖（N5–N3）</title>
-  <meta name="description" content="日式教材風格每日日語微學習：每日 15 生字、8 文法、15 例句、短文閱讀、互動聽力、引導寫作、跟讀錄音對照、月曆補課與多週錯題自動回流。">
+  <title>日々日本語｜每日時事日語學習帖（N5–N2）</title>
+  <meta name="description" content="日式教材風格每日日語微學習：每日 6–9 生字、2–3 文法、6–9 例句、可調難易度、單卡聚焦翻頁、短文閱讀、互動聽力、多格寫作、節奏配對與多週錯題自動回流。">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="font-lg">
   <div id="app" class="app-shell">
     <!-- Top Editorial Utility Header -->
     <header class="site-header">
@@ -18,18 +18,23 @@
           <span class="brand-hanko" aria-hidden="true">日</span>
           <span class="brand-text">
             <span class="brand-title">日々日本語</span>
-            <span class="brand-meta">N5–N3 毎日学習帖</span>
+            <span class="brand-meta">毎日学習帖・N5–N2</span>
           </span>
         </button>
 
         <div class="header-controls" aria-label="閱讀與朗讀快捷工具">
           <button type="button" id="toggle-ruby-btn" class="tool-btn is-on" aria-pressed="true" title="開關漢字振假名">
-            <span class="tool-label">ふりがな</span>
+            <span class="tool-label">仮名</span>
             <span id="ruby-state-badge" class="tool-state">ON</span>
           </button>
 
+          <button type="button" id="cycle-font-btn" class="tool-btn" title="切換全站字體大小">
+            <span class="tool-label">字</span>
+            <span id="font-state-badge" class="tool-state">大</span>
+          </button>
+
           <button type="button" id="cycle-rate-btn" class="tool-btn" title="切換語音朗讀速度">
-            <span class="tool-label">速度</span>
+            <span class="tool-label">速</span>
             <span id="rate-state-badge" class="tool-state">1.0x</span>
           </button>
 
@@ -53,7 +58,7 @@
         </button>
         <button type="button" class="nav-link" data-tab="notebook">
           <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v16l-6.5-3.5L6 21V5a2 2 0 0 1 2-2z"/></svg>
-          <span>筆記本</span>
+          <span>收藏夾</span>
         </button>
         <button type="button" class="nav-link" data-tab="review">
           <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
@@ -85,7 +90,7 @@
       </button>
       <button type="button" class="m-tab" data-tab="notebook">
         <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v16l-6.5-3.5L6 21V5a2 2 0 0 1 2-2z"/></svg>
-        <span>筆記</span>
+        <span>收藏</span>
       </button>
       <button type="button" class="m-tab" data-tab="review">
         <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
@@ -99,7 +104,7 @@
     </nav>
   </div>
 
-  <!-- Lightbox / Modal Container (Word Popover, Flashcard Review, Profile Switcher) -->
+  <!-- Lightbox / Modal Container -->
   <div id="modal-root" class="modal-backdrop is-hidden" role="dialog" aria-modal="true"></div>
 
   <!-- Toast Container -->
@@ -107,14 +112,14 @@
 
   <noscript>
     <div class="noscript-notice">
-      本網站需要啟用 JavaScript 才能進行日語朗讀、跟讀錄音、互動練習與個人筆記同步。
+      本網站需要啟用 JavaScript 才能進行日語朗讀、跟讀錄音、互動練習與個人紀錄同步。
     </div>
   </noscript>
 
   <!-- DATA_VERSION -->
-  <script src="data/index.js?v=20261216003456"></script>
-  <script src="data/vocab_bank.js?v=20261216003456"></script>
-  <script src="data/grammar_bank.js?v=20261216003456"></script>
+  <script src="data/index.js?v=20261216153030"></script>
+  <script src="data/vocab_bank.js?v=20261216153030"></script>
+  <script src="data/grammar_bank.js?v=20261216153030"></script>
   <!-- /DATA_VERSION -->
 
   <script src="js/storage.js"></script>

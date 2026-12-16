@@ -34,7 +34,7 @@ from pipeline.config import (
     TTS_TIMEOUT_SECONDS,
     TTS_VOICES,
 )
-from pipeline.schemas import DailyLesson
+from pipeline.schemas import DailyLesson, clean_grammar_pattern_for_tts
 
 SynthFunc = Callable[[str, str, Path], Coroutine[Any, Any, None]]
 
@@ -86,6 +86,8 @@ def collect_audio_tasks(
         _add(f"vocab_{v.id}", v.word, "female")
 
     for idx, g in enumerate(lesson.grammar, start=1):
+        pattern_speech = clean_grammar_pattern_for_tts(g.pattern)
+        _add(f"grammar_{g.id}_pattern", pattern_speech, "female")
         _add(f"grammar_{g.id}_demo", g.demoJa, "female" if idx % 2 == 1 else "male")
 
     for ex_item in lesson.examples:
@@ -195,6 +197,7 @@ async def build_lesson_audio_async(
         v["audioPath"] = available_map.get(f"vocab_{v['id']}")
 
     for g in updated.get("grammar", []):
+        g["patternAudioPath"] = available_map.get(f"grammar_{g['id']}_pattern")
         g["demoAudioPath"] = available_map.get(f"grammar_{g['id']}_demo")
 
     for ex_item in updated.get("examples", []):

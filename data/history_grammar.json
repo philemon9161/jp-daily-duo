@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "3.0",
-  "updatedAt": "2026-12-16T00:34:56+08:00",
+  "schemaVersion": "3.1",
+  "updatedAt": "2026-12-16T15:30:30+08:00",
   "entries": [
     {
       "pattern": "～ことになった",
@@ -72,6 +72,33 @@
       "lastDate": "2026-12-15",
       "dates": [
         "2026-12-15"
+      ]
+    },
+    {
+      "pattern": "～ようにする",
+      "patternKey": "ようにする",
+      "firstDate": "2026-12-16",
+      "lastDate": "2026-12-16",
+      "dates": [
+        "2026-12-16"
+      ]
+    },
+    {
+      "pattern": "～ておく",
+      "patternKey": "ておく",
+      "firstDate": "2026-12-16",
+      "lastDate": "2026-12-16",
+      "dates": [
+        "2026-12-16"
+      ]
+    },
+    {
+      "pattern": "～ずに",
+      "patternKey": "ずに",
+      "firstDate": "2026-12-16",
+      "lastDate": "2026-12-16",
+      "dates": [
+        "2026-12-16"
       ]
     }
   ]

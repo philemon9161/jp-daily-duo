@@ -20,8 +20,16 @@ from pathlib import Path
 workspace = Path(WORKSPACES[0]) if WORKSPACES else Path.cwd()
 target_date = args.get("date")
 category_override = args.get("category")
+difficulty_level = args.get("difficulty", "intermediate")
 offline_mock = bool(args.get("offline_mock", False))
 max_revise_rounds = int(args.get("max_revise_rounds", 2))
+
+DIFFICULTY_GUIDE = {
+    "beginner": "初級（N5–N4 為主：基礎日常生字、簡明短句、生活情境）",
+    "intermediate": "中級（N4–N3 為主：實務生活與職場時事、自然複句）",
+    "advanced": "高級（N3–N2 為主：新聞書面表現、進階文法與較長語境）",
+}
+difficulty_desc = DIFFICULTY_GUIDE.get(difficulty_level, DIFFICULTY_GUIDE["intermediate"])
 
 prompts_dir = workspace / "pipeline" / "prompts"
 work_dir = workspace / "pipeline" / "work"
@@ -81,7 +89,7 @@ researcher_sys = (prompts_dir / "researcher.md").read_text(encoding="utf-8")
 research_brief = await agent(
     prompt=(
         f"{researcher_sys}\n\n"
-        f"## 當日參數\n- date: {lesson_date}\n- week: {lesson_week}\n- categoryCode: {category_code}\n\n"
+        f"## 當日參數\n- date: {lesson_date}\n- week: {lesson_week}\n- categoryCode: {category_code}\n- difficulty: {difficulty_level}（{difficulty_desc}）\n\n"
         f"## 候選資料 JSON\n```json\n{json.dumps(candidates_data, ensure_ascii=False, indent=2)}\n```\n"
     ),
     schema={"type": "object"},
@@ -96,13 +104,14 @@ log(f"Selected topic: {research_brief.get('titleZh', 'N/A')}")
 # ---------------------------------------------------------------------------
 # Phase 3a: Author Core Subagent (15 vocab + 8 grammar + 15 examples + reading + dialogue)
 # ---------------------------------------------------------------------------
-phase("3a. Author Core Subagent (15 Vocab / 8 Grammar / 15 Examples / Reading / Dialogue)")
+phase("3a. Author Core Subagent (6-9 Vocab / 2-3 Grammar / 6-9 Examples / Reading / Dialogue)")
 author_core_sys = (prompts_dir / "author_core.md").read_text(encoding="utf-8")
 core_draft = await agent(
     prompt=(
         f"{author_core_sys}\n\n"
         f"## 當日固定中繼資料（請完全照填）\n"
-        f"- schemaVersion: \"3.0\"\n"
+        f"- schemaVersion: \"3.1\"\n"
+        f"- difficulty: \"{difficulty_level}\"（{difficulty_desc}）\n"
         f"- date: \"{lesson_date}\"\n"
         f"- week: \"{lesson_week}\"\n"
         f"- weekday: {lesson_weekday}\n"

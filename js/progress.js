@@ -47,7 +47,11 @@
         showRuby: true,
         hideExampleZh: false,
         shadowingAutoPause: true,
-        dialogueSubtitleMode: "full" // "blind" | "ja" | "ruby" | "full"
+        dialogueSubtitleMode: "full", // "blind" | "ja" | "ruby" | "full"
+        difficulty: "intermediate",   // "beginner" | "intermediate" | "advanced"
+        fontSize: "lg",               // "md" | "lg" | "xl"
+        viewMode: "card",             // "card" | "list"
+        compLang: "ja"                // "ja" | "zh"
       }
     };
   }

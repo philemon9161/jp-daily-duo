@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "3.0",
-  "updatedAt": "2026-12-16T00:34:56+08:00",
+  "schemaVersion": "3.1",
+  "updatedAt": "2026-12-16T15:30:30+08:00",
   "entries": [
     {
       "date": "2026-12-15",
@@ -11,6 +11,18 @@
       "titleKey": "お店での在庫確認と発売中止のお知らせ",
       "urls": [
         "https://news.yahoo.co.jp/articles/61c1b0df96f5ef94ec2732b3af75d715a7f3f576?source=rss"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "week": "2026-W51",
+      "categoryCode": "social",
+      "titleZh": "日本限定商品推抽選制，防範轉賣引討論",
+      "subtitleJa": "限定コラボ商品の事前抽選と転売対策をめぐる話題",
+      "titleKey": "限定コラボ商品の事前抽選と転売対策をめぐる話題",
+      "urls": [
+        "https://www.j-cast.com/2026/12/16519872.html",
+        "https://news.yahoo.co.jp/pickup/6606436?source=rss"
       ]
     }
   ]
