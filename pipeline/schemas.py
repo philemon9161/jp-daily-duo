@@ -776,6 +776,7 @@ class DialogueContextTurn(BaseModel):
     ja: str = Field(min_length=1)
     kana: str = Field(min_length=1)
     zh: str = Field(min_length=1)
+    audioPath: str | None = None
 
     @field_validator("kana")
     @classmethod
@@ -815,7 +816,251 @@ ExerciseUnion = Annotated[
 
 
 # ---------------------------------------------------------------------------
-# DailyLesson v3 Root Contract
+# Shared Content Consistency Helper & Tier Content Model (v3.2 Multi-Tier)
+# ---------------------------------------------------------------------------
+_TIER_ALLOWED_JLPT: dict[str, set[str]] = {
+    "beginner": {"N5"},
+    "intermediate": {"N5", "N4"},
+    "advanced": {"N5", "N4", "N3"},
+}
+
+
+def _validate_content_block(
+    *,
+    prefix: str,
+    schema_version: str,
+    difficulty: DifficultyLiteral,
+    vocab: list[VocabItem],
+    grammar: list[GrammarItem],
+    examples: list[PoolExample],
+    reading: ReadingPassage,
+    dialogue: list[DialogueLine],
+    listening_tasks: list[ListeningTaskUnion],
+    writing_tasks: list[WritingTask],
+    exercises: list[ExerciseUnion],
+    strict_tier_jlpt: bool,
+) -> None:
+    tag = f"[{prefix}] " if prefix else ""
+    is_legacy_v30 = schema_version == "3.0"
+    if not is_legacy_v30:
+        if not (MIN_VOCAB <= len(vocab) <= MAX_VOCAB):
+            raise ValueError(
+                f"{tag}lesson vocab count must be in [{MIN_VOCAB}, {MAX_VOCAB}], got {len(vocab)}"
+            )
+        if not (MIN_GRAMMAR <= len(grammar) <= MAX_GRAMMAR):
+            raise ValueError(
+                f"{tag}lesson grammar count must be in [{MIN_GRAMMAR}, {MAX_GRAMMAR}], got {len(grammar)}"
+            )
+        if not (MIN_EXAMPLES <= len(examples) <= MAX_EXAMPLES):
+            raise ValueError(
+                f"{tag}lesson examples count must be in [{MIN_EXAMPLES}, {MAX_EXAMPLES}], got {len(examples)}"
+            )
+        for rq in reading.questions:
+            if not rq.promptJa or not rq.optionsJa or not rq.answerJa:
+                raise ValueError(
+                    f"{tag}reading question {rq.id} must include bilingual fields (promptJa, optionsJa, answerJa)"
+                )
+        for lt in listening_tasks:
+            if isinstance(lt, DialogueComprehensionTask):
+                if not lt.promptJa or not lt.optionsJa or not lt.answerJa:
+                    raise ValueError(
+                        f"{tag}dialogue_comprehension {lt.id} must include bilingual fields (promptJa, optionsJa, answerJa)"
+                    )
+        for wt in writing_tasks:
+            if not wt.fillBlanks or not (MIN_WRITING_BLANKS <= len(wt.fillBlanks) <= MAX_WRITING_BLANKS):
+                raise ValueError(
+                    f"{tag}writing task {wt.id} must include {MIN_WRITING_BLANKS}-{MAX_WRITING_BLANKS} fillBlanks"
+                )
+
+    # Vocab uniqueness (IDs + surface words) & verb/collocation minimum
+    vocab_ids = [v.id for v in vocab]
+    if len(set(vocab_ids)) != len(vocab_ids):
+        raise ValueError(f"{tag}Duplicate vocab IDs: {vocab_ids}")
+    vocab_words = [v.word.strip() for v in vocab]
+    if len(set(vocab_words)) != len(vocab_words):
+        raise ValueError(f"{tag}Duplicate vocab words within the same tier: {vocab_words}")
+    verb_count = sum(
+        1
+        for v in vocab
+        if v.isVerbOrCollocation or ("動詞" in v.pos) or ("搭配" in v.pos) or ("慣用" in v.pos)
+    )
+    if verb_count < MIN_VERB_COLLOCATIONS:
+        raise ValueError(
+            f"{tag}Lesson must include at least {MIN_VERB_COLLOCATIONS} verbs or verb collocations (got {verb_count})."
+        )
+
+    # Grammar uniqueness, core minimum & contrasts minimum
+    grammar_ids = [g.id for g in grammar]
+    if len(set(grammar_ids)) != len(grammar_ids):
+        raise ValueError(f"{tag}Duplicate grammar IDs: {grammar_ids}")
+    core_count = sum(1 for g in grammar if g.tier == "core")
+    if core_count < MIN_CORE_GRAMMAR:
+        raise ValueError(f"{tag}Lesson must include at least {MIN_CORE_GRAMMAR} core grammar items (got {core_count}).")
+    contrast_count = sum(1 for g in grammar if g.contrast is not None)
+    if contrast_count < MIN_GRAMMAR_CONTRASTS:
+        raise ValueError(
+            f"{tag}Lesson must include at least {MIN_GRAMMAR_CONTRASTS} grammar contrast comparisons (got {contrast_count})."
+        )
+
+    # Shared examples pool uniqueness & referential integrity
+    example_ids = [e.id for e in examples]
+    if len(set(example_ids)) != len(example_ids):
+        raise ValueError(f"{tag}Duplicate example IDs: {example_ids}")
+    example_id_set = set(example_ids)
+    vocab_id_set = set(vocab_ids)
+    grammar_id_set = set(grammar_ids)
+    valid_targets = vocab_id_set | grammar_id_set
+
+    for v in vocab:
+        bad = [eid for eid in v.exampleIds if eid not in example_id_set]
+        if bad:
+            raise ValueError(f"{tag}Vocab {v.id} references unknown exampleIds: {bad}")
+    for g in grammar:
+        bad = [eid for eid in g.exampleIds if eid not in example_id_set]
+        if bad:
+            raise ValueError(f"{tag}Grammar {g.id} references unknown exampleIds: {bad}")
+    for ex_item in examples:
+        bad_v = [vid for vid in ex_item.vocabIds if vid not in vocab_id_set]
+        if bad_v:
+            raise ValueError(f"{tag}Example {ex_item.id} references unknown vocabIds: {bad_v}")
+        bad_g = [gid for gid in ex_item.grammarIds if gid not in grammar_id_set]
+        if bad_g:
+            raise ValueError(f"{tag}Example {ex_item.id} references unknown grammarIds: {bad_g}")
+
+    # Reading passage highlightVocabIds & question linkedIds integrity
+    for sent in reading.sentences:
+        bad_hv = [vid for vid in sent.highlightVocabIds if vid not in vocab_id_set]
+        if bad_hv:
+            raise ValueError(f"{tag}Reading sentence {sent.id} has unknown highlightVocabIds: {bad_hv}")
+    for rq in reading.questions:
+        bad_rq = [lid for lid in rq.linkedIds if lid not in valid_targets]
+        if bad_rq:
+            raise ValueError(f"{tag}Reading question {rq.id} has unknown linkedIds: {bad_rq}")
+
+    # Dialogue line IDs unique
+    line_ids = [line.id for line in dialogue]
+    if len(set(line_ids)) != len(line_ids):
+        raise ValueError(f"{tag}Duplicate dialogue line IDs: {line_ids}")
+    line_id_set = set(line_ids)
+
+    # Listening tasks bounds & integrity
+    lt_ids = [t.id for t in listening_tasks]
+    if len(set(lt_ids)) != len(lt_ids):
+        raise ValueError(f"{tag}Duplicate listening task IDs: {lt_ids}")
+    lt_counts: dict[str, int] = {k: 0 for k in LISTENING_TYPE_BOUNDS}
+    for task in listening_tasks:
+        lt_counts[task.type] = lt_counts.get(task.type, 0) + 1
+        unknown = [lid for lid in task.linkedIds if lid not in valid_targets]
+        if unknown:
+            raise ValueError(f"{tag}Listening task {task.id} has unknown linkedIds: {unknown}")
+        if isinstance(task, DialogueComprehensionTask) and task.focusLineIds:
+            bad_fl = [fl for fl in task.focusLineIds if fl not in line_id_set]
+            if bad_fl:
+                raise ValueError(f"{tag}Listening task {task.id} has unknown focusLineIds: {bad_fl}")
+    for ltype, (lo, hi) in LISTENING_TYPE_BOUNDS.items():
+        cnt = lt_counts.get(ltype, 0)
+        if not (lo <= cnt <= hi):
+            raise ValueError(f"{tag}Listening task type {ltype!r} count must be in [{lo}, {hi}], got {cnt}")
+
+    # Writing tasks integrity
+    wt_ids = [w.id for w in writing_tasks]
+    if len(set(wt_ids)) != len(wt_ids):
+        raise ValueError(f"{tag}Duplicate writing task IDs: {wt_ids}")
+    for wt in writing_tasks:
+        if wt.targetGrammarId not in grammar_id_set:
+            raise ValueError(f"{tag}Writing task {wt.id} references unknown targetGrammarId: {wt.targetGrammarId!r}")
+        bad_rv = [vid for vid in wt.requiredVocabIds if vid not in vocab_id_set]
+        if bad_rv:
+            raise ValueError(f"{tag}Writing task {wt.id} references unknown requiredVocabIds: {bad_rv}")
+        unknown = [lid for lid in wt.linkedIds if lid not in valid_targets]
+        if unknown:
+            raise ValueError(f"{tag}Writing task {wt.id} has unknown linkedIds: {unknown}")
+
+    # Comprehensive exercises IDs unique, type bounds & linkedIds
+    ex_ids = [ex.id for ex in exercises]
+    if len(set(ex_ids)) != len(ex_ids):
+        raise ValueError(f"{tag}Duplicate exercise IDs: {ex_ids}")
+    counts: dict[str, int] = {k: 0 for k in EXERCISE_TYPE_BOUNDS}
+    for ex in exercises:
+        counts[ex.type] = counts.get(ex.type, 0) + 1
+        unknown = [lid for lid in ex.linkedIds if lid not in valid_targets]
+        if unknown:
+            raise ValueError(f"{tag}Exercise {ex.id} has unknown linkedIds: {unknown}")
+    for ex_type, (lo, hi) in EXERCISE_TYPE_BOUNDS.items():
+        cnt = counts.get(ex_type, 0)
+        if not (lo <= cnt <= hi):
+            raise ValueError(f"{tag}Exercise type {ex_type!r} count must be in [{lo}, {hi}], got {cnt}")
+
+    # JLPT level checks
+    all_levels = (
+        {v.level for v in vocab}
+        | {g.level for g in grammar}
+        | {e.level for e in exercises}
+        | {ex_item.level for ex_item in examples}
+        | {rq.level for rq in reading.questions}
+        | {lt.level for lt in listening_tasks}
+        | {wt.level for wt in writing_tasks}
+    )
+    if strict_tier_jlpt:
+        allowed = _TIER_ALLOWED_JLPT[difficulty]
+        disallowed = all_levels - allowed
+        if disallowed:
+            raise ValueError(
+                f"{tag}Tier {difficulty!r} only allows JLPT levels {sorted(allowed)}, found {sorted(disallowed)}"
+            )
+        if difficulty == "intermediate" and "N4" not in all_levels:
+            raise ValueError(f"{tag}Tier 'intermediate' (N5-N4) must include N4 items (got {sorted(all_levels)})")
+        if difficulty == "advanced" and "N3" not in all_levels:
+            raise ValueError(f"{tag}Tier 'advanced' (N5-N3) must include N3 items (got {sorted(all_levels)})")
+    else:
+        core_levels = {v.level for v in vocab} | {g.level for g in grammar} | {e.level for e in exercises}
+        if difficulty != "beginner" and len(core_levels) < 2:
+            raise ValueError(
+                f"{tag}Daily lesson should mix difficulty levels (at least 2 distinct levels, got {sorted(core_levels)})"
+            )
+
+
+class LessonTierContent(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    difficulty: DifficultyLiteral
+    canDoZh: str | None = None
+    vocab: list[VocabItem] = Field(min_length=MIN_VOCAB, max_length=MAX_VOCAB)
+    grammar: list[GrammarItem] = Field(min_length=MIN_GRAMMAR, max_length=MAX_GRAMMAR)
+    examples: list[PoolExample] = Field(min_length=MIN_EXAMPLES, max_length=MAX_EXAMPLES)
+    reading: ReadingPassage
+    dialogue: list[DialogueLine] = Field(min_length=MIN_DIALOGUE_LINES, max_length=MAX_DIALOGUE_LINES)
+    listeningTasks: list[ListeningTaskUnion] = Field(
+        min_length=MIN_LISTENING_TASKS,
+        max_length=MAX_LISTENING_TASKS,
+    )
+    writingTasks: list[WritingTask] = Field(
+        min_length=MIN_WRITING_TASKS,
+        max_length=MAX_WRITING_TASKS,
+    )
+    exercises: list[ExerciseUnion] = Field(min_length=MIN_EXERCISES, max_length=MAX_EXERCISES)
+
+    @model_validator(mode="after")
+    def _validate_tier(self) -> "LessonTierContent":
+        _validate_content_block(
+            prefix=f"tier:{self.difficulty}",
+            schema_version=SCHEMA_VERSION,
+            difficulty=self.difficulty,
+            vocab=self.vocab,
+            grammar=self.grammar,
+            examples=self.examples,
+            reading=self.reading,
+            dialogue=self.dialogue,
+            listening_tasks=self.listeningTasks,
+            writing_tasks=self.writingTasks,
+            exercises=self.exercises,
+            strict_tier_jlpt=True,
+        )
+        return self
+
+
+# ---------------------------------------------------------------------------
+# DailyLesson v3 Root Contract (supports v3.0, v3.1, and v3.2 multi-tier)
 # ---------------------------------------------------------------------------
 class DailyLesson(BaseModel):
     model_config = ConfigDict(extra="ignore")
@@ -847,6 +1092,7 @@ class DailyLesson(BaseModel):
         max_length=MAX_WRITING_TASKS,
     )
     exercises: list[ExerciseUnion] = Field(min_length=MIN_EXERCISES, max_length=MAX_EXERCISES)
+    tiers: dict[DifficultyLiteral, LessonTierContent] | None = None
     reviewMeta: dict[str, Any] | None = None
 
     @model_validator(mode="after")
@@ -875,167 +1121,30 @@ class DailyLesson(BaseModel):
         if self.categoryCode != "review" and len(self.sources) < 1:
             raise ValueError("Non-review daily lesson must include at least 1 news source link.")
 
-        # 3b. v3.1 strict compact bounds, bilingual comprehension Qs & multi-blank writing
-        is_legacy_v30 = self.schemaVersion == "3.0"
-        if not is_legacy_v30:
-            if not (MIN_VOCAB <= len(self.vocab) <= MAX_VOCAB):
-                raise ValueError(
-                    f"v3.1 lesson vocab count must be in [{MIN_VOCAB}, {MAX_VOCAB}], got {len(self.vocab)}"
-                )
-            if not (MIN_GRAMMAR <= len(self.grammar) <= MAX_GRAMMAR):
-                raise ValueError(
-                    f"v3.1 lesson grammar count must be in [{MIN_GRAMMAR}, {MAX_GRAMMAR}], got {len(self.grammar)}"
-                )
-            if not (MIN_EXAMPLES <= len(self.examples) <= MAX_EXAMPLES):
-                raise ValueError(
-                    f"v3.1 lesson examples count must be in [{MIN_EXAMPLES}, {MAX_EXAMPLES}], got {len(self.examples)}"
-                )
-            for rq in self.reading.questions:
-                if not rq.promptJa or not rq.optionsJa or not rq.answerJa:
-                    raise ValueError(
-                        f"v3.1 reading question {rq.id} must include bilingual fields (promptJa, optionsJa, answerJa)"
-                    )
-            for lt in self.listeningTasks:
-                if isinstance(lt, DialogueComprehensionTask):
-                    if not lt.promptJa or not lt.optionsJa or not lt.answerJa:
-                        raise ValueError(
-                            f"v3.1 dialogue_comprehension {lt.id} must include bilingual fields (promptJa, optionsJa, answerJa)"
-                        )
-            for wt in self.writingTasks:
-                if not wt.fillBlanks or not (MIN_WRITING_BLANKS <= len(wt.fillBlanks) <= MAX_WRITING_BLANKS):
-                    raise ValueError(
-                        f"v3.1 writing task {wt.id} must include {MIN_WRITING_BLANKS}-{MAX_WRITING_BLANKS} fillBlanks"
-                    )
-
-        # 4. Vocab uniqueness (IDs + surface words) & verb/collocation minimum
-        vocab_ids = [v.id for v in self.vocab]
-        if len(set(vocab_ids)) != len(vocab_ids):
-            raise ValueError(f"Duplicate vocab IDs: {vocab_ids}")
-        vocab_words = [v.word.strip() for v in self.vocab]
-        if len(set(vocab_words)) != len(vocab_words):
-            raise ValueError(f"Duplicate vocab words within the same lesson: {vocab_words}")
-        verb_count = sum(
-            1
-            for v in self.vocab
-            if v.isVerbOrCollocation or ("動詞" in v.pos) or ("搭配" in v.pos) or ("慣用" in v.pos)
+        # 4. Validate root content block (strict tier JLPT only on v3.2+)
+        strict_root_jlpt = self.schemaVersion not in ("3.0", "3.1")
+        _validate_content_block(
+            prefix="",
+            schema_version=self.schemaVersion,
+            difficulty=self.difficulty,
+            vocab=self.vocab,
+            grammar=self.grammar,
+            examples=self.examples,
+            reading=self.reading,
+            dialogue=self.dialogue,
+            listening_tasks=self.listeningTasks,
+            writing_tasks=self.writingTasks,
+            exercises=self.exercises,
+            strict_tier_jlpt=strict_root_jlpt,
         )
-        if verb_count < MIN_VERB_COLLOCATIONS:
-            raise ValueError(
-                f"Lesson must include at least {MIN_VERB_COLLOCATIONS} verbs or verb collocations (got {verb_count})."
-            )
 
-        # 5. Grammar uniqueness, core minimum & contrasts minimum
-        grammar_ids = [g.id for g in self.grammar]
-        if len(set(grammar_ids)) != len(grammar_ids):
-            raise ValueError(f"Duplicate grammar IDs: {grammar_ids}")
-        core_count = sum(1 for g in self.grammar if g.tier == "core")
-        if core_count < MIN_CORE_GRAMMAR:
-            raise ValueError(f"Lesson must include at least {MIN_CORE_GRAMMAR} core grammar items (got {core_count}).")
-        contrast_count = sum(1 for g in self.grammar if g.contrast is not None)
-        if contrast_count < MIN_GRAMMAR_CONTRASTS:
-            raise ValueError(
-                f"Lesson must include at least {MIN_GRAMMAR_CONTRASTS} grammar contrast comparisons (got {contrast_count})."
-            )
-
-        # 6. Shared examples pool uniqueness & referential integrity
-        example_ids = [e.id for e in self.examples]
-        if len(set(example_ids)) != len(example_ids):
-            raise ValueError(f"Duplicate example IDs: {example_ids}")
-        example_id_set = set(example_ids)
-        vocab_id_set = set(vocab_ids)
-        grammar_id_set = set(grammar_ids)
-        valid_targets = vocab_id_set | grammar_id_set
-
-        for v in self.vocab:
-            bad = [eid for eid in v.exampleIds if eid not in example_id_set]
-            if bad:
-                raise ValueError(f"Vocab {v.id} references unknown exampleIds: {bad}")
-        for g in self.grammar:
-            bad = [eid for eid in g.exampleIds if eid not in example_id_set]
-            if bad:
-                raise ValueError(f"Grammar {g.id} references unknown exampleIds: {bad}")
-        for ex_item in self.examples:
-            bad_v = [vid for vid in ex_item.vocabIds if vid not in vocab_id_set]
-            if bad_v:
-                raise ValueError(f"Example {ex_item.id} references unknown vocabIds: {bad_v}")
-            bad_g = [gid for gid in ex_item.grammarIds if gid not in grammar_id_set]
-            if bad_g:
-                raise ValueError(f"Example {ex_item.id} references unknown grammarIds: {bad_g}")
-
-        # 7. Reading passage highlightVocabIds & question linkedIds integrity
-        for sent in self.reading.sentences:
-            bad_hv = [vid for vid in sent.highlightVocabIds if vid not in vocab_id_set]
-            if bad_hv:
-                raise ValueError(f"Reading sentence {sent.id} has unknown highlightVocabIds: {bad_hv}")
-        for rq in self.reading.questions:
-            bad_rq = [lid for lid in rq.linkedIds if lid not in valid_targets]
-            if bad_rq:
-                raise ValueError(f"Reading question {rq.id} has unknown linkedIds: {bad_rq}")
-
-        # 8. Dialogue line IDs unique
-        line_ids = [line.id for line in self.dialogue]
-        if len(set(line_ids)) != len(line_ids):
-            raise ValueError(f"Duplicate dialogue line IDs: {line_ids}")
-        line_id_set = set(line_ids)
-
-        # 9. Listening tasks bounds & integrity
-        lt_ids = [t.id for t in self.listeningTasks]
-        if len(set(lt_ids)) != len(lt_ids):
-            raise ValueError(f"Duplicate listening task IDs: {lt_ids}")
-        lt_counts: dict[str, int] = {k: 0 for k in LISTENING_TYPE_BOUNDS}
-        for task in self.listeningTasks:
-            lt_counts[task.type] = lt_counts.get(task.type, 0) + 1
-            unknown = [lid for lid in task.linkedIds if lid not in valid_targets]
-            if unknown:
-                raise ValueError(f"Listening task {task.id} has unknown linkedIds: {unknown}")
-            if isinstance(task, DialogueComprehensionTask) and task.focusLineIds:
-                bad_fl = [fl for fl in task.focusLineIds if fl not in line_id_set]
-                if bad_fl:
-                    raise ValueError(f"Listening task {task.id} has unknown focusLineIds: {bad_fl}")
-        for ltype, (lo, hi) in LISTENING_TYPE_BOUNDS.items():
-            cnt = lt_counts.get(ltype, 0)
-            if not (lo <= cnt <= hi):
-                raise ValueError(f"Listening task type {ltype!r} count must be in [{lo}, {hi}], got {cnt}")
-
-        # 10. Writing tasks integrity
-        wt_ids = [w.id for w in self.writingTasks]
-        if len(set(wt_ids)) != len(wt_ids):
-            raise ValueError(f"Duplicate writing task IDs: {wt_ids}")
-        for wt in self.writingTasks:
-            if wt.targetGrammarId not in grammar_id_set:
-                raise ValueError(f"Writing task {wt.id} references unknown targetGrammarId: {wt.targetGrammarId!r}")
-            bad_rv = [vid for vid in wt.requiredVocabIds if vid not in vocab_id_set]
-            if bad_rv:
-                raise ValueError(f"Writing task {wt.id} references unknown requiredVocabIds: {bad_rv}")
-            unknown = [lid for lid in wt.linkedIds if lid not in valid_targets]
-            if unknown:
-                raise ValueError(f"Writing task {wt.id} has unknown linkedIds: {unknown}")
-
-        # 11. Comprehensive exercises IDs unique, type bounds & linkedIds
-        ex_ids = [ex.id for ex in self.exercises]
-        if len(set(ex_ids)) != len(ex_ids):
-            raise ValueError(f"Duplicate exercise IDs: {ex_ids}")
-        counts: dict[str, int] = {k: 0 for k in EXERCISE_TYPE_BOUNDS}
-        for ex in self.exercises:
-            counts[ex.type] = counts.get(ex.type, 0) + 1
-            unknown = [lid for lid in ex.linkedIds if lid not in valid_targets]
-            if unknown:
-                raise ValueError(f"Exercise {ex.id} has unknown linkedIds: {unknown}")
-        for ex_type, (lo, hi) in EXERCISE_TYPE_BOUNDS.items():
-            cnt = counts.get(ex_type, 0)
-            if not (lo <= cnt <= hi):
-                raise ValueError(f"Exercise type {ex_type!r} count must be in [{lo}, {hi}], got {cnt}")
-
-        # 12. Mixed N5-N3 level check
-        all_levels = (
-            {v.level for v in self.vocab}
-            | {g.level for g in self.grammar}
-            | {e.level for e in self.exercises}
-        )
-        if len(all_levels) < 2:
-            raise ValueError(
-                f"Daily lesson should mix N5-N3 difficulty levels (at least 2 distinct levels, got {sorted(all_levels)})"
-            )
+        # 5. Validate multi-tier keys if present
+        if self.tiers is not None:
+            for tier_key, tier_obj in self.tiers.items():
+                if tier_obj.difficulty != tier_key:
+                    raise ValueError(
+                        f"tiers[{tier_key!r}].difficulty={tier_obj.difficulty!r} does not match key {tier_key!r}"
+                    )
 
         return self
 
@@ -1050,6 +1159,8 @@ class CandidateItem(BaseModel):
     categoryCode: CategoryCodeLiteral
     sourceId: str
     sourceName: str
+    tier: str = "jp_main"
+    lang: str = "ja"
     title: str
     summary: str = ""
     url: str

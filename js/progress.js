@@ -289,6 +289,7 @@
       state.mistakes[mKey] = {
         key: mKey,
         lessonDate: info.lessonDate,
+        difficulty: info.difficulty || null,
         section: sec,
         itemId: info.itemId,
         promptPreview: String(info.promptPreview || "").slice(0, 80),

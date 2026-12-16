@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "3.1",
-  "updatedAt": "2026-12-16T15:30:30+08:00",
+  "schemaVersion": "3.2",
+  "updatedAt": "2026-12-17T00:00:32+08:00",
   "entries": [
     {
       "date": "2026-12-15",
@@ -23,6 +23,17 @@
       "urls": [
         "https://www.j-cast.com/2026/12/16519872.html",
         "https://news.yahoo.co.jp/pickup/6606436?source=rss"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "week": "2026-W51",
+      "categoryCode": "culture",
+      "titleZh": "班克西街頭新作亮相，幽默聊年末日常",
+      "subtitleJa": "バンクシーの新しい作品と街のアートについての会話",
+      "titleKey": "バンクシーの新しい作品と街のアートについての会話",
+      "urls": [
+        "https://www.bbc.co.uk/news/articles/cw8dvznpd19yo?at_medium=RSS&at_campaign=rss"
       ]
     }
   ]

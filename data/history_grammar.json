@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "3.1",
-  "updatedAt": "2026-12-16T15:30:30+08:00",
+  "schemaVersion": "3.2",
+  "updatedAt": "2026-12-17T00:00:32+08:00",
   "entries": [
     {
       "pattern": "～ことになった",
@@ -99,6 +99,87 @@
       "lastDate": "2026-12-16",
       "dates": [
         "2026-12-16"
+      ]
+    },
+    {
+      "pattern": "～たいです",
+      "patternKey": "たいです",
+      "firstDate": "2026-12-17",
+      "lastDate": "2026-12-17",
+      "dates": [
+        "2026-12-17"
+      ]
+    },
+    {
+      "pattern": "～と思います",
+      "patternKey": "と思います",
+      "firstDate": "2026-12-17",
+      "lastDate": "2026-12-17",
+      "dates": [
+        "2026-12-17"
+      ]
+    },
+    {
+      "pattern": "～ませんか",
+      "patternKey": "ませんか",
+      "firstDate": "2026-12-17",
+      "lastDate": "2026-12-17",
+      "dates": [
+        "2026-12-17"
+      ]
+    },
+    {
+      "pattern": "～てみる",
+      "patternKey": "てみる",
+      "firstDate": "2026-12-17",
+      "lastDate": "2026-12-17",
+      "dates": [
+        "2026-12-17"
+      ]
+    },
+    {
+      "pattern": "～ので",
+      "patternKey": "ので",
+      "firstDate": "2026-12-17",
+      "lastDate": "2026-12-17",
+      "dates": [
+        "2026-12-17"
+      ]
+    },
+    {
+      "pattern": "～たり～たりする",
+      "patternKey": "たりたりする",
+      "firstDate": "2026-12-17",
+      "lastDate": "2026-12-17",
+      "dates": [
+        "2026-12-17"
+      ]
+    },
+    {
+      "pattern": "～によると",
+      "patternKey": "によると",
+      "firstDate": "2026-12-17",
+      "lastDate": "2026-12-17",
+      "dates": [
+        "2026-12-17"
+      ]
+    },
+    {
+      "pattern": "～を通して",
+      "patternKey": "を通して",
+      "firstDate": "2026-12-17",
+      "lastDate": "2026-12-17",
+      "dates": [
+        "2026-12-17"
+      ]
+    },
+    {
+      "pattern": "～わけではない",
+      "patternKey": "わけではない",
+      "firstDate": "2026-12-17",
+      "lastDate": "2026-12-17",
+      "dates": [
+        "2026-12-17"
       ]
     }
   ]

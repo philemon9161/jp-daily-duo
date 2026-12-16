@@ -18,6 +18,9 @@ window.JP_V3_VOCAB = [
     "dates": [
       "2026-12-15"
     ],
+    "difficulties": [
+      "intermediate"
+    ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
     "categorySeal": "旅",
@@ -56,6 +59,9 @@ window.JP_V3_VOCAB = [
     "audioPath": "data/audio/2026-12-15/vocab_v-tana.mp3",
     "dates": [
       "2026-12-15"
+    ],
+    "difficulties": [
+      "intermediate"
     ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
@@ -96,6 +102,9 @@ window.JP_V3_VOCAB = [
     "dates": [
       "2026-12-15"
     ],
+    "difficulties": [
+      "intermediate"
+    ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
     "categorySeal": "旅",
@@ -134,6 +143,9 @@ window.JP_V3_VOCAB = [
     "audioPath": "data/audio/2026-12-15/vocab_v-mitsukaru.mp3",
     "dates": [
       "2026-12-15"
+    ],
+    "difficulties": [
+      "intermediate"
     ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
@@ -174,6 +186,9 @@ window.JP_V3_VOCAB = [
     "dates": [
       "2026-12-15"
     ],
+    "difficulties": [
+      "intermediate"
+    ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
     "categorySeal": "旅",
@@ -212,6 +227,9 @@ window.JP_V3_VOCAB = [
     "audioPath": "data/audio/2026-12-15/vocab_v-owabi.mp3",
     "dates": [
       "2026-12-15"
+    ],
+    "difficulties": [
+      "intermediate"
     ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
@@ -252,6 +270,9 @@ window.JP_V3_VOCAB = [
     "dates": [
       "2026-12-15"
     ],
+    "difficulties": [
+      "intermediate"
+    ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
     "categorySeal": "旅",
@@ -291,6 +312,9 @@ window.JP_V3_VOCAB = [
     "dates": [
       "2026-12-15"
     ],
+    "difficulties": [
+      "intermediate"
+    ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
     "categorySeal": "旅",
@@ -328,6 +352,9 @@ window.JP_V3_VOCAB = [
     "audioPath": "data/audio/2026-12-15/vocab_v-chushi.mp3",
     "dates": [
       "2026-12-15"
+    ],
+    "difficulties": [
+      "intermediate"
     ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
@@ -368,6 +395,9 @@ window.JP_V3_VOCAB = [
     "dates": [
       "2026-12-15"
     ],
+    "difficulties": [
+      "intermediate"
+    ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
     "categorySeal": "旅",
@@ -407,6 +437,9 @@ window.JP_V3_VOCAB = [
     "dates": [
       "2026-12-15"
     ],
+    "difficulties": [
+      "intermediate"
+    ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
     "categorySeal": "旅",
@@ -444,6 +477,9 @@ window.JP_V3_VOCAB = [
     "audioPath": "data/audio/2026-12-15/vocab_v-happyo-suru.mp3",
     "dates": [
       "2026-12-15"
+    ],
+    "difficulties": [
+      "intermediate"
     ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
@@ -484,6 +520,9 @@ window.JP_V3_VOCAB = [
     "dates": [
       "2026-12-15"
     ],
+    "difficulties": [
+      "intermediate"
+    ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
     "categorySeal": "旅",
@@ -523,6 +562,9 @@ window.JP_V3_VOCAB = [
     "dates": [
       "2026-12-15"
     ],
+    "difficulties": [
+      "intermediate"
+    ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
     "categorySeal": "旅",
@@ -561,6 +603,9 @@ window.JP_V3_VOCAB = [
     "dates": [
       "2026-12-15"
     ],
+    "difficulties": [
+      "intermediate"
+    ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
     "categorySeal": "旅",
@@ -598,6 +643,9 @@ window.JP_V3_VOCAB = [
     "audioPath": "data/audio/2026-12-16/vocab_v-gentei.mp3",
     "dates": [
       "2026-12-16"
+    ],
+    "difficulties": [
+      "intermediate"
     ],
     "categoryCode": "social",
     "categoryName": "社群熱議",
@@ -638,6 +686,9 @@ window.JP_V3_VOCAB = [
     "dates": [
       "2026-12-16"
     ],
+    "difficulties": [
+      "intermediate"
+    ],
     "categoryCode": "social",
     "categoryName": "社群熱議",
     "categorySeal": "話",
@@ -676,6 +727,9 @@ window.JP_V3_VOCAB = [
     "audioPath": "data/audio/2026-12-16/vocab_v-tenbai.mp3",
     "dates": [
       "2026-12-16"
+    ],
+    "difficulties": [
+      "intermediate"
     ],
     "categoryCode": "social",
     "categoryName": "社群熱議",
@@ -717,6 +771,9 @@ window.JP_V3_VOCAB = [
     "dates": [
       "2026-12-16"
     ],
+    "difficulties": [
+      "intermediate"
+    ],
     "categoryCode": "social",
     "categoryName": "社群熱議",
     "categorySeal": "話",
@@ -755,6 +812,9 @@ window.JP_V3_VOCAB = [
     "audioPath": "data/audio/2026-12-16/vocab_v-fusegu.mp3",
     "dates": [
       "2026-12-16"
+    ],
+    "difficulties": [
+      "intermediate"
     ],
     "categoryCode": "social",
     "categoryName": "社群熱議",
@@ -795,6 +855,9 @@ window.JP_V3_VOCAB = [
     "dates": [
       "2026-12-16"
     ],
+    "difficulties": [
+      "intermediate"
+    ],
     "categoryCode": "social",
     "categoryName": "社群熱議",
     "categorySeal": "話",
@@ -832,6 +895,9 @@ window.JP_V3_VOCAB = [
     "audioPath": "data/audio/2026-12-16/vocab_v-konzatsu.mp3",
     "dates": [
       "2026-12-16"
+    ],
+    "difficulties": [
+      "intermediate"
     ],
     "categoryCode": "social",
     "categoryName": "社群熱議",
@@ -872,6 +938,9 @@ window.JP_V3_VOCAB = [
     "dates": [
       "2026-12-16"
     ],
+    "difficulties": [
+      "intermediate"
+    ],
     "categoryCode": "social",
     "categoryName": "社群熱議",
     "categorySeal": "話",
@@ -891,6 +960,884 @@ window.JP_V3_VOCAB = [
         "g-te-oku"
       ],
       "audioPath": "data/audio/2026-12-16/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-e",
+    "word": "絵",
+    "reading": "え",
+    "ruby": "絵《え》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "畫、圖畫",
+    "nuance": "指繪畫作品或圖畫，常搭配「絵をかく（畫畫）」或「絵を見る（看畫）」使用，是日常會話必備的基礎詞彙。",
+    "exampleIds": [
+      "E01",
+      "E02",
+      "E03",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-17/beg_vocab_v-e.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "この町の建物に大きい絵があります。",
+      "kana": "このまちのたてものにおおきいえがあります。",
+      "ruby": "この町《まち》の建《たて》物《もの》に大《おお》きい絵《え》があります。",
+      "zh": "這個城鎮的建築物上有一幅很大的畫。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-machi",
+        "v-e"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-17/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-machi",
+    "word": "町",
+    "reading": "まち",
+    "ruby": "町《まち》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "城鎮、街道",
+    "nuance": "指人們居住、店鋪林立的城鎮或街道區域；初級階段常寫作「町」，用來描述住家附近或新聞裡的城市風景。",
+    "exampleIds": [
+      "E01",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-17/beg_vocab_v-machi.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "この町の建物に大きい絵があります。",
+      "kana": "このまちのたてものにおおきいえがあります。",
+      "ruby": "この町《まち》の建《たて》物《もの》に大《おお》きい絵《え》があります。",
+      "zh": "這個城鎮的建築物上有一幅很大的畫。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-machi",
+        "v-e"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-17/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-yuumei",
+    "word": "有名",
+    "reading": "ゆうめい",
+    "ruby": "有《ゆう》名《めい》",
+    "pos": "な形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "有名的、知名的",
+    "nuance": "表示人、地點或作品廣為人知。修飾名詞時須加上「な」，例如「有名な絵（有名的畫）」；接在句尾時可說「有名です」。",
+    "exampleIds": [
+      "E02",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-17/beg_vocab_v-yuumei.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "この絵をかいた人はとても有名だと思います。",
+      "kana": "このえをかいたひとはとてもゆうめいだとおもいます。",
+      "ruby": "この絵《え》をかいた人《ひと》はとても有《ゆう》名《めい》だと思《おも》います。",
+      "zh": "我覺得畫這幅畫的人非常有名。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-e",
+        "v-yuumei"
+      ],
+      "grammarIds": [
+        "g-to-omoimasu"
+      ],
+      "audioPath": "data/audio/2026-12-17/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-omoshiroi",
+    "word": "面白い",
+    "reading": "おもしろい",
+    "ruby": "面《おも》白《しろ》い",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "有趣的、好笑的",
+    "nuance": "表示事物讓人覺得有趣、吸引人或幽默好笑，既可用於書本與電影，也常用於稱讚創意十足的藝術作品。",
+    "exampleIds": [
+      "E03"
+    ],
+    "audioPath": "data/audio/2026-12-17/beg_vocab_v-omoshiroi.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "この絵はとても面白いと思います。",
+      "kana": "このえはとてもおもしろいとおもいます。",
+      "ruby": "この絵《え》はとても面《おも》白《しろ》いと思《おも》います。",
+      "zh": "我覺得這幅畫非常有趣。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-e",
+        "v-omoshiroi"
+      ],
+      "grammarIds": [
+        "g-to-omoimasu"
+      ],
+      "audioPath": "data/audio/2026-12-17/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-kaisha",
+    "word": "会社",
+    "reading": "かいしゃ",
+    "ruby": "会《かい》社《しゃ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "公司",
+    "nuance": "指上班工作的企業或公司組織，常搭配「会社の人（公司同事）」或「会社へ行く（去公司）」使用。",
+    "exampleIds": [
+      "E07",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-17/beg_vocab_v-kaisha.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E07",
+      "ja": "十二月に会社のみんなとパーティーをしませんか。",
+      "kana": "じゅうにがつにかいしゃのみんなとパーティーをしませんか。",
+      "ruby": "十《じゅう》二《に》月《がつ》に会《かい》社《しゃ》のみんなとパーティーをしませんか。",
+      "zh": "十二月要不要和公司的大家一起辦派對呢？",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-kaisha",
+        "v-paatii"
+      ],
+      "grammarIds": [
+        "g-masenka"
+      ],
+      "audioPath": "data/audio/2026-12-17/beg_example_E07.mp3"
+    }
+  },
+  {
+    "id": "v-paatii",
+    "word": "パーティー",
+    "reading": "パーティー",
+    "ruby": "パーティー",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "派對、聚會",
+    "nuance": "指節慶、生日或公司年末等場合舉辦的聚會活動，通常搭配動詞「する」，說成「パーティーをする（辦派對）」。",
+    "exampleIds": [
+      "E07",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-17/beg_vocab_v-paatii.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E07",
+      "ja": "十二月に会社のみんなとパーティーをしませんか。",
+      "kana": "じゅうにがつにかいしゃのみんなとパーティーをしませんか。",
+      "ruby": "十《じゅう》二《に》月《がつ》に会《かい》社《しゃ》のみんなとパーティーをしませんか。",
+      "zh": "十二月要不要和公司的大家一起辦派對呢？",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-kaisha",
+        "v-paatii"
+      ],
+      "grammarIds": [
+        "g-masenka"
+      ],
+      "audioPath": "data/audio/2026-12-17/beg_example_E07.mp3"
+    }
+  },
+  {
+    "id": "v-shashin-wo-toru",
+    "word": "写真を撮る",
+    "reading": "しゃしんをとる",
+    "ruby": "写《しゃ》真《しん》を撮《と》る",
+    "pos": "動詞搭配",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "拍照",
+    "nuance": "非常實用的初級動詞搭配，助詞固定使用「を」。旅遊或看到有趣街景時，常會問別人「写真を撮ってもいいですか（可以拍照嗎）」。",
+    "exampleIds": [
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-17/beg_vocab_v-shashin-wo-toru.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "有名な絵の前で写真を撮りたいです。",
+      "kana": "ゆうめいなえのまえでしゃしんをとりたいです。",
+      "ruby": "有《ゆう》名《めい》な絵《え》の前《まえ》で写《しゃ》真《しん》を撮《と》りたいです。",
+      "zh": "我想在有名的畫作前面拍照。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-yuumei",
+        "v-shashin-wo-toru"
+      ],
+      "grammarIds": [
+        "g-tai-desu"
+      ],
+      "audioPath": "data/audio/2026-12-17/beg_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-mi-ni-iku",
+    "word": "見に行く",
+    "reading": "みにいく",
+    "ruby": "見《み》に行《い》く",
+    "pos": "動詞搭配",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "去看",
+    "nuance": "由「見る」的「ます」形去掉「ます」加上「に行く」組成，表示「為了看某樣事物而前往某處」，常用於邀約看展或看電影。",
+    "exampleIds": [
+      "E04",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-17/beg_vocab_v-mi-ni-iku.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "休みの日に、その町の絵を見に行きたいです。",
+      "kana": "やすみのひに、そのまちのえをみにいきたいです。",
+      "ruby": "休《やす》みの日《ひ》に、その町《まち》の絵《え》を見《み》に行《い》きたいです。",
+      "zh": "放假的時候，我想去那個城鎮看那幅畫。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-machi",
+        "v-mi-ni-iku"
+      ],
+      "grammarIds": [
+        "g-tai-desu"
+      ],
+      "audioPath": "data/audio/2026-12-17/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-sakuhin",
+    "word": "作品",
+    "reading": "さくひん",
+    "ruby": "作《さく》品《ひん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "作品、藝術創作",
+    "nuance": "指繪畫、雕塑、電影或文學等創作成果，談論展覽或藝文新聞時非常實用。",
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-17/vocab_v-sakuhin.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "有名なアーティストが街の壁に新しい作品を描きました。",
+      "kana": "ゆうめいなアーティストがまちのかべにあたらしいさくひんをえがきました。",
+      "ruby": "有《ゆう》名《めい》なアーティストが街《まち》の壁《かべ》に新《あたら》しい作《さく》品《ひん》を描《えが》きました。",
+      "zh": "知名藝術家在街頭的牆壁上畫了新作品。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-kabe",
+        "v-sakuhin",
+        "v-egaku"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-17/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-bijutsukan",
+    "word": "美術館",
+    "reading": "びじゅつかん",
+    "ruby": "美《び》術《じゅつ》館《かん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "美術館",
+    "nuance": "專門收藏並展示繪畫或藝術創作的室內場館；在街角欣賞藝術則常與去「美術館」做對比。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-17/vocab_v-bijutsukan.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "駅前の美術館で面白い絵を見てみたいです。",
+      "kana": "えきまえのびじゅつかんでおもしろいえをみてみたいです。",
+      "ruby": "駅《えき》前《まえ》の美《び》術《じゅつ》館《かん》で面《おも》白《しろ》い絵《え》を見《み》てみたいです。",
+      "zh": "我想試著去車站前的美術館看看有趣的畫。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-bijutsukan",
+        "v-omoshiroi"
+      ],
+      "grammarIds": [
+        "g-temiru"
+      ],
+      "audioPath": "data/audio/2026-12-17/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-kabe",
+    "word": "壁",
+    "reading": "かべ",
+    "ruby": "壁《かべ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "牆壁",
+    "nuance": "指建築物或室內的牆面，常用搭配有「壁に描く」（畫在牆上）、「壁に貼る」（貼在牆上）。",
+    "exampleIds": [
+      "E01",
+      "E03"
+    ],
+    "audioPath": "data/audio/2026-12-17/vocab_v-kabe.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "有名なアーティストが街の壁に新しい作品を描きました。",
+      "kana": "ゆうめいなアーティストがまちのかべにあたらしいさくひんをえがきました。",
+      "ruby": "有《ゆう》名《めい》なアーティストが街《まち》の壁《かべ》に新《あたら》しい作《さく》品《ひん》を描《えが》きました。",
+      "zh": "知名藝術家在街頭的牆壁上畫了新作品。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-kabe",
+        "v-sakuhin",
+        "v-egaku"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-17/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-egaku",
+    "word": "描く",
+    "reading": "えがく",
+    "ruby": "描《えが》く",
+    "pos": "五段動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "描繪、繪製",
+    "nuance": "用來表示繪製圖畫、插畫或描寫心中畫面；相較於泛指書寫的「書く」，「描く」更具藝術創作感。",
+    "exampleIds": [
+      "E01",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-17/vocab_v-egaku.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "有名なアーティストが街の壁に新しい作品を描きました。",
+      "kana": "ゆうめいなアーティストがまちのかべにあたらしいさくひんをえがきました。",
+      "ruby": "有《ゆう》名《めい》なアーティストが街《まち》の壁《かべ》に新《あたら》しい作《さく》品《ひん》を描《えが》きました。",
+      "zh": "知名藝術家在街頭的牆壁上畫了新作品。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-kabe",
+        "v-sakuhin",
+        "v-egaku"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-17/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-warau",
+    "word": "笑う",
+    "reading": "わらう",
+    "ruby": "笑《わら》う",
+    "pos": "五段動詞（自動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "笑、發笑",
+    "nuance": "指感到開心、幽默或有趣而笑出來，例如看到有趣的畫作時說「みんなで笑う」（大家一起笑）。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-17/vocab_v-warau.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "壁の絵がとてもユーモラスなので、見た人がみんな笑います。",
+      "kana": "かべのえがとてもユーモラスなので、みたひとがみんなわらいます。",
+      "ruby": "壁《かべ》の絵《え》がとてもユーモラスなので、見《み》た人《ひと》がみんな笑《わら》います。",
+      "zh": "因為牆上的畫非常幽默，看過的人全都笑了出來。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-kabe",
+        "v-warau"
+      ],
+      "grammarIds": [
+        "g-node"
+      ],
+      "audioPath": "data/audio/2026-12-17/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-bounenkai",
+    "word": "忘年会",
+    "reading": "ぼうねんかい",
+    "ruby": "忘《ぼう》年《ねん》会《かい》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "忘年會、年終聚餐",
+    "nuance": "日本公司、社團或朋友在十二月舉辦的年終聚會，意在忘掉這一年的辛勞並彼此慰勞。",
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-17/vocab_v-bounenkai.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "忘年会ではおいしい料理を食べたり、面白い絵を描いたりしました。",
+      "kana": "ぼうねんかいではおいしいりょうりをたべたり、おもしろいえをえがいたりしました。",
+      "ruby": "忘《ぼう》年《ねん》会《かい》ではおいしい料《りょう》理《り》を食《た》べたり、面《おも》白《しろ》い絵《え》を描《えが》いたりしました。",
+      "zh": "在忘年會上，大家吃了美味的料理，還畫了有趣的畫。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-bounenkai",
+        "v-egaku"
+      ],
+      "grammarIds": [
+        "g-tari-tari"
+      ],
+      "audioPath": "data/audio/2026-12-17/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-atsumaru",
+    "word": "集まる",
+    "reading": "あつまる",
+    "ruby": "集《あつ》まる",
+    "pos": "五段動詞（自動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "聚集、集合",
+    "nuance": "表示人潮或物品往同一個地方集中，例如「人が集まる」（人們聚集）；若要表達主動收集或召集，則用他動詞「集める」。",
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-17/vocab_v-atsumaru.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "新しい作品が人気なので、近くにたくさんの人が集まっています。",
+      "kana": "あたらしいさくひんがにんきなので、ちかくにたくさんのひとがあつまっています。",
+      "ruby": "新《あたら》しい作《さく》品《ひん》が人《にん》気《き》なので、近《ちか》くにたくさんの人《ひと》が集《あつ》まっています。",
+      "zh": "因為新作品很受歡迎，附近聚集了很多人。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-sakuhin",
+        "v-atsumaru"
+      ],
+      "grammarIds": [
+        "g-node"
+      ],
+      "audioPath": "data/audio/2026-12-17/example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-mitomeru",
+    "word": "認める",
+    "reading": "みとめる",
+    "ruby": "認《みと》める",
+    "pos": "一段動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "承認、證實、認可",
+    "nuance": "指承認事實、證實是自己所為，或認可某人的才能與價值；新聞中常用「自分の作品だと認める（證實是自己的作品）」。",
+    "exampleIds": [
+      "E01",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-17/adv_vocab_v-mitomeru.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "報道によると、有名な芸術家が自分の作品だと認めたそうです。",
+      "kana": "ほうどうによると、ゆうめいなげいじゅつかがじぶんのさくひんだとみとめたそうです。",
+      "ruby": "報《ほう》道《どう》によると、有《ゆう》名《めい》な芸《げい》術《じゅつ》家《か》が自《じ》分《ぶん》の作《さく》品《ひん》だと認《みと》めたそうです。",
+      "zh": "根據報導，知名藝術家已證實那是自己的作品。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-mitomeru",
+        "v-sakuhin"
+      ],
+      "grammarIds": [
+        "g-ni-yoruto"
+      ],
+      "audioPath": "data/audio/2026-12-17/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-hyogen-suru",
+    "word": "表現する",
+    "reading": "ひょうげんする",
+    "ruby": "表《ひょう》現《げん》する",
+    "pos": "サ変動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "表現、表達",
+    "nuance": "透過藝術創作、文字或表情，將內心的想法、幽默感或對社會的觀察具體呈現出來。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-17/adv_vocab_v-hyogen-suru.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "作者は街のアートを通して、働く人たちの日常を面白く表現しています。",
+      "kana": "さくしゃはまちのアートをとおして、はたらくひとたちのにちじょうをおもしろくひょうげんしています。",
+      "ruby": "作《さく》者《しゃ》は街《まち》のアートを通《とお》して、働《はたら》く人《ひと》たちの日《にち》常《じょう》を面《おも》白《しろ》く表《ひょう》現《げん》しています。",
+      "zh": "作者透過街頭藝術，趣味地表現出上班族的日常生活。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-hyogen-suru",
+        "v-nichijo"
+      ],
+      "grammarIds": [
+        "g-o-toshite"
+      ],
+      "audioPath": "data/audio/2026-12-17/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-wadai-ni-naru",
+    "word": "話題になる",
+    "reading": "わだいになる",
+    "ruby": "話《わ》題《だい》になる",
+    "pos": "慣用搭配",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "成為話題、引起討論",
+    "nuance": "表示某件事物、新聞或作品受到眾人關注並熱烈討論，常搭配「SNSで（在社群上）」或「世界中で（在世界各地）」。",
+    "exampleIds": [
+      "E02",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-17/adv_vocab_v-wadai-ni-naru.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "記事によると、職場の楽しい場面を描いた絵が話題になっているそうです。",
+      "kana": "きじによると、しょくばのたのしいばめんをえがいたえがわだいになっているそうです。",
+      "ruby": "記《き》事《じ》によると、職《しょく》場《ば》の楽《たの》しい場《ば》面《めん》を描《えが》いた絵《え》が話《わ》題《だい》になっているそうです。",
+      "zh": "根據報導，描繪職場歡樂場面的畫作似乎正成為話題。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-egaku",
+        "v-wadai-ni-naru"
+      ],
+      "grammarIds": [
+        "g-ni-yoruto"
+      ],
+      "audioPath": "data/audio/2026-12-17/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-funiki",
+    "word": "雰囲気",
+    "reading": "ふんいき",
+    "ruby": "雰《ふん》囲《い》気《き》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "氣氛、氛圍",
+    "nuance": "指空間、聚會或作品所散發出的整體情調與感受，如「職場の雰囲気（職場氣氛）」或「明るい雰囲気（開朗的氛圍）」。",
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-17/adv_vocab_v-funiki.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "街角にある作品だからといって、静かな雰囲気が壊れるわけではありません。",
+      "kana": "まちかどにあるさくひんだからといって、しずかなふんいきがこわれるわけではありません。",
+      "ruby": "街《まち》角《かど》にある作《さく》品《ひん》だからといって、静《しず》かな雰《ふん》囲《い》気《き》が壊《こわ》れるわけではありません。",
+      "zh": "並不是因為作品位在街角，就會破壞寧靜的氛圍。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-sakuhin",
+        "v-funiki"
+      ],
+      "grammarIds": [
+        "g-wake-dewa-nai"
+      ],
+      "audioPath": "data/audio/2026-12-17/adv_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-nichijo",
+    "word": "日常",
+    "reading": "にちじょう",
+    "ruby": "日《にち》常《じょう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "日常、平常生活",
+    "nuance": "指每天反覆的普通生活與工作日；藝術作品常將「日常（日常生活）」以幽默或意外的角度重新詮釋。",
+    "exampleIds": [
+      "E03",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-17/adv_vocab_v-nichijo.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "作者は街のアートを通して、働く人たちの日常を面白く表現しています。",
+      "kana": "さくしゃはまちのアートをとおして、はたらくひとたちのにちじょうをおもしろくひょうげんしています。",
+      "ruby": "作《さく》者《しゃ》は街《まち》のアートを通《とお》して、働《はたら》く人《ひと》たちの日《にち》常《じょう》を面《おも》白《しろ》く表《ひょう》現《げん》しています。",
+      "zh": "作者透過街頭藝術，趣味地表現出上班族的日常生活。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-hyogen-suru",
+        "v-nichijo"
+      ],
+      "grammarIds": [
+        "g-o-toshite"
+      ],
+      "audioPath": "data/audio/2026-12-17/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-bonenkai",
+    "word": "忘年会",
+    "reading": "ぼうねんかい",
+    "ruby": "忘《ぼう》年《ねん》会《かい》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "忘年會（年末聚餐）",
+    "nuance": "日本職場或朋友團體於十二月舉辦的年終聚會，意在「忘卻一整年的辛勞」，常見於年底的餐廳預約與聚餐話題。",
+    "exampleIds": [
+      "E06",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-17/adv_vocab_v-bonenkai.mp3",
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "忘年会は必ずしも真面目な雰囲気で行われるわけではありません。",
+      "kana": "ぼうねんかいはかならずしもまじめなふんいきでおこなわれるわけではありません。",
+      "ruby": "忘《ぼう》年《ねん》会《かい》は必《かなら》ずしも真《ま》面《じ》目《め》な雰《ふん》囲《い》気《き》で行《おこな》われるわけではありません。",
+      "zh": "忘年會並不一定總是在嚴肅的氣氛下舉辦。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-bonenkai",
+        "v-funiki"
+      ],
+      "grammarIds": [
+        "g-wake-dewa-nai"
+      ],
+      "audioPath": "data/audio/2026-12-17/adv_example_E06.mp3"
     }
   }
 ];

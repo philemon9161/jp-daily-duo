@@ -8,7 +8,7 @@ window.JP_V3_GRAMMAR = [
     "connection": "動詞辞書形／ない形＋ことになった",
     "meaning": "決定……、變成要……（客觀或組織決議）",
     "nuance": "用於轉述公司、店家或團體做出的決定，而非個人單方面的意願；公告與職場報告經常使用。",
-    "patternAudioPath": null,
+    "patternAudioPath": "data/audio/2026-12-15/grammar_g-koto-ni-natta_pattern.mp3",
     "demoJa": "来月から新しいルールが始まることになりました。",
     "demoKana": "らいげつからあたらしいルールがはじまることになりました。",
     "demoRuby": "来《らい》月《げつ》から新《あたら》しいルールが始《はじ》まることになりました。",
@@ -26,6 +26,9 @@ window.JP_V3_GRAMMAR = [
     ],
     "dates": [
       "2026-12-15"
+    ],
+    "difficulties": [
+      "intermediate"
     ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
@@ -74,7 +77,7 @@ window.JP_V3_GRAMMAR = [
     "connection": "他動詞て形＋ある",
     "meaning": "（事先做好並）維持著某種狀態",
     "nuance": "接在他動詞後，表示某人為了某個目的事前做好某件事，目前仍維持該狀態，如「貼ってある」或「書いてある」。",
-    "patternAudioPath": null,
+    "patternAudioPath": "data/audio/2026-12-15/grammar_g-te-aru_pattern.mp3",
     "demoJa": "ドアに営業時間のお知らせが貼ってあります。",
     "demoKana": "ドアにえいぎょうじかんのおしらせがはってあります。",
     "demoRuby": "ドアに営《えい》業《ぎょう》時《じ》間《かん》のお知《し》らせが貼《は》ってあります。",
@@ -92,6 +95,9 @@ window.JP_V3_GRAMMAR = [
     ],
     "dates": [
       "2026-12-15"
+    ],
+    "difficulties": [
+      "intermediate"
     ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
@@ -141,7 +147,7 @@ window.JP_V3_GRAMMAR = [
     "connection": "名詞＋の代わりに／動詞普通形＋代わりに",
     "meaning": "代替……、作為……的替代",
     "nuance": "表示原本的物品、人物或行動無法使用或沒進行，改以另一項來替代；在挑選禮物或選購商品時非常實用。",
-    "patternAudioPath": null,
+    "patternAudioPath": "data/audio/2026-12-15/grammar_g-no-kawari-ni_pattern.mp3",
     "demoJa": "コーヒーの代わりに、温かいお茶を飲みました。",
     "demoKana": "コーヒーのかわりに、あたたかいおちゃをのみました。",
     "demoRuby": "コーヒーの代《か》わりに、温《あたた》かいお茶《ちゃ》を飲《の》みました。",
@@ -159,6 +165,9 @@ window.JP_V3_GRAMMAR = [
     ],
     "dates": [
       "2026-12-15"
+    ],
+    "difficulties": [
+      "intermediate"
     ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
@@ -207,7 +216,7 @@ window.JP_V3_GRAMMAR = [
     "connection": "動詞て形＋いただけませんか",
     "meaning": "能否請您幫我……嗎？（禮貌請求）",
     "nuance": "比「～てもらえますか」更客氣有禮，是在日本商店向店員詢問庫存或請求協助時的標準禮貌問法。",
-    "patternAudioPath": null,
+    "patternAudioPath": "data/audio/2026-12-15/grammar_g-te-itadakemasenka_pattern.mp3",
     "demoJa": "すみませんが、少し待っていただけませんか。",
     "demoKana": "すみませんが、すこしまっていただけませんか。",
     "demoRuby": "すみませんが、少《すこ》し待《ま》っていただけませんか。",
@@ -220,6 +229,9 @@ window.JP_V3_GRAMMAR = [
     ],
     "dates": [
       "2026-12-15"
+    ],
+    "difficulties": [
+      "intermediate"
     ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
@@ -269,7 +281,7 @@ window.JP_V3_GRAMMAR = [
     "connection": "動詞・い形容詞普通形／な形容詞語幹・名詞＋かもしれません",
     "meaning": "說不定……、也許……",
     "nuance": "表示說話者對某件事沒有百分之百把握的推測，語氣委婉保留，常用於討論庫存或未來可能的情況。",
-    "patternAudioPath": null,
+    "patternAudioPath": "data/audio/2026-12-15/grammar_g-kamo-shiremasen_pattern.mp3",
     "demoJa": "午後は雨が降るかもしれません。",
     "demoKana": "ごごはあめがふるかもしれません。",
     "demoRuby": "午《ご》後《ご》は雨《あめ》が降《ふ》るかもしれません。",
@@ -282,6 +294,9 @@ window.JP_V3_GRAMMAR = [
     ],
     "dates": [
       "2026-12-15"
+    ],
+    "difficulties": [
+      "intermediate"
     ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
@@ -332,7 +347,7 @@ window.JP_V3_GRAMMAR = [
     "connection": "動詞・い形容詞普通形／な形容詞語幹・名詞＋な＋んですが",
     "meaning": "……，但是……（鋪陳背景、引出請求或詢問）",
     "nuance": "先向對方說明自己的狀況或目的，再用較柔和的語氣接續問題或請求，商店問路或櫃檯洽詢時極為常用。",
-    "patternAudioPath": null,
+    "patternAudioPath": "data/audio/2026-12-15/grammar_g-n-desu-ga_pattern.mp3",
     "demoJa": "駅へ行きたいんですが、どちらですか。",
     "demoKana": "えきへいきたいんですが、どちらですか。",
     "demoRuby": "駅《えき》へ行《い》きたいんですが、どちらですか。",
@@ -345,6 +360,9 @@ window.JP_V3_GRAMMAR = [
     ],
     "dates": [
       "2026-12-15"
+    ],
+    "difficulties": [
+      "intermediate"
     ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
@@ -395,7 +413,7 @@ window.JP_V3_GRAMMAR = [
     "connection": "名詞＋のため／動詞普通形＋ため",
     "meaning": "因為……、由於……（書面與公告常用）",
     "nuance": "多用於正式公告、新聞報導或職場通知中說明原因，比「～から」或「～ので」更具書面感。",
-    "patternAudioPath": null,
+    "patternAudioPath": "data/audio/2026-12-15/grammar_g-no-tame_pattern.mp3",
     "demoJa": "台風のため、今日の電車は止まっています。",
     "demoKana": "たいふうのため、きょうのでんしゃはとまっています。",
     "demoRuby": "台《たい》風《ふう》のため、今日《きょう》の電《でん》車《しゃ》は止《と》まっています。",
@@ -408,6 +426,9 @@ window.JP_V3_GRAMMAR = [
     ],
     "dates": [
       "2026-12-15"
+    ],
+    "difficulties": [
+      "intermediate"
     ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
@@ -457,7 +478,7 @@ window.JP_V3_GRAMMAR = [
     "connection": "名詞・句子普通形＋という＋名詞",
     "meaning": "稱為……的……、名為……的……",
     "nuance": "用於引出通知標題、店名、新聞內容或具體傳達的訊息內容，例如「『お詫び』というお知らせ」。",
-    "patternAudioPath": null,
+    "patternAudioPath": "data/audio/2026-12-15/grammar_g-to-iu_pattern.mp3",
     "demoJa": "これは「さくら」という人気のお店です。",
     "demoKana": "これは「さくら」というにんきのおみせです。",
     "demoRuby": "これは「さくら」という人《にん》気《き》のお店《みせ》です。",
@@ -470,6 +491,9 @@ window.JP_V3_GRAMMAR = [
     ],
     "dates": [
       "2026-12-15"
+    ],
+    "difficulties": [
+      "intermediate"
     ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
@@ -538,6 +562,9 @@ window.JP_V3_GRAMMAR = [
     ],
     "dates": [
       "2026-12-16"
+    ],
+    "difficulties": [
+      "intermediate"
     ],
     "categoryCode": "social",
     "categoryName": "社群熱議",
@@ -624,6 +651,9 @@ window.JP_V3_GRAMMAR = [
     "dates": [
       "2026-12-16"
     ],
+    "difficulties": [
+      "intermediate"
+    ],
     "categoryCode": "social",
     "categoryName": "社群熱議",
     "categorySeal": "話",
@@ -708,6 +738,9 @@ window.JP_V3_GRAMMAR = [
     "dates": [
       "2026-12-16"
     ],
+    "difficulties": [
+      "intermediate"
+    ],
     "categoryCode": "social",
     "categoryName": "社群熱議",
     "categorySeal": "話",
@@ -745,6 +778,708 @@ window.JP_V3_GRAMMAR = [
           "g-zuni"
         ],
         "audioPath": "data/audio/2026-12-16/example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-tai-desu",
+    "pattern": "～たいです",
+    "tier": "core",
+    "level": "N5",
+    "connection": "動詞ます形（去掉「ます」）＋たいです",
+    "meaning": "想要做……",
+    "nuance": "表示說話者自己想要做某個動作的願望，或用疑問句「～たいですか」詢問對方想做什麼。對其他人不能直接猜測說「彼は行きたいです」，這是初級非常核心的表達。",
+    "patternAudioPath": "data/audio/2026-12-17/beg_grammar_g-tai-desu_pattern.mp3",
+    "demoJa": "週末に友達と新しいカフェへ行きたいです。",
+    "demoKana": "しゅうまつにともだちとあたらしいカフェへいきたいです。",
+    "demoRuby": "週《しゅう》末《まつ》に友《とも》達《だち》と新《あたら》しいカフェへ行《い》きたいです。",
+    "demoZh": "週末想和朋友去新的咖啡廳。",
+    "demoAudioPath": "data/audio/2026-12-17/beg_grammar_g-tai-desu_demo.mp3",
+    "contrast": {
+      "target": "～がほしいです",
+      "difference": "「～たいです」接在動詞「ます」形後，表示「想做某個動作」；「～がほしいです」則接在名詞後，表示「想要某個物品」。",
+      "wrongExample": "日本へ行くがほしいです。",
+      "rightExample": "日本へ行きたいです。"
+    },
+    "exampleIds": [
+      "E04",
+      "E05"
+    ],
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "休みの日に、その町の絵を見に行きたいです。",
+        "kana": "やすみのひに、そのまちのえをみにいきたいです。",
+        "ruby": "休《やす》みの日《ひ》に、その町《まち》の絵《え》を見《み》に行《い》きたいです。",
+        "zh": "放假的時候，我想去那個城鎮看那幅畫。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-machi",
+          "v-mi-ni-iku"
+        ],
+        "grammarIds": [
+          "g-tai-desu"
+        ],
+        "audioPath": "data/audio/2026-12-17/beg_example_E04.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "有名な絵の前で写真を撮りたいです。",
+        "kana": "ゆうめいなえのまえでしゃしんをとりたいです。",
+        "ruby": "有《ゆう》名《めい》な絵《え》の前《まえ》で写《しゃ》真《しん》を撮《と》りたいです。",
+        "zh": "我想在有名的畫作前面拍照。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-yuumei",
+          "v-shashin-wo-toru"
+        ],
+        "grammarIds": [
+          "g-tai-desu"
+        ],
+        "audioPath": "data/audio/2026-12-17/beg_example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-to-omoimasu",
+    "pattern": "～と思います",
+    "tier": "core",
+    "level": "N5",
+    "connection": "動詞普通形／い形容詞普通形／な形容詞・名詞＋だ＋と思います",
+    "meaning": "我覺得……、我認為……",
+    "nuance": "用來表達說話者個人的意見、感想或推測。接在名詞或「な」形容詞後面時，別忘了加上「だ」再接「と思います」。",
+    "patternAudioPath": "data/audio/2026-12-17/beg_grammar_g-to-omoimasu_pattern.mp3",
+    "demoJa": "この町はとても静かだと思います。",
+    "demoKana": "このまちはとてもしずかだとおもいます。",
+    "demoRuby": "この町《まち》はとても静《しず》かだと思《おも》います。",
+    "demoZh": "我覺得這個城鎮非常安靜。",
+    "demoAudioPath": "data/audio/2026-12-17/beg_grammar_g-to-omoimasu_demo.mp3",
+    "contrast": {
+      "target": "～と言います",
+      "difference": "「～と思います」表示說話者心裡的想法或感想；「～と言います」則用來轉述他人說過的話或表達名稱，兩者用法不同。",
+      "wrongExample": "私はその映画が楽しいと言います。",
+      "rightExample": "私はその映画が楽しいと思います。"
+    },
+    "exampleIds": [
+      "E02",
+      "E03",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "この絵をかいた人はとても有名だと思います。",
+        "kana": "このえをかいたひとはとてもゆうめいだとおもいます。",
+        "ruby": "この絵《え》をかいた人《ひと》はとても有《ゆう》名《めい》だと思《おも》います。",
+        "zh": "我覺得畫這幅畫的人非常有名。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-e",
+          "v-yuumei"
+        ],
+        "grammarIds": [
+          "g-to-omoimasu"
+        ],
+        "audioPath": "data/audio/2026-12-17/beg_example_E02.mp3"
+      },
+      {
+        "id": "E03",
+        "ja": "この絵はとても面白いと思います。",
+        "kana": "このえはとてもおもしろいとおもいます。",
+        "ruby": "この絵《え》はとても面《おも》白《しろ》いと思《おも》います。",
+        "zh": "我覺得這幅畫非常有趣。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-e",
+          "v-omoshiroi"
+        ],
+        "grammarIds": [
+          "g-to-omoimasu"
+        ],
+        "audioPath": "data/audio/2026-12-17/beg_example_E03.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "十二月の会社のパーティーは楽しいと思います。",
+        "kana": "じゅうにがつのかいしゃのパーティーはたのしいとおもいます。",
+        "ruby": "十《じゅう》二《に》月《がつ》の会《かい》社《しゃ》のパーティーは楽《たの》しいと思《おも》います。",
+        "zh": "我覺得十二月的公司派對會很開心。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-kaisha",
+          "v-paatii"
+        ],
+        "grammarIds": [
+          "g-to-omoimasu"
+        ],
+        "audioPath": "data/audio/2026-12-17/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-masenka",
+    "pattern": "～ませんか",
+    "tier": "support",
+    "level": "N5",
+    "connection": "動詞ます形（去掉「ます」）＋ませんか",
+    "meaning": "要不要一起……？",
+    "nuance": "以否定疑問的形式禮貌地邀請對方一起做某件事，語氣溫和且給對方留有拒絕的空間，在約朋友喝咖啡或看展覽時非常常用。",
+    "patternAudioPath": "data/audio/2026-12-17/beg_grammar_g-masenka_pattern.mp3",
+    "demoJa": "土曜日、いっしょに昼ごはんを食べませんか。",
+    "demoKana": "どようび、いっしょにひるごはんをたべませんか。",
+    "demoRuby": "土《ど》曜《よう》日《び》、いっしょに昼《ひる》ごはんを食《た》べませんか。",
+    "demoZh": "星期六要不要一起吃午餐呢？",
+    "demoAudioPath": "data/audio/2026-12-17/beg_grammar_g-masenka_demo.mp3",
+    "contrast": {
+      "target": "～ましょうか",
+      "difference": "「～ませんか」主要用來邀請對方「要不要一起做某事」；「～ましょうか」則多用於主動提議幫忙對方，或提議「我們來做……吧」。",
+      "wrongExample": "すみません、重い荷物を持ちませんか。",
+      "rightExample": "すみません、重い荷物を持ちましょうか。"
+    },
+    "exampleIds": [
+      "E06",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E06",
+        "ja": "今度の日曜日、いっしょに絵を見に行きませんか。",
+        "kana": "こんどのにちようび、いっしょにえをみにいきませんか。",
+        "ruby": "今《こん》度《ど》の日《にち》曜《よう》日《び》、いっしょに絵《え》を見《み》に行《い》きませんか。",
+        "zh": "這個星期天，要不要一起去看畫呢？",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-e",
+          "v-mi-ni-iku"
+        ],
+        "grammarIds": [
+          "g-masenka"
+        ],
+        "audioPath": "data/audio/2026-12-17/beg_example_E06.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "十二月に会社のみんなとパーティーをしませんか。",
+        "kana": "じゅうにがつにかいしゃのみんなとパーティーをしませんか。",
+        "ruby": "十《じゅう》二《に》月《がつ》に会《かい》社《しゃ》のみんなとパーティーをしませんか。",
+        "zh": "十二月要不要和公司的大家一起辦派對呢？",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-kaisha",
+          "v-paatii"
+        ],
+        "grammarIds": [
+          "g-masenka"
+        ],
+        "audioPath": "data/audio/2026-12-17/beg_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-temiru",
+    "pattern": "～てみる",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞て形＋みる",
+    "meaning": "試著做……看看",
+    "nuance": "表示實際嘗試某個動作以體驗或觀察結果，語氣輕鬆自然，常用於提議去看展覽或嘗試新事物。",
+    "patternAudioPath": "data/audio/2026-12-17/grammar_g-temiru_pattern.mp3",
+    "demoJa": "今度、あの美術館へ行ってみます。",
+    "demoKana": "こんど、あのびじゅつかんへいってみます。",
+    "demoRuby": "今《こん》度《ど》、あの美《び》術《じゅつ》館《かん》へ行《い》ってみます。",
+    "demoZh": "下次我試著去那間美術館看看。",
+    "demoAudioPath": "data/audio/2026-12-17/grammar_g-temiru_demo.mp3",
+    "contrast": {
+      "target": "～たい",
+      "difference": "「～たい」只表達心裡想要做某事的願望，未必付諸行動；「～てみる」則強調實際動手做做看並體驗結果。",
+      "wrongExample": "味がわからないので、食べてみたいです。",
+      "rightExample": "味がわからないので、食べてみます。"
+    },
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "駅前の美術館で面白い絵を見てみたいです。",
+        "kana": "えきまえのびじゅつかんでおもしろいえをみてみたいです。",
+        "ruby": "駅《えき》前《まえ》の美《び》術《じゅつ》館《かん》で面《おも》白《しろ》い絵《え》を見《み》てみたいです。",
+        "zh": "我想試著去車站前的美術館看看有趣的畫。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-bijutsukan",
+          "v-omoshiroi"
+        ],
+        "grammarIds": [
+          "g-temiru"
+        ],
+        "audioPath": "data/audio/2026-12-17/example_E02.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "美術館のイベントが面白いと聞いて、友達と行ってみました。",
+        "kana": "びじゅつかんのイベントがおもしろいときいて、ともだちといってみました。",
+        "ruby": "美《び》術《じゅつ》館《かん》のイベントが面《おも》白《しろ》いと聞《き》いて、友《とも》達《だち》と行《い》ってみました。",
+        "zh": "聽說美術館的活動很有趣，我就和朋友試著去看看了。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-bijutsukan",
+          "v-omoshiroi"
+        ],
+        "grammarIds": [
+          "g-temiru"
+        ],
+        "audioPath": "data/audio/2026-12-17/example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-node",
+    "pattern": "～ので",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞・い形容詞普通形／な形容詞・名詞＋な＋ので",
+    "meaning": "因為……（所以）……",
+    "nuance": "用來客觀且有禮地說明原因或理由，語氣比「～から」更柔和自然，在說明新聞背景或邀約理由時非常實用。",
+    "patternAudioPath": "data/audio/2026-12-17/grammar_g-node_pattern.mp3",
+    "demoJa": "雨が降っているので、家で映画を見ます。",
+    "demoKana": "あめがふっているので、いえでえいがをみます。",
+    "demoRuby": "雨《あめ》が降《ふ》っているので、家《いえ》で映《えい》画《が》を見《み》ます。",
+    "demoZh": "因為正在下雨，所以在家看電影。",
+    "demoAudioPath": "data/audio/2026-12-17/grammar_g-node_demo.mp3",
+    "contrast": {
+      "target": "～から",
+      "difference": "「～から」較常帶出說話者的主觀判斷、請求或命令；「～ので」則偏向客觀陳述因果關係，語氣更委婉有禮。",
+      "wrongExample": "頭が痛いから、早く帰ってもいいですか。",
+      "rightExample": "頭が痛いので、早く帰ってもいいですか。"
+    },
+    "exampleIds": [
+      "E03",
+      "E05",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "壁の絵がとてもユーモラスなので、見た人がみんな笑います。",
+        "kana": "かべのえがとてもユーモラスなので、みたひとがみんなわらいます。",
+        "ruby": "壁《かべ》の絵《え》がとてもユーモラスなので、見《み》た人《ひと》がみんな笑《わら》います。",
+        "zh": "因為牆上的畫非常幽默，看過的人全都笑了出來。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-kabe",
+          "v-warau"
+        ],
+        "grammarIds": [
+          "g-node"
+        ],
+        "audioPath": "data/audio/2026-12-17/example_E03.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "新しい作品が人気なので、近くにたくさんの人が集まっています。",
+        "kana": "あたらしいさくひんがにんきなので、ちかくにたくさんのひとがあつまっています。",
+        "ruby": "新《あたら》しい作《さく》品《ひん》が人《にん》気《き》なので、近《ちか》くにたくさんの人《ひと》が集《あつ》まっています。",
+        "zh": "因為新作品很受歡迎，附近聚集了很多人。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-sakuhin",
+          "v-atsumaru"
+        ],
+        "grammarIds": [
+          "g-node"
+        ],
+        "audioPath": "data/audio/2026-12-17/example_E05.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "十二月は忘年会があるので、仕事の後で会社の人と集まります。",
+        "kana": "じゅうにがつはぼうねんかいがあるので、しごとのあとでかいしゃのひととあつまります。",
+        "ruby": "十《じゅう》二《に》月《がつ》は忘《ぼう》年《ねん》会《かい》があるので、仕《し》事《ごと》の後《あと》で会《かい》社《しゃ》の人《ひと》と集《あつ》まります。",
+        "zh": "因為十二月有忘年會，下班後會和公司同事聚在一起。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-bounenkai",
+          "v-atsumaru"
+        ],
+        "grammarIds": [
+          "g-node"
+        ],
+        "audioPath": "data/audio/2026-12-17/example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-tari-tari",
+    "pattern": "～たり～たりする",
+    "tier": "support",
+    "level": "N5",
+    "connection": "動詞た形＋り、動詞た形＋りする",
+    "meaning": "時而……時而……、又……又……",
+    "nuance": "用來列舉代表性的動作，暗示除了舉出的兩個動作之外還有其他類似活動；句尾的「する」需依時態或禮貌體變化。",
+    "patternAudioPath": "data/audio/2026-12-17/grammar_g-tari-tari_pattern.mp3",
+    "demoJa": "休みの日は絵を見たり、コーヒーを飲んだりします。",
+    "demoKana": "やすみのひはえをみたり、コーヒーをのんだりします。",
+    "demoRuby": "休《やす》みの日《ひ》は絵《え》を見《み》たり、コーヒーを飲《の》んだりします。",
+    "demoZh": "放假的時候會看看畫、喝喝咖啡之類的。",
+    "demoAudioPath": "data/audio/2026-12-17/grammar_g-tari-tari_demo.mp3",
+    "contrast": {
+      "target": "～て～て",
+      "difference": "「動詞て形」連接多個動作時通常表示動作發生的先後順序；「～たり～たりする」則不強調順序，只是舉例列舉幾項活動，且句尾必須加「する」。",
+      "wrongExample": "週末は友達と話して、写真を撮ってします。",
+      "rightExample": "週末は友達と話したり、写真を撮ったりします。"
+    },
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "忘年会ではおいしい料理を食べたり、面白い絵を描いたりしました。",
+        "kana": "ぼうねんかいではおいしいりょうりをたべたり、おもしろいえをえがいたりしました。",
+        "ruby": "忘《ぼう》年《ねん》会《かい》ではおいしい料《りょう》理《り》を食《た》べたり、面《おも》白《しろ》い絵《え》を描《えが》いたりしました。",
+        "zh": "在忘年會上，大家吃了美味的料理，還畫了有趣的畫。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-bounenkai",
+          "v-egaku"
+        ],
+        "grammarIds": [
+          "g-tari-tari"
+        ],
+        "audioPath": "data/audio/2026-12-17/example_E04.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "昼休みに面白いニュースを読んだり、みんなで笑ったりします。",
+        "kana": "ひるやすみにおもしろいニュースをよんだり、みんなでわらったりします。",
+        "ruby": "昼《ひる》休《やす》みに面《おも》白《しろ》いニュースを読《よ》んだり、みんなで笑《わら》ったりします。",
+        "zh": "午休時會讀讀有趣的新聞，或是大家一起笑一笑。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-omoshiroi",
+          "v-warau"
+        ],
+        "grammarIds": [
+          "g-tari-tari"
+        ],
+        "audioPath": "data/audio/2026-12-17/example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ni-yoruto",
+    "pattern": "～によると",
+    "tier": "core",
+    "level": "N4",
+    "connection": "名詞＋によると",
+    "meaning": "根據……（引述消息來源）",
+    "nuance": "用來標示新聞報導、研究報告或他人傳述的資訊來源，句尾常搭配「～そうだ／～とのことだ／～らしい」等傳聞表現。",
+    "patternAudioPath": "data/audio/2026-12-17/adv_grammar_g-ni-yoruto_pattern.mp3",
+    "demoJa": "今朝のニュースによると、イギリスの街に新しい壁画が現れたそうです。",
+    "demoKana": "けさのニュースによると、イギリスのまちにあたらしいへきががあらわれたそうです。",
+    "demoRuby": "今《け》朝《さ》のニュースによると、イギリスの街《まち》に新《あたら》しい壁《へき》画《が》が現《あらわ》れたそうです。",
+    "demoZh": "根據今天早上的新聞，英國街頭似乎出現了一幅新的壁畫。",
+    "demoAudioPath": "data/audio/2026-12-17/adv_grammar_g-ni-yoruto_demo.mp3",
+    "contrast": {
+      "target": "～によって",
+      "difference": "「～によると」專用於引述新聞、資料或他人說法等消息來源；「～によって」則表示手段、原因或被動句的動作主體，不能用來標示報導來源。",
+      "wrongExample": "海外の記事によって、その絵は昨日描かれたそうです。",
+      "rightExample": "海外の記事によると、その絵は昨日描かれたそうです。"
+    },
+    "exampleIds": [
+      "E01",
+      "E02"
+    ],
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "報道によると、有名な芸術家が自分の作品だと認めたそうです。",
+        "kana": "ほうどうによると、ゆうめいなげいじゅつかがじぶんのさくひんだとみとめたそうです。",
+        "ruby": "報《ほう》道《どう》によると、有《ゆう》名《めい》な芸《げい》術《じゅつ》家《か》が自《じ》分《ぶん》の作《さく》品《ひん》だと認《みと》めたそうです。",
+        "zh": "根據報導，知名藝術家已證實那是自己的作品。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-mitomeru",
+          "v-sakuhin"
+        ],
+        "grammarIds": [
+          "g-ni-yoruto"
+        ],
+        "audioPath": "data/audio/2026-12-17/adv_example_E01.mp3"
+      },
+      {
+        "id": "E02",
+        "ja": "記事によると、職場の楽しい場面を描いた絵が話題になっているそうです。",
+        "kana": "きじによると、しょくばのたのしいばめんをえがいたえがわだいになっているそうです。",
+        "ruby": "記《き》事《じ》によると、職《しょく》場《ば》の楽《たの》しい場《ば》面《めん》を描《えが》いた絵《え》が話《わ》題《だい》になっているそうです。",
+        "zh": "根據報導，描繪職場歡樂場面的畫作似乎正成為話題。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-egaku",
+          "v-wadai-ni-naru"
+        ],
+        "grammarIds": [
+          "g-ni-yoruto"
+        ],
+        "audioPath": "data/audio/2026-12-17/adv_example_E02.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-o-toshite",
+    "pattern": "～を通して",
+    "tier": "core",
+    "level": "N3",
+    "connection": "名詞＋を通して",
+    "meaning": "透過……、藉由……（媒介或過程）",
+    "nuance": "表示以某件作品、體驗或整段期間作為媒介來傳達理念或促成認識，常見於藝術評論與文化觀察等書面或評論語境。",
+    "patternAudioPath": "data/audio/2026-12-17/adv_grammar_g-o-toshite_pattern.mp3",
+    "demoJa": "芸術家は作品を通して、社会への疑問やユーモアを伝えることがあります。",
+    "demoKana": "げいじゅつかはさくひんをとおして、しゃかいへのぎもんやユーモアをつたえることがあります。",
+    "demoRuby": "芸《げい》術《じゅつ》家《か》は作《さく》品《ひん》を通《とお》して、社《しゃ》会《かい》への疑《ぎ》問《もん》やユーモアを伝《つた》えることがあります。",
+    "demoZh": "藝術家有時會透過作品，傳達對社會的疑問或幽默感。",
+    "demoAudioPath": "data/audio/2026-12-17/adv_grammar_g-o-toshite_demo.mp3",
+    "contrast": {
+      "target": "～について",
+      "difference": "「～を通して」把前面的名詞當作「媒介、管道或途徑」來傳達訊息或體驗事物；「～について」則是「針對、關於某個主題」進行討論或說明。",
+      "wrongExample": "街のアートについて、世界中の人々がつながりました。",
+      "rightExample": "街のアートを通して、世界中の人々がつながりました。"
+    },
+    "exampleIds": [
+      "E03",
+      "E04",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "作者は街のアートを通して、働く人たちの日常を面白く表現しています。",
+        "kana": "さくしゃはまちのアートをとおして、はたらくひとたちのにちじょうをおもしろくひょうげんしています。",
+        "ruby": "作《さく》者《しゃ》は街《まち》のアートを通《とお》して、働《はたら》く人《ひと》たちの日《にち》常《じょう》を面《おも》白《しろ》く表《ひょう》現《げん》しています。",
+        "zh": "作者透過街頭藝術，趣味地表現出上班族的日常生活。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-hyogen-suru",
+          "v-nichijo"
+        ],
+        "grammarIds": [
+          "g-o-toshite"
+        ],
+        "audioPath": "data/audio/2026-12-17/adv_example_E03.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "ニュースや写真を通して、日常の景色に現れた壁画が話題になっています。",
+        "kana": "ニュースやしゃしんをとおして、にちじょうのけしきにあらわれたへきががわだいになっています。",
+        "ruby": "ニュースや写《しゃ》真《しん》を通《とお》して、日《にち》常《じょう》の景《け》色《しき》に現《あらわ》れた壁《へき》画《が》が話《わ》題《だい》になっています。",
+        "zh": "透過新聞與照片，出現在日常街景中的壁畫正成為熱門話題。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-nichijo",
+          "v-wadai-ni-naru"
+        ],
+        "grammarIds": [
+          "g-o-toshite"
+        ],
+        "audioPath": "data/audio/2026-12-17/adv_example_E04.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "コミカルな絵を描くことを通して、社会へのメッセージを豊かに表現しています。",
+        "kana": "コミカルなえをえがくことをとおして、しゃかいへのメッセージをゆたかにひょうげんしています。",
+        "ruby": "コミカルな絵《え》を描《えが》くことを通《とお》して、社《しゃ》会《かい》へのメッセージを豊《ゆた》かに表《ひょう》現《げん》しています。",
+        "zh": "透過描繪詼諧的畫作，豐富地表達出對社會的訊息。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-egaku",
+          "v-hyogen-suru"
+        ],
+        "grammarIds": [
+          "g-o-toshite"
+        ],
+        "audioPath": "data/audio/2026-12-17/adv_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-wake-dewa-nai",
+    "pattern": "～わけではない",
+    "tier": "support",
+    "level": "N3",
+    "connection": "動詞・い形容詞普通形／な形容詞＋な／名詞＋である（・な）＋わけではない",
+    "meaning": "並不是……、並非……（部分否定）",
+    "nuance": "用來溫和地澄清事實，說明並非完全如表面或一般印象那樣，常用於表達細膩的個人觀點與評論。",
+    "patternAudioPath": "data/audio/2026-12-17/adv_grammar_g-wake-dewa-nai_pattern.mp3",
+    "demoJa": "美術館に行かなければ、優れたアートを楽しめないわけではありません。",
+    "demoKana": "びじゅつかんにいかなければ、すぐれたアートをたのしめないわけではありません。",
+    "demoRuby": "美《び》術《じゅつ》館《かん》に行《い》かなければ、優《すぐ》れたアートを楽《たの》しめないわけではありません。",
+    "demoZh": "並不是非得去美術館，才能欣賞到優秀的藝術作品。",
+    "demoAudioPath": "data/audio/2026-12-17/adv_grammar_g-wake-dewa-nai_demo.mp3",
+    "contrast": {
+      "target": "～はずがない",
+      "difference": "「～わけではない」用於委婉澄清「並非如此、不見得總是這樣」；「～はずがない」則是依據理由做出的強烈主觀斷言「絕不可能……」，語氣截然不同。",
+      "wrongExample": "有名な芸術家だからといって、いつも真剣な絵だけを描くはずがありません。",
+      "rightExample": "有名な芸術家だからといって、いつも真剣な絵だけを描くわけではありません。"
+    },
+    "exampleIds": [
+      "E05",
+      "E06",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-17"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "街角にある作品だからといって、静かな雰囲気が壊れるわけではありません。",
+        "kana": "まちかどにあるさくひんだからといって、しずかなふんいきがこわれるわけではありません。",
+        "ruby": "街《まち》角《かど》にある作《さく》品《ひん》だからといって、静《しず》かな雰《ふん》囲《い》気《き》が壊《こわ》れるわけではありません。",
+        "zh": "並不是因為作品位在街角，就會破壞寧靜的氛圍。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-sakuhin",
+          "v-funiki"
+        ],
+        "grammarIds": [
+          "g-wake-dewa-nai"
+        ],
+        "audioPath": "data/audio/2026-12-17/adv_example_E05.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "忘年会は必ずしも真面目な雰囲気で行われるわけではありません。",
+        "kana": "ぼうねんかいはかならずしもまじめなふんいきでおこなわれるわけではありません。",
+        "ruby": "忘《ぼう》年《ねん》会《かい》は必《かなら》ずしも真《ま》面《じ》目《め》な雰《ふん》囲《い》気《き》で行《おこな》われるわけではありません。",
+        "zh": "忘年會並不一定總是在嚴肅的氣氛下舉辦。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-bonenkai",
+          "v-funiki"
+        ],
+        "grammarIds": [
+          "g-wake-dewa-nai"
+        ],
+        "audioPath": "data/audio/2026-12-17/adv_example_E06.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "忘年会の楽しさを認めていても、全員が無理に参加するわけではありません。",
+        "kana": "ぼうねんかいのたのしさをみとめていても、ぜんいんがむりにさんかするわけではありません。",
+        "ruby": "忘《ぼう》年《ねん》会《かい》の楽《たの》しさを認《みと》めていても、全《ぜん》員《いん》が無《む》理《り》に参《さん》加《か》するわけではありません。",
+        "zh": "即使認同忘年會的樂趣，也並不是所有人都必須勉強參加。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-mitomeru",
+          "v-bonenkai"
+        ],
+        "grammarIds": [
+          "g-wake-dewa-nai"
+        ],
+        "audioPath": "data/audio/2026-12-17/adv_example_E08.mp3"
       }
     ]
   }

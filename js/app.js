@@ -25,10 +25,16 @@
   ];
 
   var DIFFICULTIES = [
-    { key: "beginner", label: "初級", sub: "N5–N4" },
-    { key: "intermediate", label: "中級", sub: "N4–N3" },
-    { key: "advanced", label: "高級", sub: "N3–N2" }
+    { key: "beginner", label: "初級", sub: "N5" },
+    { key: "intermediate", label: "中級", sub: "N5–N4" },
+    { key: "advanced", label: "高級", sub: "N5–N3" }
   ];
+
+  var DIFFICULTY_JLPT_MAP = {
+    beginner: { N5: true },
+    intermediate: { N5: true, N4: true },
+    advanced: { N5: true, N4: true, N3: true }
+  };
 
   var FONT_SIZES = [
     { key: "md", label: "標準" },
@@ -67,6 +73,56 @@
       .replace(/[～〜~・／/（）()\[\]［］＿_]+/g, " ")
       .replace(/\s+/g, " ")
       .trim() || String(pattern || "");
+  }
+
+  function safeHttpUrl(url) {
+    var trimmed = String(url || "").trim();
+    if (!/^https?:\/\//i.test(trimmed)) return "";
+    try {
+      var parsed = new URL(trimmed);
+      if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+        return parsed.href;
+      }
+    } catch (_e) {}
+    return "";
+  }
+
+  function resolveLessonTier(rawLesson, diffKey) {
+    if (!rawLesson || typeof rawLesson !== "object") return rawLesson;
+    var targetDiff = diffKey || "intermediate";
+    if (rawLesson.tiers && rawLesson.tiers[targetDiff]) {
+      var tier = rawLesson.tiers[targetDiff];
+      return Object.assign({}, rawLesson, tier, {
+        difficulty: targetDiff,
+        canDoZh: tier.canDoZh || rawLesson.canDoZh,
+        _hasTiers: true
+      });
+    }
+    return Object.assign({}, rawLesson, { _hasTiers: false });
+  }
+
+  function buildMatchReviewContext(lesson, diffKey) {
+    var allowedLevels = DIFFICULTY_JLPT_MAP[diffKey] || DIFFICULTY_JLPT_MAP.intermediate;
+    var audioMapByWord = {};
+    (lesson.vocab || []).forEach(function (v) {
+      if (v.word && v.audioPath) audioMapByWord[v.word] = v.audioPath;
+    });
+    var reviewPool = [];
+    getVocabBank().forEach(function (item) {
+      if (!item || !item.word || !item.meaning) return;
+      if (item.audioPath && !audioMapByWord[item.word]) {
+        audioMapByWord[item.word] = item.audioPath;
+      }
+      reviewPool.push({
+        ja: item.word,
+        reading: item.reading || "",
+        zh: item.meaning,
+        level: item.level || "N5",
+        audioPath: item.audioPath || "",
+        preferred: Boolean(allowedLevels[item.level])
+      });
+    });
+    return { audioMapByWord: audioMapByWord, reviewPool: reviewPool };
   }
 
   function toast(msg) {
@@ -174,26 +230,28 @@
     }
   }
 
-  function applyDifficulty(levelKey) {
+  function applyDifficulty(levelKey, hasTierContent) {
+    if (global.JP_AUDIO) global.JP_AUDIO.stop();
     global.JP_PROGRESS.setPref("difficulty", levelKey);
+    var suffix = hasTierContent ? "（已切換至該難度專屬教材）" : "";
     if (levelKey === "beginner") {
       global.JP_PROGRESS.setPref("showRuby", true);
       global.JP_PROGRESS.setPref("dialogueSubtitleMode", "full");
       global.JP_PROGRESS.setPref("compLang", "zh");
       if (global.JP_AUDIO) global.JP_AUDIO.setRate(0.85);
-      toast("已切換為「初級」：開啟假名、語速 0.85x、題目預設中文");
+      toast("已切換為「初級 N5」：開啟假名、語速 0.85x" + suffix);
     } else if (levelKey === "intermediate") {
       global.JP_PROGRESS.setPref("showRuby", true);
       global.JP_PROGRESS.setPref("dialogueSubtitleMode", "ruby");
       global.JP_PROGRESS.setPref("compLang", "ja");
       if (global.JP_AUDIO) global.JP_AUDIO.setRate(1.0);
-      toast("已切換為「中級」：語速 1.0x、題目預設日文（可切中文）");
+      toast("已切換為「中級 N5–N4」：語速 1.0x、題目預設日文" + suffix);
     } else {
       global.JP_PROGRESS.setPref("showRuby", false);
       global.JP_PROGRESS.setPref("dialogueSubtitleMode", "blind");
       global.JP_PROGRESS.setPref("compLang", "ja");
       if (global.JP_AUDIO) global.JP_AUDIO.setRate(1.0);
-      toast("已切換為「高級」：隱藏假名、對話盲聽、寫作預設自由造句");
+      toast("已切換為「高級 N5–N3」：隱藏假名、對話盲聽、自由造句" + suffix);
     }
     syncHeaderUI();
   }
@@ -424,12 +482,13 @@
     });
   }
 
-  function renderLessonWorkspace(main, lesson) {
+  function renderLessonWorkspace(main, rawLesson) {
     appState.activePagerCtl = null;
-    var prog = global.JP_PROGRESS.getLessonProgress(lesson.date);
-    var status = global.JP_PROGRESS.getLessonStatus(lesson.date);
     var prefs = global.JP_PROGRESS.getPrefs();
     var curDiff = prefs.difficulty || "intermediate";
+    var lesson = resolveLessonTier(rawLesson, curDiff);
+    var prog = global.JP_PROGRESS.getLessonProgress(lesson.date);
+    var status = global.JP_PROGRESS.getLessonStatus(lesson.date);
     var dueMistakes = global.JP_PROGRESS.getDueMistakes();
     var idx = getIndex();
     var summary = (idx.lessons || []).find(function (l) { return l.date === lesson.date; }) || {};
@@ -478,7 +537,7 @@
     html.push('<div>' + statusStamp + '</div>');
     html.push('</div>');
 
-    // Difficulty bar (初級 / 中級 / 高級)
+    // Difficulty bar (初級 N5 / 中級 N5–N4 / 高級 N5–N3)
     html.push('<div class="difficulty-bar">');
     html.push('<span class="difficulty-label">學習難度</span>');
     html.push('<div class="seg-control" role="group" aria-label="學習難易度切換">');
@@ -489,6 +548,7 @@
       );
     });
     html.push('</div>');
+    html.push('<span class="tag-pill" style="margin-left:auto;">' + (lesson._hasTiers ? '三段實質分級內容' : '舊版單級內容') + '</span>');
     html.push('</div>');
 
     html.push('<div class="cando-box"><span class="cando-label">今日目標</span>' + esc(lesson.canDoZh) + '</div>');
@@ -498,7 +558,12 @@
     if (lesson.sources && lesson.sources.length) {
       html.push('<ul class="source-list">');
       lesson.sources.forEach(function (s) {
-        html.push('<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + '</a>' + (s.source ? '（' + esc(s.source) + '）' : '') + '</li>');
+        var safeHref = safeHttpUrl(s.url);
+        if (safeHref) {
+          html.push('<li><a href="' + esc(safeHref) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + '</a>' + (s.source ? '（' + esc(s.source) + '）' : '') + '</li>');
+        } else {
+          html.push('<li><span>' + esc(s.title) + '</span>' + (s.source ? '（' + esc(s.source) + '）' : '') + '</li>');
+        }
       });
       html.push('</ul>');
     }
@@ -547,8 +612,10 @@
 
     main.querySelectorAll(".js-diff-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        applyDifficulty(btn.getAttribute("data-diff"));
-        renderLessonWorkspace(main, lesson);
+        var nextDiff = btn.getAttribute("data-diff");
+        appState.stepIdx = { vocab: 0, grammar: 0, examples: 0, writing: 0, quiz: 0 };
+        applyDifficulty(nextDiff, Boolean(rawLesson.tiers && rawLesson.tiers[nextDiff]));
+        renderLessonWorkspace(main, rawLesson);
       });
     });
 
@@ -557,13 +624,13 @@
         if (global.JP_AUDIO) global.JP_AUDIO.stop();
         appState.currentStep = btn.getAttribute("data-step");
         global.JP_PROGRESS.setLastStep(lesson.date, appState.currentStep);
-        renderLessonWorkspace(main, lesson);
+        renderLessonWorkspace(main, rawLesson);
       });
     });
 
     var stepBody = main.querySelector("#lesson-step-body");
     renderStepContent(stepBody, lesson, function () {
-      renderLessonWorkspace(main, lesson);
+      renderLessonWorkspace(main, rawLesson);
     });
   }
 
@@ -1190,6 +1257,7 @@
         onResult: function (ok) {
           global.JP_PROGRESS.recordAttempt({
             lessonDate: lesson.date,
+            difficulty: lesson.difficulty,
             section: "reading",
             itemId: rq.id,
             isCorrect: ok,
@@ -1308,6 +1376,7 @@
       mountListeningTask(wrap, lesson, lt, idx + 1, function (ok) {
         global.JP_PROGRESS.recordAttempt({
           lessonDate: lesson.date,
+          difficulty: lesson.difficulty,
           section: "listening",
           itemId: lt.id,
           isCorrect: ok,
@@ -1396,6 +1465,7 @@
         onResult: function (ok) {
           global.JP_PROGRESS.recordAttempt({
             lessonDate: lesson.date,
+            difficulty: lesson.difficulty,
             section: "writing",
             itemId: wt.id,
             isCorrect: ok,
@@ -1415,10 +1485,8 @@
     var answeredCount = 0;
     var correctCount = 0;
     var total = lesson.exercises.length;
-    var audioMapByWord = {};
-    (lesson.vocab || []).forEach(function (v) {
-      if (v.word && v.audioPath) audioMapByWord[v.word] = v.audioPath;
-    });
+    var prefs = global.JP_PROGRESS.getPrefs();
+    var matchCtx = buildMatchReviewContext(lesson, prefs.difficulty || lesson.difficulty || "intermediate");
 
     container.innerHTML =
       '<div class="shadow-toolbar"><div><strong>綜合練習（共 ' + total + ' 題）</strong><div id="quiz-score-line" class="toolbar-sub">作答進度：0 / ' + total + '（答錯題目自動排入多週回流複習）</div></div></div>' +
@@ -1432,13 +1500,14 @@
       var wrap = document.createElement("div");
       listBox.appendChild(wrap);
       wraps.push(wrap);
-      mountExercise(wrap, ex, idx + 1, audioMapByWord, function (ok) {
+      mountExercise(wrap, ex, idx + 1, matchCtx, function (ok) {
         answeredCount++;
         if (ok) correctCount++;
         var pct = Math.round((correctCount / total) * 100);
         scoreLine.textContent = "作答進度：" + answeredCount + " / " + total + " ・ 目前答對 " + correctCount + " 題（" + pct + "%）";
         global.JP_PROGRESS.recordAttempt({
           lessonDate: lesson.date,
+          difficulty: lesson.difficulty,
           section: "exercise",
           itemId: ex.id,
           isCorrect: ok,
@@ -1456,14 +1525,19 @@
     attachStatefulPager(container, "quiz", wraps, "題綜合練習");
   }
 
-  function mountExercise(container, ex, num, audioMapByWord, onResult) {
+  function mountExercise(container, ex, num, matchCtx, onResult) {
     var prefs = global.JP_PROGRESS.getPrefs();
+    var audioMapByWord = (matchCtx && matchCtx.audioMapByWord) ? matchCtx.audioMapByWord : (matchCtx || {});
+    var reviewPool = (matchCtx && Array.isArray(matchCtx.reviewPool)) ? matchCtx.reviewPool : [];
+
     if (ex.type === "match_pairs") {
       global.JP_QUIZ.mountMatchPairsCard(container, {
         level: ex.level,
         promptZh: "第 " + num + " 題：" + ex.promptZh,
         pairs: ex.pairs,
-        audioMapByWord: audioMapByWord || {},
+        reviewPool: reviewPool,
+        targetCount: 20,
+        audioMapByWord: audioMapByWord,
         hideReading: prefs.difficulty === "advanced",
         explanation: ex.explanation,
         onResult: onResult
@@ -1474,7 +1548,8 @@
         level: ex.level,
         promptHtml: esc(ex.promptJa),
         subHtml: esc(ex.promptZh),
-        audioOpts: { id: "ex_" + ex.id, audioPath: ex.audioPath, text: ex.audioJa },
+        revealJa: ex.audioJa,
+        answerAudioOpts: { id: "ex_" + ex.id, audioPath: ex.audioPath, text: ex.audioJa },
         options: ex.options,
         answer: ex.answer,
         explanation: ex.explanation,
@@ -1495,15 +1570,24 @@
         onResult: onResult
       });
     } else if (ex.type === "dialogue_reply") {
-      var ctxHtml = (ex.contextLines || []).map(function (c) {
+      var ctxLines = ex.contextLines || [];
+      var ctxHtml = ctxLines.map(function (c) {
         return '<div style="margin-bottom:6px;"><strong>' + esc(c.speaker) + '：</strong>' + esc(c.ja) + ' <span style="font-size:15px;color:var(--ink-muted);">（' + esc(c.zh) + '）</span></div>';
       }).join("");
+      var ctxAudioSeq = ctxLines.map(function (c, cIdx) {
+        return {
+          id: "ex_" + ex.id + "_ctx" + (cIdx + 1),
+          audioPath: c.audioPath || "",
+          text: c.ja
+        };
+      });
       global.JP_QUIZ.mountChoiceCard(container, {
         badge: "對話接話 " + num,
         level: ex.level,
         promptHtml: ctxHtml,
         subHtml: esc(ex.promptZh),
-        audioOpts: { id: "ex_" + ex.id, audioPath: ex.audioPath, text: ex.audioJa },
+        audioSequence: ctxAudioSeq,
+        answerAudioOpts: { id: "ex_" + ex.id, audioPath: ex.audioPath, text: ex.answer || ex.audioJa },
         options: ex.options,
         answer: ex.answer,
         explanation: ex.explanation,
@@ -1675,7 +1759,7 @@
     ].forEach(function (f) {
       html.push('<button type="button" class="filter-chip js-nb-filter' + (appState.nbFilter === f.k ? " is-active" : "") + '" data-f="' + f.k + '">' + f.lbl + '</button>');
     });
-    ["ALL", "N5", "N4", "N3", "N2"].forEach(function (lv) {
+    ["ALL", "N5", "N4", "N3"].forEach(function (lv) {
       html.push('<button type="button" class="filter-chip js-nb-level' + (appState.nbLevel === lv ? " is-active" : "") + '" data-lv="' + lv + '">' + (lv === "ALL" ? "全等級" : lv) + '</button>');
     });
     html.push('</div>');
@@ -1921,7 +2005,9 @@
 
       openModal(title, '<div class="loading-sheet">正在載入原題（' + esc(m.lessonDate) + '）…</div>');
 
-      loadLessonByDate(m.lessonDate).then(function (lesson) {
+      loadLessonByDate(m.lessonDate).then(function (rawLesson) {
+        var targetDiff = m.difficulty || global.JP_PROGRESS.getPrefs().difficulty || "intermediate";
+        var lesson = resolveLessonTier(rawLesson, targetDiff);
         var bodyHtml =
           '<div class="card-meta-row" style="margin-top:0;"><span class="tag-pill">原課日期：' + esc(m.lessonDate) + '</span><span class="tag-pill tier-core">已錯 ' + m.lapses + ' 次</span></div>' +
           '<div id="recall-q-slot"></div>' +
@@ -1939,10 +2025,7 @@
           };
           nextBtn.addEventListener("click", function () { pos++; runItem(); });
 
-          var audioMapByWord = {};
-          (lesson.vocab || []).forEach(function (v) {
-            if (v.word && v.audioPath) audioMapByWord[v.word] = v.audioPath;
-          });
+          var matchCtx = buildMatchReviewContext(lesson, targetDiff);
 
           if (m.section === "reading") {
             var rq = (lesson.reading && lesson.reading.questions || []).find(function (q) { return q.id === m.itemId; });
@@ -1985,7 +2068,7 @@
             }
           } else {
             var ex = (lesson.exercises || []).find(function (e) { return e.id === m.itemId; });
-            if (ex) { mountExercise(slot, ex, pos + 1, audioMapByWord, doneCb); return; }
+            if (ex) { mountExercise(slot, ex, pos + 1, matchCtx, doneCb); return; }
           }
 
           slot.innerHTML = '<p>無法還原此原題，已跳過。</p>';
@@ -2036,7 +2119,7 @@
     html.push('<select id="new-prof-seal" class="tool-btn">');
     global.JP_STORAGE.DEFAULT_SEALS.forEach(function (s) { html.push('<option value="' + s + '">印章：' + s + '</option>'); });
     html.push('</select>');
-    html.push('<select id="new-prof-level" class="tool-btn"><option value="N5">目標 N5</option><option value="N4" selected>目標 N4</option><option value="N3">目標 N3</option><option value="N2">目標 N2</option></select>');
+    html.push('<select id="new-prof-level" class="tool-btn"><option value="N5">目標 N5</option><option value="N4" selected>目標 N4</option><option value="N3">目標 N3</option></select>');
     html.push('<button type="button" class="btn btn-primary btn-sm js-add-prof">新增並切換</button>');
     html.push('</div></div>');
     html.push('</section>');
@@ -2228,5 +2311,9 @@
     init();
   }
 
-  global.JP_APP = { renderCurrentView: renderCurrentView };
+  global.JP_APP = {
+    renderCurrentView: renderCurrentView,
+    safeHttpUrl: safeHttpUrl,
+    resolveLessonTier: resolveLessonTier
+  };
 })(window);

@@ -268,7 +268,7 @@ window.JP_V3_LESSONS["2026-12-15"] = {
       "connection": "動詞辞書形／ない形＋ことになった",
       "meaning": "決定……、變成要……（客觀或組織決議）",
       "nuance": "用於轉述公司、店家或團體做出的決定，而非個人單方面的意願；公告與職場報告經常使用。",
-      "patternAudioPath": null,
+      "patternAudioPath": "data/audio/2026-12-15/grammar_g-koto-ni-natta_pattern.mp3",
       "demoJa": "来月から新しいルールが始まることになりました。",
       "demoKana": "らいげつからあたらしいルールがはじまることになりました。",
       "demoRuby": "来《らい》月《げつ》から新《あたら》しいルールが始《はじ》まることになりました。",
@@ -293,7 +293,7 @@ window.JP_V3_LESSONS["2026-12-15"] = {
       "connection": "他動詞て形＋ある",
       "meaning": "（事先做好並）維持著某種狀態",
       "nuance": "接在他動詞後，表示某人為了某個目的事前做好某件事，目前仍維持該狀態，如「貼ってある」或「書いてある」。",
-      "patternAudioPath": null,
+      "patternAudioPath": "data/audio/2026-12-15/grammar_g-te-aru_pattern.mp3",
       "demoJa": "ドアに営業時間のお知らせが貼ってあります。",
       "demoKana": "ドアにえいぎょうじかんのおしらせがはってあります。",
       "demoRuby": "ドアに営《えい》業《ぎょう》時《じ》間《かん》のお知《し》らせが貼《は》ってあります。",
@@ -318,7 +318,7 @@ window.JP_V3_LESSONS["2026-12-15"] = {
       "connection": "名詞＋の代わりに／動詞普通形＋代わりに",
       "meaning": "代替……、作為……的替代",
       "nuance": "表示原本的物品、人物或行動無法使用或沒進行，改以另一項來替代；在挑選禮物或選購商品時非常實用。",
-      "patternAudioPath": null,
+      "patternAudioPath": "data/audio/2026-12-15/grammar_g-no-kawari-ni_pattern.mp3",
       "demoJa": "コーヒーの代わりに、温かいお茶を飲みました。",
       "demoKana": "コーヒーのかわりに、あたたかいおちゃをのみました。",
       "demoRuby": "コーヒーの代《か》わりに、温《あたた》かいお茶《ちゃ》を飲《の》みました。",
@@ -343,7 +343,7 @@ window.JP_V3_LESSONS["2026-12-15"] = {
       "connection": "動詞て形＋いただけませんか",
       "meaning": "能否請您幫我……嗎？（禮貌請求）",
       "nuance": "比「～てもらえますか」更客氣有禮，是在日本商店向店員詢問庫存或請求協助時的標準禮貌問法。",
-      "patternAudioPath": null,
+      "patternAudioPath": "data/audio/2026-12-15/grammar_g-te-itadakemasenka_pattern.mp3",
       "demoJa": "すみませんが、少し待っていただけませんか。",
       "demoKana": "すみませんが、すこしまっていただけませんか。",
       "demoRuby": "すみませんが、少《すこ》し待《ま》っていただけませんか。",
@@ -363,7 +363,7 @@ window.JP_V3_LESSONS["2026-12-15"] = {
       "connection": "動詞・い形容詞普通形／な形容詞語幹・名詞＋かもしれません",
       "meaning": "說不定……、也許……",
       "nuance": "表示說話者對某件事沒有百分之百把握的推測，語氣委婉保留，常用於討論庫存或未來可能的情況。",
-      "patternAudioPath": null,
+      "patternAudioPath": "data/audio/2026-12-15/grammar_g-kamo-shiremasen_pattern.mp3",
       "demoJa": "午後は雨が降るかもしれません。",
       "demoKana": "ごごはあめがふるかもしれません。",
       "demoRuby": "午《ご》後《ご》は雨《あめ》が降《ふ》るかもしれません。",
@@ -383,7 +383,7 @@ window.JP_V3_LESSONS["2026-12-15"] = {
       "connection": "動詞・い形容詞普通形／な形容詞語幹・名詞＋な＋んですが",
       "meaning": "……，但是……（鋪陳背景、引出請求或詢問）",
       "nuance": "先向對方說明自己的狀況或目的，再用較柔和的語氣接續問題或請求，商店問路或櫃檯洽詢時極為常用。",
-      "patternAudioPath": null,
+      "patternAudioPath": "data/audio/2026-12-15/grammar_g-n-desu-ga_pattern.mp3",
       "demoJa": "駅へ行きたいんですが、どちらですか。",
       "demoKana": "えきへいきたいんですが、どちらですか。",
       "demoRuby": "駅《えき》へ行《い》きたいんですが、どちらですか。",
@@ -403,7 +403,7 @@ window.JP_V3_LESSONS["2026-12-15"] = {
       "connection": "名詞＋のため／動詞普通形＋ため",
       "meaning": "因為……、由於……（書面與公告常用）",
       "nuance": "多用於正式公告、新聞報導或職場通知中說明原因，比「～から」或「～ので」更具書面感。",
-      "patternAudioPath": null,
+      "patternAudioPath": "data/audio/2026-12-15/grammar_g-no-tame_pattern.mp3",
       "demoJa": "台風のため、今日の電車は止まっています。",
       "demoKana": "たいふうのため、きょうのでんしゃはとまっています。",
       "demoRuby": "台《たい》風《ふう》のため、今日《きょう》の電《でん》車《しゃ》は止《と》まっています。",
@@ -423,7 +423,7 @@ window.JP_V3_LESSONS["2026-12-15"] = {
       "connection": "名詞・句子普通形＋という＋名詞",
       "meaning": "稱為……的……、名為……的……",
       "nuance": "用於引出通知標題、店名、新聞內容或具體傳達的訊息內容，例如「『お詫び』というお知らせ」。",
-      "patternAudioPath": null,
+      "patternAudioPath": "data/audio/2026-12-15/grammar_g-to-iu_pattern.mp3",
       "demoJa": "これは「さくら」という人気のお店です。",
       "demoKana": "これは「さくら」というにんきのおみせです。",
       "demoRuby": "これは「さくら」という人《にん》気《き》のお店《みせ》です。",
@@ -1432,14 +1432,16 @@ window.JP_V3_LESSONS["2026-12-15"] = {
           "voice": "female",
           "ja": "すみません、こちらの新作ゲームを探しているんですが。",
           "kana": "すみません、こちらのしんさくゲームをさがしているんですが。",
-          "zh": "不好意思，我正在找這一款新作遊戲……"
+          "zh": "不好意思，我正在找這一款新作遊戲……",
+          "audioPath": "data/audio/2026-12-15/ex_q09_ctx1.mp3"
         },
         {
           "speaker": "B",
           "voice": "male",
           "ja": "申し訳ございません。ただいま棚には並んでおりません。",
           "kana": "もうしわけございません。ただいまたなにはならんでおりません。",
-          "zh": "非常抱歉，目前貨架上沒有陳列。"
+          "zh": "非常抱歉，目前貨架上沒有陳列。",
+          "audioPath": "data/audio/2026-12-15/ex_q09_ctx2.mp3"
         }
       ],
       "promptZh": "聽完店員的回覆後，客人若想禮貌詢問倉庫或後方是否還有庫存，該怎麼回應最適當？",
@@ -1470,14 +1472,16 @@ window.JP_V3_LESSONS["2026-12-15"] = {
           "voice": "male",
           "ja": "さっき店員さんに聞いたら、新作ゲームは発売中止になったそうだよ。",
           "kana": "さっきてんいんさんにきいたら、しんさくゲームははつばいちゅうしになったそうだよ。",
-          "zh": "剛才問過店員，聽說新作遊戲決定停售了。"
+          "zh": "剛才問過店員，聽說新作遊戲決定停售了。",
+          "audioPath": "data/audio/2026-12-15/ex_q10_ctx1.mp3"
         },
         {
           "speaker": "B",
           "voice": "female",
           "ja": "えっ、本当に？じゃあ年末パーティーのプレゼント、どうしようか。",
           "kana": "えっ、ほんとうに？じゃあねんまつパーティーのプレゼント、どうしようか。",
-          "zh": "咦，真的嗎？那年末派對的禮物該怎麼辦呢？"
+          "zh": "咦，真的嗎？那年末派對的禮物該怎麼辦呢？",
+          "audioPath": "data/audio/2026-12-15/ex_q10_ctx2.mp3"
         }
       ],
       "promptZh": "面對朋友的提問，想提議改變原本的計畫、改挑其他禮物，該怎麼回應最自然？",
@@ -1492,6 +1496,7 @@ window.JP_V3_LESSONS["2026-12-15"] = {
       "audioPath": "data/audio/2026-12-15/ex_q10.mp3"
     }
   ],
+  "tiers": null,
   "reviewMeta": {
     "rounds": 3,
     "verdict": "PASS",

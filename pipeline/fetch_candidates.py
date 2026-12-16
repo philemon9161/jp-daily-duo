@@ -27,6 +27,7 @@ if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
 from pipeline.config import (
+    CATEGORY_CODE_TO_NAME,
     GRAMMAR_DEDUP_DAYS,
     HISTORY_AVOID_WEEKS,
     HISTORY_GRAMMAR_PATH,
@@ -38,6 +39,7 @@ from pipeline.config import (
     RSS_USER_AGENT,
     SCHEMA_VERSION,
     TAIPEI_TZ,
+    TOPIC_BY_CODE,
     VOCAB_DEDUP_DAYS,
     WORK_DIR,
     date_to_iso_week,
@@ -64,7 +66,73 @@ _ATOM_NS = "{http://www.w3.org/2005/Atom}"
 _RSS1_NS = "{http://purl.org/rss/1.0/}"
 _DC_NS = "{http://purl.org/dc/elements/1.1/}"
 
+NEGATIVE_JA_KEYWORDS: tuple[str, ...] = (
+    "殺害",
+    "殺人",
+    "死体",
+    "遺体",
+    "死亡",
+    "重体",
+    "逮捕",
+    "送検",
+    "書類送検",
+    "容疑者",
+    "容疑で",
+    "起訴",
+    "求刑",
+    "懲役",
+    "判決",
+    "暴行",
+    "傷害",
+    "強盗",
+    "詐欺",
+    "横領",
+    "わいせつ",
+    "不同意性交",
+    "ひき逃げ",
+    "墜落",
+    "自殺",
+    "銃撃",
+    "放火",
+    "ミサイル",
+    "核実験",
+    "空爆",
+    "与野党",
+    "内閣支持率",
+    "政党支持率",
+    "裏金",
+    "政治資金",
+    "不倫",
+    "謝罪会見",
+    "懲戒免職",
+    "強制捜査",
+    "家宅捜索",
+)
+_NEGATIVE_EN_RE = re.compile(
+    r"\b(murder|murdered|homicide|manslaughter|killed|massacre|shooting|"
+    r"airstrike|airstrikes|indicted|arrested|convicted|sentenced|"
+    r"sexual assault|rape|suicide|genocide)\b",
+    re.IGNORECASE,
+)
+
+DEFAULT_TIER_WEIGHTS: dict[str, float] = {
+    "jp_main": 0.70,
+    "intl_jp": 0.20,
+    "intl_en": 0.10,
+}
+
 HttpFetcher = Callable[[str, int], bytes]
+
+
+def is_excluded_headline(title: str, summary: str = "") -> bool:
+    """Return True if a candidate is crime/death/scandal/hard-politics breaking news."""
+    haystack = f"{title} {summary[:160]}"
+    for kw in NEGATIVE_JA_KEYWORDS:
+        if kw in haystack:
+            return True
+    if _NEGATIVE_EN_RE.search(haystack):
+        return True
+    return False
 
 
 def clean_text(text: str | None) -> str:
@@ -176,6 +244,8 @@ def parse_feed_bytes(
     category_code: str,
     source_id: str,
     source_name: str,
+    tier: str = "jp_main",
+    lang: str = "ja",
 ) -> list[CandidateItem]:
     xml_text = decode_xml_bytes(raw_bytes)
     root = ET.fromstring(xml_text)
@@ -226,6 +296,8 @@ def parse_feed_bytes(
                 categoryCode=category_code,  # type: ignore[arg-type]
                 sourceId=source_id,
                 sourceName=source_name,
+                tier=tier,
+                lang=lang,
                 title=title,
                 summary=summary[:300],
                 url=valid_url,
@@ -278,6 +350,107 @@ def load_recent_history(
             for u in entry.urls:
                 urls.add(u.strip())
     return keys, urls
+
+
+def load_recent_lesson_summaries(
+    target_date_str: str,
+    history_path: Path = HISTORY_TOPICS_PATH,
+    days: int = 7,
+) -> list[dict[str, str]]:
+    """Return recent lesson summaries within the past `days` days (excluding target_date)."""
+    if not history_path.exists():
+        return []
+    try:
+        data = json.loads(history_path.read_text(encoding="utf-8"))
+        hist = HistoryTopicsFile.model_validate(data)
+    except Exception:
+        return []
+
+    target_d = parse_date_str(target_date_str)
+    cutoff = target_d - timedelta(days=days)
+    recent: list[dict[str, str]] = []
+    for entry in hist.entries:
+        if entry.date == target_date_str:
+            continue
+        try:
+            ed = parse_date_str(entry.date)
+        except ValueError:
+            continue
+        if cutoff <= ed <= target_d:
+            recent.append(
+                {
+                    "date": entry.date,
+                    "categoryCode": entry.categoryCode,
+                    "categoryName": CATEGORY_CODE_TO_NAME.get(entry.categoryCode, entry.categoryCode),
+                    "titleZh": entry.titleZh,
+                    "subtitleJa": entry.subtitleJa,
+                }
+            )
+    recent.sort(key=lambda x: x["date"], reverse=True)
+    return recent
+
+
+def _round_robin_take(
+    queues: list[list[CandidateItem]],
+    limit: int,
+) -> list[CandidateItem]:
+    """Pull up to `limit` items round-robin across per-source queues (mutates queues in place)."""
+    picked: list[CandidateItem] = []
+    if limit <= 0 or not queues:
+        return picked
+    while len(picked) < limit:
+        progressed = False
+        for q in queues:
+            if q and len(picked) < limit:
+                picked.append(q.pop(0))
+                progressed = True
+        if not progressed:
+            break
+    return picked
+
+
+def select_balanced_candidates(
+    items_by_source: list[tuple[str, str, list[CandidateItem]]],
+    *,
+    max_candidates: int = 20,
+    tier_weights: dict[str, float] | None = None,
+) -> list[CandidateItem]:
+    """Select candidates using 70/20/10 tier quotas + per-source Round-Robin.
+
+    Ensures every working source gets fair representation and prevents fast-publishing
+    wires from flooding the candidate list.
+    """
+    weights = tier_weights or DEFAULT_TIER_WEIGHTS
+    tier_order = ("jp_main", "intl_jp", "intl_en")
+    tier_queues: dict[str, list[list[CandidateItem]]] = {t: [] for t in tier_order}
+
+    for tier, _src_id, items in items_by_source:
+        t_key = tier if tier in tier_queues else "jp_main"
+        if items:
+            sorted_items = sorted(items, key=lambda x: x.publishedAt or "", reverse=True)
+            tier_queues[t_key].append(sorted_items)
+
+    # Calculate integer quotas summing to max_candidates (if non-empty tiers exist)
+    raw_quotas = {t: int(round(max_candidates * weights.get(t, 0.0))) for t in tier_order}
+    # Ensure jp_main absorbs any rounding difference
+    diff = max_candidates - sum(raw_quotas.values())
+    raw_quotas["jp_main"] = max(0, raw_quotas["jp_main"] + diff)
+
+    selected: list[CandidateItem] = []
+    for t in tier_order:
+        selected.extend(_round_robin_take(tier_queues[t], raw_quotas[t]))
+
+    # Backfill any remaining slots if a tier had fewer items than its quota
+    remaining_slots = max_candidates - len(selected)
+    if remaining_slots > 0:
+        for t in tier_order:
+            if remaining_slots <= 0:
+                break
+            extra = _round_robin_take(tier_queues[t], remaining_slots)
+            selected.extend(extra)
+            remaining_slots = max_candidates - len(selected)
+
+    return selected
 
 
 def load_avoid_vocab(
@@ -462,9 +635,12 @@ def fetch_daily_candidates(
 
     rss_cfg = json.loads(rss_sources_path.read_text(encoding="utf-8"))
     sources = rss_cfg.get("categories", {}).get(cat_code, [])
+    tier_weights = rss_cfg.get("tierWeights") or DEFAULT_TIER_WEIGHTS
     recent_keys, recent_urls = load_recent_history(date_str, history_path=history_path)
+    recent_lessons_7d = load_recent_lesson_summaries(date_str, history_path=history_path, days=7)
+    topic_spec = TOPIC_BY_CODE[cat_code]
 
-    all_items: list[CandidateItem] = []
+    items_by_source: list[tuple[str, str, list[CandidateItem]]] = []
     sources_status: list[dict[str, Any]] = []
     seen_keys: set[str] = set(recent_keys)
     seen_urls: set[str] = set(recent_urls)
@@ -475,6 +651,8 @@ def fetch_daily_candidates(
         src_id = src["id"]
         src_name = src["name"]
         src_url = src["url"]
+        src_tier = src.get("tier", "jp_main")
+        src_lang = src.get("lang", "ja")
         try:
             raw_bytes = fetcher(src_url, RSS_TIMEOUT_SECONDS)
             parsed = parse_feed_bytes(
@@ -482,24 +660,54 @@ def fetch_daily_candidates(
                 category_code=cat_code,
                 source_id=src_id,
                 source_name=src_name,
+                tier=src_tier,
+                lang=src_lang,
             )
-            added = 0
+            src_items: list[CandidateItem] = []
+            filtered_out = 0
             for item in parsed:
                 tkey = normalize_title_key(item.title)
                 if not tkey or tkey in seen_keys or item.url in seen_urls:
                     continue
+                if is_excluded_headline(item.title, item.summary):
+                    filtered_out += 1
+                    continue
                 seen_keys.add(tkey)
                 seen_urls.add(item.url)
-                all_items.append(item)
-                added += 1
-            sources_status.append({"sourceId": src_id, "name": src_name, "ok": True, "count": added})
+                src_items.append(item)
+            items_by_source.append((src_tier, src_id, src_items))
+            sources_status.append(
+                {
+                    "sourceId": src_id,
+                    "name": src_name,
+                    "tier": src_tier,
+                    "lang": src_lang,
+                    "ok": True,
+                    "count": len(src_items),
+                    "filteredOut": filtered_out,
+                }
+            )
         except Exception as exc:
             sources_status.append(
-                {"sourceId": src_id, "name": src_name, "ok": False, "error": str(exc)}
+                {
+                    "sourceId": src_id,
+                    "name": src_name,
+                    "tier": src_tier,
+                    "lang": src_lang,
+                    "ok": False,
+                    "error": str(exc),
+                }
             )
 
-    all_items.sort(key=lambda x: x.publishedAt or "", reverse=True)
-    selected = all_items[:max_candidates]
+    selected = select_balanced_candidates(
+        items_by_source,
+        max_candidates=max_candidates,
+        tier_weights=tier_weights,
+    )
+
+    tier_counts: dict[str, int] = {}
+    for c in selected:
+        tier_counts[c.tier] = tier_counts.get(c.tier, 0) + 1
 
     return {
         "schemaVersion": SCHEMA_VERSION,
@@ -508,8 +716,12 @@ def fetch_daily_candidates(
         "week": week_str,
         "weekday": d.weekday(),
         "categoryCode": cat_code,
+        "categoryName": topic_spec.name,
+        "categoryDescription": topic_spec.description,
         "fetchedAt": iso_now_taipei(),
+        "tierCounts": tier_counts,
         "sourcesStatus": sources_status,
+        "recentLessons7d": recent_lessons_7d,
         "avoidVocab365d": avoid_vocab,
         "avoidGrammar60d": avoid_grammar,
         "candidates": [c.model_dump() for c in selected],

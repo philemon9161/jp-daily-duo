@@ -637,14 +637,16 @@
           "kana": "すみません、こちらのしんさくゲームをさがしているんですが。",
           "speaker": "A",
           "voice": "female",
-          "zh": "不好意思，我正在找這一款新作遊戲……"
+          "zh": "不好意思，我正在找這一款新作遊戲……",
+          "audioPath": "data/audio/2026-12-15/ex_q09_ctx1.mp3"
         },
         {
           "ja": "申し訳ございません。ただいま棚には並んでおりません。",
           "kana": "もうしわけございません。ただいまたなにはならんでおりません。",
           "speaker": "B",
           "voice": "male",
-          "zh": "非常抱歉，目前貨架上沒有陳列。"
+          "zh": "非常抱歉，目前貨架上沒有陳列。",
+          "audioPath": "data/audio/2026-12-15/ex_q09_ctx2.mp3"
         }
       ],
       "distractors": null,
@@ -683,14 +685,16 @@
           "kana": "さっきてんいんさんにきいたら、しんさくゲームははつばいちゅうしになったそうだよ。",
           "speaker": "A",
           "voice": "male",
-          "zh": "剛才問過店員，聽說新作遊戲決定停售了。"
+          "zh": "剛才問過店員，聽說新作遊戲決定停售了。",
+          "audioPath": "data/audio/2026-12-15/ex_q10_ctx1.mp3"
         },
         {
           "ja": "えっ、本当に？じゃあ年末パーティーのプレゼント、どうしようか。",
           "kana": "えっ、ほんとうに？じゃあねんまつパーティーのプレゼント、どうしようか。",
           "speaker": "B",
           "voice": "female",
-          "zh": "咦，真的嗎？那年末派對的禮物該怎麼辦呢？"
+          "zh": "咦，真的嗎？那年末派對的禮物該怎麼辦呢？",
+          "audioPath": "data/audio/2026-12-15/ex_q10_ctx2.mp3"
         }
       ],
       "distractors": null,
@@ -743,7 +747,8 @@
       "nuance": "用於轉述公司、店家或團體做出的決定，而非個人單方面的意願；公告與職場報告經常使用。",
       "pattern": "～ことになった",
       "tier": "core",
-      "demoAudioPath": "data/audio/2026-12-15/grammar_g-koto-ni-natta_demo.mp3"
+      "demoAudioPath": "data/audio/2026-12-15/grammar_g-koto-ni-natta_demo.mp3",
+      "patternAudioPath": "data/audio/2026-12-15/grammar_g-koto-ni-natta_pattern.mp3"
     },
     {
       "connection": "他動詞て形＋ある",
@@ -767,7 +772,8 @@
       "nuance": "接在他動詞後，表示某人為了某個目的事前做好某件事，目前仍維持該狀態，如「貼ってある」或「書いてある」。",
       "pattern": "～てある",
       "tier": "core",
-      "demoAudioPath": "data/audio/2026-12-15/grammar_g-te-aru_demo.mp3"
+      "demoAudioPath": "data/audio/2026-12-15/grammar_g-te-aru_demo.mp3",
+      "patternAudioPath": "data/audio/2026-12-15/grammar_g-te-aru_pattern.mp3"
     },
     {
       "connection": "名詞＋の代わりに／動詞普通形＋代わりに",
@@ -791,7 +797,8 @@
       "nuance": "表示原本的物品、人物或行動無法使用或沒進行，改以另一項來替代；在挑選禮物或選購商品時非常實用。",
       "pattern": "～の代わりに",
       "tier": "core",
-      "demoAudioPath": "data/audio/2026-12-15/grammar_g-no-kawari-ni_demo.mp3"
+      "demoAudioPath": "data/audio/2026-12-15/grammar_g-no-kawari-ni_demo.mp3",
+      "patternAudioPath": "data/audio/2026-12-15/grammar_g-no-kawari-ni_pattern.mp3"
     },
     {
       "connection": "動詞て形＋いただけませんか",
@@ -810,7 +817,8 @@
       "nuance": "比「～てもらえますか」更客氣有禮，是在日本商店向店員詢問庫存或請求協助時的標準禮貌問法。",
       "pattern": "～ていただけませんか",
       "tier": "support",
-      "demoAudioPath": "data/audio/2026-12-15/grammar_g-te-itadakemasenka_demo.mp3"
+      "demoAudioPath": "data/audio/2026-12-15/grammar_g-te-itadakemasenka_demo.mp3",
+      "patternAudioPath": "data/audio/2026-12-15/grammar_g-te-itadakemasenka_pattern.mp3"
     },
     {
       "connection": "動詞・い形容詞普通形／な形容詞語幹・名詞＋かもしれません",
@@ -829,7 +837,8 @@
       "nuance": "表示說話者對某件事沒有百分之百把握的推測，語氣委婉保留，常用於討論庫存或未來可能的情況。",
       "pattern": "～かもしれません",
       "tier": "support",
-      "demoAudioPath": "data/audio/2026-12-15/grammar_g-kamo-shiremasen_demo.mp3"
+      "demoAudioPath": "data/audio/2026-12-15/grammar_g-kamo-shiremasen_demo.mp3",
+      "patternAudioPath": "data/audio/2026-12-15/grammar_g-kamo-shiremasen_pattern.mp3"
     },
     {
       "connection": "動詞・い形容詞普通形／な形容詞語幹・名詞＋な＋んですが",
@@ -848,7 +857,8 @@
       "nuance": "先向對方說明自己的狀況或目的，再用較柔和的語氣接續問題或請求，商店問路或櫃檯洽詢時極為常用。",
       "pattern": "～んですが",
       "tier": "support",
-      "demoAudioPath": "data/audio/2026-12-15/grammar_g-n-desu-ga_demo.mp3"
+      "demoAudioPath": "data/audio/2026-12-15/grammar_g-n-desu-ga_demo.mp3",
+      "patternAudioPath": "data/audio/2026-12-15/grammar_g-n-desu-ga_pattern.mp3"
     },
     {
       "connection": "名詞＋のため／動詞普通形＋ため",
@@ -867,7 +877,8 @@
       "nuance": "多用於正式公告、新聞報導或職場通知中說明原因，比「～から」或「～ので」更具書面感。",
       "pattern": "～のため",
       "tier": "support",
-      "demoAudioPath": "data/audio/2026-12-15/grammar_g-no-tame_demo.mp3"
+      "demoAudioPath": "data/audio/2026-12-15/grammar_g-no-tame_demo.mp3",
+      "patternAudioPath": "data/audio/2026-12-15/grammar_g-no-tame_pattern.mp3"
     },
     {
       "connection": "名詞・句子普通形＋という＋名詞",
@@ -886,7 +897,8 @@
       "nuance": "用於引出通知標題、店名、新聞內容或具體傳達的訊息內容，例如「『お詫び』というお知らせ」。",
       "pattern": "～という",
       "tier": "support",
-      "demoAudioPath": "data/audio/2026-12-15/grammar_g-to-iu_demo.mp3"
+      "demoAudioPath": "data/audio/2026-12-15/grammar_g-to-iu_demo.mp3",
+      "patternAudioPath": "data/audio/2026-12-15/grammar_g-to-iu_pattern.mp3"
     }
   ],
   "listeningTasks": [

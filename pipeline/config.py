@@ -37,7 +37,7 @@ VOCAB_BANK_JS_PATH: Final[Path] = DATA_DIR / "vocab_bank.js"
 GRAMMAR_BANK_JS_PATH: Final[Path] = DATA_DIR / "grammar_bank.js"
 INDEX_HTML_PATH: Final[Path] = PROJECT_ROOT / "index.html"
 
-SCHEMA_VERSION: Final[str] = "3.1"
+SCHEMA_VERSION: Final[str] = "3.2"
 
 # ---------------------------------------------------------------------------
 # Timezone (Asia/Taipei, UTC+08:00) & date helpers
@@ -176,28 +176,29 @@ def resolve_category_code(value: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# JLPT N5-N2 Difficulty Tiers & v3.1 Compact Daily Lesson Bounds
+# JLPT N5-N3 Difficulty Tiers & v3.2 Multi-Tier Daily Lesson Bounds
 # ---------------------------------------------------------------------------
 ALLOWED_JLPT_LEVELS: Final[tuple[str, ...]] = ("N5", "N4", "N3", "N2")
+DIFFICULTY_ORDER: Final[tuple[str, ...]] = ("beginner", "intermediate", "advanced")
 
 DIFFICULTY_SPECS: Final[dict[str, dict[str, object]]] = {
     "beginner": {
         "code": "beginner",
         "label": "初級",
-        "jlpt": ("N5", "N4"),
-        "description": "基礎日常生字、短句與生活對話（N5–N4）",
+        "jlpt": ("N5",),
+        "description": "基礎日常生字、簡明短句與生活對話（N5）",
     },
     "intermediate": {
         "code": "intermediate",
         "label": "中級",
-        "jlpt": ("N4", "N3"),
-        "description": "實務生活與職場時事應用（N4–N3）",
+        "jlpt": ("N5", "N4"),
+        "description": "實務生活與職場時事應用（N5–N4）",
     },
     "advanced": {
         "code": "advanced",
         "label": "高級",
-        "jlpt": ("N3", "N2"),
-        "description": "新聞書面表現、進階文法與自然長句（N3–N2）",
+        "jlpt": ("N5", "N4", "N3"),
+        "description": "新聞書面表現、進階文法與自然複句（N5–N3）",
     },
 }
 DEFAULT_DIFFICULTY: Final[str] = "intermediate"

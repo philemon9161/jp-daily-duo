@@ -274,7 +274,11 @@
       var item = items[idx];
       if (typeof opts.onItemStart === "function") opts.onItemStart(item, idx);
 
-      playSingleInternal(item, token, function (durMs) {
+      var playItem = typeof opts.rate === "number"
+        ? Object.assign({}, item, { rate: opts.rate })
+        : item;
+
+      playSingleInternal(playItem, token, function (durMs) {
         if (token !== playbackToken || !sequenceActive) return;
         var waitMs = shadowing ? Math.max(minPauseMs, Math.round(durMs * pauseRatio)) : gapMs;
 

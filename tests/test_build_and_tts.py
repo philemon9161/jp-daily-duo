@@ -21,15 +21,15 @@ class TestV3BuildAndTts(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             audio_root = Path(tmp) / "audio"
             tasks = collect_audio_tasks(lesson, audio_root=audio_root)
-            # 10 vocab + 5 grammar pattern + 5 grammar demo + 10 examples + 4 reading + 4 dialogue + 2 listening clips + 2 writing models + 6 exercises = 48
-            self.assertEqual(len(tasks), 48)
+            # 10 vocab + 5 grammar pattern + 5 grammar demo + 10 examples + 4 reading + 4 dialogue + 2 listening clips + 2 writing models + 6 exercises + 2 dialogue_reply contextLines = 50
+            self.assertEqual(len(tasks), 50)
 
             async def fake_synth(text: str, voice_name: str, out_path: Path) -> None:
                 out_path.parent.mkdir(parents=True, exist_ok=True)
                 out_path.write_bytes(b"ID3" + b"\x00" * 256)
 
             updated, stats1 = build_lesson_audio(lesson_dict, audio_root=audio_root, synth_func=fake_synth)
-            self.assertEqual(stats1["generated"], 48)
+            self.assertEqual(stats1["generated"], 50)
             self.assertEqual(stats1["failedCount"], 0)
             self.assertTrue(updated["vocab"][0]["audioPath"].endswith(".mp3"))
             self.assertTrue(updated["grammar"][0]["patternAudioPath"].endswith(".mp3"))
@@ -37,11 +37,14 @@ class TestV3BuildAndTts(unittest.TestCase):
             self.assertTrue(updated["examples"][0]["audioPath"].endswith(".mp3"))
             self.assertTrue(updated["reading"]["sentences"][0]["audioPath"].endswith(".mp3"))
             self.assertTrue(updated["writingTasks"][0]["modelAudioPath"].endswith(".mp3"))
+            reply_ex = [ex for ex in updated["exercises"] if ex["type"] == "dialogue_reply"][0]
+            self.assertTrue(reply_ex["contextLines"][0]["audioPath"].endswith("_ctx1.mp3"))
+            self.assertTrue(reply_ex["contextLines"][1]["audioPath"].endswith("_ctx2.mp3"))
 
             # Second run should hit 100% cache
             _, stats2 = build_lesson_audio(lesson_dict, audio_root=audio_root, synth_func=fake_synth)
             self.assertEqual(stats2["generated"], 0)
-            self.assertEqual(stats2["cached"], 48)
+            self.assertEqual(stats2["cached"], 50)
 
     def test_build_site_data_writes_v3_bundles_and_histories(self) -> None:
         lesson_dict = make_valid_v3_lesson()

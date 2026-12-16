@@ -117,75 +117,89 @@ def build_site_data(
 
     for lesson in lessons:
         topic = TOPIC_BY_CODE[lesson.categoryCode]
-        ex_by_id = {e.id: e.model_dump() for e in lesson.examples}
+        if lesson.tiers:
+            tier_blocks: list[tuple[str, Any]] = list(lesson.tiers.items())
+        else:
+            tier_blocks = [(lesson.difficulty, lesson)]
 
-        for v in lesson.vocab:
-            v_key = v.id
-            first_ex = ex_by_id.get(v.exampleIds[0]) if v.exampleIds else None
-            if v_key not in vocab_map:
-                item = v.model_dump()
-                item["dates"] = [lesson.date]
-                item["categoryCode"] = lesson.categoryCode
-                item["categoryName"] = lesson.categoryName
-                item["categorySeal"] = topic.seal
-                item["sampleExample"] = first_ex
-                vocab_map[v_key] = item
-            else:
-                if lesson.date not in vocab_map[v_key]["dates"]:
-                    vocab_map[v_key]["dates"].append(lesson.date)
+        for diff_key, block in tier_blocks:
+            ex_by_id = {e.id: e.model_dump() for e in block.examples}
 
-            if lesson.categoryCode != "review":
-                lemma = normalize_vocab_lemma(v.word)
-                hkey = lemma or v.word.strip()
-                if hkey not in hist_vocab_map:
-                    hist_vocab_map[hkey] = HistoryVocabEntry(
-                        word=v.word.strip(),
-                        reading=v.reading.strip(),
-                        lemma=lemma,
-                        firstDate=lesson.date,
-                        lastDate=lesson.date,
-                        dates=[lesson.date],
-                    )
+            for v in block.vocab:
+                v_key = v.id
+                first_ex = ex_by_id.get(v.exampleIds[0]) if v.exampleIds else None
+                if v_key not in vocab_map:
+                    item = v.model_dump()
+                    item["dates"] = [lesson.date]
+                    item["difficulties"] = [diff_key]
+                    item["categoryCode"] = lesson.categoryCode
+                    item["categoryName"] = lesson.categoryName
+                    item["categorySeal"] = topic.seal
+                    item["sampleExample"] = first_ex
+                    vocab_map[v_key] = item
                 else:
-                    entry = hist_vocab_map[hkey]
-                    if lesson.date not in entry.dates:
-                        entry.dates.append(lesson.date)
-                        entry.dates.sort()
-                        entry.firstDate = entry.dates[0]
-                        entry.lastDate = entry.dates[-1]
+                    if lesson.date not in vocab_map[v_key]["dates"]:
+                        vocab_map[v_key]["dates"].append(lesson.date)
+                    if diff_key not in vocab_map[v_key].get("difficulties", []):
+                        vocab_map[v_key].setdefault("difficulties", []).append(diff_key)
+                    if not vocab_map[v_key].get("audioPath") and v.audioPath:
+                        vocab_map[v_key]["audioPath"] = v.audioPath
 
-        for g in lesson.grammar:
-            g_key = g.id
-            linked_examples = [ex_by_id[eid] for eid in g.exampleIds if eid in ex_by_id]
-            if g_key not in grammar_map:
-                item = g.model_dump()
-                item["dates"] = [lesson.date]
-                item["categoryCode"] = lesson.categoryCode
-                item["categoryName"] = lesson.categoryName
-                item["categorySeal"] = topic.seal
-                item["linkedExamples"] = linked_examples
-                grammar_map[g_key] = item
-            else:
-                if lesson.date not in grammar_map[g_key]["dates"]:
-                    grammar_map[g_key]["dates"].append(lesson.date)
+                if lesson.categoryCode != "review":
+                    lemma = normalize_vocab_lemma(v.word)
+                    hkey = lemma or v.word.strip()
+                    if hkey not in hist_vocab_map:
+                        hist_vocab_map[hkey] = HistoryVocabEntry(
+                            word=v.word.strip(),
+                            reading=v.reading.strip(),
+                            lemma=lemma,
+                            firstDate=lesson.date,
+                            lastDate=lesson.date,
+                            dates=[lesson.date],
+                        )
+                    else:
+                        entry = hist_vocab_map[hkey]
+                        if lesson.date not in entry.dates:
+                            entry.dates.append(lesson.date)
+                            entry.dates.sort()
+                            entry.firstDate = entry.dates[0]
+                            entry.lastDate = entry.dates[-1]
 
-            if lesson.categoryCode != "review":
-                gkey_norm = normalize_grammar_key(g.pattern)
-                if gkey_norm not in hist_grammar_map:
-                    hist_grammar_map[gkey_norm] = HistoryGrammarEntry(
-                        pattern=g.pattern.strip(),
-                        patternKey=gkey_norm,
-                        firstDate=lesson.date,
-                        lastDate=lesson.date,
-                        dates=[lesson.date],
-                    )
+            for g in block.grammar:
+                g_key = g.id
+                linked_examples = [ex_by_id[eid] for eid in g.exampleIds if eid in ex_by_id]
+                if g_key not in grammar_map:
+                    item = g.model_dump()
+                    item["dates"] = [lesson.date]
+                    item["difficulties"] = [diff_key]
+                    item["categoryCode"] = lesson.categoryCode
+                    item["categoryName"] = lesson.categoryName
+                    item["categorySeal"] = topic.seal
+                    item["linkedExamples"] = linked_examples
+                    grammar_map[g_key] = item
                 else:
-                    gentry = hist_grammar_map[gkey_norm]
-                    if lesson.date not in gentry.dates:
-                        gentry.dates.append(lesson.date)
-                        gentry.dates.sort()
-                        gentry.firstDate = gentry.dates[0]
-                        gentry.lastDate = gentry.dates[-1]
+                    if lesson.date not in grammar_map[g_key]["dates"]:
+                        grammar_map[g_key]["dates"].append(lesson.date)
+                    if diff_key not in grammar_map[g_key].get("difficulties", []):
+                        grammar_map[g_key].setdefault("difficulties", []).append(diff_key)
+
+                if lesson.categoryCode != "review":
+                    gkey_norm = normalize_grammar_key(g.pattern)
+                    if gkey_norm not in hist_grammar_map:
+                        hist_grammar_map[gkey_norm] = HistoryGrammarEntry(
+                            pattern=g.pattern.strip(),
+                            patternKey=gkey_norm,
+                            firstDate=lesson.date,
+                            lastDate=lesson.date,
+                            dates=[lesson.date],
+                        )
+                    else:
+                        gentry = hist_grammar_map[gkey_norm]
+                        if lesson.date not in gentry.dates:
+                            gentry.dates.append(lesson.date)
+                            gentry.dates.sort()
+                            gentry.firstDate = gentry.dates[0]
+                            gentry.lastDate = gentry.dates[-1]
 
     vocab_list = list(vocab_map.values())
     grammar_list = list(grammar_map.values())
@@ -206,10 +220,18 @@ def build_site_data(
     summaries: list[dict[str, Any]] = []
     for lesson in lessons:
         topic = TOPIC_BY_CODE[lesson.categoryCode]
+        if lesson.tiers:
+            all_tier_blocks = list(lesson.tiers.values())
+            avail_diffs = [k for k in ("beginner", "intermediate", "advanced") if k in lesson.tiers]
+        else:
+            all_tier_blocks = [lesson]
+            avail_diffs = [lesson.difficulty]
+
+        level_set: set[str] = set()
+        for blk in all_tier_blocks:
+            level_set |= {v.level for v in blk.vocab} | {g.level for g in blk.grammar} | {e.level for e in blk.exercises}
         levels = sorted(
-            {v.level for v in lesson.vocab}
-            | {g.level for g in lesson.grammar}
-            | {e.level for e in lesson.exercises},
+            level_set,
             key=lambda lv: ("N5", "N4", "N3", "N2").index(lv),
         )
         summary = {
@@ -217,6 +239,8 @@ def build_site_data(
             "week": lesson.week,
             "weekday": lesson.weekday,
             "difficulty": lesson.difficulty,
+            "availableDifficulties": avail_diffs,
+            "hasTiers": bool(lesson.tiers),
             "categoryCode": lesson.categoryCode,
             "categoryName": lesson.categoryName,
             "categorySeal": topic.seal,

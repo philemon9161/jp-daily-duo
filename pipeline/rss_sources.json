@@ -1,74 +1,205 @@
 {
-  "schemaVersion": "2.0",
-  "verifiedAt": "2026-12-15",
-  "policyNote": "本專案僅抓取免費公開日文 RSS 標題、摘要與連結作為選題素材與參考出處，不轉載、不重製原文內容。",
+  "schemaVersion": "3.2",
+  "verifiedAt": "2026-12-16",
+  "policyNote": "本專案僅抓取免費公開 RSS 標題、摘要與連結作為選題靈感與參考出處，不轉載、不重製原文內容。來源採 70% 日本大報雜誌與垂直專精媒體（jp_main）／20% 歐美媒體官方日文版（intl_jp）／10% 歐美原版報紙雜誌（intl_en）配比。",
+  "tierWeights": {
+    "jp_main": 0.7,
+    "intl_jp": 0.2,
+    "intl_en": 0.1
+  },
   "categories": {
     "life": [
       {
         "id": "nhk_one_life",
-        "name": "NHKONEニュース（暮らし）",
+        "name": "NHK ONEニュース（暮らし）",
         "url": "https://news.web.nhk/n-data/conf/na/rss/cat2.xml",
         "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
         "enabled": true,
-        "terms_note": "NHK 公開 RSS；僅供個人閱覽與參考連結，禁止未授權轉載原文或圖片。"
+        "terms_note": "NHK 公開 RSS；僅供標題選題與出處連結，不轉載原文或圖片。"
       },
       {
         "id": "nhk_economy",
-        "name": "NHKニュース（経済）",
-        "url": "https://www3.nhk.or.jp/rss/news/cat5.xml",
+        "name": "NHK ONEニュース（経済）",
+        "url": "https://news.web.nhk/n-data/conf/na/rss/cat5.xml",
         "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
         "enabled": true,
         "terms_note": "NHK 公開 RSS；僅作標題選題與出處連結，不轉載報導本文。"
+      },
+      {
+        "id": "gourmet_watch",
+        "name": "グルメ Watch（Impress）",
+        "url": "https://gourmet.watch.impress.co.jp/data/rss/1.0/grw/feed.rdf",
+        "format": "rss1",
+        "tier": "jp_main",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "Impress Watch 公開 RSS；僅供飲食生活話題選題與附註原文連結。"
+      },
+      {
+        "id": "kaden_watch",
+        "name": "家電 Watch（Impress）",
+        "url": "https://kaden.watch.impress.co.jp/data/rss/1.0/kdw/feed.rdf",
+        "format": "rss1",
+        "tier": "jp_main",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "Impress Watch 公開 RSS；僅供居家家電與生活趨勢選題與出處連結。"
+      },
+      {
+        "id": "lifehacker_jp",
+        "name": "ライフハッカー・ジャパン",
+        "url": "https://www.lifehacker.jp/feed/index.xml",
+        "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "Lifehacker 日本版公開 RSS；僅供生活習慣與效率專欄選題與出處連結。"
       },
       {
         "id": "yahoo_life",
         "name": "Yahoo!ニュース（ライフ）",
         "url": "https://news.yahoo.co.jp/rss/categories/life.xml",
         "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
         "enabled": true,
         "terms_note": "Yahoo!ニュース RSS 僅取標題選題與保留原始連結。"
       },
       {
-        "id": "yahoo_business",
-        "name": "Yahoo!ニュース（経済）",
-        "url": "https://news.yahoo.co.jp/rss/categories/business.xml",
+        "id": "huffpost_jp",
+        "name": "ハフポスト日本版",
+        "url": "https://www.huffingtonpost.jp/feeds/index.xml",
         "format": "rss2",
+        "tier": "intl_jp",
+        "lang": "ja",
         "enabled": true,
-        "terms_note": "Yahoo!ニュース RSS 僅取標題選題與保留原始連結。"
+        "terms_note": "HuffPost 日本版公開 RSS；僅供生活與社會觀察選題與出處連結。"
+      },
+      {
+        "id": "cnn_jp",
+        "name": "CNN.co.jp",
+        "url": "https://feeds.cnn.co.jp/rss/cnn/cnn.rdf",
+        "format": "rss1",
+        "tier": "intl_jp",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "CNN 日本語版公開 RSS；僅供國際生活趨勢選題與出處連結。"
+      },
+      {
+        "id": "guardian_life",
+        "name": "The Guardian (Life & Style)",
+        "url": "https://www.theguardian.com/uk/lifeandstyle/rss",
+        "format": "rss2",
+        "tier": "intl_en",
+        "lang": "en",
+        "enabled": true,
+        "terms_note": "The Guardian 公開 RSS；僅供國際生活題材靈感與出處連結，不轉載原文。"
       }
     ],
     "work_travel": [
       {
-        "id": "nhk_society",
-        "name": "NHKニュース（社会）",
-        "url": "https://www3.nhk.or.jp/rss/news/cat1.xml",
+        "id": "traicy_travel",
+        "name": "TRAICY（トライシー）",
+        "url": "https://www.traicy.com/feed",
         "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
         "enabled": true,
-        "terms_note": "NHK 公開 RSS；僅供標題選題與出處連結，不轉載原文。"
+        "terms_note": "TRAICY 旅遊交通新聞公開 RSS 2.0；僅用於交通旅遊話題選題與附註原文連結。"
+      },
+      {
+        "id": "travel_watch",
+        "name": "トラベル Watch（Impress）",
+        "url": "https://travel.watch.impress.co.jp/data/rss/1.0/trw/feed.rdf",
+        "format": "rss1",
+        "tier": "jp_main",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "Impress トラベル Watch 公開 RSS；僅供鐵道航空與日本旅遊選題與出處連結。"
       },
       {
         "id": "itmedia_business",
         "name": "ITmedia ビジネスオンライン",
         "url": "https://rss.itmedia.co.jp/rss/2.0/business.xml",
         "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
         "enabled": true,
         "terms_note": "ITmedia 公開 RSS 2.0；僅用於職場與商業趨勢選題及參考連結。"
       },
       {
-        "id": "traicy_travel",
-        "name": "TRAICY（トライシー）",
-        "url": "https://www.traicy.com/feed",
+        "id": "toyokeizai",
+        "name": "東洋経済オンライン",
+        "url": "https://toyokeizai.net/list/feed/rss",
         "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
         "enabled": true,
-        "terms_note": "TRAICY 旅遊交通新聞公開 RSS 2.0；僅用於交通旅遊話題選題與附註原文連結。"
+        "terms_note": "東洋経済オンライン公開 RSS；僅供日本職場、經濟與社會專欄選題與出處連結。"
       },
       {
-        "id": "yahoo_domestic",
-        "name": "Yahoo!ニュース（国内）",
-        "url": "https://news.yahoo.co.jp/rss/categories/domestic.xml",
+        "id": "president_online",
+        "name": "PRESIDENT Online（プレジデント）",
+        "url": "https://president.jp/list/rss",
         "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
         "enabled": true,
-        "terms_note": "Yahoo!ニュース RSS 僅取標題與原始連結作為選題依據。"
+        "terms_note": "PRESIDENT Online 公開 RSS；僅供職場溝通與生活管理題材靈感與出處連結。"
+      },
+      {
+        "id": "asahi_business",
+        "name": "朝日新聞デジタル（経済）",
+        "url": "https://www.asahi.com/rss/asahi/business.rdf",
+        "format": "rss1",
+        "tier": "jp_main",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "朝日新聞公開 RSS；僅供商業與職場動態選題與出處連結。"
+      },
+      {
+        "id": "bbc_japan",
+        "name": "BBC News Japan",
+        "url": "https://feeds.bbci.co.uk/japanese/rss.xml",
+        "format": "rss2",
+        "tier": "intl_jp",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "BBC 日本語版公開 RSS；僅供國際新聞與母語日文視角選題與出處連結。"
+      },
+      {
+        "id": "wired_jp",
+        "name": "WIRED.jp",
+        "url": "https://wired.jp/feed/rss",
+        "format": "rss2",
+        "tier": "intl_jp",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "WIRED 日本版公開 RSS；僅供未來工作與趨勢專欄選題與出處連結。"
+      },
+      {
+        "id": "guardian_travel",
+        "name": "The Guardian (Travel)",
+        "url": "https://www.theguardian.com/uk/travel/rss",
+        "format": "rss2",
+        "tier": "intl_en",
+        "lang": "en",
+        "enabled": true,
+        "terms_note": "The Guardian Travel 公開 RSS；僅供國際旅遊話題靈感與出處連結。"
+      },
+      {
+        "id": "nyt_travel",
+        "name": "The New York Times (Travel)",
+        "url": "https://rss.nytimes.com/services/xml/rss/nyt/Travel.xml",
+        "format": "rss2",
+        "tier": "intl_en",
+        "lang": "en",
+        "enabled": true,
+        "terms_note": "NYT Travel 公開 RSS；僅供旅遊文化討論靈感與出處連結。"
       }
     ],
     "social": [
@@ -77,100 +208,354 @@
         "name": "ねとらぼ（ITmedia）",
         "url": "https://rss.itmedia.co.jp/rss/2.0/netlab.xml",
         "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
         "enabled": true,
         "terms_note": "ITmedia ねとらぼ公開 RSS 2.0；僅供社群熱議趨勢選題與保留參考網址。"
-      },
-      {
-        "id": "jcast_news",
-        "name": "J-CASTニュース",
-        "url": "https://www.j-cast.com/index.xml",
-        "format": "rss2",
-        "enabled": true,
-        "terms_note": "J-CAST 公開 RSS 2.0；僅作話題選題與出處引用。"
       },
       {
         "id": "jcast_trend",
         "name": "J-CASTトレンド",
         "url": "https://www.j-cast.com/trend/index.xml",
         "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
         "enabled": true,
         "terms_note": "J-CAST トレンド公開 RSS 2.0；僅用於生活與社群流行話題選題。"
+      },
+      {
+        "id": "diamond_online",
+        "name": "ダイヤモンド・オンライン",
+        "url": "https://diamond.jp/list/feed/rss/dol",
+        "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "ダイヤモンド・オンライン公開 RSS；僅供社會熱議與職場生活觀察選題與出處連結。"
+      },
+      {
+        "id": "lifehacker_jp",
+        "name": "ライフハッカー・ジャパン",
+        "url": "https://www.lifehacker.jp/feed/index.xml",
+        "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "Lifehacker 日本版公開 RSS；僅供日常討論與實用技巧選題與出處連結。"
+      },
+      {
+        "id": "gigazine",
+        "name": "GIGAZINE",
+        "url": "https://gigazine.net/news/rss_2.0/",
+        "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "GIGAZINE 公開 RSS 2.0；僅供網路文化與趣味話題選題與出處連結。"
       },
       {
         "id": "yahoo_top_picks",
         "name": "Yahoo!ニュース・トピックス（主要）",
         "url": "https://news.yahoo.co.jp/rss/topics/top-picks.xml",
         "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
         "enabled": true,
         "terms_note": "Yahoo!ニュース トピックス RSS 僅作為熱度比對與出處連結。"
+      },
+      {
+        "id": "huffpost_jp",
+        "name": "ハフポスト日本版",
+        "url": "https://www.huffingtonpost.jp/feeds/index.xml",
+        "format": "rss2",
+        "tier": "intl_jp",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "HuffPost 日本版公開 RSS；僅供社群與生活議論話題選題與出處連結。"
+      },
+      {
+        "id": "cnn_jp",
+        "name": "CNN.co.jp",
+        "url": "https://feeds.cnn.co.jp/rss/cnn/cnn.rdf",
+        "format": "rss1",
+        "tier": "intl_jp",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "CNN 日本語版公開 RSS；僅供國際趣聞與熱議選題與出處連結。"
+      },
+      {
+        "id": "guardian_life",
+        "name": "The Guardian (Life & Style)",
+        "url": "https://www.theguardian.com/uk/lifeandstyle/rss",
+        "format": "rss2",
+        "tier": "intl_en",
+        "lang": "en",
+        "enabled": true,
+        "terms_note": "The Guardian 公開 RSS；僅供國際社群與生活議題靈感與出處連結。"
       }
     ],
     "culture": [
       {
-        "id": "nhk_top",
-        "name": "NHKニュース（主要）",
-        "url": "https://www3.nhk.or.jp/rss/news/cat0.xml",
-        "format": "rss2",
-        "enabled": true,
-        "terms_note": "NHK 公開 RSS；僅供主要時事選題與原文導流連結。"
-      },
-      {
         "id": "nhk_culture_ent",
-        "name": "NHKニュース（文化・エンタメ）",
-        "url": "https://www3.nhk.or.jp/rss/news/cat2.xml",
+        "name": "NHK ONEニュース（暮らし・文化）",
+        "url": "https://news.web.nhk/n-data/conf/na/rss/cat2.xml",
         "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
         "enabled": true,
         "terms_note": "NHK 公開 RSS；僅供文化時事選題與出處連結。"
       },
       {
-        "id": "nhk_one_sci_culture",
-        "name": "NHKONEニュース（科学・文化）",
-        "url": "https://news.web.nhk/n-data/conf/na/rss/cat3.xml",
-        "format": "rss2",
+        "id": "asahi_culture",
+        "name": "朝日新聞デジタル（文化）",
+        "url": "https://www.asahi.com/rss/asahi/culture.rdf",
+        "format": "rss1",
+        "tier": "jp_main",
+        "lang": "ja",
         "enabled": true,
-        "terms_note": "NHK 公開 RSS；僅取標題摘要與連結作為文化選題素材。"
+        "terms_note": "朝日新聞公開 RSS；僅供藝文、傳統與現代日本文化選題與出處連結。"
       },
       {
-        "id": "yahoo_topics_domestic",
-        "name": "Yahoo!ニュース・トピックス（国内）",
-        "url": "https://news.yahoo.co.jp/rss/topics/domestic.xml",
+        "id": "mainichi_flash",
+        "name": "毎日新聞（ニュース速報）",
+        "url": "https://mainichi.jp/rss/etc/mainichi-flash.rss",
         "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
         "enabled": true,
-        "terms_note": "Yahoo!ニュース RSS 僅作時事熱度參考與附註原文連結。"
+        "terms_note": "毎日新聞公開 RSS；僅供社會文化時事選題與出處連結。"
+      },
+      {
+        "id": "yomiuri_top",
+        "name": "読売新聞オンライン",
+        "url": "https://assets.wor.jp/rss/rdf/yomiuri/latestnews.rdf",
+        "format": "rss1",
+        "tier": "jp_main",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "読売新聞公開 RSS；僅供時事與文化議題選題與出處連結。"
+      },
+      {
+        "id": "president_online",
+        "name": "PRESIDENT Online（プレジデント）",
+        "url": "https://president.jp/list/rss",
+        "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "PRESIDENT Online 公開 RSS；僅供現代日本社會文化專欄選題與出處連結。"
+      },
+      {
+        "id": "toyokeizai",
+        "name": "東洋経済オンライン",
+        "url": "https://toyokeizai.net/list/feed/rss",
+        "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "東洋経済オンライン公開 RSS；僅供社會趨勢與文化觀察選題與出處連結。"
+      },
+      {
+        "id": "bbc_japan",
+        "name": "BBC News Japan",
+        "url": "https://feeds.bbci.co.uk/japanese/rss.xml",
+        "format": "rss2",
+        "tier": "intl_jp",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "BBC 日本語版公開 RSS；僅供國際文化與時事日文選題與出處連結。"
+      },
+      {
+        "id": "cnn_jp",
+        "name": "CNN.co.jp",
+        "url": "https://feeds.cnn.co.jp/rss/cnn/cnn.rdf",
+        "format": "rss1",
+        "tier": "intl_jp",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "CNN 日本語版公開 RSS；僅供國際文化與科學話題選題與出處連結。"
+      },
+      {
+        "id": "wired_jp",
+        "name": "WIRED.jp",
+        "url": "https://wired.jp/feed/rss",
+        "format": "rss2",
+        "tier": "intl_jp",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "WIRED 日本版公開 RSS；僅供設計、文化與科技人文選題與出處連結。"
+      },
+      {
+        "id": "bbc_en_culture",
+        "name": "BBC News (Entertainment & Arts)",
+        "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+        "format": "rss2",
+        "tier": "intl_en",
+        "lang": "en",
+        "enabled": true,
+        "terms_note": "BBC 英文原版公開 RSS；僅供國際藝文視角選題與出處連結。"
+      },
+      {
+        "id": "guardian_culture",
+        "name": "The Guardian (Culture)",
+        "url": "https://www.theguardian.com/culture/rss",
+        "format": "rss2",
+        "tier": "intl_en",
+        "lang": "en",
+        "enabled": true,
+        "terms_note": "The Guardian Culture 公開 RSS；僅供國際文化議題選題與出處連結。"
+      },
+      {
+        "id": "economist_culture",
+        "name": "The Economist (Culture)",
+        "url": "https://www.economist.com/culture/rss.xml",
+        "format": "rss2",
+        "tier": "intl_en",
+        "lang": "en",
+        "enabled": true,
+        "terms_note": "The Economist Culture 公開 RSS；僅供全球文化現象選題與出處連結。"
+      },
+      {
+        "id": "nyt_arts",
+        "name": "The New York Times (Arts)",
+        "url": "https://rss.nytimes.com/services/xml/rss/nyt/Arts.xml",
+        "format": "rss2",
+        "tier": "intl_en",
+        "lang": "en",
+        "enabled": true,
+        "terms_note": "NYT Arts 公開 RSS；僅供國際藝文時事選題與出處連結。"
       }
     ],
     "med_tech": [
       {
         "id": "nhk_sci_med",
-        "name": "NHKニュース（科学・医療）",
-        "url": "https://www3.nhk.or.jp/rss/news/cat3.xml",
+        "name": "NHK ONEニュース（科学・医療）",
+        "url": "https://news.web.nhk/n-data/conf/na/rss/cat3.xml",
         "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
         "enabled": true,
         "terms_note": "NHK 公開 RSS；僅作醫療與科學新知選題與參考出處。"
+      },
+      {
+        "id": "asahi_science",
+        "name": "朝日新聞デジタル（科学・医療）",
+        "url": "https://www.asahi.com/rss/asahi/science.rdf",
+        "format": "rss1",
+        "tier": "jp_main",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "朝日新聞公開 RSS；僅供醫療研究與科學報導選題與出處連結。"
       },
       {
         "id": "itmedia_news",
         "name": "ITmedia NEWS",
         "url": "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml",
         "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
         "enabled": true,
         "terms_note": "ITmedia NEWS 公開 RSS 2.0；僅用於科技與 AI 話題選題及出處連結。"
       },
       {
-        "id": "yahoo_it",
-        "name": "Yahoo!ニュース（IT）",
-        "url": "https://news.yahoo.co.jp/rss/categories/it.xml",
-        "format": "rss2",
+        "id": "pc_watch",
+        "name": "PC Watch（Impress）",
+        "url": "https://pc.watch.impress.co.jp/data/rss/1.0/pcw/feed.rdf",
+        "format": "rss1",
+        "tier": "jp_main",
+        "lang": "ja",
         "enabled": true,
-        "terms_note": "Yahoo!ニュース RSS 僅取標題與原始連結作為選題參考。"
+        "terms_note": "Impress PC Watch 公開 RSS；僅供數位科技與 AI 應用選題與出處連結。"
       },
       {
-        "id": "yahoo_science",
-        "name": "Yahoo!ニュース（科学）",
-        "url": "https://news.yahoo.co.jp/rss/categories/science.xml",
+        "id": "gigazine",
+        "name": "GIGAZINE",
+        "url": "https://gigazine.net/news/rss_2.0/",
         "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
         "enabled": true,
-        "terms_note": "Yahoo!ニュース RSS 僅取標題與原始連結作為選題參考。"
+        "terms_note": "GIGAZINE 公開 RSS 2.0；僅供新科技與健康研究選題與出處連結。"
+      },
+      {
+        "id": "gizmodo_jp",
+        "name": "ギズモード・ジャパン",
+        "url": "https://www.gizmodo.jp/index.xml",
+        "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "Gizmodo 日本版公開 RSS；僅供日常科技產品與趨勢選題與出處連結。"
+      },
+      {
+        "id": "wired_jp",
+        "name": "WIRED.jp",
+        "url": "https://wired.jp/feed/rss",
+        "format": "rss2",
+        "tier": "intl_jp",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "WIRED 日本版公開 RSS；僅供科技與醫療深度專題選題與出處連結。"
+      },
+      {
+        "id": "cnn_jp",
+        "name": "CNN.co.jp",
+        "url": "https://feeds.cnn.co.jp/rss/cnn/cnn.rdf",
+        "format": "rss1",
+        "tier": "intl_jp",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "CNN 日本語版公開 RSS；僅供國際醫療與科學新聞選題與出處連結。"
+      },
+      {
+        "id": "bbc_en_health",
+        "name": "BBC News (Health)",
+        "url": "https://feeds.bbci.co.uk/news/health/rss.xml",
+        "format": "rss2",
+        "tier": "intl_en",
+        "lang": "en",
+        "enabled": true,
+        "terms_note": "BBC Health 公開 RSS；僅供國際健康醫療話題靈感與出處連結。"
+      },
+      {
+        "id": "bbc_en_tech",
+        "name": "BBC News (Technology)",
+        "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+        "format": "rss2",
+        "tier": "intl_en",
+        "lang": "en",
+        "enabled": true,
+        "terms_note": "BBC Technology 公開 RSS；僅供國際科技議題靈感與出處連結。"
+      },
+      {
+        "id": "nyt_health",
+        "name": "The New York Times (Health)",
+        "url": "https://rss.nytimes.com/services/xml/rss/nyt/Health.xml",
+        "format": "rss2",
+        "tier": "intl_en",
+        "lang": "en",
+        "enabled": true,
+        "terms_note": "NYT Health 公開 RSS；僅供國際睡眠與健康科普選題與出處連結。"
+      },
+      {
+        "id": "wired_us",
+        "name": "WIRED US",
+        "url": "https://www.wired.com/feed/rss",
+        "format": "rss2",
+        "tier": "intl_en",
+        "lang": "en",
+        "enabled": true,
+        "terms_note": "WIRED 美國原版公開 RSS；僅供前沿科技與社會影響選題與出處連結。"
+      },
+      {
+        "id": "economist_scitech",
+        "name": "The Economist (Science & Technology)",
+        "url": "https://www.economist.com/science-and-technology/rss.xml",
+        "format": "rss2",
+        "tier": "intl_en",
+        "lang": "en",
+        "enabled": true,
+        "terms_note": "The Economist Science & Tech 公開 RSS；僅供國際科技趨勢選題與出處連結。"
       }
     ],
     "drama_anime": [
@@ -179,6 +564,8 @@
         "name": "アニメ！アニメ！",
         "url": "https://animeanime.jp/rss20/index.rdf",
         "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
         "enabled": true,
         "terms_note": "アニメ！アニメ！公開 RSS；僅作動畫新聞話題背景選題與出處連結，嚴禁引用劇中台詞。"
       },
@@ -187,16 +574,80 @@
         "name": "Real Sound 映画部",
         "url": "https://realsound.jp/movie/feed",
         "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
         "enabled": true,
         "terms_note": "Real Sound 公開 RSS 2.0；僅作日劇與電影話題背景參考，教案對話完全原創、不引用台詞。"
       },
       {
-        "id": "yahoo_entertainment",
-        "name": "Yahoo!ニュース（エンタメ）",
-        "url": "https://news.yahoo.co.jp/rss/categories/entertainment.xml",
+        "id": "eiga_com",
+        "name": "映画.com ニュース",
+        "url": "https://feeds.eiga.com/eiga_news",
         "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
         "enabled": true,
-        "terms_note": "Yahoo!ニュース RSS 僅作日劇動漫話題選題與出處連結。"
+        "terms_note": "映画.com 公開 RSS；僅作日本影視話題背景選題與出處連結，嚴禁引用台詞。"
+      },
+      {
+        "id": "itmedia_netlab",
+        "name": "ねとらぼ（ITmedia）",
+        "url": "https://rss.itmedia.co.jp/rss/2.0/netlab.xml",
+        "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "ITmedia ねとらぼ公開 RSS；僅供影劇動漫社群熱議選題與出處連結。"
+      },
+      {
+        "id": "nhk_culture_ent",
+        "name": "NHK ONEニュース（暮らし・文化）",
+        "url": "https://news.web.nhk/n-data/conf/na/rss/cat2.xml",
+        "format": "rss2",
+        "tier": "jp_main",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "NHK 公開 RSS；僅供文化娛樂新聞背景選題與出處連結。"
+      },
+      {
+        "id": "huffpost_jp",
+        "name": "ハフポスト日本版",
+        "url": "https://www.huffingtonpost.jp/feeds/index.xml",
+        "format": "rss2",
+        "tier": "intl_jp",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "HuffPost 日本版公開 RSS；僅供影視文化討論選題與出處連結。"
+      },
+      {
+        "id": "wired_jp",
+        "name": "WIRED.jp",
+        "url": "https://wired.jp/feed/rss",
+        "format": "rss2",
+        "tier": "intl_jp",
+        "lang": "ja",
+        "enabled": true,
+        "terms_note": "WIRED 日本版公開 RSS；僅供流行文化與影像科技選題與出處連結。"
+      },
+      {
+        "id": "bbc_en_culture",
+        "name": "BBC News (Entertainment & Arts)",
+        "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+        "format": "rss2",
+        "tier": "intl_en",
+        "lang": "en",
+        "enabled": true,
+        "terms_note": "BBC 英文原版公開 RSS；僅供國際影劇動漫動態靈感與出處連結。"
+      },
+      {
+        "id": "guardian_culture",
+        "name": "The Guardian (Culture)",
+        "url": "https://www.theguardian.com/culture/rss",
+        "format": "rss2",
+        "tier": "intl_en",
+        "lang": "en",
+        "enabled": true,
+        "terms_note": "The Guardian Culture 公開 RSS；僅供國際影劇藝文靈感與出處連結。"
       }
     ]
   }

@@ -55,12 +55,20 @@ def compute_audio_hash(voice_name: str, text: str, rate: str = TTS_RATE) -> str:
     return hashlib.sha256(payload).hexdigest()[:16]
 
 
-def collect_audio_tasks(
-    lesson: DailyLesson,
-    audio_root: Path = AUDIO_DIR,
+_TIER_AUDIO_PREFIX: dict[str, str] = {
+    "beginner": "beg_",
+    "intermediate": "",
+    "advanced": "adv_",
+}
+
+
+def _collect_block_audio_tasks(
+    block: Any,
+    *,
+    lesson_date: str,
+    date_dir: Path,
+    prefix: str,
 ) -> list[AudioTask]:
-    """Collect every speakable item in a v3 DailyLesson with deterministic IDs & relative paths."""
-    date_dir = audio_root / lesson.date
     tasks: list[AudioTask] = []
 
     def _add(audio_id: str, text: str, voice_key: str = DEFAULT_TTS_VOICE) -> None:
@@ -69,54 +77,87 @@ def collect_audio_tasks(
             return
         v_key = voice_key if voice_key in TTS_VOICES else DEFAULT_TTS_VOICE
         v_name = TTS_VOICES[v_key]
-        filename = f"{audio_id}.mp3"
+        full_id = f"{prefix}{audio_id}"
+        filename = f"{full_id}.mp3"
         tasks.append(
             AudioTask(
-                audio_id=audio_id,
+                audio_id=full_id,
                 text=cleaned,
                 voice_key=v_key,
                 voice_name=v_name,
                 target_path=date_dir / filename,
-                rel_path=f"data/audio/{lesson.date}/{filename}",
+                rel_path=f"data/audio/{lesson_date}/{filename}",
                 content_hash=compute_audio_hash(v_name, cleaned),
             )
         )
 
-    for v in lesson.vocab:
+    for v in block.vocab:
         _add(f"vocab_{v.id}", v.word, "female")
 
-    for idx, g in enumerate(lesson.grammar, start=1):
+    for idx, g in enumerate(block.grammar, start=1):
         pattern_speech = clean_grammar_pattern_for_tts(g.pattern)
         _add(f"grammar_{g.id}_pattern", pattern_speech, "female")
         _add(f"grammar_{g.id}_demo", g.demoJa, "female" if idx % 2 == 1 else "male")
 
-    for ex_item in lesson.examples:
+    for ex_item in block.examples:
         _add(f"example_{ex_item.id}", ex_item.ja, ex_item.voice)
 
-    for sent in lesson.reading.sentences:
+    for sent in block.reading.sentences:
         _add(f"reading_{sent.id}", sent.ja, "female")
 
-    for line in lesson.dialogue:
+    for line in block.dialogue:
         _add(f"dlg_{line.id}", line.ja, line.voice)
 
-    for lt in lesson.listeningTasks:
+    for lt in block.listeningTasks:
         if lt.type == "listening_cloze":
             _add(f"lt_{lt.id}", lt.audioJa, lt.audioVoice)
         elif lt.type == "audio_word_bank":
             _add(f"lt_{lt.id}", lt.targetJa, lt.audioVoice)
 
-    for wt in lesson.writingTasks:
+    for wt in block.writingTasks:
         _add(f"wt_{wt.id}", wt.modelJa, "female")
 
-    for ex in lesson.exercises:
+    for ex in block.exercises:
         if ex.type == "cloze_choice":
             _add(f"ex_{ex.id}", ex.audioJa, "female")
         elif ex.type == "word_bank":
             _add(f"ex_{ex.id}", ex.targetJa, "female")
         elif ex.type == "dialogue_reply":
-            _add(f"ex_{ex.id}", ex.audioJa, "male")
+            for c_idx, turn in enumerate(ex.contextLines, start=1):
+                _add(f"ex_{ex.id}_ctx{c_idx}", turn.ja, turn.voice)
+            _add(f"ex_{ex.id}", ex.answer or ex.audioJa, "male")
 
     return tasks
+
+
+def collect_audio_tasks(
+    lesson: DailyLesson,
+    audio_root: Path = AUDIO_DIR,
+) -> list[AudioTask]:
+    """Collect every speakable item in a v3/v3.2 DailyLesson (including all tiers)."""
+    date_dir = audio_root / lesson.date
+    if lesson.tiers:
+        tasks: list[AudioTask] = []
+        seen_ids: set[str] = set()
+        for tier_key, tier_block in lesson.tiers.items():
+            pref = _TIER_AUDIO_PREFIX.get(tier_key, f"{tier_key}_")
+            for t in _collect_block_audio_tasks(
+                tier_block,
+                lesson_date=lesson.date,
+                date_dir=date_dir,
+                prefix=pref,
+            ):
+                if t.audio_id not in seen_ids:
+                    seen_ids.add(t.audio_id)
+                    tasks.append(t)
+        return tasks
+
+    return _collect_block_audio_tasks(
+        lesson,
+        lesson_date=lesson.date,
+        date_dir=date_dir,
+        prefix="",
+    )
 
 
 async def _default_edge_tts_synth(text: str, voice_name: str, out_path: Path) -> None:
@@ -127,13 +168,51 @@ async def _default_edge_tts_synth(text: str, voice_name: str, out_path: Path) ->
     await asyncio.wait_for(communicate.save(str(out_path)), timeout=TTS_TIMEOUT_SECONDS)
 
 
+def _inject_block_audio_paths(
+    block: dict[str, Any],
+    available_map: dict[str, str],
+    prefix: str,
+) -> None:
+    for v in block.get("vocab", []):
+        v["audioPath"] = available_map.get(f"{prefix}vocab_{v['id']}")
+
+    for g in block.get("grammar", []):
+        g["patternAudioPath"] = available_map.get(f"{prefix}grammar_{g['id']}_pattern")
+        g["demoAudioPath"] = available_map.get(f"{prefix}grammar_{g['id']}_demo")
+
+    for ex_item in block.get("examples", []):
+        ex_item["audioPath"] = available_map.get(f"{prefix}example_{ex_item['id']}")
+
+    reading = block.get("reading")
+    if isinstance(reading, dict):
+        for sent in reading.get("sentences", []):
+            sent["audioPath"] = available_map.get(f"{prefix}reading_{sent['id']}")
+
+    for line in block.get("dialogue", []):
+        line["audioPath"] = available_map.get(f"{prefix}dlg_{line['id']}")
+
+    for lt in block.get("listeningTasks", []):
+        if lt.get("type") in ("listening_cloze", "audio_word_bank"):
+            lt["audioPath"] = available_map.get(f"{prefix}lt_{lt['id']}")
+
+    for wt in block.get("writingTasks", []):
+        wt["modelAudioPath"] = available_map.get(f"{prefix}wt_{wt['id']}")
+
+    for ex in block.get("exercises", []):
+        if ex.get("type") in ("cloze_choice", "word_bank", "dialogue_reply"):
+            ex["audioPath"] = available_map.get(f"{prefix}ex_{ex['id']}")
+        if ex.get("type") == "dialogue_reply":
+            for c_idx, turn in enumerate(ex.get("contextLines", []), start=1):
+                turn["audioPath"] = available_map.get(f"{prefix}ex_{ex['id']}_ctx{c_idx}")
+
+
 async def build_lesson_audio_async(
     lesson_dict: dict[str, Any],
     *,
     audio_root: Path = AUDIO_DIR,
     synth_func: SynthFunc | None = None,
     dry_run: bool = False,
-    concurrency: int = 4,
+    concurrency: int = 6,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Synthesize all MP3s for a v3 lesson dict and populate audioPath fields on a copy."""
     lesson = DailyLesson.model_validate(lesson_dict)
@@ -191,36 +270,17 @@ async def build_lesson_audio_async(
             encoding="utf-8",
         )
 
-    # Inject resolved audio paths into deep-copied dict
+    # Inject resolved audio paths into deep-copied dict (root + all tiers if present)
     updated = json.loads(json.dumps(lesson_dict, ensure_ascii=False))
-    for v in updated.get("vocab", []):
-        v["audioPath"] = available_map.get(f"vocab_{v['id']}")
+    root_prefix = _TIER_AUDIO_PREFIX.get(str(updated.get("difficulty", "intermediate")), "")
+    _inject_block_audio_paths(updated, available_map, root_prefix)
 
-    for g in updated.get("grammar", []):
-        g["patternAudioPath"] = available_map.get(f"grammar_{g['id']}_pattern")
-        g["demoAudioPath"] = available_map.get(f"grammar_{g['id']}_demo")
-
-    for ex_item in updated.get("examples", []):
-        ex_item["audioPath"] = available_map.get(f"example_{ex_item['id']}")
-
-    reading = updated.get("reading")
-    if isinstance(reading, dict):
-        for sent in reading.get("sentences", []):
-            sent["audioPath"] = available_map.get(f"reading_{sent['id']}")
-
-    for line in updated.get("dialogue", []):
-        line["audioPath"] = available_map.get(f"dlg_{line['id']}")
-
-    for lt in updated.get("listeningTasks", []):
-        if lt.get("type") in ("listening_cloze", "audio_word_bank"):
-            lt["audioPath"] = available_map.get(f"lt_{lt['id']}")
-
-    for wt in updated.get("writingTasks", []):
-        wt["modelAudioPath"] = available_map.get(f"wt_{wt['id']}")
-
-    for ex in updated.get("exercises", []):
-        if ex.get("type") in ("cloze_choice", "word_bank", "dialogue_reply"):
-            ex["audioPath"] = available_map.get(f"ex_{ex['id']}")
+    tiers_dict = updated.get("tiers")
+    if isinstance(tiers_dict, dict):
+        for tier_key, tier_block in tiers_dict.items():
+            if isinstance(tier_block, dict):
+                pref = _TIER_AUDIO_PREFIX.get(tier_key, f"{tier_key}_")
+                _inject_block_audio_paths(tier_block, available_map, pref)
 
     stats = {
         "date": lesson.date,

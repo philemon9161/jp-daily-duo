@@ -247,6 +247,13 @@ class ValidationReport:
         }
 
 
+def _iter_lesson_blocks(lesson: DailyLesson) -> list[tuple[str, Any]]:
+    """Return (prefix, block) for each distinct content tier in a lesson."""
+    if lesson.tiers:
+        return [(f"tiers.{tk}", block) for tk, block in lesson.tiers.items()]
+    return [("", lesson)]
+
+
 # ---------------------------------------------------------------------------
 # 365-Day Vocab & 60-Day Grammar History Checks
 # ---------------------------------------------------------------------------
@@ -260,16 +267,20 @@ def check_vocab_history_duplicates(
         return []
 
     errors: list[str] = []
-    # 1. Check duplicate lemmas within the same lesson
-    seen_lemmas: dict[str, str] = {}
-    for v in lesson.vocab:
-        lemma = normalize_vocab_lemma(v.word)
-        if lemma in seen_lemmas:
-            errors.append(
-                f"vocab[{v.id}]: 當日生字「{v.word}」（辭書形：{lemma}）與「{seen_lemmas[lemma]}」重複。"
-            )
-        else:
-            seen_lemmas[lemma] = v.word
+    blocks = _iter_lesson_blocks(lesson)
+
+    # 1. Check duplicate lemmas within each tier
+    for prefix, block in blocks:
+        tag = f"{prefix}." if prefix else ""
+        seen_lemmas: dict[str, str] = {}
+        for v in block.vocab:
+            lemma = normalize_vocab_lemma(v.word)
+            if lemma in seen_lemmas:
+                errors.append(
+                    f"{tag}vocab[{v.id}]: 當日生字「{v.word}」（辭書形：{lemma}）與「{seen_lemmas[lemma]}」重複。"
+                )
+            else:
+                seen_lemmas[lemma] = v.word
 
     if not history_vocab_path.exists():
         return errors
@@ -300,18 +311,20 @@ def check_vocab_history_duplicates(
             if entry.lemma:
                 recent_by_lemma[entry.lemma] = (entry.word, latest)
 
-    for v in lesson.vocab:
-        w = v.word.strip()
-        lemma = normalize_vocab_lemma(w)
-        if w in recent_by_word:
-            errors.append(
-                f"vocab[{v.id}]: 生字「{w}」已於 {recent_by_word[w]} 出現過（違反 {dedup_days} 天內不重複規定），請更換新詞。"
-            )
-        elif lemma in recent_by_lemma:
-            prev_word, prev_date = recent_by_lemma[lemma]
-            errors.append(
-                f"vocab[{v.id}]: 生字「{w}」（辭書形：{lemma}）與 {prev_date} 已出現的「{prev_word}」重複（{dedup_days} 天去重），請更換新詞。"
-            )
+    for prefix, block in blocks:
+        tag = f"{prefix}." if prefix else ""
+        for v in block.vocab:
+            w = v.word.strip()
+            lemma = normalize_vocab_lemma(w)
+            if w in recent_by_word:
+                errors.append(
+                    f"{tag}vocab[{v.id}]: 生字「{w}」已於 {recent_by_word[w]} 出現過（違反 {dedup_days} 天內不重複規定），請更換新詞。"
+                )
+            elif lemma in recent_by_lemma:
+                prev_word, prev_date = recent_by_lemma[lemma]
+                errors.append(
+                    f"{tag}vocab[{v.id}]: 生字「{w}」（辭書形：{lemma}）與 {prev_date} 已出現的「{prev_word}」重複（{dedup_days} 天去重），請更換新詞。"
+                )
 
     return errors
 
@@ -326,15 +339,19 @@ def check_grammar_history_duplicates(
         return []
 
     errors: list[str] = []
-    seen_keys: dict[str, str] = {}
-    for g in lesson.grammar:
-        gk = normalize_grammar_key(g.pattern)
-        if gk in seen_keys:
-            errors.append(
-                f"grammar[{g.id}]: 當日文法「{g.pattern}」與「{seen_keys[gk]}」重複。"
-            )
-        else:
-            seen_keys[gk] = g.pattern
+    blocks = _iter_lesson_blocks(lesson)
+
+    for prefix, block in blocks:
+        tag = f"{prefix}." if prefix else ""
+        seen_keys: dict[str, str] = {}
+        for g in block.grammar:
+            gk = normalize_grammar_key(g.pattern)
+            if gk in seen_keys:
+                errors.append(
+                    f"{tag}grammar[{g.id}]: 當日文法「{g.pattern}」與「{seen_keys[gk]}」重複。"
+                )
+            else:
+                seen_keys[gk] = g.pattern
 
     if not history_grammar_path.exists():
         return errors
@@ -361,13 +378,15 @@ def check_grammar_history_duplicates(
         if recent_dates:
             recent_by_key[entry.patternKey] = (entry.pattern, max(recent_dates))
 
-    for g in lesson.grammar:
-        gk = normalize_grammar_key(g.pattern)
-        if gk in recent_by_key:
-            prev_pat, prev_date = recent_by_key[gk]
-            errors.append(
-                f"grammar[{g.id}]: 文法「{g.pattern}」與 {prev_date} 的「{prev_pat}」重複（違反 {dedup_days} 天內不重複規定），請更換其他文法。"
-            )
+    for prefix, block in blocks:
+        tag = f"{prefix}." if prefix else ""
+        for g in block.grammar:
+            gk = normalize_grammar_key(g.pattern)
+            if gk in recent_by_key:
+                prev_pat, prev_date = recent_by_key[gk]
+                errors.append(
+                    f"{tag}grammar[{g.id}]: 文法「{g.pattern}」與 {prev_date} 的「{prev_pat}」重複（違反 {dedup_days} 天內不重複規定），請更換其他文法。"
+                )
 
     return errors
 
@@ -375,24 +394,24 @@ def check_grammar_history_duplicates(
 # ---------------------------------------------------------------------------
 # Chinese Fields & JA/Kana Pair Iterators
 # ---------------------------------------------------------------------------
-def _iter_zh_fields(lesson: dict[str, Any]) -> list[tuple[str, str, bool]]:
-    """Return (field_path, text, strict_no_hiragana) tuples for all Chinese fields."""
-    fields: list[tuple[str, str, bool]] = []
-
+def _collect_zh_fields_for_block(
+    block: dict[str, Any],
+    prefix: str,
+    fields: list[tuple[str, str, bool]],
+) -> None:
     def _add(path: str, val: Any, strict_no_hira: bool = True) -> None:
         if isinstance(val, str) and val.strip():
-            fields.append((path, val, strict_no_hira))
+            full = f"{prefix}.{path}" if prefix else path
+            fields.append((full, val, strict_no_hira))
 
-    _add("titleZh", lesson.get("titleZh"), True)
-    _add("canDoZh", lesson.get("canDoZh"), True)
-    _add("backgroundZh", lesson.get("backgroundZh"), True)
+    _add("canDoZh", block.get("canDoZh"), True)
 
-    for i, v in enumerate(lesson.get("vocab") or []):
+    for i, v in enumerate(block.get("vocab") or []):
         if isinstance(v, dict):
             _add(f"vocab[{i}].meaning", v.get("meaning"), True)
             _add(f"vocab[{i}].nuance", v.get("nuance"), True)
 
-    for i, g in enumerate(lesson.get("grammar") or []):
+    for i, g in enumerate(block.get("grammar") or []):
         if isinstance(g, dict):
             _add(f"grammar[{i}].connection", g.get("connection"), False)
             _add(f"grammar[{i}].meaning", g.get("meaning"), True)
@@ -402,11 +421,11 @@ def _iter_zh_fields(lesson: dict[str, Any]) -> list[tuple[str, str, bool]]:
             if isinstance(contrast, dict):
                 _add(f"grammar[{i}].contrast.difference", contrast.get("difference"), True)
 
-    for i, ex in enumerate(lesson.get("examples") or []):
+    for i, ex in enumerate(block.get("examples") or []):
         if isinstance(ex, dict):
             _add(f"examples[{i}].zh", ex.get("zh"), True)
 
-    reading = lesson.get("reading")
+    reading = block.get("reading")
     if isinstance(reading, dict):
         _add("reading.titleZh", reading.get("titleZh"), True)
         for i, sent in enumerate(reading.get("sentences") or []):
@@ -417,23 +436,23 @@ def _iter_zh_fields(lesson: dict[str, Any]) -> list[tuple[str, str, bool]]:
                 _add(f"reading.questions[{i}].promptZh", q.get("promptZh"), True)
                 _add(f"reading.questions[{i}].explanation", q.get("explanation"), True)
 
-    for i, line in enumerate(lesson.get("dialogue") or []):
+    for i, line in enumerate(block.get("dialogue") or []):
         if isinstance(line, dict):
             _add(f"dialogue[{i}].zh", line.get("zh"), True)
 
-    for i, lt in enumerate(lesson.get("listeningTasks") or []):
+    for i, lt in enumerate(block.get("listeningTasks") or []):
         if isinstance(lt, dict):
             _add(f"listeningTasks[{i}].promptZh", lt.get("promptZh"), True)
             _add(f"listeningTasks[{i}].explanation", lt.get("explanation"), True)
 
-    for i, wt in enumerate(lesson.get("writingTasks") or []):
+    for i, wt in enumerate(block.get("writingTasks") or []):
         if isinstance(wt, dict):
             _add(f"writingTasks[{i}].scenarioZh", wt.get("scenarioZh"), True)
             _add(f"writingTasks[{i}].scaffoldHintZh", wt.get("scaffoldHintZh"), False)
             _add(f"writingTasks[{i}].modelZh", wt.get("modelZh"), True)
             _add(f"writingTasks[{i}].explanation", wt.get("explanation"), True)
 
-    for i, ex in enumerate(lesson.get("exercises") or []):
+    for i, ex in enumerate(block.get("exercises") or []):
         if isinstance(ex, dict):
             _add(f"exercises[{i}].promptZh", ex.get("promptZh"), True)
             _add(f"exercises[{i}].explanation", ex.get("explanation"), True)
@@ -444,35 +463,57 @@ def _iter_zh_fields(lesson: dict[str, Any]) -> list[tuple[str, str, bool]]:
                 if isinstance(turn, dict):
                     _add(f"exercises[{i}].contextLines[{j}].zh", turn.get("zh"), True)
 
+
+def _iter_zh_fields(lesson: dict[str, Any]) -> list[tuple[str, str, bool]]:
+    """Return (field_path, text, strict_no_hiragana) tuples for all Chinese fields."""
+    fields: list[tuple[str, str, bool]] = []
+
+    for top_key in ("titleZh", "backgroundZh"):
+        val = lesson.get(top_key)
+        if isinstance(val, str) and val.strip():
+            fields.append((top_key, val, True))
+
+    tiers = lesson.get("tiers")
+    if isinstance(tiers, dict) and tiers:
+        if isinstance(lesson.get("canDoZh"), str) and lesson["canDoZh"].strip():
+            fields.append(("canDoZh", lesson["canDoZh"], True))
+        for tk, tblock in tiers.items():
+            if isinstance(tblock, dict):
+                _collect_zh_fields_for_block(tblock, f"tiers.{tk}", fields)
+    else:
+        _collect_zh_fields_for_block(lesson, "", fields)
+
     return fields
 
 
 def _iter_ja_kana_pairs(lesson: DailyLesson) -> list[tuple[str, str, str]]:
     """Return (field_path, ja_text, kana_text) pairs for SudachiPy reading cross-check."""
     pairs: list[tuple[str, str, str]] = []
-    for v in lesson.vocab:
-        pairs.append((f"vocab.{v.id}.word", v.word, v.reading))
-    for g in lesson.grammar:
-        pairs.append((f"grammar.{g.id}.demo", g.demoJa, g.demoKana))
-    for ex_item in lesson.examples:
-        pairs.append((f"examples.{ex_item.id}", ex_item.ja, ex_item.kana))
-    for sent in lesson.reading.sentences:
-        pairs.append((f"reading.{sent.id}", sent.ja, sent.kana))
-    for line in lesson.dialogue:
-        pairs.append((f"dialogue.{line.id}", line.ja, line.kana))
-    for lt in lesson.listeningTasks:
-        if lt.type == "listening_cloze":
-            pairs.append((f"listeningTasks.{lt.id}.audio", lt.audioJa, lt.audioKana))
-        elif lt.type == "audio_word_bank":
-            pairs.append((f"listeningTasks.{lt.id}.target", lt.targetJa, lt.targetKana))
-    for wt in lesson.writingTasks:
-        pairs.append((f"writingTasks.{wt.id}.model", wt.modelJa, wt.modelKana))
-    for ex in lesson.exercises:
-        if ex.type == "word_bank":
-            pairs.append((f"exercises.{ex.id}.target", ex.targetJa, ex.targetKana))
-        elif ex.type == "dialogue_reply":
-            for idx, turn in enumerate(ex.contextLines):
-                pairs.append((f"exercises.{ex.id}.context[{idx}]", turn.ja, turn.kana))
+    for prefix, block in _iter_lesson_blocks(lesson):
+        tag = f"{prefix}." if prefix else ""
+        for v in block.vocab:
+            pairs.append((f"{tag}vocab.{v.id}.word", v.word, v.reading))
+        for g in block.grammar:
+            pairs.append((f"{tag}grammar.{g.id}.demo", g.demoJa, g.demoKana))
+        for ex_item in block.examples:
+            pairs.append((f"{tag}examples.{ex_item.id}", ex_item.ja, ex_item.kana))
+        for sent in block.reading.sentences:
+            pairs.append((f"{tag}reading.{sent.id}", sent.ja, sent.kana))
+        for line in block.dialogue:
+            pairs.append((f"{tag}dialogue.{line.id}", line.ja, line.kana))
+        for lt in block.listeningTasks:
+            if lt.type == "listening_cloze":
+                pairs.append((f"{tag}listeningTasks.{lt.id}.audio", lt.audioJa, lt.audioKana))
+            elif lt.type == "audio_word_bank":
+                pairs.append((f"{tag}listeningTasks.{lt.id}.target", lt.targetJa, lt.targetKana))
+        for wt in block.writingTasks:
+            pairs.append((f"{tag}writingTasks.{wt.id}.model", wt.modelJa, wt.modelKana))
+        for ex in block.exercises:
+            if ex.type == "word_bank":
+                pairs.append((f"{tag}exercises.{ex.id}.target", ex.targetJa, ex.targetKana))
+            elif ex.type == "dialogue_reply":
+                for idx, turn in enumerate(ex.contextLines):
+                    pairs.append((f"{tag}exercises.{ex.id}.context[{idx}]", turn.ja, turn.kana))
     return pairs
 
 

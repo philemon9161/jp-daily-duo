@@ -204,12 +204,15 @@
   // Render & Bind a Single Multiple-Choice Question Card (with JA/ZH Switch)
   // -------------------------------------------------------------------------
   function mountChoiceCard(container, config) {
-    // config: { badge, level, promptHtml, subHtml, audioOpts, options, answer,
+    // config: { badge, level, promptHtml, subHtml, audioOpts, audioSequence, answerAudioOpts,
+    //           options, answer,
     //           bilingual?: { promptJa, promptRuby, optionsJa, optionsRuby, answerJa, defaultLang },
-    //           revealRuby, explanation, onResult(isCorrect) }
+    //           revealRuby, revealJa, explanation, onResult(isCorrect) }
     var bi = config.bilingual && Array.isArray(config.bilingual.optionsJa) && config.bilingual.optionsJa.length === 4
       ? config.bilingual
       : null;
+    var hasAudioSeq = Array.isArray(config.audioSequence) && config.audioSequence.length > 0;
+    var hasPreAudio = Boolean(config.audioOpts) || hasAudioSeq;
 
     var lang = bi ? (bi.defaultLang === "zh" ? "zh" : "ja") : "zh";
     var answered = false;
@@ -253,7 +256,7 @@
       }
       html.push('</div>');
 
-      if (config.audioOpts) {
+      if (hasPreAudio) {
         html.push('<div class="shadow-group" style="margin:8px 0;">');
         html.push('<button type="button" class="speak-btn js-q-play">' + SPEAK_SVG + '<span>播放題目語音</span></button>');
         html.push('<button type="button" class="btn btn-sm js-q-slow">0.7x 慢速重聽</button>');
@@ -299,10 +302,13 @@
         var ansDisplay = (bi && lang === "ja") ? bi.optionsJa[correctOrigIdx] : origOptions[correctOrigIdx];
         var revealAudio = config.revealRuby
           ? '<p class="jp-text" style="margin:8px 0 4px;">' + renderRuby(config.revealRuby) + '</p>'
-          : "";
+          : (config.revealJa ? '<p class="jp-text" style="margin:8px 0 4px;">' + esc(config.revealJa) + '</p>' : "");
         html.push('<div class="feedback-box ' + (isCorrectFinal ? "is-ok" : "is-err") + '">');
         html.push('<strong>' + (isCorrectFinal ? "答對了！" : "答錯了 — 正確答案：「" + esc(ansDisplay) + "」（已排入多週錯題複習）") + '</strong>');
         html.push(revealAudio);
+        if (config.answerAudioOpts) {
+          html.push('<div style="margin:8px 0 4px;"><button type="button" class="speak-btn js-ans-play">' + SPEAK_SVG + '<span>播放正確句語音</span></button></div>');
+        }
         html.push('<p style="margin:6px 0 0;">' + esc(config.explanation || "") + '</p>');
         html.push('</div>');
       }
@@ -325,17 +331,36 @@
         });
       }
 
-      if (config.audioOpts) {
+      if (hasPreAudio) {
         var playBtn = cardEl.querySelector(".js-q-play");
         var slowBtn = cardEl.querySelector(".js-q-slow");
         if (playBtn) {
           playBtn.addEventListener("click", function () {
-            if (global.JP_AUDIO) global.JP_AUDIO.play(config.audioOpts);
+            if (!global.JP_AUDIO) return;
+            if (hasAudioSeq) {
+              global.JP_AUDIO.playSequence(config.audioSequence, { shadowing: false, gapMs: 320 });
+            } else {
+              global.JP_AUDIO.play(config.audioOpts);
+            }
           });
         }
         if (slowBtn) {
           slowBtn.addEventListener("click", function () {
-            if (global.JP_AUDIO) global.JP_AUDIO.play(Object.assign({}, config.audioOpts, { rate: 0.7 }));
+            if (!global.JP_AUDIO) return;
+            if (hasAudioSeq) {
+              global.JP_AUDIO.playSequence(config.audioSequence, { shadowing: false, gapMs: 320, rate: 0.7 });
+            } else {
+              global.JP_AUDIO.play(Object.assign({}, config.audioOpts, { rate: 0.7 }));
+            }
+          });
+        }
+      }
+
+      if (answered && config.answerAudioOpts) {
+        var ansPlayBtn = cardEl.querySelector(".js-ans-play");
+        if (ansPlayBtn) {
+          ansPlayBtn.addEventListener("click", function () {
+            if (global.JP_AUDIO) global.JP_AUDIO.play(config.answerAudioOpts);
           });
         }
       }
@@ -482,12 +507,25 @@
   // - Timer & Replay challenge
   // -------------------------------------------------------------------------
   function mountMatchPairsCard(container, config) {
-    // config: { level, promptZh, pairs, audioMapByWord?, hideReading?, explanation, onResult }
-    var allPairs = (config.pairs || []).map(function (p, i) {
-      return { id: i, ja: p.ja, reading: p.reading, zh: p.zh };
+    // config: { level, promptZh, pairs, reviewPool?, targetCount?, audioMapByWord?, hideReading?, explanation, onResult }
+    var basePairsRaw = Array.isArray(config.pairs) ? config.pairs : [];
+    var reviewPoolRaw = Array.isArray(config.reviewPool) ? config.reviewPool : [];
+    var targetCount = typeof config.targetCount === "number" && config.targetCount > 0
+      ? config.targetCount
+      : Math.max(basePairsRaw.length, reviewPoolRaw.length > 0 ? 20 : basePairsRaw.length);
+
+    var audioMap = Object.assign({}, config.audioMapByWord || {});
+    reviewPoolRaw.forEach(function (item) {
+      if (item && item.ja && item.audioPath && !audioMap[item.ja]) {
+        audioMap[item.ja] = item.audioPath;
+      }
     });
-    var audioMap = config.audioMapByWord || {};
-    var boardSize = Math.min(5, Math.max(4, allPairs.length <= 5 ? allPairs.length : 4));
+
+    var prevReviewKeys = {};
+    var prevOrderSig = "";
+    var activePairs = [];
+    var roundReviewCount = 0;
+    var boardSize = 4;
 
     var queue = [];
     var leftSlots = [];
@@ -505,6 +543,83 @@
     var timerHandle = null;
     var lockInput = false;
     var fxState = { okL: null, okR: null, errL: null, errR: null, refillL: null, refillR: null };
+
+    function samplePairs() {
+      var usedJa = {};
+      var usedZh = {};
+      var chosen = [];
+
+      // 1. Prioritize current lesson's mandatory pairs
+      basePairsRaw.forEach(function (p) {
+        if (!p || !p.ja || !p.zh) return;
+        var jaKey = String(p.ja).trim();
+        var zhKey = String(p.zh).trim();
+        if (!jaKey || !zhKey || usedJa[jaKey] || usedZh[zhKey]) return;
+        if (chosen.length >= targetCount) return;
+        usedJa[jaKey] = true;
+        usedZh[zhKey] = true;
+        chosen.push({ ja: jaKey, reading: p.reading || "", zh: zhKey, isReview: false });
+      });
+
+      var baseCount = chosen.length;
+      var needed = Math.max(0, targetCount - baseCount);
+      var newReviewKeys = {};
+
+      // 2. Top up from past learned vocab pool (preferring unseen-in-prev-round & difficulty-matched)
+      if (needed > 0 && reviewPoolRaw.length > 0) {
+        var freshPref = [];
+        var freshOther = [];
+        var prevPref = [];
+        var prevOther = [];
+
+        reviewPoolRaw.forEach(function (p) {
+          if (!p || !p.ja || !p.zh) return;
+          var jaKey = String(p.ja).trim();
+          var zhKey = String(p.zh).trim();
+          if (!jaKey || !zhKey || usedJa[jaKey] || usedZh[zhKey]) return;
+          var wasPrev = Boolean(prevReviewKeys[jaKey]);
+          var isPref = p.preferred !== false;
+          if (!wasPrev && isPref) freshPref.push(p);
+          else if (!wasPrev) freshOther.push(p);
+          else if (isPref) prevPref.push(p);
+          else prevOther.push(p);
+        });
+
+        var orderedBuckets = shuffle(freshPref)
+          .concat(shuffle(freshOther))
+          .concat(shuffle(prevPref))
+          .concat(shuffle(prevOther));
+
+        for (var i = 0; i < orderedBuckets.length && chosen.length < targetCount; i++) {
+          var cand = orderedBuckets[i];
+          var cJa = String(cand.ja).trim();
+          var cZh = String(cand.zh).trim();
+          if (usedJa[cJa] || usedZh[cZh]) continue;
+          usedJa[cJa] = true;
+          usedZh[cZh] = true;
+          newReviewKeys[cJa] = true;
+          chosen.push({ ja: cJa, reading: cand.reading || "", zh: cZh, isReview: true });
+        }
+      }
+
+      prevReviewKeys = newReviewKeys;
+      roundReviewCount = chosen.length - baseCount;
+
+      // 3. Shuffle order and avoid repeating exact previous order
+      var shuffled = shuffle(chosen);
+      if (shuffled.length > 1 && prevOrderSig) {
+        for (var tries = 0; tries < 6; tries++) {
+          var sig = shuffled.map(function (x) { return x.ja; }).join("|");
+          if (sig !== prevOrderSig) break;
+          shuffled = shuffle(chosen);
+        }
+      }
+      prevOrderSig = shuffled.map(function (x) { return x.ja; }).join("|");
+
+      return shuffled.map(function (p, idx) {
+        return { id: idx, ja: p.ja, reading: p.reading, zh: p.zh, isReview: p.isReview };
+      });
+    }
 
     function stopTimer() {
       if (timerHandle) {
@@ -526,9 +641,10 @@
 
     function initGame() {
       stopTimer();
-      var shuffled = shuffle(allPairs);
-      var initial = shuffled.slice(0, boardSize);
-      queue = shuffled.slice(boardSize);
+      activePairs = samplePairs();
+      boardSize = Math.min(5, Math.max(4, activePairs.length <= 5 ? activePairs.length : 5));
+      var initial = activePairs.slice(0, boardSize);
+      queue = activePairs.slice(boardSize);
 
       leftSlots = shuffle(initial).map(function (p) { return { pair: p, cleared: false }; });
       rightSlots = shuffle(initial).map(function (p) { return { pair: p, cleared: false }; });
@@ -594,7 +710,7 @@
             fxState = { okL: null, okR: null, errL: null, errR: null, refillL: null, refillR: null };
           }
 
-          if (matchedCount >= allPairs.length) {
+          if (matchedCount >= activePairs.length) {
             finished = true;
             stopTimer();
             elapsedSec = startedAt ? (Date.now() - startedAt) / 1000 : 0;
@@ -622,8 +738,8 @@
     }
 
     function render() {
-      var remaining = Math.max(0, allPairs.length - matchedCount);
-      var pct = allPairs.length ? Math.round((matchedCount / allPairs.length) * 100) : 100;
+      var remaining = Math.max(0, activePairs.length - matchedCount);
+      var pct = activePairs.length ? Math.round((matchedCount / activePairs.length) * 100) : 100;
       var hideReading = Boolean(config.hideReading);
 
       var html = [];
@@ -634,7 +750,10 @@
       html.push('<div class="card-meta-row" style="margin:0;">');
       html.push('<span class="tag-pill tier-core">節奏配對</span>');
       html.push('<span class="tag-pill level-' + esc(config.level) + '">' + esc(config.level) + '</span>');
-      html.push('<span class="tag-pill">剩餘 ' + remaining + ' / ' + allPairs.length + ' 組</span>');
+      html.push('<span class="tag-pill">剩餘 ' + remaining + ' / ' + activePairs.length + ' 組</span>');
+      if (roundReviewCount > 0) {
+        html.push('<span class="tag-pill">含過往複習 ' + roundReviewCount + ' 詞</span>');
+      }
       html.push('</div>');
       html.push('<div class="match-hud-right">');
       if (combo >= 2) {
