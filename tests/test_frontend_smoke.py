@@ -98,6 +98,42 @@ class TestV3FrontendSmoke(unittest.TestCase):
         self.assertIn("reviewPool: reviewPool", app_js)
         self.assertIn("function samplePairs()", quiz_js)
 
+        # v3.3 Mobile UX & TTS upgrades
+        prog_js = (PROJECT_ROOT / "js" / "progress.js").read_text(encoding="utf-8")
+        # 1. Subtitle audio speaker
+        self.assertIn("js-speak-subtitle", app_js)
+        self.assertIn("subtitleAudioPath", app_js)
+        # 2. Vocab kana fallback
+        self.assertIn("pair.reading", quiz_js)
+        # 4. Dual-example grammar contrast
+        self.assertIn("mainExamples", app_js)
+        self.assertIn("targetExamples", app_js)
+        self.assertIn("js-speak-contrast", app_js)
+        # 5. Collection prominent shortcut cards
+        self.assertIn("nb-action-grid", app_js)
+        self.assertIn("nb-action-card", app_js)
+        # 6. Full 4-speed playback controls (no single 0.7x-only buttons)
+        self.assertIn("SPEED_RATES = [1.15, 1.0, 0.85, 0.7]", quiz_js)
+        self.assertIn("js-speed-btn", quiz_js)
+        self.assertNotIn("js-q-slow", quiz_js)
+        self.assertNotIn("js-wb-slow", quiz_js)
+        # 7. Four secondary lists collapsed to compact modal buttons
+        for cls in (
+            "js-open-all-lessons",
+            "js-open-upcoming-mistakes",
+            "js-open-skill-stats",
+            "js-open-recent-logs",
+        ):
+            self.assertIn(cls, app_js, msg=f"Missing compact modal trigger: {cls}")
+        # 8. Advance study status & stamps
+        self.assertIn("isAdvance", prog_js)
+        self.assertIn("getAdvanceLessonDates", prog_js)
+        self.assertIn("先済", app_js)
+        self.assertIn("advanceCount", prog_js)
+        # Zero emoji in frontend JS
+        self.assertEqual(_EMOJI_RE.findall(app_js), [], msg="app.js must not contain emojis")
+        self.assertEqual(_EMOJI_RE.findall(quiz_js), [], msg="quiz_engine.js must not contain emojis")
+
     def test_round_robin_and_negative_filter_in_fetch_candidates(self) -> None:
         from pipeline.fetch_candidates import is_excluded_headline, select_balanced_candidates
         from pipeline.schemas import CandidateItem
@@ -134,6 +170,26 @@ class TestV3FrontendSmoke(unittest.TestCase):
             by_src[c.sourceId] = by_src.get(c.sourceId, 0) + 1
         self.assertEqual(by_tier, {"jp_main": 14, "intl_jp": 4, "intl_en": 2})
         self.assertGreaterEqual(by_src.get("asahi", 0), 5)
+
+    def test_live_day4_lesson_validates_with_dual_contrast_and_subtitle_audio(self) -> None:
+        raw_path = RAW_LESSONS_DIR / "2026-12-18.json"
+        if not raw_path.exists():
+            self.skipTest("2026-12-18.json not generated yet")
+        data = json.loads(raw_path.read_text(encoding="utf-8"))
+        self.assertEqual(data.get("schemaVersion"), "3.2")
+        self.assertTrue((data.get("subtitleAudioPath") or "").endswith("subtitle.mp3"))
+        report = validate_lesson_dict(data)
+        self.assertTrue(report.valid, msg=f"Live 2026-12-18 failed validation: {report.hard_errors}")
+        tiers = data.get("tiers") or {}
+        self.assertEqual(set(tiers.keys()), {"beginner", "intermediate", "advanced"})
+        for tk, tb in tiers.items():
+            contrasts = [g["contrast"] for g in tb["grammar"] if g.get("contrast")]
+            self.assertGreaterEqual(len(contrasts), 1, msg=f"Tier {tk} missing contrast")
+            for c in contrasts:
+                self.assertEqual(len(c.get("mainExamples") or []), 2, msg=f"Tier {tk} contrast mainExamples != 2")
+                self.assertEqual(len(c.get("targetExamples") or []), 2, msg=f"Tier {tk} contrast targetExamples != 2")
+                self.assertTrue((c["mainExamples"][0].get("audioPath") or "").endswith(".mp3"))
+                self.assertTrue((c["targetExamples"][0].get("audioPath") or "").endswith(".mp3"))
 
     def test_live_day3_lesson_validates_as_v32_multitier_spec(self) -> None:
         raw_path = RAW_LESSONS_DIR / "2026-12-17.json"

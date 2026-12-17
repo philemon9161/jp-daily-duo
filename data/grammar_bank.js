@@ -18,7 +18,9 @@ window.JP_V3_GRAMMAR = [
       "target": "～ことにした",
       "difference": "「～ことにした」表示說話者自己做出的個人決定；「～ことになった」則表示由公司、店家或外在環境決議的客觀結果。",
       "wrongExample": "会社の方針で、発売を中止することにしました。",
-      "rightExample": "会社の方針で、発売を中止することになりました。"
+      "rightExample": "会社の方針で、発売を中止することになりました。",
+      "mainExamples": null,
+      "targetExamples": null
     },
     "exampleIds": [
       "E01",
@@ -87,7 +89,9 @@ window.JP_V3_GRAMMAR = [
       "target": "～ている",
       "difference": "「他動詞て形＋ある」強調有人為了某個目的事前做好並維持該狀態；「～ている」接在自動詞後表示眼前的結果狀態，若直接接在他動詞「貼る」後（「貼っている」）則表示「正在貼」的動作進行，不能用來表示事前貼好的結果狀態。",
       "wrongExample": "案内が棚に貼っています。",
-      "rightExample": "案内が棚に貼ってあります。"
+      "rightExample": "案内が棚に貼ってあります。",
+      "mainExamples": null,
+      "targetExamples": null
     },
     "exampleIds": [
       "E03",
@@ -157,7 +161,9 @@ window.JP_V3_GRAMMAR = [
       "target": "～のために",
       "difference": "「～の代わりに」表示以另一項事物或行動「代替」原本的選項；「～のために」則是表示「為了……」的目的或原因，兩者語意不同。",
       "wrongExample": "新作ゲームのために、可愛い雑貨を買いました。（表代替時）",
-      "rightExample": "新作ゲームの代わりに、可愛い雑貨を買いました。"
+      "rightExample": "新作ゲームの代わりに、可愛い雑貨を買いました。",
+      "mainExamples": null,
+      "targetExamples": null
     },
     "exampleIds": [
       "E08",
@@ -553,7 +559,9 @@ window.JP_V3_GRAMMAR = [
       "target": "～ことにする",
       "difference": "「～ようにする」強調有意識地努力養成習慣或持續維持某種狀態（如盡量不遲到、設法避免混亂）；「～ことにする」則單純表示說話者當下做出的個人決定。",
       "wrongExample": "いつも時間に遅れないことにしました。",
-      "rightExample": "いつも時間に遅れないようにしています。"
+      "rightExample": "いつも時間に遅れないようにしています。",
+      "mainExamples": null,
+      "targetExamples": null
     },
     "exampleIds": [
       "E01",
@@ -641,7 +649,9 @@ window.JP_V3_GRAMMAR = [
       "target": "～てある",
       "difference": "「～ておく」強調動作主體「為了接下來的需要事先做某事」；「～てある」則描寫「某事已經被事先做好並維持著該狀態」。",
       "wrongExample": "明日の抽選のために、今から申し込んであります。",
-      "rightExample": "明日の抽選のために、今から申し込んでおきます。"
+      "rightExample": "明日の抽選のために、今から申し込んでおきます。",
+      "mainExamples": null,
+      "targetExamples": null
     },
     "exampleIds": [
       "E03",
@@ -729,7 +739,9 @@ window.JP_V3_GRAMMAR = [
       "target": "～なくて",
       "difference": "「～ずに」表示「在沒有做前項動作的情況下進行後項」（如「並ばずに買う」）；「～なくて」則多用於說明原因或單純連接兩個否定狀態，不能隨意互換。",
       "wrongExample": "朝早くから並ばなくて買うことができました。",
-      "rightExample": "朝早くから並ばずに買うことができました。"
+      "rightExample": "朝早くから並ばずに買うことができました。",
+      "mainExamples": null,
+      "targetExamples": null
     },
     "exampleIds": [
       "E04",
@@ -799,7 +811,9 @@ window.JP_V3_GRAMMAR = [
       "target": "～がほしいです",
       "difference": "「～たいです」接在動詞「ます」形後，表示「想做某個動作」；「～がほしいです」則接在名詞後，表示「想要某個物品」。",
       "wrongExample": "日本へ行くがほしいです。",
-      "rightExample": "日本へ行きたいです。"
+      "rightExample": "日本へ行きたいです。",
+      "mainExamples": null,
+      "targetExamples": null
     },
     "exampleIds": [
       "E04",
@@ -869,7 +883,9 @@ window.JP_V3_GRAMMAR = [
       "target": "～と言います",
       "difference": "「～と思います」表示說話者心裡的想法或感想；「～と言います」則用來轉述他人說過的話或表達名稱，兩者用法不同。",
       "wrongExample": "私はその映画が楽しいと言います。",
-      "rightExample": "私はその映画が楽しいと思います。"
+      "rightExample": "私はその映画が楽しいと思います。",
+      "mainExamples": null,
+      "targetExamples": null
     },
     "exampleIds": [
       "E02",
@@ -957,7 +973,9 @@ window.JP_V3_GRAMMAR = [
       "target": "～ましょうか",
       "difference": "「～ませんか」主要用來邀請對方「要不要一起做某事」；「～ましょうか」則多用於主動提議幫忙對方，或提議「我們來做……吧」。",
       "wrongExample": "すみません、重い荷物を持ちませんか。",
-      "rightExample": "すみません、重い荷物を持ちましょうか。"
+      "rightExample": "すみません、重い荷物を持ちましょうか。",
+      "mainExamples": null,
+      "targetExamples": null
     },
     "exampleIds": [
       "E06",
@@ -1027,7 +1045,9 @@ window.JP_V3_GRAMMAR = [
       "target": "～たい",
       "difference": "「～たい」只表達心裡想要做某事的願望，未必付諸行動；「～てみる」則強調實際動手做做看並體驗結果。",
       "wrongExample": "味がわからないので、食べてみたいです。",
-      "rightExample": "味がわからないので、食べてみます。"
+      "rightExample": "味がわからないので、食べてみます。",
+      "mainExamples": null,
+      "targetExamples": null
     },
     "exampleIds": [
       "E02",
@@ -1097,7 +1117,9 @@ window.JP_V3_GRAMMAR = [
       "target": "～から",
       "difference": "「～から」較常帶出說話者的主觀判斷、請求或命令；「～ので」則偏向客觀陳述因果關係，語氣更委婉有禮。",
       "wrongExample": "頭が痛いから、早く帰ってもいいですか。",
-      "rightExample": "頭が痛いので、早く帰ってもいいですか。"
+      "rightExample": "頭が痛いので、早く帰ってもいいですか。",
+      "mainExamples": null,
+      "targetExamples": null
     },
     "exampleIds": [
       "E03",
@@ -1185,7 +1207,9 @@ window.JP_V3_GRAMMAR = [
       "target": "～て～て",
       "difference": "「動詞て形」連接多個動作時通常表示動作發生的先後順序；「～たり～たりする」則不強調順序，只是舉例列舉幾項活動，且句尾必須加「する」。",
       "wrongExample": "週末は友達と話して、写真を撮ってします。",
-      "rightExample": "週末は友達と話したり、写真を撮ったりします。"
+      "rightExample": "週末は友達と話したり、写真を撮ったりします。",
+      "mainExamples": null,
+      "targetExamples": null
     },
     "exampleIds": [
       "E04",
@@ -1255,7 +1279,9 @@ window.JP_V3_GRAMMAR = [
       "target": "～によって",
       "difference": "「～によると」專用於引述新聞、資料或他人說法等消息來源；「～によって」則表示手段、原因或被動句的動作主體，不能用來標示報導來源。",
       "wrongExample": "海外の記事によって、その絵は昨日描かれたそうです。",
-      "rightExample": "海外の記事によると、その絵は昨日描かれたそうです。"
+      "rightExample": "海外の記事によると、その絵は昨日描かれたそうです。",
+      "mainExamples": null,
+      "targetExamples": null
     },
     "exampleIds": [
       "E01",
@@ -1325,7 +1351,9 @@ window.JP_V3_GRAMMAR = [
       "target": "～について",
       "difference": "「～を通して」把前面的名詞當作「媒介、管道或途徑」來傳達訊息或體驗事物；「～について」則是「針對、關於某個主題」進行討論或說明。",
       "wrongExample": "街のアートについて、世界中の人々がつながりました。",
-      "rightExample": "街のアートを通して、世界中の人々がつながりました。"
+      "rightExample": "街のアートを通して、世界中の人々がつながりました。",
+      "mainExamples": null,
+      "targetExamples": null
     },
     "exampleIds": [
       "E03",
@@ -1413,7 +1441,9 @@ window.JP_V3_GRAMMAR = [
       "target": "～はずがない",
       "difference": "「～わけではない」用於委婉澄清「並非如此、不見得總是這樣」；「～はずがない」則是依據理由做出的強烈主觀斷言「絕不可能……」，語氣截然不同。",
       "wrongExample": "有名な芸術家だからといって、いつも真剣な絵だけを描くはずがありません。",
-      "rightExample": "有名な芸術家だからといって、いつも真剣な絵だけを描くわけではありません。"
+      "rightExample": "有名な芸術家だからといって、いつも真剣な絵だけを描くわけではありません。",
+      "mainExamples": null,
+      "targetExamples": null
     },
     "exampleIds": [
       "E05",
@@ -1480,6 +1510,960 @@ window.JP_V3_GRAMMAR = [
           "g-wake-dewa-nai"
         ],
         "audioPath": "data/audio/2026-12-17/adv_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-kotogadekiru",
+    "pattern": "～ことができます",
+    "tier": "core",
+    "level": "N5",
+    "connection": "動詞辭書形＋ことができます",
+    "meaning": "能夠……、可以……",
+    "nuance": "用來表示具備某種能力，或在工具、軟體與環境條件允許下「做得到某件事」，在介紹 App 功能時非常實用。",
+    "patternAudioPath": "data/audio/2026-12-18/beg_grammar_g-kotogadekiru_pattern.mp3",
+    "demoJa": "このアプリで写真を直すことができます。",
+    "demoKana": "このアプリでしゃしんをなおすことができます。",
+    "demoRuby": "このアプリで写《しゃ》真《しん》を直《なお》すことができます。",
+    "demoZh": "可以用這個 App 來修照片。",
+    "demoAudioPath": "data/audio/2026-12-18/beg_grammar_g-kotogadekiru_demo.mp3",
+    "contrast": {
+      "target": "～てもいいです",
+      "difference": "「～ことができます」強調具備某種能力或功能上「做得到」；「～てもいいです」則表示獲得許可或沒問題而「可以做某事」。說明軟體本身有哪些功能時要用「～ことができます」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "スマホで新しいアプリを使うことができます。",
+          "kana": "スマホであたらしいアプリをつかうことができます。",
+          "ruby": "スマホで新《あたら》しいアプリを使《つか》うことができます。",
+          "zh": "可以用手機使用新的 App。",
+          "audioPath": "data/audio/2026-12-18/beg_grammar_g-kotogadekiru_cmain1.mp3"
+        },
+        {
+          "ja": "ボタン一つでAIをオフにすることができます。",
+          "kana": "ボタンひとつでAIをオフにすることができます。",
+          "ruby": "ボタン一《ひと》つでAIをオフにすることができます。",
+          "zh": "只要一個按鈕就能把 AI 關掉。",
+          "audioPath": "data/audio/2026-12-18/beg_grammar_g-kotogadekiru_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "ここで写真を撮ってもいいですか。",
+          "kana": "ここでしゃしんをとってもいいですか。",
+          "ruby": "ここで写《しゃ》真《しん》を撮《と》ってもいいですか。",
+          "zh": "在這裡可以拍照嗎？",
+          "audioPath": "data/audio/2026-12-18/beg_grammar_g-kotogadekiru_ctarget1.mp3"
+        },
+        {
+          "ja": "今日の写真はそのまま使ってもいいです。",
+          "kana": "きょうのしゃしんはそのままつかってもいいです。",
+          "ruby": "今日《きょう》の写《しゃ》真《しん》はそのまま使《つか》ってもいいです。",
+          "zh": "今天的照片可以直接這樣使用沒關係。",
+          "audioPath": "data/audio/2026-12-18/beg_grammar_g-kotogadekiru_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E02",
+      "E05"
+    ],
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "スマホのアプリで、写真をきれいにすることができます。",
+        "kana": "スマホのアプリで、しゃしんをきれいにすることができます。",
+        "ruby": "スマホのアプリで、写《しゃ》真《しん》をきれいにすることができます。",
+        "zh": "可以用手機的 App 把照片修得更好看。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-shashin",
+          "v-apuri"
+        ],
+        "grammarIds": [
+          "g-kotogadekiru"
+        ],
+        "audioPath": "data/audio/2026-12-18/beg_example_E01.mp3"
+      },
+      {
+        "id": "E02",
+        "ja": "AIを使うと、後ろの人をかんたんに消すことができます。",
+        "kana": "AIをつかうと、うしろのひとをかんたんにけすことができます。",
+        "ruby": "AIを使《つか》うと、後《うし》ろの人《ひと》をかんたんに消《け》すことができます。",
+        "zh": "使用 AI 的話，就可以輕鬆把後面的人消掉。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-tsukau",
+          "v-kesu"
+        ],
+        "grammarIds": [
+          "g-kotogadekiru"
+        ],
+        "audioPath": "data/audio/2026-12-18/beg_example_E02.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "使う設定と使わない設定を選ぶことができます。",
+        "kana": "つかうせっていとつかわないせっていをえらぶことができます。",
+        "ruby": "使《つか》う設《せっ》定《てい》と使《つか》わない設《せっ》定《てい》を選《えら》ぶことができます。",
+        "zh": "可以選擇要使用的設定和不使用的設定。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-tsukau",
+          "v-erabu"
+        ],
+        "grammarIds": [
+          "g-kotogadekiru"
+        ],
+        "audioPath": "data/audio/2026-12-18/beg_example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-kara",
+    "pattern": "～から",
+    "tier": "core",
+    "level": "N5",
+    "connection": "動詞・い形容詞・な形容詞・名詞＋から",
+    "meaning": "因為……（所以）……",
+    "nuance": "初級最常用來說明原因或理由的接續助詞，放在理由句子的句尾，語氣自然直接，常用於日常對話表達個人理由或想法。",
+    "patternAudioPath": "data/audio/2026-12-18/beg_grammar_g-kara_pattern.mp3",
+    "demoJa": "写真が少し暗いから、明るくします。",
+    "demoKana": "しゃしんがすこしくらいから、あかるくします。",
+    "demoRuby": "写《しゃ》真《しん》が少《すこ》し暗《くら》いから、明《あか》るくします。",
+    "demoZh": "因為照片有點暗，所以調亮一點。",
+    "demoAudioPath": "data/audio/2026-12-18/beg_grammar_g-kara_demo.mp3",
+    "contrast": {
+      "target": "～ので",
+      "difference": "「～から」較常用於日常口語，常表達說話者的個人理由、判斷或意願；「～ので」語氣更客觀委婉，常用於正式說明或向他人請求協助。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "自然な色が好きですから、AIを使いません。",
+          "kana": "しぜんないろがすきですから、AIをつかいません。",
+          "ruby": "自《し》然《ぜん》な色《いろ》が好《す》きですから、AIを使《つか》いません。",
+          "zh": "因為喜歡自然的顏色，所以不使用 AI。",
+          "audioPath": "data/audio/2026-12-18/beg_grammar_g-kara_cmain1.mp3"
+        },
+        {
+          "ja": "新しい設定があるから、とても便利です。",
+          "kana": "あたらしいせっていがあるから、とてもべんりです。",
+          "ruby": "新《あたら》しい設《せっ》定《てい》があるから、とても便《べん》利《り》です。",
+          "zh": "因為有新的設定，所以非常方便。",
+          "audioPath": "data/audio/2026-12-18/beg_grammar_g-kara_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "このアプリは便利なので、毎日使っています。",
+          "kana": "このアプリはべんりなので、まいにちつかっています。",
+          "ruby": "このアプリは便《べん》利《り》なので、毎《まい》日《にち》使《つか》っています。",
+          "zh": "因為這個 App 很方便，所以每天都在使用。",
+          "audioPath": "data/audio/2026-12-18/beg_grammar_g-kara_ctarget1.mp3"
+        },
+        {
+          "ja": "仕事で使うので、このアプリを選びました。",
+          "kana": "しごとでつかうので、このアプリをえらびました。",
+          "ruby": "仕《し》事《ごと》で使《つか》うので、このアプリを選《えら》びました。",
+          "zh": "因為工作上會用到，所以選了這個 App。",
+          "audioPath": "data/audio/2026-12-18/beg_grammar_g-kara_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E04",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "この写真は色が少し暗いから、明るくします。",
+        "kana": "このしゃしんはいろがすこしくらいから、あかるくします。",
+        "ruby": "この写《しゃ》真《しん》は色《いろ》が少《すこ》し暗《くら》いから、明《あか》るくします。",
+        "zh": "因為這張照片的顏色有點暗，所以把它調亮。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-iro",
+          "v-akarui"
+        ],
+        "grammarIds": [
+          "g-kara"
+        ],
+        "audioPath": "data/audio/2026-12-18/beg_example_E03.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "新しい設定があるから、このアプリは人気です。",
+        "kana": "あたらしいせっていがあるから、このアプリはにんきです。",
+        "ruby": "新《あたら》しい設《せっ》定《てい》があるから、このアプリは人《にん》気《き》です。",
+        "zh": "因為有新的設定，所以這個 App 很受歡迎。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-atarashii",
+          "v-apuri"
+        ],
+        "grammarIds": [
+          "g-kara"
+        ],
+        "audioPath": "data/audio/2026-12-18/beg_example_E04.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "明るい写真が好きですから、いつもこれを選びます。",
+        "kana": "あかるいしゃしんがすきですから、いつもこれをえらびます。",
+        "ruby": "明《あか》るい写《しゃ》真《しん》が好《す》きですから、いつもこれを選《えら》びます。",
+        "zh": "因為喜歡明亮的照片，所以總是選這個。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-akarui",
+          "v-erabu"
+        ],
+        "grammarIds": [
+          "g-kara"
+        ],
+        "audioPath": "data/audio/2026-12-18/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-teimasu",
+    "pattern": "～ています",
+    "tier": "support",
+    "level": "N5",
+    "connection": "動詞て形＋います",
+    "meaning": "正在……、一直……（習慣／狀態）",
+    "nuance": "在初級日語中可用來表示「現在正在進行的動作」，也可表示「平常持續的習慣或狀態」，例如說明大家平常都使用某個 App。",
+    "patternAudioPath": "data/audio/2026-12-18/beg_grammar_g-teimasu_pattern.mp3",
+    "demoJa": "みんな同じ写真アプリを使っています。",
+    "demoKana": "みんなおなじしゃしんアプリをつかっています。",
+    "demoRuby": "みんな同《おな》じ写《しゃ》真《しん》アプリを使《つか》っています。",
+    "demoZh": "大家都在用同一個修圖 App。",
+    "demoAudioPath": "data/audio/2026-12-18/beg_grammar_g-teimasu_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E06",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E06",
+        "ja": "姉は今、パソコンで写真の色を直しています。",
+        "kana": "あねはいま、パソコンでしゃしんのいろをなおしています。",
+        "ruby": "姉《あね》は今《いま》、パソコンで写《しゃ》真《しん》の色《いろ》を直《なお》しています。",
+        "zh": "姊姊現在正在用電腦調整照片的顏色。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-shashin",
+          "v-iro"
+        ],
+        "grammarIds": [
+          "g-teimasu"
+        ],
+        "audioPath": "data/audio/2026-12-18/beg_example_E06.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "弟は新しいアプリで写真の後ろの人を消しています。",
+        "kana": "おとうとはあたらしいアプリでしゃしんのうしろのひとをけしています。",
+        "ruby": "弟《おとうと》は新《あたら》しいアプリで写《しゃ》真《しん》の後《うし》ろの人《ひと》を消《け》しています。",
+        "zh": "弟弟正在用新的 App 把照片背景裡的人消除掉。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-atarashii",
+          "v-apuri",
+          "v-shashin",
+          "v-kesu"
+        ],
+        "grammarIds": [
+          "g-teimasu"
+        ],
+        "audioPath": "data/audio/2026-12-18/beg_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-youninaru",
+    "pattern": "～ようになる",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞辭書形／可能形／ない形＋ようになる",
+    "meaning": "變得（能夠）……、變成……",
+    "nuance": "表示過去做不到或沒有的能力、習慣或功能，隨著時間或新設定出現而轉變成新的狀態。",
+    "patternAudioPath": "data/audio/2026-12-18/grammar_g-youninaru_pattern.mp3",
+    "demoJa": "新しい設定で、AIをオフにできるようになりました。",
+    "demoKana": "あたらしいせっていで、AIをオフにできるようになりました。",
+    "demoRuby": "新《あたら》しい設《せっ》定《てい》で、AIをオフにできるようになりました。",
+    "demoZh": "透過新的設定，現在變得可以把 AI 關掉了。",
+    "demoAudioPath": "data/audio/2026-12-18/grammar_g-youninaru_demo.mp3",
+    "contrast": {
+      "target": "～ようにする",
+      "difference": "「～ようにする」強調人為刻意努力或提醒自己做到某事（意志）；「～ようになる」則著重於因能力提升或環境與功能改變而自然出現的狀態變化。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "アプリが新しくなって、暗い写真もきれいに直せるようになりました。",
+          "kana": "アプリがあたらしくなって、くらいしゃしんもきれいになおせるようになりました。",
+          "ruby": "アプリが新《あたら》しくなって、暗《くら》い写《しゃ》真《しん》もきれいに直《なお》せるようになりました。",
+          "zh": "應用程式更新後，連暗的相片也變得能修得很好看了。",
+          "audioPath": "data/audio/2026-12-18/grammar_g-youninaru_cmain1.mp3"
+        },
+        {
+          "ja": "この機能のおかげで、誰でも簡単に背景を消せるようになりました。",
+          "kana": "このきのうのおかげで、だれでもかんたんにはいけいをけせるようになりました。",
+          "ruby": "この機《き》能《のう》のおかげで、誰《だれ》でも簡《かん》単《たん》に背《はい》景《けい》を消《け》せるようになりました。",
+          "zh": "多虧了這項功能，任誰都變得能輕鬆消除背景。",
+          "audioPath": "data/audio/2026-12-18/grammar_g-youninaru_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "大切な思い出を残すために、あまり写真を直しすぎないようにしています。",
+          "kana": "たいせつなおもいでをのこすために、あまりしゃしんをなおしすぎないようにしています。",
+          "ruby": "大《たい》切《せつ》な思《おも》い出《で》を残《のこ》すために、あまり写《しゃ》真《しん》を直《なお》しすぎないようにしています。",
+          "zh": "為了保留珍貴的回憶，我會盡量不去過度修改相片。",
+          "audioPath": "data/audio/2026-12-18/grammar_g-youninaru_ctarget1.mp3"
+        },
+        {
+          "ja": "出かける前に、いつもカメラの設定を確認するようにします。",
+          "kana": "でかけるまえに、いつもカメラのせっていをかくにんするようにします。",
+          "ruby": "出《で》かける前《まえ》に、いつもカメラの設《せっ》定《てい》を確《かく》認《にん》するようにします。",
+          "zh": "出門前，我會盡量先確認相機的設定。",
+          "audioPath": "data/audio/2026-12-18/grammar_g-youninaru_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E04"
+    ],
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "新しいアプリを使うと、後ろの人を簡単に消せるようになります。",
+        "kana": "あたらしいアプリをつかうと、うしろのひとをかんたんにけせるようになります。",
+        "ruby": "新《あたら》しいアプリを使《つか》うと、後《うし》ろの人《ひと》を簡《かん》単《たん》に消《け》せるようになります。",
+        "zh": "使用新應用程式後，變得可以輕鬆消除後方的人影。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-kesu"
+        ],
+        "grammarIds": [
+          "g-youninaru"
+        ],
+        "audioPath": "data/audio/2026-12-18/example_E02.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "新しい設定ができて、AIを使うかどうか自分で選べるようになりました。",
+        "kana": "あたらしいせっていができて、AIをつかうかどうかじぶんでえらべるようになりました。",
+        "ruby": "新《あたら》しい設《せっ》定《てい》ができて、AIを使《つか》うかどうか自《じ》分《ぶん》で選《えら》べるようになりました。",
+        "zh": "有了新的設定之後，變得可以自己選擇是否要使用 AI。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-settei",
+          "v-erabu"
+        ],
+        "grammarIds": [
+          "g-youninaru"
+        ],
+        "audioPath": "data/audio/2026-12-18/example_E04.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-sugiru",
+    "pattern": "～すぎる",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞ます形去ます／い形容詞去い／な形容詞去な＋すぎる",
+    "meaning": "太過……、過於……",
+    "nuance": "表示動作或程度超過了適當的範圍，常帶有「過頭了、反而不太自然或造成困擾」的語感；接「いい」時變為「よすぎる」。",
+    "patternAudioPath": "data/audio/2026-12-18/grammar_g-sugiru_pattern.mp3",
+    "demoJa": "写真を明るくしすぎると、色が白くなります。",
+    "demoKana": "しゃしんをあかるくしすぎると、いろがしろくなります。",
+    "demoRuby": "写《しゃ》真《しん》を明《あか》るくしすぎると、色《いろ》が白《しろ》くなります。",
+    "demoZh": "把相片調得太亮的話，顏色就會變得太白。",
+    "demoAudioPath": "data/audio/2026-12-18/grammar_g-sugiru_demo.mp3",
+    "contrast": {
+      "target": "とても～",
+      "difference": "「とても～」單純表達程度很高，常用於正面讚美或客觀強調；「～すぎる」則表示超過應有的標準，往往帶有「過頭、不太理想」的語氣。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "背景を消しすぎたので、少し不自然な写真になりました。",
+          "kana": "はいけいをけしすぎたので、すこしふしぜんなしゃしんになりました。",
+          "ruby": "背《はい》景《けい》を消《け》しすぎたので、少《すこ》し不《ふ》自《し》然《ぜん》な写《しゃ》真《しん》になりました。",
+          "zh": "因為把背景消得太過頭，變成有點不自然的相片了。",
+          "audioPath": "data/audio/2026-12-18/grammar_g-sugiru_cmain1.mp3"
+        },
+        {
+          "ja": "スマホの画面を長く見すぎると、目が疲れます。",
+          "kana": "スマホのがめんをながくみすぎると、めがつかれます。",
+          "ruby": "スマホの画《が》面《めん》を長《なが》く見《み》すぎると、目《め》が疲《つか》れます。",
+          "zh": "看手機螢幕看太久的話，眼睛會累。",
+          "audioPath": "data/audio/2026-12-18/grammar_g-sugiru_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "この新しいカメラアプリはとても便利で、よく使っています。",
+          "kana": "このあたらしいカメラアプリはとてもべんりで、よくつかっています。",
+          "ruby": "この新《あたら》しいカメラアプリはとても便《べん》利《り》で、よく使《つか》っています。",
+          "zh": "這個新相機應用程式非常方便，我常常用。",
+          "audioPath": "data/audio/2026-12-18/grammar_g-sugiru_ctarget1.mp3"
+        },
+        {
+          "ja": "夕方の海の色がとてもきれいで、何枚も写真を撮りました。",
+          "kana": "ゆうがたのうみのいろがとてもきれいで、なんまいもしゃしんをとりました。",
+          "ruby": "夕《ゆう》方《がた》の海《うみ》の色《いろ》がとてもきれいで、何《なん》枚《まい》も写《しゃ》真《しん》を撮《と》りました。",
+          "zh": "傍晚大海的顏色非常漂亮，我拍了好多張相片。",
+          "audioPath": "data/audio/2026-12-18/grammar_g-sugiru_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E05"
+    ],
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "色を直しすぎると、自然な明るさがなくなります。",
+        "kana": "いろをなおしすぎると、しぜんなあかるさがなくなります。",
+        "ruby": "色《いろ》を直《なお》しすぎると、自《し》然《ぜん》な明《あか》るさがなくなります。",
+        "zh": "顏色如果修得太過頭，就會失去自然的亮度。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-naosu",
+          "v-shizen"
+        ],
+        "grammarIds": [
+          "g-sugiru"
+        ],
+        "audioPath": "data/audio/2026-12-18/example_E03.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "AIは便利すぎますが、元の写真の色まで消したくありません。",
+        "kana": "AIはべんりすぎますが、もとのしゃしんのいろまでけしたくありません。",
+        "ruby": "AIは便《べん》利《り》すぎますが、元《もと》の写《しゃ》真《しん》の色《いろ》まで消《け》したくありません。",
+        "zh": "AI 雖然方便過頭了，但我不想連原本相片的色彩也消除掉。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-benri",
+          "v-kesu"
+        ],
+        "grammarIds": [
+          "g-sugiru"
+        ],
+        "audioPath": "data/audio/2026-12-18/example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-nakutemoii",
+    "pattern": "～なくてもいい",
+    "tier": "support",
+    "level": "N5",
+    "connection": "動詞ない形去い＋くてもいい／い形容詞くてもいい／な形容詞・名詞＋でなくてもいい",
+    "meaning": "不……也可以、不需要……",
+    "nuance": "表示沒有必要做某件事，或不做也沒關係，常用於說明可自由省略某個步驟或免除義務。",
+    "patternAudioPath": "data/audio/2026-12-18/grammar_g-nakutemoii_pattern.mp3",
+    "demoJa": "元の色がきれいなので、直さなくてもいいです。",
+    "demoKana": "もとのいろがきれいなので、なおさなくてもいいです。",
+    "demoRuby": "元《もと》の色《いろ》がきれいなので、直《なお》さなくてもいいです。",
+    "demoZh": "原本的顏色就很漂亮了，所以不用修也可以。",
+    "demoAudioPath": "data/audio/2026-12-18/grammar_g-nakutemoii_demo.mp3",
+    "contrast": {
+      "target": "～てはいけない",
+      "difference": "「～なくてもいい」表示「不需要做、不做也無妨」（允許省略）；「～てはいけない」則是明確的禁止，表示「不可以做、絕對不行」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "設定をオフにすれば、AIの機能を使わなくてもいいです。",
+          "kana": "せっていをオフにすれば、AIのきのうをつかわなくてもいいです。",
+          "ruby": "設《せっ》定《てい》をオフにすれば、AIの機《き》能《のう》を使《つか》わなくてもいいです。",
+          "zh": "只要把設定關掉，不使用 AI 功能也可以。",
+          "audioPath": "data/audio/2026-12-18/grammar_g-nakutemoii_cmain1.mp3"
+        },
+        {
+          "ja": "今日は休みの日だから、早く起きなくてもいいですよ。",
+          "kana": "きょうはやすみのひだから、はやくおきなくてもいいですよ。",
+          "ruby": "今日《きょう》は休《やす》みの日《ひ》だから、早《はや》く起《お》きなくてもいいですよ。",
+          "zh": "今天是放假日，不用太早起也沒關係喔。",
+          "audioPath": "data/audio/2026-12-18/grammar_g-nakutemoii_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "ほかの人の写真を勝手に加工してはいけません。",
+          "kana": "ほかのひとのしゃしんをかってにかこうしてはいけません。",
+          "ruby": "ほかの人《ひと》の写《しゃ》真《しん》を勝《かっ》手《て》に加《か》工《こう》してはいけません。",
+          "zh": "不可以擅自加工別人的相片。",
+          "audioPath": "data/audio/2026-12-18/grammar_g-nakutemoii_ctarget1.mp3"
+        },
+        {
+          "ja": "美術館の中では、大きな声で話してはいけません。",
+          "kana": "びじゅつかんのなかでは、おおきなこえではなしてはいけません。",
+          "ruby": "美《び》術《じゅつ》館《かん》の中《なか》では、大《おお》きな声《こえ》で話《はな》してはいけません。",
+          "zh": "在美術館裡面不可以用大聲音說話。",
+          "audioPath": "data/audio/2026-12-18/grammar_g-nakutemoii_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E06",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E06",
+        "ja": "旅行の思い出を自然に残したいときは、AIを使わなくてもいいです。",
+        "kana": "りょこうのおもいでをしぜんにのこしたいときは、AIをつかわなくてもいいです。",
+        "ruby": "旅《りょ》行《こう》の思《おも》い出《で》を自《し》然《ぜん》に残《のこ》したいときは、AIを使《つか》わなくてもいいです。",
+        "zh": "想自然地保留旅行回憶時，不用使用 AI 也可以。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-nokosu",
+          "v-shizen"
+        ],
+        "grammarIds": [
+          "g-nakutemoii"
+        ],
+        "audioPath": "data/audio/2026-12-18/example_E06.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "無理に新しい技術を使わなくてもいいから、本当の色をそのまま残せます。",
+        "kana": "むりにあたらしいぎじゅつをつかわなくてもいいから、ほんとうのいろをそのままのこせます。",
+        "ruby": "無《む》理《り》に新《あたら》しい技《ぎ》術《じゅつ》を使《つか》わなくてもいいから、本《ほん》当《とう》の色《いろ》をそのまま残《のこ》せます。",
+        "zh": "因為不必勉強使用新技術，所以能把真實的色彩原封不動地保留下來。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-gijutsu",
+          "v-nokosu"
+        ],
+        "grammarIds": [
+          "g-nakutemoii"
+        ],
+        "audioPath": "data/audio/2026-12-18/example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ippo-de",
+    "pattern": "～一方で",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞・い形容詞普通形／な形容詞＋な（である）／名詞＋の（である）＋一方で",
+    "meaning": "另一方面……、在……的同時（對比兩個面向）",
+    "nuance": "用來並列同一事物的兩種不同面向，或是對比兩派不同的立場與看法，常見於新聞評論與客觀說明文章中。",
+    "patternAudioPath": "data/audio/2026-12-18/adv_grammar_g-ippo-de_pattern.mp3",
+    "demoJa": "生成AIは作業時間を短縮できる一方で、画像の自然さが失われることもあります。",
+    "demoKana": "せいせいAIはさぎょうじかんをたんしゅくできるいっぽうで、がぞうのしぜんさがうしなわれることもあります。",
+    "demoRuby": "生《せい》成《せい》AIは作《さ》業《ぎょう》時《じ》間《かん》を短《たん》縮《しゅく》できる一《いっ》方《ぽう》で、画《が》像《ぞう》の自《し》然《ぜん》さが失《うしな》われることもあります。",
+    "demoZh": "生成式 AI 一方面能縮短作業時間，另一方面有時也會讓影像失去自然感。",
+    "demoAudioPath": "data/audio/2026-12-18/adv_grammar_g-ippo-de_demo.mp3",
+    "contrast": {
+      "target": "～だけでなく",
+      "difference": "「～一方で」用於對比兩種不同甚至相反的面向或立場；「～だけでなく」則是同方向的累加，表示「不僅如此，還有另一項優點或事實」。",
+      "wrongExample": "このアプリは操作が簡単なだけでなく、専門家には物足りない面もあります。",
+      "rightExample": "このアプリは操作が簡単な一方で、専門家には物足りない面もあります。",
+      "mainExamples": [
+        {
+          "ja": "自動加工は手軽な一方で、細かいニュアンスが伝わりにくい場合があります。",
+          "kana": "じどうかこうはてがるないっぽうで、こまかいニュアンスがつたわりにくいばあいがあります。",
+          "ruby": "自《じ》動《どう》加《か》工《こう》は手《て》軽《がる》な一《いっ》方《ぽう》で、細《こま》かいニュアンスが伝《つた》わりにくい場《ば》合《あい》があります。",
+          "zh": "自動修圖雖然簡便，但另一方面，有時細微的質感比較難傳達出來。",
+          "audioPath": "data/audio/2026-12-18/adv_grammar_g-ippo-de_cmain1.mp3"
+        },
+        {
+          "ja": "AI機能を活用する人が増える一方で、手作業にこだわる写真家も少なくありません。",
+          "kana": "AIきのうをかつようするひとがふえるいっぽうで、てさぎょうにこだわるしゃしんかもすくなくありません。",
+          "ruby": "AI機《き》能《のう》を活《かつ》用《よう》する人《ひと》が増《ふ》える一《いっ》方《ぽう》で、手《て》作《さ》業《ぎょう》にこだわる写《しゃ》真《しん》家《か》も少《すく》なくありません。",
+          "zh": "善用 AI 功能的人不斷增加，但另一方面，堅持手工調整的攝影師也不少。",
+          "audioPath": "data/audio/2026-12-18/adv_grammar_g-ippo-de_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "新しいソフトは明るさだけでなく、背景の色味も細かく直せます。",
+          "kana": "あたらしいソフトはあかるさだけでなく、はいけいのいろみもこまかくなおせます。",
+          "ruby": "新《あたら》しいソフトは明《あか》るさだけでなく、背《はい》景《けい》の色《いろ》味《み》も細《こま》かく直《なお》せます。",
+          "zh": "新軟體不僅能調整亮度，連背景的色調也能細緻修正。",
+          "audioPath": "data/audio/2026-12-18/adv_grammar_g-ippo-de_ctarget1.mp3"
+        },
+        {
+          "ja": "写真の良さは構図だけでなく、その場の空気感にも表れます。",
+          "kana": "しゃしんのよさはこうずだけでなく、そのばのくうきかんにもあらわれます。",
+          "ruby": "写《しゃ》真《しん》の良《よ》さは構《こう》図《ず》だけでなく、その場《ば》の空《くう》気《き》感《かん》にも表《あらわ》れます。",
+          "zh": "照片的優點不僅在於構圖，也會呈現在現場的氛圍之中。",
+          "audioPath": "data/audio/2026-12-18/adv_grammar_g-ippo-de_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E02"
+    ],
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "写真の加工機能はとても便利な一方で、やりすぎると不自然になりがちです。",
+        "kana": "しゃしんのかこうきのうはとてもべんりないっぽうで、やりすぎるとふしぜんになりがちです。",
+        "ruby": "写《しゃ》真《しん》の加《か》工《こう》機《き》能《のう》はとても便《べん》利《り》な一《いっ》方《ぽう》で、やりすぎると不《ふ》自《し》然《ぜん》になりがちです。",
+        "zh": "相片的修圖功能雖然非常方便，但另一方面，修過頭往往會變得不自然。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-kakou",
+          "v-kinou"
+        ],
+        "grammarIds": [
+          "g-ippo-de"
+        ],
+        "audioPath": "data/audio/2026-12-18/adv_example_E01.mp3"
+      },
+      {
+        "id": "E02",
+        "ja": "AIに頼る人が増えている一方で、自分で明るさを調整する楽しみを大切にする人もいます。",
+        "kana": "AIにたよるひとがふえているいっぽうで、じぶんであかるさをちょうせいするたのしみをたいせつにするひともいます。",
+        "ruby": "AIに頼《たよ》る人《ひと》が増《ふ》えている一《いっ》方《ぽう》で、自《じ》分《ぶん》で明《あか》るさを調《ちょう》整《せい》する楽《たの》しみを大《たい》切《せつ》にする人《ひと》もいます。",
+        "zh": "依賴 AI 的人不斷增加，但另一方面，也有人重視親手調整亮度的樂趣。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-tayoru",
+          "v-chousei-suru"
+        ],
+        "grammarIds": [
+          "g-ippo-de"
+        ],
+        "audioPath": "data/audio/2026-12-18/adv_example_E02.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ka-dou-ka",
+    "pattern": "～かどうか",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞・い形容詞普通形／な形容詞語幹・名詞＋かどうか",
+    "meaning": "是否……、要不要……",
+    "nuance": "將不帶疑問詞的是非問句嵌入句中，表示「是不是……」、「要不要……」，常與「決める（決定）」、「選ぶ（選擇）」、「迷う（猶豫）」等動詞連用。",
+    "patternAudioPath": "data/audio/2026-12-18/adv_grammar_g-ka-dou-ka_pattern.mp3",
+    "demoJa": "撮影の目的によって、AIを使うかどうか自由に選べるようになりました。",
+    "demoKana": "さつえいのもくてきによって、AIをつかうかどうかじゆうにえらべるようになりました。",
+    "demoRuby": "撮《さつ》影《えい》の目《もく》的《てき》によって、AIを使《つか》うかどうか自《じ》由《ゆう》に選《えら》べるようになりました。",
+    "demoZh": "現在可以依據拍攝目的，自由選擇是否要使用 AI 了。",
+    "demoAudioPath": "data/audio/2026-12-18/adv_grammar_g-ka-dou-ka_demo.mp3",
+    "contrast": {
+      "target": "疑問詞＋～か",
+      "difference": "「～かどうか」用於沒有疑問詞的是非選擇（是否……）；句中若已有「どこ／いつ／どのくらい」等疑問詞時，只需在句尾接「～か」，不可再加「どうか」。",
+      "wrongExample": "写真の明るさをどのくらい変えるかどうか、確認してください。",
+      "rightExample": "写真の明るさをどのくらい変えるか、確認してください。",
+      "mainExamples": [
+        {
+          "ja": "この機能を有効にするかどうかは、設定画面からいつでも決められます。",
+          "kana": "このきのうをゆうこうにするかどうかは、せっていがめんからいつでもきめられます。",
+          "ruby": "この機《き》能《のう》を有《ゆう》効《こう》にするかどうかは、設《せっ》定《てい》画《が》面《めん》からいつでも決《き》められます。",
+          "zh": "是否啟用這項功能，隨時都可以從設定畫面決定。",
+          "audioPath": "data/audio/2026-12-18/adv_grammar_g-ka-dou-ka_cmain1.mp3"
+        },
+        {
+          "ja": "加工後の画像が自然に見えるかどうか、拡大して確かめました。",
+          "kana": "かこうごのがぞうがしぜんにみえるかどうか、かくだいしてたしかめました。",
+          "ruby": "加《か》工《こう》後《ご》の画《が》像《ぞう》が自《し》然《ぜん》に見《み》えるかどうか、拡《かく》大《だい》して確《たし》かめました。",
+          "zh": "我放大確認了修圖後的影像看起來是否自然。",
+          "audioPath": "data/audio/2026-12-18/adv_grammar_g-ka-dou-ka_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "どの設定を使えばいいのか、マニュアルを読んで調べました。",
+          "kana": "どのせっていをつかえばいいのか、マニュアルをよんでしらべました。",
+          "ruby": "どの設《せっ》定《てい》を使《つか》えばいいのか、マニュアルを読《よ》んで調《しら》べました。",
+          "zh": "我閱讀了操作手冊，查詢該使用哪一項設定才好。",
+          "audioPath": "data/audio/2026-12-18/adv_grammar_g-ka-dou-ka_ctarget1.mp3"
+        },
+        {
+          "ja": "この写真をいつ撮影したか、データを見ればすぐに分かります。",
+          "kana": "このしゃしんをいつさつえいしたか、データをみればすぐにわかります。",
+          "ruby": "この写《しゃ》真《しん》をいつ撮《さつ》影《えい》したか、データを見《み》ればすぐに分《わ》かります。",
+          "zh": "只要看一下檔案資料，就能立刻知道這張照片是什麼時候拍的。",
+          "audioPath": "data/audio/2026-12-18/adv_grammar_g-ka-dou-ka_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E04",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "新しい設定では、生成AIを使うかどうかをワンクリックで切り替えられます。",
+        "kana": "あたらしいせっていでは、せいせいAIをつかうかどうかをワンクリックできりかえられます。",
+        "ruby": "新《あたら》しい設《せっ》定《てい》では、生《せい》成《せい》AIを使《つか》うかどうかをワンクリックで切《き》り替《か》えられます。",
+        "zh": "在新的設定中，可以一鍵切換是否要使用生成式 AI。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-settei",
+          "v-kirikaeru"
+        ],
+        "grammarIds": [
+          "g-ka-dou-ka"
+        ],
+        "audioPath": "data/audio/2026-12-18/adv_example_E03.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "この写真を加工するかどうか迷うなら、元のデータも別に残したほうがいいですよ。",
+        "kana": "このしゃしんをかこうするかどうかまようなら、もとのデータもべつにのこしたほうがいいですよ。",
+        "ruby": "この写《しゃ》真《しん》を加《か》工《こう》するかどうか迷《まよ》うなら、元《もと》のデータも別《べつ》に残《のこ》したほうがいいですよ。",
+        "zh": "如果猶豫要不要修這張照片，建議把原始檔案另外保留下來比較好喔。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-kakou",
+          "v-nokosu"
+        ],
+        "grammarIds": [
+          "g-ka-dou-ka"
+        ],
+        "audioPath": "data/audio/2026-12-18/adv_example_E04.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "手動で色味を調整するモードに切り替えるかどうか、メニューから選べます。",
+        "kana": "しゅどうでいろみをちょうせいするモードにきりかえるかどうか、メニューからえらべます。",
+        "ruby": "手《しゅ》動《どう》で色《いろ》味《み》を調《ちょう》整《せい》するモードに切《き》り替《か》えるかどうか、メニューから選《えら》べます。",
+        "zh": "可以從選單中選擇是否切換為手動調整色調的模式。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-chousei-suru",
+          "v-kirikaeru"
+        ],
+        "grammarIds": [
+          "g-ka-dou-ka"
+        ],
+        "audioPath": "data/audio/2026-12-18/adv_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-to-shite",
+    "pattern": "～として",
+    "tier": "support",
+    "level": "N3",
+    "connection": "名詞＋として",
+    "meaning": "作為……、以……的身分或立場",
+    "nuance": "用來標示某人或某事物的身分、資格、立場或用途，常見於新聞報導中說明專業者立場或事物的定位。",
+    "patternAudioPath": "data/audio/2026-12-18/adv_grammar_g-to-shite_pattern.mp3",
+    "demoJa": "報道写真家として、現場の事実を正確に伝えることを大切にしています。",
+    "demoKana": "ほうどうしゃしんかとして、げんばのじじつをせいかくにつたえることをたいせつにしています。",
+    "demoRuby": "報《ほう》道《どう》写《しゃ》真《しん》家《か》として、現《げん》場《ば》の事《じ》実《じつ》を正《せい》確《かく》に伝《つた》えることを大《たい》切《せつ》にしています。",
+    "demoZh": "身為新聞攝影師，我很重視準確傳達現場的事實。",
+    "demoAudioPath": "data/audio/2026-12-18/adv_grammar_g-to-shite_demo.mp3",
+    "contrast": {
+      "target": "～にとって",
+      "difference": "「～として」表示說話者或事物的「身分、資格或用途定位」（作為……）；「～にとって」則表示評價或感受的基準對象（對……而言）。",
+      "wrongExample": "私として、この設定の変更はとてもありがたいニュースです。",
+      "rightExample": "私にとって、この設定の変更はとてもありがたいニュースです。",
+      "mainExamples": [
+        {
+          "ja": "大切な旅の記録として、加工していない写真も必ず保存します。",
+          "kana": "たいせつなたびのきろくとして、かこうしていないしゃしんもかならずほぞんします。",
+          "ruby": "大《たい》切《せつ》な旅《たび》の記《き》録《ろく》として、加《か》工《こう》していない写《しゃ》真《しん》も必《かなら》ず保《ほ》存《ぞん》します。",
+          "zh": "作為珍貴的旅行紀錄，我也一定會保存未經修圖的照片。",
+          "audioPath": "data/audio/2026-12-18/adv_grammar_g-to-shite_cmain1.mp3"
+        },
+        {
+          "ja": "彼はプロのカメラマンとして、二十年以上現場で撮影を続けています。",
+          "kana": "かれはプロのカメラマンとして、にじゅうねんいじょうげんばでさつえいをつづけています。",
+          "ruby": "彼《かれ》はプロのカメラマンとして、二《に》十《じゅう》年《ねん》以《い》上《じょう》現《げん》場《ば》で撮《さつ》影《えい》を続《つづ》けています。",
+          "zh": "他身為專業攝影師，在現場持續拍攝了二十年以上。",
+          "audioPath": "data/audio/2026-12-18/adv_grammar_g-to-shite_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "写真の真実性を守ることは、報道機関にとって非常に重要な課題です。",
+          "kana": "しゃしんのしんじつせいをまもることは、ほうどうきかんにとってひじょうにじゅうようなかだいです。",
+          "ruby": "写《しゃ》真《しん》の真《しん》実《じつ》性《せい》を守《まも》ることは、報《ほう》道《どう》機《き》関《かん》にとって非《ひ》常《じょう》に重《じゅう》要《よう》な課《か》題《だい》です。",
+          "zh": "守護照片的真實性，對新聞機構而言是非常重要的課題。",
+          "audioPath": "data/audio/2026-12-18/adv_grammar_g-to-shite_ctarget1.mp3"
+        },
+        {
+          "ja": "初心者にとって、ワンクリックで切り替えられる設計は分かりやすいですね。",
+          "kana": "しょしんしゃにとって、ワンクリックできりかえられるせっけいはわかりやすいですね。",
+          "ruby": "初《しょ》心《しん》者《しゃ》にとって、ワンクリックで切《き》り替《か》えられる設《せっ》計《けい》は分《わ》かりやすいですね。",
+          "zh": "對初學者來說，能一鍵切換的設計很好懂呢。",
+          "audioPath": "data/audio/2026-12-18/adv_grammar_g-to-shite_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E05",
+      "E06",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "報道写真家は、事実の記録として一枚の写真をありのまま残すことを重視します。",
+        "kana": "ほうどうしゃしんかは、じじつのきろくとしていちまいのしゃしんをありのままのこすことをじゅうしします。",
+        "ruby": "報《ほう》道《どう》写《しゃ》真《しん》家《か》は、事《じ》実《じつ》の記《き》録《ろく》として一《いち》枚《まい》の写《しゃ》真《しん》をありのまま残《のこ》すことを重《じゅう》視《し》します。",
+        "zh": "新聞攝影師重視將一張照片作為事實的紀錄，如實地保留下來。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-kiroku",
+          "v-nokosu"
+        ],
+        "grammarIds": [
+          "g-to-shite"
+        ],
+        "audioPath": "data/audio/2026-12-18/adv_example_E05.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "開発側は、利用者の自由を守るための機能として新しい設定を用意しました。",
+        "kana": "かいはつがわは、りようしゃのじゆうをまもるためのきのうとしてあたらしいせっていをよういしました。",
+        "ruby": "開《かい》発《はつ》側《がわ》は、利《り》用《よう》者《しゃ》の自《じ》由《ゆう》を守《まも》るための機《き》能《のう》として新《あたら》しい設《せっ》定《てい》を用《よう》意《い》しました。",
+        "zh": "開發團隊準備了這項新設定，作為保護使用者自由選擇權的功能。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-kinou",
+          "v-settei"
+        ],
+        "grammarIds": [
+          "g-to-shite"
+        ],
+        "audioPath": "data/audio/2026-12-18/adv_example_E06.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "趣味の記録として写真を撮るときは、あまりAIに頼らず自然に仕上げたいです。",
+        "kana": "しゅみのきろくとしてしゃしんをとるときは、あまりAIにたよらずしぜんにしあげたいです。",
+        "ruby": "趣《しゅ》味《み》の記《き》録《ろく》として写《しゃ》真《しん》を撮《と》るときは、あまりAIに頼《たよ》らず自《し》然《ぜん》に仕《し》上《あ》げたいです。",
+        "zh": "把拍照當作興趣紀錄時，我希望能不太依賴 AI、呈現自然的風格。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-kiroku",
+          "v-tayoru"
+        ],
+        "grammarIds": [
+          "g-to-shite"
+        ],
+        "audioPath": "data/audio/2026-12-18/adv_example_E08.mp3"
       }
     ]
   }

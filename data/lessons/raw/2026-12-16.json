@@ -1028,5 +1028,6 @@
     "verdict": "PASS",
     "summaryZh": "整體日語自然、多音字讀音與振假名皆正確，繁中用詞道地。僅wt01「限定グッズの期限」若改「応募期限」更自然，且q05可留意干擾項「ことに」在無中文提示時亦通。",
     "polyphonicNotesChecked": 7
-  }
+  },
+  "subtitleAudioPath": "data/audio/2026-12-16/subtitle.mp3"
 }

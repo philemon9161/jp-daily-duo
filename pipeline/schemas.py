@@ -216,6 +216,28 @@ class VocabItem(BaseModel):
         return self
 
 
+class ContrastExample(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    ja: str = Field(min_length=4)
+    kana: str = Field(min_length=4)
+    ruby: str = Field(min_length=4)
+    zh: str = Field(min_length=2)
+    audioPath: str | None = None
+
+    @field_validator("kana")
+    @classmethod
+    def _check_kana(cls, v: str) -> str:
+        if contains_kanji(v):
+            raise ValueError(f"contrast example kana must not contain kanji: {v!r}")
+        return v
+
+    @model_validator(mode="after")
+    def _check_ruby(self) -> "ContrastExample":
+        validate_ruby_matches_base(self.ja, self.ruby, "contrast.example.ruby")
+        return self
+
+
 class GrammarContrast(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
@@ -223,6 +245,20 @@ class GrammarContrast(BaseModel):
     difference: str = Field(min_length=8)
     wrongExample: str | None = None
     rightExample: str | None = None
+    mainExamples: list[ContrastExample] | None = None
+    targetExamples: list[ContrastExample] | None = None
+
+    @model_validator(mode="after")
+    def _check_contrast_examples(self) -> "GrammarContrast":
+        if self.mainExamples is not None and len(self.mainExamples) != 2:
+            raise ValueError(
+                f"contrast.mainExamples must contain exactly 2 examples (got {len(self.mainExamples)})"
+            )
+        if self.targetExamples is not None and len(self.targetExamples) != 2:
+            raise ValueError(
+                f"contrast.targetExamples must contain exactly 2 examples (got {len(self.targetExamples)})"
+            )
+        return self
 
 
 def clean_grammar_pattern_for_tts(pattern: str) -> str:
@@ -1074,6 +1110,7 @@ class DailyLesson(BaseModel):
     categoryName: str = Field(min_length=1)
     titleZh: str = Field(min_length=4)
     subtitleJa: str = Field(min_length=4)
+    subtitleAudioPath: str | None = None
     canDoZh: str = Field(min_length=8)
     backgroundZh: str = Field(min_length=20)
     sources: list[SourceLink] = Field(default_factory=list, max_length=3)

@@ -15,6 +15,7 @@
    - `ruby` 去除 `《...》` 必須與原句逐字相同；`kana`/`reading` 不可含漢字。
    - `word_bank` / `audio_word_bank` 的 `"".join(answerTokens)` 必須嚴格等於 `targetJa`，且 `distractors` 不可與 `answerTokens` 重疊。
    - `writingTasks[*].fillPromptJa` 挖空數須等於 `fillBlanks` 長度（2–3）；`modelJa` 必須出現在 `acceptedAnswers` 中。
+   - 若文法含有 `contrast`，須確保 `mainExamples`（本課文法 2 句）與 `targetExamples`（對比文法 2 句）皆含合法 `ja`, `kana`, `ruby`, `zh`。
    - 繁中欄位使用台灣繁體中文，提及日文請以 `「」` 括起。
 
 直接輸出修正後的完整 JSON 物件，不要加多餘說明文字。

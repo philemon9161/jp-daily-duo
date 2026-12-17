@@ -47,6 +47,13 @@
   var STOP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
   var PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
   var COMPARE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>';
+  var FLASHCARD_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="15" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v11"/><path d="M7 11h7M7 14h4"/></svg>';
+  var QUIZ_CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 4-4M8 15h8"/></svg>';
+  var LIST_BOOK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>';
+  var SCHEDULE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M12 13v3l2 1"/></svg>';
+  var CHART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="6"/><rect x="11" y="7" width="3" height="10"/><rect x="16" y="4" width="3" height="13"/></svg>';
+  var HISTORY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  var CHEVRON_SVG = '<svg class="compact-entry-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
   var appState = {
     tab: "today",
@@ -56,7 +63,7 @@
     lessonCache: {},
     calYear: new Date().getFullYear(),
     calMonth: new Date().getMonth(),
-    calOnlyMissed: false,
+    calFilter: "all",      // "all" | "missed" | "upcoming"
     nbKind: "vocab",
     nbFilter: "all",       // "all" | "bookmarked" | "frequent"
     nbLevel: "ALL",
@@ -284,6 +291,20 @@
     root.innerHTML = "";
   }
 
+  function buildCompactEntryBtnHtml(opts) {
+    return (
+      '<button type="button" class="compact-entry-btn ' + esc(opts.cls || "") + (opts.accent ? " is-" + esc(opts.accent) : "") + '">' +
+      '<span class="compact-entry-icon">' + opts.iconSvg + '</span>' +
+      '<span class="compact-entry-body">' +
+      '<span class="compact-entry-title">' + esc(opts.title) + '</span>' +
+      (opts.sub ? '<span class="compact-entry-sub">' + esc(opts.sub) + '</span>' : '') +
+      '</span>' +
+      (opts.badge != null ? '<span class="compact-entry-badge">' + esc(opts.badge) + '</span>' : '') +
+      CHEVRON_SVG +
+      '</button>'
+    );
+  }
+
   // -------------------------------------------------------------------------
   // Compact Inline Icon Recorder (for Reading & Dialogue) & Full Strip (Examples)
   // -------------------------------------------------------------------------
@@ -497,8 +518,12 @@
     var statusStamp = "";
     if (status === "done") statusStamp = '<span class="hanko-stamp">済</span>';
     else if (status === "makeup") statusStamp = '<span class="hanko-stamp">補済</span>';
+    else if (status === "advance") statusStamp = '<span class="hanko-stamp is-matcha">先済</span>';
     else if (status === "in_progress") statusStamp = '<span class="hanko-stamp is-yamabuki">途</span>';
     else if (status === "missed") statusStamp = '<span class="hanko-stamp is-muted">未</span>';
+    else if (status === "upcoming") statusStamp = '<span class="hanko-stamp is-matcha">先</span>';
+
+    var todayIso = global.JP_PROGRESS.todayLocalIso();
 
     var doneStepsCount = STEPS.filter(function (st) {
       return Boolean(prog.stepsDone && prog.stepsDone[st.key]);
@@ -526,13 +551,17 @@
     if (idx.lessons.length > 1) {
       html.push('<select id="lesson-date-select" class="tool-btn" aria-label="切換課程日期" style="min-height:32px;padding:2px 8px;">');
       idx.lessons.forEach(function (l) {
-        html.push('<option value="' + esc(l.date) + '"' + (l.date === lesson.date ? " selected" : "") + '>' + esc(l.date) + ' ' + esc(l.titleZh) + '</option>');
+        var tagPrefix = l.date > todayIso ? "［超前］" : "";
+        html.push('<option value="' + esc(l.date) + '"' + (l.date === lesson.date ? " selected" : "") + '>' + esc(l.date) + ' ' + tagPrefix + esc(l.titleZh) + '</option>');
       });
       html.push('</select>');
     }
     html.push('</div>');
     html.push('<h1 class="lesson-title-zh">' + esc(lesson.titleZh) + '</h1>');
+    html.push('<div class="lesson-subtitle-row">');
     html.push('<p class="lesson-subtitle-ja">' + esc(lesson.subtitleJa) + '</p>');
+    html.push('<button type="button" class="inline-icon-btn js-speak-subtitle" title="朗讀當日日文主題" aria-label="朗讀當日日文主題">' + speakSvg() + '</button>');
+    html.push('</div>');
     html.push('</div>');
     html.push('<div>' + statusStamp + '</div>');
     html.push('</div>');
@@ -598,6 +627,19 @@
     // Bind top controls
     var warmupBtn = main.querySelector(".js-start-warmup");
     if (warmupBtn) warmupBtn.addEventListener("click", function () { startMistakeRecallSession(dueMistakes.slice(0, 5)); });
+
+    var subSpeakBtn = main.querySelector(".js-speak-subtitle");
+    if (subSpeakBtn) {
+      subSpeakBtn.addEventListener("click", function () {
+        if (global.JP_AUDIO) {
+          global.JP_AUDIO.play({
+            id: "subtitle_" + lesson.date,
+            audioPath: lesson.subtitleAudioPath || "",
+            text: lesson.subtitleJa
+          });
+        }
+      });
+    }
 
     var sel = main.querySelector("#lesson-date-select");
     if (sel) {
@@ -675,9 +717,11 @@
     var finBtn = nav.querySelector(".js-step-finish");
     if (finBtn) {
       finBtn.addEventListener("click", function () {
-        global.JP_PROGRESS.markStepDone(lesson.date, "quiz");
+        var rec = global.JP_PROGRESS.markStepDone(lesson.date, "quiz");
         syncHeaderUI();
-        toast("恭喜完成本課！已蓋上完成印章。");
+        if (rec && rec.isAdvance) toast("超前完成本課！已蓋上「先済」印章。");
+        else if (rec && rec.isMakeup) toast("補課完成！已蓋上「補済」印章。");
+        else toast("恭喜完成本課！已蓋上完成印章。");
         onRefresh();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
@@ -780,7 +824,7 @@
           vocabIdx: idx,
           subKey: null,
           audioPath: v.audioPath,
-          text: v.word
+          text: v.reading || v.word
         });
         (v.exampleIds || []).map(function (eid) { return exById[eid]; }).filter(Boolean).forEach(function (ex) {
           seq.push({
@@ -818,7 +862,7 @@
     container.querySelectorAll(".js-speak-vocab").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var v = lesson.vocab.find(function (x) { return x.id === btn.getAttribute("data-vid"); });
-        if (v) global.JP_AUDIO.play({ id: "vocab_" + v.id, audioPath: v.audioPath, text: v.word });
+        if (v) global.JP_AUDIO.play({ id: "vocab_" + v.id, audioPath: v.audioPath, text: v.reading || v.word });
       });
     });
 
@@ -864,17 +908,40 @@
       html.push('</div>');
 
       if (g.contrast) {
+        var mainExs = Array.isArray(g.contrast.mainExamples) ? g.contrast.mainExamples : [];
+        var targetExs = Array.isArray(g.contrast.targetExamples) ? g.contrast.targetExamples : [];
+        var hasDualContrast = mainExs.length > 0 || targetExs.length > 0;
         html.push('<div class="contrast-box">');
-        html.push('<div class="contrast-title">易混淆對比：vs ' + esc(g.contrast.target) + '</div>');
-        html.push('<div>' + esc(g.contrast.difference) + '</div>');
-        html.push('<div class="contrast-pair">');
-        if (g.contrast.wrongExample) {
-          html.push('<div class="contrast-line"><span>誤：' + esc(g.contrast.wrongExample) + '</span></div>');
+        html.push('<div class="contrast-title">易混淆對比：' + esc(g.pattern) + ' vs ' + esc(g.contrast.target) + '</div>');
+        html.push('<div class="contrast-diff">' + esc(g.contrast.difference) + '</div>');
+        if (hasDualContrast) {
+          if (mainExs.length) {
+            html.push('<div class="contrast-group">');
+            html.push('<div class="contrast-group-title is-main">本課文法「' + esc(g.pattern) + '」例句</div>');
+            mainExs.forEach(function (cex) {
+              html.push('<div class="contrast-ex-row"><div><p class="ex-ja jp-text">' + renderRuby(cex.ruby || cex.ja) + '</p><p class="ex-zh">' + esc(cex.zh) + '</p></div><button type="button" class="speak-btn js-speak-contrast" data-audio="' + esc(cex.audioPath || "") + '" data-text="' + esc(cex.ja) + '" title="朗讀本課文法例句">' + speakSvg() + '</button></div>');
+            });
+            html.push('</div>');
+          }
+          if (targetExs.length) {
+            html.push('<div class="contrast-group">');
+            html.push('<div class="contrast-group-title is-target">對比文法「' + esc(g.contrast.target) + '」例句</div>');
+            targetExs.forEach(function (cex) {
+              html.push('<div class="contrast-ex-row"><div><p class="ex-ja jp-text">' + renderRuby(cex.ruby || cex.ja) + '</p><p class="ex-zh">' + esc(cex.zh) + '</p></div><button type="button" class="speak-btn js-speak-contrast" data-audio="' + esc(cex.audioPath || "") + '" data-text="' + esc(cex.ja) + '" title="朗讀對比文法例句">' + speakSvg() + '</button></div>');
+            });
+            html.push('</div>');
+          }
+        } else {
+          html.push('<div class="contrast-pair">');
+          if (g.contrast.wrongExample) {
+            html.push('<div class="contrast-line"><span>誤：' + esc(g.contrast.wrongExample) + '</span></div>');
+          }
+          if (g.contrast.rightExample) {
+            html.push('<div class="contrast-line"><span>正：' + esc(g.contrast.rightExample) + '</span><button type="button" class="speak-btn js-speak-raw" data-text="' + esc(g.contrast.rightExample) + '" title="聽正確句發音">' + speakSvg() + '</button></div>');
+          }
+          html.push('</div>');
         }
-        if (g.contrast.rightExample) {
-          html.push('<div class="contrast-line"><span>正：' + esc(g.contrast.rightExample) + '</span><button type="button" class="speak-btn js-speak-raw" data-text="' + esc(g.contrast.rightExample) + '" title="聽正確句發音">' + speakSvg() + '</button></div>');
-        }
-        html.push('</div></div>');
+        html.push('</div>');
       }
       html.push('</article>');
     });
@@ -969,6 +1036,15 @@
     container.querySelectorAll(".js-speak-raw").forEach(function (btn) {
       btn.addEventListener("click", function () {
         global.JP_AUDIO.play({ text: btn.getAttribute("data-text") });
+      });
+    });
+
+    container.querySelectorAll(".js-speak-contrast").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        global.JP_AUDIO.play({
+          audioPath: btn.getAttribute("data-audio") || "",
+          text: btn.getAttribute("data-text") || ""
+        });
       });
     });
 
@@ -1127,7 +1203,7 @@
 
     openModal("生字快查", body, function (box) {
       box.querySelector(".js-pop-speak").addEventListener("click", function () {
-        global.JP_AUDIO.play({ id: "vocab_" + v.id, audioPath: v.audioPath, text: v.word });
+        global.JP_AUDIO.play({ id: "vocab_" + v.id, audioPath: v.audioPath, text: v.reading || v.word });
       });
       var bmBtn = box.querySelector(".js-pop-bm");
       bmBtn.addEventListener("click", function () {
@@ -1515,8 +1591,9 @@
           linkedIds: ex.linkedIds
         });
         if (answeredCount === total) {
-          global.JP_PROGRESS.markStepDone(lesson.date, "quiz", { quizScore: pct });
-          toast("綜合練習完成！正確率 " + pct + "%，已蓋上完成印章。");
+          var rec = global.JP_PROGRESS.markStepDone(lesson.date, "quiz", { quizScore: pct });
+          if (rec && rec.isAdvance) toast("綜合練習完成！正確率 " + pct + "%，超前學習蓋上「先済」印章！");
+          else toast("綜合練習完成！正確率 " + pct + "%，已蓋上完成印章。");
         }
         syncHeaderUI();
       });
@@ -1610,14 +1687,51 @@
   }
 
   // -------------------------------------------------------------------------
-  // Tab 2: Monthly Calendar & Missed Lesson Makeup
+  // Tab 2: Monthly Calendar, Missed Lesson Makeup & Advance Study
   // -------------------------------------------------------------------------
+  function getStampInfo(st) {
+    if (st === "done") return { lbl: "済", cls: "", w: "24px", fs: "11px" };
+    if (st === "makeup") return { lbl: "補済", cls: "", w: "28px", fs: "10px" };
+    if (st === "advance") return { lbl: "先済", cls: "is-matcha", w: "28px", fs: "10px" };
+    if (st === "in_progress") return { lbl: "途", cls: "is-yamabuki", w: "24px", fs: "11px" };
+    if (st === "missed") return { lbl: "未", cls: "is-muted", w: "24px", fs: "11px" };
+    if (st === "upcoming") return { lbl: "先", cls: "is-matcha", w: "24px", fs: "11px" };
+    return { lbl: "課", cls: "is-indigo", w: "24px", fs: "11px" };
+  }
+
+  function openAllLessonsModal(lessons) {
+    var html = ['<div class="card-stack">'];
+    (lessons || []).forEach(function (l) {
+      var st = global.JP_PROGRESS.getLessonStatus(l.date);
+      var info = getStampInfo(st);
+      html.push('<div class="study-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;">');
+      html.push('<div><div style="font-size:13px;color:var(--ink-muted);">' + esc(l.date) + ' ・ ' + esc(l.categoryName) + ' ・ ' + l.vocabCount + '字 / ' + l.grammarCount + '文法</div><strong>' + esc(l.titleZh) + '</strong></div>');
+      html.push('<div class="shadow-group"><span class="hanko-stamp ' + info.cls + '">' + info.lbl + '</span><button type="button" class="btn btn-sm js-modal-open-date" data-date="' + esc(l.date) + '">開啟</button></div>');
+      html.push('</div>');
+    });
+    html.push('</div>');
+    openModal("全部已發布課程（" + (lessons || []).length + " 課）", html.join(""), function (box) {
+      box.querySelectorAll(".js-modal-open-date").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var dt = btn.getAttribute("data-date");
+          closeModal();
+          appState.currentDate = dt;
+          appState.stepIdx = { vocab: 0, grammar: 0, examples: 0, writing: 0, quiz: 0 };
+          appState.currentStep = global.JP_PROGRESS.getLessonProgress(dt).lastStep || "vocab";
+          appState.tab = "today";
+          renderCurrentView();
+        });
+      });
+    });
+  }
+
   function renderCalendarTab(main) {
     var idx = getIndex();
     var lessonsByDate = {};
     (idx.lessons || []).forEach(function (l) { lessonsByDate[l.date] = l; });
     var allDates = Object.keys(lessonsByDate);
     var missedDates = global.JP_PROGRESS.getMissedLessonDates(allDates);
+    var advanceDates = global.JP_PROGRESS.getAdvanceLessonDates(allDates);
     var today = global.JP_PROGRESS.todayLocalIso();
 
     var y = appState.calYear;
@@ -1629,11 +1743,15 @@
     var html = [];
     html.push('<section class="paper-sheet">');
     html.push('<div class="cal-header" style="flex-wrap:wrap;">');
-    html.push('<div><h2 class="section-heading" style="margin:0;">學習月曆與補課</h2><p class="section-sub" style="margin:2px 0 0;">漏掉的日子隨時可以點進來補學，補完自動蓋上「補済」印章。</p></div>');
-    html.push('<button type="button" class="filter-chip js-cal-missed' + (appState.calOnlyMissed ? " is-active" : "") + '">只看未完成補課（' + missedDates.length + ' 天）</button>');
-    html.push('</div>');
+    html.push('<div><h2 class="section-heading" style="margin:0;">學習月曆・補課與超前學習</h2><p class="section-sub" style="margin:2px 0 0;">補學漏課蓋「補済」印章；提早完成明日後課程蓋「先済」印章。</p></div>');
+    html.push('<div class="shadow-group">');
+    html.push('<button type="button" class="filter-chip js-cal-filter' + (appState.calFilter === "missed" ? " is-active" : "") + '" data-filter="missed">未完成補課（' + missedDates.length + '）</button>');
+    if (advanceDates.length > 0 || appState.calFilter === "upcoming") {
+      html.push('<button type="button" class="filter-chip js-cal-filter' + (appState.calFilter === "upcoming" ? " is-active" : "") + '" data-filter="upcoming">可超前學習（' + advanceDates.length + '）</button>');
+    }
+    html.push('</div></div>');
 
-    if (appState.calOnlyMissed) {
+    if (appState.calFilter === "missed") {
       if (!missedDates.length) {
         html.push('<p style="color:var(--matcha);font-weight:600;">目前沒有漏掉未補的課程，太棒了！</p>');
       } else {
@@ -1641,9 +1759,26 @@
         missedDates.forEach(function (dt) {
           var l = lessonsByDate[dt];
           var st = global.JP_PROGRESS.getLessonStatus(dt);
+          var info = getStampInfo(st);
           html.push('<div class="study-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">');
           html.push('<div><div style="font-size:14px;color:var(--ink-muted);">' + esc(dt) + ' ・ ' + esc(l.categoryName) + '</div><strong>' + esc(l.titleZh) + '</strong></div>');
-          html.push('<div class="shadow-group"><span class="hanko-stamp ' + (st === "in_progress" ? "is-yamabuki" : "is-muted") + '">' + (st === "in_progress" ? "途" : "未") + '</span><button type="button" class="btn btn-primary btn-sm js-open-date" data-date="' + esc(dt) + '">前往補課</button></div>');
+          html.push('<div class="shadow-group"><span class="hanko-stamp ' + info.cls + '">' + info.lbl + '</span><button type="button" class="btn btn-primary btn-sm js-open-date" data-date="' + esc(dt) + '">前往補課</button></div>');
+          html.push('</div>');
+        });
+        html.push('</div>');
+      }
+    } else if (appState.calFilter === "upcoming") {
+      if (!advanceDates.length) {
+        html.push('<p style="color:var(--ink-muted);">目前尚未有未來日期的已發布課程可供超前學習。</p>');
+      } else {
+        html.push('<div class="card-stack">');
+        advanceDates.sort().forEach(function (dt) {
+          var l = lessonsByDate[dt];
+          var st = global.JP_PROGRESS.getLessonStatus(dt);
+          var info = getStampInfo(st);
+          html.push('<div class="study-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">');
+          html.push('<div><div style="font-size:14px;color:var(--ink-muted);">' + esc(dt) + ' ・ ' + esc(l.categoryName) + '</div><strong>' + esc(l.titleZh) + '</strong></div>');
+          html.push('<div class="shadow-group"><span class="hanko-stamp ' + info.cls + '">' + info.lbl + '</span><button type="button" class="btn btn-primary btn-sm js-open-date" data-date="' + esc(dt) + '">搶先預習</button></div>');
           html.push('</div>');
         });
         html.push('</div>');
@@ -1668,37 +1803,35 @@
           html.push('<div class="cal-cell no-lesson' + (isToday ? " is-today" : "") + '"><span class="cal-day-num">' + day + '</span></div>');
         } else {
           var st = global.JP_PROGRESS.getLessonStatus(ds);
-          var stamp = '<span class="hanko-stamp is-indigo" style="min-width:24px;height:22px;font-size:11px;">課</span>';
-          if (st === "done") stamp = '<span class="hanko-stamp" style="min-width:24px;height:22px;font-size:11px;">済</span>';
-          else if (st === "makeup") stamp = '<span class="hanko-stamp" style="min-width:28px;height:22px;font-size:10px;">補済</span>';
-          else if (st === "in_progress") stamp = '<span class="hanko-stamp is-yamabuki" style="min-width:24px;height:22px;font-size:11px;">途</span>';
-          else if (st === "missed") stamp = '<span class="hanko-stamp is-muted" style="min-width:24px;height:22px;font-size:11px;">未</span>';
-
+          var info = getStampInfo(st);
+          var stamp = '<span class="hanko-stamp ' + info.cls + '" style="min-width:' + info.w + ';height:22px;font-size:' + info.fs + ';">' + info.lbl + '</span>';
           html.push('<button type="button" class="cal-cell js-open-date' + (isToday ? " is-today" : "") + '" data-date="' + ds + '" title="' + esc(lesson.titleZh) + '"><span class="cal-day-num">' + day + '</span>' + stamp + '</button>');
         }
       }
       html.push('</div>');
-      html.push('<div class="card-meta-row" style="margin-top:12px;font-size:13px;color:var(--ink-muted);"><span>圖例：</span><span class="hanko-stamp" style="min-width:22px;height:20px;font-size:10px;">済</span><span>當日完成</span><span class="hanko-stamp" style="min-width:26px;height:20px;font-size:10px;">補済</span><span>補課完成</span><span class="hanko-stamp is-yamabuki" style="min-width:22px;height:20px;font-size:10px;">途</span><span>進行中</span><span class="hanko-stamp is-muted" style="min-width:22px;height:20px;font-size:10px;">未</span><span>可補課</span></div>');
+      html.push('<div class="card-meta-row" style="margin-top:12px;font-size:13px;color:var(--ink-muted);"><span>圖例：</span><span class="hanko-stamp" style="min-width:22px;height:20px;font-size:10px;">済</span><span>當日完成</span><span class="hanko-stamp" style="min-width:26px;height:20px;font-size:10px;">補済</span><span>補課完成</span><span class="hanko-stamp is-matcha" style="min-width:26px;height:20px;font-size:10px;">先済</span><span>超前完成</span><span class="hanko-stamp is-yamabuki" style="min-width:22px;height:20px;font-size:10px;">途</span><span>進行中</span><span class="hanko-stamp is-muted" style="min-width:22px;height:20px;font-size:10px;">未</span><span>可補課</span><span class="hanko-stamp is-matcha" style="min-width:22px;height:20px;font-size:10px;">先</span><span>可超前</span></div>');
     }
     html.push('</section>');
 
-    html.push('<section class="paper-sheet"><h3 class="section-heading" style="font-size:19px;">全部已發布課程（' + idx.lessons.length + ' 課）</h3><div class="card-stack">');
-    (idx.lessons || []).forEach(function (l) {
-      var st = global.JP_PROGRESS.getLessonStatus(l.date);
-      var lbl = st === "done" ? "済" : (st === "makeup" ? "補済" : (st === "in_progress" ? "途" : (st === "missed" ? "未" : "新")));
-      var cls = st === "done" || st === "makeup" ? "" : (st === "in_progress" ? "is-yamabuki" : (st === "missed" ? "is-muted" : "is-indigo"));
-      html.push('<div class="study-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">');
-      html.push('<div><div style="font-size:13px;color:var(--ink-muted);">' + esc(l.date) + ' ・ ' + esc(l.categoryName) + ' ・ ' + l.vocabCount + '字 / ' + l.grammarCount + '文法</div><strong>' + esc(l.titleZh) + '</strong></div>');
-      html.push('<div class="shadow-group"><span class="hanko-stamp ' + cls + '">' + lbl + '</span><button type="button" class="btn btn-sm js-open-date" data-date="' + esc(l.date) + '">開啟</button></div>');
-      html.push('</div>');
-    });
-    html.push('</div></section>');
+    html.push('<div class="compact-entry-grid is-single">');
+    html.push(buildCompactEntryBtnHtml({
+      cls: "js-open-all-lessons",
+      iconSvg: LIST_BOOK_SVG,
+      title: "全部已發布課程",
+      sub: "點擊展開清單快速切換各日課程",
+      badge: (idx.lessons || []).length + " 課",
+      accent: "indigo"
+    }));
+    html.push('</div>');
 
     main.innerHTML = html.join("");
 
-    main.querySelector(".js-cal-missed").addEventListener("click", function () {
-      appState.calOnlyMissed = !appState.calOnlyMissed;
-      renderCalendarTab(main);
+    main.querySelectorAll(".js-cal-filter").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = btn.getAttribute("data-filter");
+        appState.calFilter = appState.calFilter === target ? "all" : target;
+        renderCalendarTab(main);
+      });
     });
     var prevBtn = main.querySelector(".js-cal-prev");
     if (prevBtn) prevBtn.addEventListener("click", function () {
@@ -1721,6 +1854,10 @@
         renderCurrentView();
       });
     });
+    var allBtn = main.querySelector(".js-open-all-lessons");
+    if (allBtn) {
+      allBtn.addEventListener("click", function () { openAllLessonsModal(idx.lessons || []); });
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -1764,12 +1901,32 @@
     });
     html.push('</div>');
 
-    html.push('<div class="shadow-group" style="justify-content:space-between;margin-bottom:14px;">');
-    html.push('<input type="search" id="nb-search-input" class="text-input" style="max-width:340px;" placeholder="搜尋日文、假名或中文..." value="' + esc(appState.nbQuery) + '">');
-    html.push('<div class="shadow-group">');
-    html.push('<button type="button" class="btn btn-primary btn-sm js-nb-flash"' + (!filtered.length ? " disabled" : "") + '>閃卡複習（' + filtered.length + '）</button>');
-    html.push('<button type="button" class="btn btn-sm js-nb-quiz"' + (filtered.length < 4 ? " disabled" : "") + '>快速小測驗</button>');
-    html.push('</div></div>');
+    html.push('<div class="nb-action-grid">');
+    html.push(
+      '<button type="button" class="nb-action-card is-indigo js-nb-flash"' + (!filtered.length ? " disabled" : "") + '>' +
+      '<span class="nb-action-icon">' + FLASHCARD_SVG + '</span>' +
+      '<span class="nb-action-text">' +
+      '<span class="nb-action-title">閃卡複習</span>' +
+      '<span class="nb-action-sub">' + (filtered.length ? ('依目前篩選翻卡複習（共 ' + filtered.length + ' 張）') : '目前篩選條件無項目') + '</span>' +
+      '</span>' +
+      '<span class="nb-action-count">' + filtered.length + '</span>' +
+      '</button>'
+    );
+    html.push(
+      '<button type="button" class="nb-action-card is-vermilion js-nb-quiz"' + (filtered.length < 4 ? " disabled" : "") + '>' +
+      '<span class="nb-action-icon">' + QUIZ_CHECK_SVG + '</span>' +
+      '<span class="nb-action-text">' +
+      '<span class="nb-action-title">快速小測驗</span>' +
+      '<span class="nb-action-sub">' + (filtered.length >= 4 ? ('隨機出題測驗（' + Math.min(8, filtered.length) + ' 題四選一）') : '需至少 4 項即可開啟測驗') + '</span>' +
+      '</span>' +
+      '<span class="nb-action-count">' + (filtered.length >= 4 ? Math.min(8, filtered.length) + '題' : '—') + '</span>' +
+      '</button>'
+    );
+    html.push('</div>');
+
+    html.push('<div style="margin-bottom:14px;">');
+    html.push('<input type="search" id="nb-search-input" class="text-input" placeholder="搜尋日文、假名或中文..." value="' + esc(appState.nbQuery) + '">');
+    html.push('</div>');
 
     if (!filtered.length) {
       html.push('<p style="color:var(--ink-muted);">目前篩選條件下沒有符合的項目。</p>');
@@ -1823,7 +1980,7 @@
       b.addEventListener("click", function () {
         var found = filtered.find(function (x) { return x.id === b.getAttribute("data-id"); });
         if (!found) return;
-        if (kind === "vocab") global.JP_AUDIO.play({ id: "vocab_" + found.id, audioPath: found.audioPath, text: found.word });
+        if (kind === "vocab") global.JP_AUDIO.play({ id: "vocab_" + found.id, audioPath: found.audioPath, text: found.reading || found.word });
         else global.JP_AUDIO.play({ id: "grammar_" + found.id + "_pattern", audioPath: found.patternAudioPath || "", text: cleanGrammarPattern(found.pattern) });
       });
     });
@@ -1868,7 +2025,7 @@
 
       openModal(title, body, function (box) {
         box.querySelector(".js-fc-speak").addEventListener("click", function () {
-          if (kind === "vocab") global.JP_AUDIO.play({ audioPath: item.audioPath, text: item.word });
+          if (kind === "vocab") global.JP_AUDIO.play({ audioPath: item.audioPath, text: item.reading || item.word });
           else global.JP_AUDIO.play({ audioPath: item.patternAudioPath || "", text: cleanGrammarPattern(item.pattern) });
         });
         var rev = box.querySelector(".js-fc-reveal");
@@ -1907,7 +2064,7 @@
           level: target.level,
           promptHtml: kind === "vocab" ? renderRuby(target.ruby) : esc(target.pattern),
           audioOpts: kind === "vocab"
-            ? { audioPath: target.audioPath, text: target.word }
+            ? { audioPath: target.audioPath, text: target.reading || target.word }
             : { audioPath: target.patternAudioPath || "", text: cleanGrammarPattern(target.pattern) },
           options: opts,
           answer: target.meaning,
@@ -1960,20 +2117,16 @@
     }
     html.push('</section>');
 
-    html.push('<section class="paper-sheet"><h3 class="section-heading" style="font-size:19px;">未來 4 週回流排程預告</h3>');
-    if (!upcoming.length) {
-      html.push('<p class="section-sub" style="margin:0;">目前未來 4 週尚無排程錯題。</p>');
-    } else {
-      html.push('<div class="card-stack">');
-      upcoming.forEach(function (m) {
-        html.push('<div class="study-card" style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;">');
-        html.push('<div><strong>' + esc(m.nextDueDate) + '</strong> ・ <span class="tag-pill">' + esc(global.JP_PROGRESS.getStageLabel(m.stage)) + '</span> <span>' + esc(m.promptPreview || m.itemId) + '</span></div>');
-        html.push('<button type="button" class="btn btn-sm js-run-one-mistake" data-key="' + esc(m.key) + '">提前練習</button>');
-        html.push('</div>');
-      });
-      html.push('</div>');
-    }
-    html.push('</section>');
+    html.push('<div class="compact-entry-grid is-single">');
+    html.push(buildCompactEntryBtnHtml({
+      cls: "js-open-upcoming-mistakes",
+      iconSvg: SCHEDULE_SVG,
+      title: "未來 4 週回流排程預告",
+      sub: upcoming.length ? "查看即將到期題目或提前複習" : "目前未來 4 週尚無排程錯題",
+      badge: upcoming.length + " 題",
+      accent: "yamabuki"
+    }));
+    html.push('</div>');
 
     main.innerHTML = html.join("");
 
@@ -1986,6 +2139,30 @@
         if (found) startMistakeRecallSession([found]);
       });
     });
+    var upBtn = main.querySelector(".js-open-upcoming-mistakes");
+    if (upBtn) {
+      upBtn.addEventListener("click", function () {
+        var body = !upcoming.length
+          ? '<p class="section-sub" style="margin:0;">目前未來 4 週尚無排程錯題。</p>'
+          : '<div class="card-stack">' + upcoming.map(function (m) {
+              return (
+                '<div class="study-card" style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+                '<div><strong>' + esc(m.nextDueDate) + '</strong> ・ <span class="tag-pill">' + esc(global.JP_PROGRESS.getStageLabel(m.stage)) + '</span> <span>' + esc(m.promptPreview || m.itemId) + '</span></div>' +
+                '<button type="button" class="btn btn-sm js-modal-run-mistake" data-key="' + esc(m.key) + '">提前練習</button>' +
+                '</div>'
+              );
+            }).join("") + '</div>';
+        openModal("未來 4 週回流排程預告（" + upcoming.length + " 題）", body, function (box) {
+          box.querySelectorAll(".js-modal-run-mistake").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var key = btn.getAttribute("data-key");
+              var found = upcoming.find(function (m) { return m.key === key; });
+              if (found) startMistakeRecallSession([found]);
+            });
+          });
+        });
+      });
+    }
   }
 
   function startMistakeRecallSession(mistakeList) {
@@ -2126,30 +2303,41 @@
 
     html.push('<div class="stat-strip">');
     html.push('<div class="stat-tile"><div class="stat-val">' + stats.streak + '</div><div class="stat-lbl">連續學習天數</div></div>');
-    html.push('<div class="stat-tile"><div class="stat-val">' + stats.completedCount + '</div><div class="stat-lbl">完成課數（含補課 ' + stats.makeupCount + '）</div></div>');
+    html.push('<div class="stat-tile"><div class="stat-val">' + stats.completedCount + '</div><div class="stat-lbl">完成課數（補課 ' + stats.makeupCount + '・超前 ' + (stats.advanceCount || 0) + '）</div></div>');
     html.push('<div class="stat-tile"><div class="stat-val">' + stats.bookmarkedCount + '</div><div class="stat-lbl">收藏生字・文法</div></div>');
-    html.push('<div class="stat-tile"><div class="stat-val" style="color:var(--matcha);">' + stats.masteredMistakes + '</div><div class="stat-lbl">已掌握錯題數</div></div>');
+    html.push('<div class="stat-tile"><div class="stat-val" style="color:var(--matcha);">' + (stats.masteredMistakesCount || 0) + '</div><div class="stat-lbl">已掌握錯題數</div></div>');
     html.push('</div>');
 
-    html.push('<section class="paper-sheet"><h3 class="section-heading" style="font-size:19px;">各項練習正確率</h3>');
-    html.push('<div class="card-stack">');
-    html.push('<div class="study-card" style="padding:12px 14px;display:flex;justify-content:space-between;"><span>短文閱讀理解</span><strong>' + pct(stats.skillStats.reading) + '</strong></div>');
-    html.push('<div class="study-card" style="padding:12px 14px;display:flex;justify-content:space-between;"><span>互動聽力練習</span><strong>' + pct(stats.skillStats.listening) + '</strong></div>');
-    html.push('<div class="study-card" style="padding:12px 14px;display:flex;justify-content:space-between;"><span>引導式寫作</span><strong>' + pct(stats.skillStats.writing) + '</strong></div>');
-    html.push('<div class="study-card" style="padding:12px 14px;display:flex;justify-content:space-between;"><span>綜合闖關練習</span><strong>' + pct(stats.skillStats.exercise) + '</strong></div>');
-    html.push('</div></section>');
+    var totalAnswered =
+      (stats.skillStats.reading.total || 0) +
+      (stats.skillStats.listening.total || 0) +
+      (stats.skillStats.writing.total || 0) +
+      (stats.skillStats.exercise.total || 0);
+    var totalOk =
+      (stats.skillStats.reading.ok || 0) +
+      (stats.skillStats.listening.ok || 0) +
+      (stats.skillStats.writing.ok || 0) +
+      (stats.skillStats.exercise.ok || 0);
+    var overallPctBadge = totalAnswered > 0 ? Math.round((totalOk / totalAnswered) * 100) + "%" : "尚無";
 
-    html.push('<section class="paper-sheet"><h3 class="section-heading" style="font-size:19px;">近期學習紀錄</h3>');
-    if (!stats.recentLogs.length) {
-      html.push('<p class="section-sub" style="margin:0;">尚未有完成紀錄，開始今日課程或錯題複習後將自動寫入。</p>');
-    } else {
-      html.push('<div class="card-stack">');
-      stats.recentLogs.slice(0, 12).forEach(function (lg) {
-        html.push('<div style="padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px;display:flex;justify-content:space-between;gap:10px;"><span><strong>' + esc(lg.date) + '</strong> ・ ' + esc(lg.section) + '：' + esc(lg.detail || "") + '</span><span style="color:var(--ink-muted);font-size:13px;">' + esc(lg.lessonDate || "") + '</span></div>');
-      });
-      html.push('</div>');
-    }
-    html.push('</section>');
+    html.push('<div class="compact-entry-grid">');
+    html.push(buildCompactEntryBtnHtml({
+      cls: "js-open-skill-stats",
+      iconSvg: CHART_SVG,
+      title: "各項練習正確率",
+      sub: totalAnswered > 0 ? ("累計作答 " + totalAnswered + " 題") : "開始測驗後自動統計",
+      badge: overallPctBadge,
+      accent: "indigo"
+    }));
+    html.push(buildCompactEntryBtnHtml({
+      cls: "js-open-recent-logs",
+      iconSvg: HISTORY_SVG,
+      title: "近期學習紀錄",
+      sub: stats.recentLogs.length ? ("最新：" + stats.recentLogs[0].date + " " + stats.recentLogs[0].section) : "尚無完課或複習紀錄",
+      badge: stats.recentLogs.length + " 筆",
+      accent: "matcha"
+    }));
+    html.push('</div>');
 
     html.push('<section class="paper-sheet"><h3 class="section-heading" style="font-size:19px;">跨裝置備份同步（目前使用者：' + esc(active.name) + '）</h3>');
     html.push('<p class="section-sub">可將目前使用者的所有紀錄、收藏與錯題排程匯出為 JSON 檔，於手機或另一台電腦匯入續學。</p>');
@@ -2190,6 +2378,32 @@
       syncHeaderUI();
       renderProfileTab(main);
     });
+
+    var skillBtn = main.querySelector(".js-open-skill-stats");
+    if (skillBtn) {
+      skillBtn.addEventListener("click", function () {
+        var body =
+          '<div class="card-stack">' +
+          '<div class="study-card" style="padding:12px 14px;display:flex;justify-content:space-between;"><span>短文閱讀理解</span><strong>' + pct(stats.skillStats.reading) + '</strong></div>' +
+          '<div class="study-card" style="padding:12px 14px;display:flex;justify-content:space-between;"><span>互動聽力練習</span><strong>' + pct(stats.skillStats.listening) + '</strong></div>' +
+          '<div class="study-card" style="padding:12px 14px;display:flex;justify-content:space-between;"><span>引導式寫作</span><strong>' + pct(stats.skillStats.writing) + '</strong></div>' +
+          '<div class="study-card" style="padding:12px 14px;display:flex;justify-content:space-between;"><span>綜合闖關練習</span><strong>' + pct(stats.skillStats.exercise) + '</strong></div>' +
+          '</div>';
+        openModal("各項練習正確率", body);
+      });
+    }
+
+    var logsBtn = main.querySelector(".js-open-recent-logs");
+    if (logsBtn) {
+      logsBtn.addEventListener("click", function () {
+        var body = !stats.recentLogs.length
+          ? '<p class="section-sub" style="margin:0;">尚未有完成紀錄，開始今日課程或錯題複習後將自動寫入。</p>'
+          : '<div class="card-stack">' + stats.recentLogs.slice(0, 20).map(function (lg) {
+              return '<div style="padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px;display:flex;justify-content:space-between;gap:10px;"><span><strong>' + esc(lg.date) + '</strong> ・ ' + esc(lg.section) + '：' + esc(lg.detail || "") + '</span><span style="color:var(--ink-muted);font-size:13px;">' + esc(lg.lessonDate || "") + '</span></div>';
+            }).join("") + '</div>';
+        openModal("近期學習紀錄（共 " + stats.recentLogs.length + " 筆）", body);
+      });
+    }
 
     main.querySelector(".js-export-json").addEventListener("click", function () {
       var dataStr = global.JP_PROGRESS.exportUserJson();
@@ -2290,6 +2504,16 @@
       if (ev.key === "ArrowLeft") appState.activePagerCtl.prev();
       else if (ev.key === "ArrowRight") appState.activePagerCtl.next();
     });
+
+    // Keep header rate badge synced when speed is switched inside quiz cards
+    if (global.JP_AUDIO && typeof global.JP_AUDIO.subscribe === "function") {
+      global.JP_AUDIO.subscribe(function (st) {
+        var rb = document.getElementById("rate-state-badge");
+        if (rb && st && typeof st.rate === "number") {
+          rb.textContent = st.rate.toFixed(2).replace(/\.00$/, ".0").replace(/0$/, "") + "x";
+        }
+      });
+    }
 
     // Re-render active recorder icons/strips on recorder state changes
     if (global.JP_RECORDER) {

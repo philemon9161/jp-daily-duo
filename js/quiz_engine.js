@@ -13,6 +13,52 @@
   var SPEAK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
   var BLANK_SPLIT_RE = /(（\s*）|\(\s*\)|_{2,}|＿{2,}|□+|【\s*】|\[\s*\])/g;
   var BLANK_TEST_RE = /^(?:（\s*）|\(\s*\)|_{2,}|＿{2,}|□+|【\s*】|\[\s*\])$/;
+  var SPEED_RATES = [1.15, 1.0, 0.85, 0.7];
+
+  function getActiveRate() {
+    if (global.JP_AUDIO && typeof global.JP_AUDIO.getState === "function") {
+      return global.JP_AUDIO.getState().rate;
+    }
+    return 1.0;
+  }
+
+  function formatRateLabel(r) {
+    return Number(r).toFixed(2).replace(/\.00$/, ".0").replace(/0$/, "") + "x";
+  }
+
+  function buildSpeedControlHtml(groupAttr) {
+    var activeRate = getActiveRate();
+    var attr = groupAttr ? ' data-speed-group="' + esc(groupAttr) + '"' : "";
+    var out = ['<div class="seg-control seg-compact seg-speed"' + attr + ' role="group" aria-label="語音播放速度">'];
+    SPEED_RATES.forEach(function (r) {
+      var isAct = Math.abs(activeRate - r) < 0.01;
+      out.push(
+        '<button type="button" class="seg-btn js-speed-btn' + (isAct ? " is-active" : "") + '" data-rate="' + r + '">' +
+        formatRateLabel(r) +
+        '</button>'
+      );
+    });
+    out.push('</div>');
+    return out.join("");
+  }
+
+  function bindSpeedControls(scopeEl, groupAttr, onPlayWithRate) {
+    var selector = groupAttr ? '[data-speed-group="' + groupAttr + '"] .js-speed-btn' : ".js-speed-btn";
+    scopeEl.querySelectorAll(selector).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var r = parseFloat(btn.getAttribute("data-rate"));
+        if (!isFinite(r)) return;
+        if (global.JP_AUDIO && typeof global.JP_AUDIO.setRate === "function") {
+          global.JP_AUDIO.setRate(r);
+        }
+        scopeEl.querySelectorAll(".js-speed-btn").forEach(function (other) {
+          var or = parseFloat(other.getAttribute("data-rate"));
+          other.classList.toggle("is-active", Math.abs(or - r) < 0.01);
+        });
+        if (typeof onPlayWithRate === "function") onPlayWithRate(r);
+      });
+    });
+  }
 
   var audioCtx = null;
 
@@ -259,7 +305,7 @@
       if (hasPreAudio) {
         html.push('<div class="shadow-group" style="margin:8px 0;">');
         html.push('<button type="button" class="speak-btn js-q-play">' + SPEAK_SVG + '<span>播放題目語音</span></button>');
-        html.push('<button type="button" class="btn btn-sm js-q-slow">0.7x 慢速重聽</button>');
+        html.push(buildSpeedControlHtml("q-pre"));
         html.push('</div>');
       }
 
@@ -307,7 +353,7 @@
         html.push('<strong>' + (isCorrectFinal ? "答對了！" : "答錯了 — 正確答案：「" + esc(ansDisplay) + "」（已排入多週錯題複習）") + '</strong>');
         html.push(revealAudio);
         if (config.answerAudioOpts) {
-          html.push('<div style="margin:8px 0 4px;"><button type="button" class="speak-btn js-ans-play">' + SPEAK_SVG + '<span>播放正確句語音</span></button></div>');
+          html.push('<div class="shadow-group" style="margin:8px 0 4px;"><button type="button" class="speak-btn js-ans-play">' + SPEAK_SVG + '<span>播放正確句語音</span></button>' + buildSpeedControlHtml("q-ans") + '</div>');
         }
         html.push('<p style="margin:6px 0 0;">' + esc(config.explanation || "") + '</p>');
         html.push('</div>');
@@ -333,27 +379,23 @@
 
       if (hasPreAudio) {
         var playBtn = cardEl.querySelector(".js-q-play");
-        var slowBtn = cardEl.querySelector(".js-q-slow");
+        var playPreAt = function (rate) {
+          if (!global.JP_AUDIO) return;
+          if (hasAudioSeq) {
+            var seqOpts = { shadowing: false, gapMs: 320 };
+            if (typeof rate === "number") seqOpts.rate = rate;
+            global.JP_AUDIO.playSequence(config.audioSequence, seqOpts);
+          } else {
+            var singleOpts = typeof rate === "number"
+              ? Object.assign({}, config.audioOpts, { rate: rate })
+              : config.audioOpts;
+            global.JP_AUDIO.play(singleOpts);
+          }
+        };
         if (playBtn) {
-          playBtn.addEventListener("click", function () {
-            if (!global.JP_AUDIO) return;
-            if (hasAudioSeq) {
-              global.JP_AUDIO.playSequence(config.audioSequence, { shadowing: false, gapMs: 320 });
-            } else {
-              global.JP_AUDIO.play(config.audioOpts);
-            }
-          });
+          playBtn.addEventListener("click", function () { playPreAt(); });
         }
-        if (slowBtn) {
-          slowBtn.addEventListener("click", function () {
-            if (!global.JP_AUDIO) return;
-            if (hasAudioSeq) {
-              global.JP_AUDIO.playSequence(config.audioSequence, { shadowing: false, gapMs: 320, rate: 0.7 });
-            } else {
-              global.JP_AUDIO.play(Object.assign({}, config.audioOpts, { rate: 0.7 }));
-            }
-          });
-        }
+        bindSpeedControls(cardEl, "q-pre", function (r) { playPreAt(r); });
       }
 
       if (answered && config.answerAudioOpts) {
@@ -363,6 +405,9 @@
             if (global.JP_AUDIO) global.JP_AUDIO.play(config.answerAudioOpts);
           });
         }
+        bindSpeedControls(cardEl, "q-ans", function (r) {
+          if (global.JP_AUDIO) global.JP_AUDIO.play(Object.assign({}, config.answerAudioOpts, { rate: r }));
+        });
       }
 
       cardEl.querySelectorAll(".js-opt-speak").forEach(function (btn) {
@@ -415,7 +460,7 @@
       if (config.audioOpts) {
         html.push('<div class="shadow-group" style="margin:8px 0;">');
         html.push('<button type="button" class="speak-btn js-wb-play">' + SPEAK_SVG + '<span>' + (config.audioOnly ? "播放聽力原句" : "聽提示語音") + '</span></button>');
-        html.push('<button type="button" class="btn btn-sm js-wb-slow">0.7x 慢速</button>');
+        html.push(buildSpeedControlHtml("wb"));
         html.push('</div>');
       }
 
@@ -457,8 +502,11 @@
 
       var playBtn = card.querySelector(".js-wb-play");
       if (playBtn) playBtn.addEventListener("click", function () { if (global.JP_AUDIO) global.JP_AUDIO.play(config.audioOpts); });
-      var slowBtn = card.querySelector(".js-wb-slow");
-      if (slowBtn) slowBtn.addEventListener("click", function () { if (global.JP_AUDIO) global.JP_AUDIO.play(Object.assign({}, config.audioOpts, { rate: 0.7 })); });
+      bindSpeedControls(card, "wb", function (r) {
+        if (global.JP_AUDIO && config.audioOpts) {
+          global.JP_AUDIO.play(Object.assign({}, config.audioOpts, { rate: r }));
+        }
+      });
 
       card.querySelectorAll(".js-pool-tok").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -662,10 +710,11 @@
       render();
     }
 
-    function speakWord(jaText) {
-      if (!global.JP_AUDIO || !jaText) return;
-      var path = audioMap[jaText] || "";
-      global.JP_AUDIO.play({ audioPath: path, text: jaText });
+    function speakWord(pair) {
+      if (!global.JP_AUDIO || !pair || !pair.ja) return;
+      var path = audioMap[pair.ja] || "";
+      var fallbackText = (pair.reading && String(pair.reading).trim()) ? pair.reading : pair.ja;
+      global.JP_AUDIO.play({ audioPath: path, text: fallbackText });
     }
 
     function attemptMatch(lSlotIdx, rSlotIdx) {
@@ -828,7 +877,7 @@
           ensureTimerStarted();
           var sIdx = Number(btn.getAttribute("data-slot"));
           if (leftSlots[sIdx].cleared) return;
-          speakWord(leftSlots[sIdx].pair.ja);
+          speakWord(leftSlots[sIdx].pair);
           if (selectedLeftSlot === sIdx) {
             selectedLeftSlot = null;
             render();

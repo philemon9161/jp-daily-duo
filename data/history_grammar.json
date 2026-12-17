@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-17T00:00:32+08:00",
+  "updatedAt": "2026-12-17T11:40:26+08:00",
   "entries": [
     {
       "pattern": "～ことになった",
@@ -180,6 +180,87 @@
       "lastDate": "2026-12-17",
       "dates": [
         "2026-12-17"
+      ]
+    },
+    {
+      "pattern": "～ことができます",
+      "patternKey": "ことができます",
+      "firstDate": "2026-12-18",
+      "lastDate": "2026-12-18",
+      "dates": [
+        "2026-12-18"
+      ]
+    },
+    {
+      "pattern": "～から",
+      "patternKey": "から",
+      "firstDate": "2026-12-18",
+      "lastDate": "2026-12-18",
+      "dates": [
+        "2026-12-18"
+      ]
+    },
+    {
+      "pattern": "～ています",
+      "patternKey": "ています",
+      "firstDate": "2026-12-18",
+      "lastDate": "2026-12-18",
+      "dates": [
+        "2026-12-18"
+      ]
+    },
+    {
+      "pattern": "～ようになる",
+      "patternKey": "ようになる",
+      "firstDate": "2026-12-18",
+      "lastDate": "2026-12-18",
+      "dates": [
+        "2026-12-18"
+      ]
+    },
+    {
+      "pattern": "～すぎる",
+      "patternKey": "すぎる",
+      "firstDate": "2026-12-18",
+      "lastDate": "2026-12-18",
+      "dates": [
+        "2026-12-18"
+      ]
+    },
+    {
+      "pattern": "～なくてもいい",
+      "patternKey": "なくてもいい",
+      "firstDate": "2026-12-18",
+      "lastDate": "2026-12-18",
+      "dates": [
+        "2026-12-18"
+      ]
+    },
+    {
+      "pattern": "～一方で",
+      "patternKey": "一方で",
+      "firstDate": "2026-12-18",
+      "lastDate": "2026-12-18",
+      "dates": [
+        "2026-12-18"
+      ]
+    },
+    {
+      "pattern": "～かどうか",
+      "patternKey": "かどうか",
+      "firstDate": "2026-12-18",
+      "lastDate": "2026-12-18",
+      "dates": [
+        "2026-12-18"
+      ]
+    },
+    {
+      "pattern": "～として",
+      "patternKey": "として",
+      "firstDate": "2026-12-18",
+      "lastDate": "2026-12-18",
+      "dates": [
+        "2026-12-18"
       ]
     }
   ]

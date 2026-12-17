@@ -17,6 +17,7 @@ import argparse
 import asyncio
 import hashlib
 import json
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -35,8 +36,117 @@ from pipeline.config import (
     TTS_VOICES,
 )
 from pipeline.schemas import DailyLesson, clean_grammar_pattern_for_tts
+from pipeline.validator import POLYPHONIC_WATCHLIST, katakana_to_hiragana, normalize_kana_for_compare
 
 SynthFunc = Callable[[str, str, Path], Coroutine[Any, Any, None]]
+
+_RUBY_UNIT_RE = re.compile(
+    r"([0-9０-９]*[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff々〆〇ヶ]+)《([^《》]+)》"
+)
+_RUBY_CLUSTER_RE = re.compile(
+    r"(?:[0-9０-９]*[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff々〆〇ヶ]+《[^《》]+》)+"
+)
+
+# Polyphonic / TTS-prone single kanji stems whose reading can diverge from furigana
+_TTS_POLYPHONIC_SINGLE: frozenset[str] = frozenset(
+    {
+        "描", "壁", "開", "空", "行", "何", "辛", "方", "間", "表", "裏",
+        "風", "角", "通", "経", "生", "止", "着", "入", "出", "弾", "避",
+        "温", "暖", "良", "好", "主", "額", "柄", "訳", "仮", "値", "場", "所",
+    }
+)
+
+# Multi-kanji compounds prone to alternate readings in neural TTS
+_TTS_POLYPHONIC_COMPOUNDS: frozenset[str] = frozenset(
+    set(POLYPHONIC_WATCHLIST.keys())
+    | {
+        "昨日", "二日", "三日", "四日", "五日", "六日", "七日", "八日", "九日", "十日", "二十日",
+        "街角", "今年", "来年", "去年", "今朝", "今夜", "今度", "今回", "工夫", "利益",
+        "紅葉", "大勢", "白髪", "笑顔", "最中", "年中", "一時", "一言", "一生",
+    }
+)
+
+_SUDACHI_TTS_CACHE: tuple[Any, Any, bool] = (None, None, False)
+
+
+def _get_tts_sudachi() -> tuple[Any, Any]:
+    global _SUDACHI_TTS_CACHE
+    tok, mode, initialized = _SUDACHI_TTS_CACHE
+    if initialized:
+        return tok, mode
+    try:
+        import sudachipy
+
+        tok = sudachipy.Dictionary().tokenizer()
+        mode = sudachipy.SplitMode.C
+    except Exception:
+        tok = None
+        mode = None
+    _SUDACHI_TTS_CACHE = (tok, mode, True)
+    return tok, mode
+
+
+def _sudachi_surface_reading_map(ja: str) -> dict[str, set[str]]:
+    """Map surface spans tokenized by SudachiPy to their normalized hiragana readings."""
+    tok, mode = _get_tts_sudachi()
+    if tok is None:
+        return {}
+    mapping: dict[str, set[str]] = {}
+    try:
+        for m in tok.tokenize(ja, mode):
+            surf = m.surface()
+            rd = m.reading_form()
+            if surf and rd:
+                mapping.setdefault(surf, set()).add(
+                    normalize_kana_for_compare(katakana_to_hiragana(rd))
+                )
+    except Exception:
+        return {}
+    return mapping
+
+
+def prepare_tts_text(ja: str, ruby: str | None = None) -> str:
+    """Align polyphonic / misread kanji in `ja` with their exact `ruby` kana before TTS synthesis.
+
+    Unambiguous kanji stay as kanji so edge-tts preserves natural Japanese pitch accent;
+    polyphonic kanji clusters or clusters whose `ruby` reading disagrees with SudachiPy
+    are replaced with their exact `ruby` kana so spoken audio matches visual furigana 100%.
+    """
+    cleaned_ja = (ja or "").strip()
+    cleaned_ruby = (ruby or "").strip()
+    if not cleaned_ruby or "《" not in cleaned_ruby:
+        return cleaned_ja
+
+    sudachi_map = _sudachi_surface_reading_map(cleaned_ja)
+
+    def _replace_cluster(match: re.Match[str]) -> str:
+        cluster = match.group(0)
+        units = _RUBY_UNIT_RE.findall(cluster)
+        if not units:
+            return cluster
+        base = "".join(u[0] for u in units)
+        kana = "".join(u[1] for u in units)
+
+        # 1. Exact single-kanji or compound watchlist match
+        if base in _TTS_POLYPHONIC_SINGLE or base in _TTS_POLYPHONIC_COMPOUNDS:
+            return kana
+        if any(comp in base for comp in _TTS_POLYPHONIC_COMPOUNDS if len(comp) >= 2):
+            return kana
+        if len(base) == 1 and any(base in k for k in POLYPHONIC_WATCHLIST if len(k) == 1):
+            return kana
+
+        # 2. Disagreement with SudachiPy default reading for this exact surface
+        if base in sudachi_map:
+            ruby_norm = normalize_kana_for_compare(kana)
+            if ruby_norm and ruby_norm not in sudachi_map[base]:
+                return kana
+
+        return base
+
+    result = _RUBY_CLUSTER_RE.sub(_replace_cluster, cleaned_ruby)
+    # Strip any stray ruby markup if present
+    result = re.sub(r"《[^《》]*》", "", result)
+    return result.strip() or cleaned_ja
 
 
 @dataclass(frozen=True)
@@ -92,36 +202,56 @@ def _collect_block_audio_tasks(
         )
 
     for v in block.vocab:
-        _add(f"vocab_{v.id}", v.word, "female")
+        # Synthesize single vocab words from verified pure-kana `reading` to prevent
+        # single-kanji on'yomi misreads (e.g., 壁 -> へき instead of かべ).
+        vocab_speech = (v.reading or "").strip() or v.word
+        _add(f"vocab_{v.id}", vocab_speech, "female")
 
     for idx, g in enumerate(block.grammar, start=1):
         pattern_speech = clean_grammar_pattern_for_tts(g.pattern)
         _add(f"grammar_{g.id}_pattern", pattern_speech, "female")
-        _add(f"grammar_{g.id}_demo", g.demoJa, "female" if idx % 2 == 1 else "male")
+        _add(
+            f"grammar_{g.id}_demo",
+            prepare_tts_text(g.demoJa, g.demoRuby),
+            "female" if idx % 2 == 1 else "male",
+        )
+        if g.contrast:
+            for m_idx, cex in enumerate(g.contrast.mainExamples or [], start=1):
+                _add(
+                    f"grammar_{g.id}_cmain{m_idx}",
+                    prepare_tts_text(cex.ja, cex.ruby),
+                    "female" if m_idx % 2 == 1 else "male",
+                )
+            for t_idx, cex in enumerate(g.contrast.targetExamples or [], start=1):
+                _add(
+                    f"grammar_{g.id}_ctarget{t_idx}",
+                    prepare_tts_text(cex.ja, cex.ruby),
+                    "male" if t_idx % 2 == 1 else "female",
+                )
 
     for ex_item in block.examples:
-        _add(f"example_{ex_item.id}", ex_item.ja, ex_item.voice)
+        _add(f"example_{ex_item.id}", prepare_tts_text(ex_item.ja, ex_item.ruby), ex_item.voice)
 
     for sent in block.reading.sentences:
-        _add(f"reading_{sent.id}", sent.ja, "female")
+        _add(f"reading_{sent.id}", prepare_tts_text(sent.ja, sent.ruby), "female")
 
     for line in block.dialogue:
-        _add(f"dlg_{line.id}", line.ja, line.voice)
+        _add(f"dlg_{line.id}", prepare_tts_text(line.ja, line.ruby), line.voice)
 
     for lt in block.listeningTasks:
         if lt.type == "listening_cloze":
-            _add(f"lt_{lt.id}", lt.audioJa, lt.audioVoice)
+            _add(f"lt_{lt.id}", prepare_tts_text(lt.audioJa, lt.audioRuby), lt.audioVoice)
         elif lt.type == "audio_word_bank":
-            _add(f"lt_{lt.id}", lt.targetJa, lt.audioVoice)
+            _add(f"lt_{lt.id}", prepare_tts_text(lt.targetJa, lt.targetRuby), lt.audioVoice)
 
     for wt in block.writingTasks:
-        _add(f"wt_{wt.id}", wt.modelJa, "female")
+        _add(f"wt_{wt.id}", prepare_tts_text(wt.modelJa, wt.modelRuby), "female")
 
     for ex in block.exercises:
         if ex.type == "cloze_choice":
             _add(f"ex_{ex.id}", ex.audioJa, "female")
         elif ex.type == "word_bank":
-            _add(f"ex_{ex.id}", ex.targetJa, "female")
+            _add(f"ex_{ex.id}", prepare_tts_text(ex.targetJa, ex.targetRuby), "female")
         elif ex.type == "dialogue_reply":
             for c_idx, turn in enumerate(ex.contextLines, start=1):
                 _add(f"ex_{ex.id}_ctx{c_idx}", turn.ja, turn.voice)
@@ -134,11 +264,29 @@ def collect_audio_tasks(
     lesson: DailyLesson,
     audio_root: Path = AUDIO_DIR,
 ) -> list[AudioTask]:
-    """Collect every speakable item in a v3/v3.2 DailyLesson (including all tiers)."""
+    """Collect every speakable item in a v3/v3.2 DailyLesson (including subtitle & all tiers)."""
     date_dir = audio_root / lesson.date
+    tasks: list[AudioTask] = []
+    seen_ids: set[str] = set()
+
+    # Daily lesson Japanese subtitle audio (shared across tiers)
+    sub_text = (lesson.subtitleJa or "").strip()
+    if sub_text:
+        v_name = TTS_VOICES[DEFAULT_TTS_VOICE]
+        tasks.append(
+            AudioTask(
+                audio_id="subtitle",
+                text=sub_text,
+                voice_key=DEFAULT_TTS_VOICE,
+                voice_name=v_name,
+                target_path=date_dir / "subtitle.mp3",
+                rel_path=f"data/audio/{lesson.date}/subtitle.mp3",
+                content_hash=compute_audio_hash(v_name, sub_text),
+            )
+        )
+        seen_ids.add("subtitle")
+
     if lesson.tiers:
-        tasks: list[AudioTask] = []
-        seen_ids: set[str] = set()
         for tier_key, tier_block in lesson.tiers.items():
             pref = _TIER_AUDIO_PREFIX.get(tier_key, f"{tier_key}_")
             for t in _collect_block_audio_tasks(
@@ -152,12 +300,16 @@ def collect_audio_tasks(
                     tasks.append(t)
         return tasks
 
-    return _collect_block_audio_tasks(
+    for t in _collect_block_audio_tasks(
         lesson,
         lesson_date=lesson.date,
         date_dir=date_dir,
         prefix="",
-    )
+    ):
+        if t.audio_id not in seen_ids:
+            seen_ids.add(t.audio_id)
+            tasks.append(t)
+    return tasks
 
 
 async def _default_edge_tts_synth(text: str, voice_name: str, out_path: Path) -> None:
@@ -179,6 +331,14 @@ def _inject_block_audio_paths(
     for g in block.get("grammar", []):
         g["patternAudioPath"] = available_map.get(f"{prefix}grammar_{g['id']}_pattern")
         g["demoAudioPath"] = available_map.get(f"{prefix}grammar_{g['id']}_demo")
+        contrast = g.get("contrast")
+        if isinstance(contrast, dict):
+            for m_idx, cex in enumerate(contrast.get("mainExamples") or [], start=1):
+                if isinstance(cex, dict):
+                    cex["audioPath"] = available_map.get(f"{prefix}grammar_{g['id']}_cmain{m_idx}")
+            for t_idx, cex in enumerate(contrast.get("targetExamples") or [], start=1):
+                if isinstance(cex, dict):
+                    cex["audioPath"] = available_map.get(f"{prefix}grammar_{g['id']}_ctarget{t_idx}")
 
     for ex_item in block.get("examples", []):
         ex_item["audioPath"] = available_map.get(f"{prefix}example_{ex_item['id']}")
@@ -270,8 +430,9 @@ async def build_lesson_audio_async(
             encoding="utf-8",
         )
 
-    # Inject resolved audio paths into deep-copied dict (root + all tiers if present)
+    # Inject resolved audio paths into deep-copied dict (subtitle + root + all tiers if present)
     updated = json.loads(json.dumps(lesson_dict, ensure_ascii=False))
+    updated["subtitleAudioPath"] = available_map.get("subtitle")
     root_prefix = _TIER_AUDIO_PREFIX.get(str(updated.get("difficulty", "intermediate")), "")
     _inject_block_audio_paths(updated, available_map, root_prefix)
 

@@ -10,6 +10,7 @@ window.JP_V3_LESSONS["2026-12-17"] = {
   "categoryName": "時事文化",
   "titleZh": "班克西街頭新作亮相，幽默聊年末日常",
   "subtitleJa": "バンクシーの新しい作品と街のアートについての会話",
+  "subtitleAudioPath": "data/audio/2026-12-17/subtitle.mp3",
   "canDoZh": "中級（N5–N4）達成目標：能聽懂並說明街頭藝術新聞的亮點，比較街角創作與美術館的不同，並連結年末職場聚會話題。",
   "backgroundZh": "英國街頭藝術家班克西證實，近日出現在威爾斯街頭、名為「辦公室派對」的幽默作品出自他手。對日本上班族而言，十二月也是舉辦年終「忘年會」的時節。透過這則國際藝文消息，一起練習用日語聊聊街頭藝術、幽默創意與年末的職場日常。",
   "sources": [
@@ -169,7 +170,9 @@ window.JP_V3_LESSONS["2026-12-17"] = {
         "target": "～たい",
         "difference": "「～たい」只表達心裡想要做某事的願望，未必付諸行動；「～てみる」則強調實際動手做做看並體驗結果。",
         "wrongExample": "味がわからないので、食べてみたいです。",
-        "rightExample": "味がわからないので、食べてみます。"
+        "rightExample": "味がわからないので、食べてみます。",
+        "mainExamples": null,
+        "targetExamples": null
       },
       "exampleIds": [
         "E02",
@@ -194,7 +197,9 @@ window.JP_V3_LESSONS["2026-12-17"] = {
         "target": "～から",
         "difference": "「～から」較常帶出說話者的主觀判斷、請求或命令；「～ので」則偏向客觀陳述因果關係，語氣更委婉有禮。",
         "wrongExample": "頭が痛いから、早く帰ってもいいですか。",
-        "rightExample": "頭が痛いので、早く帰ってもいいですか。"
+        "rightExample": "頭が痛いので、早く帰ってもいいですか。",
+        "mainExamples": null,
+        "targetExamples": null
       },
       "exampleIds": [
         "E03",
@@ -220,7 +225,9 @@ window.JP_V3_LESSONS["2026-12-17"] = {
         "target": "～て～て",
         "difference": "「動詞て形」連接多個動作時通常表示動作發生的先後順序；「～たり～たりする」則不強調順序，只是舉例列舉幾項活動，且句尾必須加「する」。",
         "wrongExample": "週末は友達と話して、写真を撮ってします。",
-        "rightExample": "週末は友達と話したり、写真を撮ったりします。"
+        "rightExample": "週末は友達と話したり、写真を撮ったりします。",
+        "mainExamples": null,
+        "targetExamples": null
       },
       "exampleIds": [
         "E04",
@@ -1175,7 +1182,9 @@ window.JP_V3_LESSONS["2026-12-17"] = {
             "target": "～がほしいです",
             "difference": "「～たいです」接在動詞「ます」形後，表示「想做某個動作」；「～がほしいです」則接在名詞後，表示「想要某個物品」。",
             "wrongExample": "日本へ行くがほしいです。",
-            "rightExample": "日本へ行きたいです。"
+            "rightExample": "日本へ行きたいです。",
+            "mainExamples": null,
+            "targetExamples": null
           },
           "exampleIds": [
             "E04",
@@ -1200,7 +1209,9 @@ window.JP_V3_LESSONS["2026-12-17"] = {
             "target": "～と言います",
             "difference": "「～と思います」表示說話者心裡的想法或感想；「～と言います」則用來轉述他人說過的話或表達名稱，兩者用法不同。",
             "wrongExample": "私はその映画が楽しいと言います。",
-            "rightExample": "私はその映画が楽しいと思います。"
+            "rightExample": "私はその映画が楽しいと思います。",
+            "mainExamples": null,
+            "targetExamples": null
           },
           "exampleIds": [
             "E02",
@@ -1226,7 +1237,9 @@ window.JP_V3_LESSONS["2026-12-17"] = {
             "target": "～ましょうか",
             "difference": "「～ませんか」主要用來邀請對方「要不要一起做某事」；「～ましょうか」則多用於主動提議幫忙對方，或提議「我們來做……吧」。",
             "wrongExample": "すみません、重い荷物を持ちませんか。",
-            "rightExample": "すみません、重い荷物を持ちましょうか。"
+            "rightExample": "すみません、重い荷物を持ちましょうか。",
+            "mainExamples": null,
+            "targetExamples": null
           },
           "exampleIds": [
             "E06",
@@ -2179,7 +2192,9 @@ window.JP_V3_LESSONS["2026-12-17"] = {
             "target": "～たい",
             "difference": "「～たい」只表達心裡想要做某事的願望，未必付諸行動；「～てみる」則強調實際動手做做看並體驗結果。",
             "wrongExample": "味がわからないので、食べてみたいです。",
-            "rightExample": "味がわからないので、食べてみます。"
+            "rightExample": "味がわからないので、食べてみます。",
+            "mainExamples": null,
+            "targetExamples": null
           },
           "exampleIds": [
             "E02",
@@ -2204,7 +2219,9 @@ window.JP_V3_LESSONS["2026-12-17"] = {
             "target": "～から",
             "difference": "「～から」較常帶出說話者的主觀判斷、請求或命令；「～ので」則偏向客觀陳述因果關係，語氣更委婉有禮。",
             "wrongExample": "頭が痛いから、早く帰ってもいいですか。",
-            "rightExample": "頭が痛いので、早く帰ってもいいですか。"
+            "rightExample": "頭が痛いので、早く帰ってもいいですか。",
+            "mainExamples": null,
+            "targetExamples": null
           },
           "exampleIds": [
             "E03",
@@ -2230,7 +2247,9 @@ window.JP_V3_LESSONS["2026-12-17"] = {
             "target": "～て～て",
             "difference": "「動詞て形」連接多個動作時通常表示動作發生的先後順序；「～たり～たりする」則不強調順序，只是舉例列舉幾項活動，且句尾必須加「する」。",
             "wrongExample": "週末は友達と話して、写真を撮ってします。",
-            "rightExample": "週末は友達と話したり、写真を撮ったりします。"
+            "rightExample": "週末は友達と話したり、写真を撮ったりします。",
+            "mainExamples": null,
+            "targetExamples": null
           },
           "exampleIds": [
             "E04",
@@ -3185,7 +3204,9 @@ window.JP_V3_LESSONS["2026-12-17"] = {
             "target": "～によって",
             "difference": "「～によると」專用於引述新聞、資料或他人說法等消息來源；「～によって」則表示手段、原因或被動句的動作主體，不能用來標示報導來源。",
             "wrongExample": "海外の記事によって、その絵は昨日描かれたそうです。",
-            "rightExample": "海外の記事によると、その絵は昨日描かれたそうです。"
+            "rightExample": "海外の記事によると、その絵は昨日描かれたそうです。",
+            "mainExamples": null,
+            "targetExamples": null
           },
           "exampleIds": [
             "E01",
@@ -3210,7 +3231,9 @@ window.JP_V3_LESSONS["2026-12-17"] = {
             "target": "～について",
             "difference": "「～を通して」把前面的名詞當作「媒介、管道或途徑」來傳達訊息或體驗事物；「～について」則是「針對、關於某個主題」進行討論或說明。",
             "wrongExample": "街のアートについて、世界中の人々がつながりました。",
-            "rightExample": "街のアートを通して、世界中の人々がつながりました。"
+            "rightExample": "街のアートを通して、世界中の人々がつながりました。",
+            "mainExamples": null,
+            "targetExamples": null
           },
           "exampleIds": [
             "E03",
@@ -3236,7 +3259,9 @@ window.JP_V3_LESSONS["2026-12-17"] = {
             "target": "～はずがない",
             "difference": "「～わけではない」用於委婉澄清「並非如此、不見得總是這樣」；「～はずがない」則是依據理由做出的強烈主觀斷言「絕不可能……」，語氣截然不同。",
             "wrongExample": "有名な芸術家だからといって、いつも真剣な絵だけを描くはずがありません。",
-            "rightExample": "有名な芸術家だからといって、いつも真剣な絵だけを描くわけではありません。"
+            "rightExample": "有名な芸術家だからといって、いつも真剣な絵だけを描くわけではありません。",
+            "mainExamples": null,
+            "targetExamples": null
           },
           "exampleIds": [
             "E05",

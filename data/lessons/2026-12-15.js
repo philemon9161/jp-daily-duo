@@ -10,6 +10,7 @@ window.JP_V3_LESSONS["2026-12-15"] = {
   "categoryName": "職場旅遊",
   "titleZh": "從3COINS看日本新品停售公告",
   "subtitleJa": "お店での在庫確認と「発売中止」のお知らせ",
+  "subtitleAudioPath": "data/audio/2026-12-15/subtitle.mp3",
   "canDoZh": "能看懂日本門市與企業官網常見的「發售中止」及致歉公告重點，並在旅日逛街或職場溝通時，禮貌詢問商品販售狀況與替代方案。",
   "backgroundZh": "日本知名平價雜貨品牌「3COINS」日前宣布取消多款新作桌遊發售，並公開致歉。在日本職場與零售業，遇到商品調整或停售時，常會以「お詫びとお知らせ」正式說明；旅日購物若找不到預期新品，也能透過門市公告快速確認狀況。",
   "sources": [
@@ -278,7 +279,9 @@ window.JP_V3_LESSONS["2026-12-15"] = {
         "target": "～ことにした",
         "difference": "「～ことにした」表示說話者自己做出的個人決定；「～ことになった」則表示由公司、店家或外在環境決議的客觀結果。",
         "wrongExample": "会社の方針で、発売を中止することにしました。",
-        "rightExample": "会社の方針で、発売を中止することになりました。"
+        "rightExample": "会社の方針で、発売を中止することになりました。",
+        "mainExamples": null,
+        "targetExamples": null
       },
       "exampleIds": [
         "E01",
@@ -303,7 +306,9 @@ window.JP_V3_LESSONS["2026-12-15"] = {
         "target": "～ている",
         "difference": "「他動詞て形＋ある」強調有人為了某個目的事前做好並維持該狀態；「～ている」接在自動詞後表示眼前的結果狀態，若直接接在他動詞「貼る」後（「貼っている」）則表示「正在貼」的動作進行，不能用來表示事前貼好的結果狀態。",
         "wrongExample": "案内が棚に貼っています。",
-        "rightExample": "案内が棚に貼ってあります。"
+        "rightExample": "案内が棚に貼ってあります。",
+        "mainExamples": null,
+        "targetExamples": null
       },
       "exampleIds": [
         "E03",
@@ -328,7 +333,9 @@ window.JP_V3_LESSONS["2026-12-15"] = {
         "target": "～のために",
         "difference": "「～の代わりに」表示以另一項事物或行動「代替」原本的選項；「～のために」則是表示「為了……」的目的或原因，兩者語意不同。",
         "wrongExample": "新作ゲームのために、可愛い雑貨を買いました。（表代替時）",
-        "rightExample": "新作ゲームの代わりに、可愛い雑貨を買いました。"
+        "rightExample": "新作ゲームの代わりに、可愛い雑貨を買いました。",
+        "mainExamples": null,
+        "targetExamples": null
       },
       "exampleIds": [
         "E08",

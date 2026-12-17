@@ -1839,5 +1839,845 @@ window.JP_V3_VOCAB = [
       ],
       "audioPath": "data/audio/2026-12-17/adv_example_E06.mp3"
     }
+  },
+  {
+    "id": "v-shashin",
+    "word": "写真",
+    "reading": "しゃしん",
+    "ruby": "写《しゃ》真《しん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "相片、照片",
+    "nuance": "日常生活最常用的基礎名詞，常用搭配有「写真を見る」（看照片）、「写真を直す」（修照片）等。",
+    "exampleIds": [
+      "E01",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-18/beg_vocab_v-shashin.mp3",
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "スマホのアプリで、写真をきれいにすることができます。",
+      "kana": "スマホのアプリで、しゃしんをきれいにすることができます。",
+      "ruby": "スマホのアプリで、写《しゃ》真《しん》をきれいにすることができます。",
+      "zh": "可以用手機的 App 把照片修得更好看。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-shashin",
+        "v-apuri"
+      ],
+      "grammarIds": [
+        "g-kotogadekiru"
+      ],
+      "audioPath": "data/audio/2026-12-18/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-apuri",
+    "word": "アプリ",
+    "reading": "アプリ",
+    "ruby": "アプリ",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "應用程式、App",
+    "nuance": "來自英語 application 的簡稱，指手機或電腦上用來修圖、聊天或查資料的各類軟體程式。",
+    "exampleIds": [
+      "E01",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-18/beg_vocab_v-apuri.mp3",
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "スマホのアプリで、写真をきれいにすることができます。",
+      "kana": "スマホのアプリで、しゃしんをきれいにすることができます。",
+      "ruby": "スマホのアプリで、写《しゃ》真《しん》をきれいにすることができます。",
+      "zh": "可以用手機的 App 把照片修得更好看。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-shashin",
+        "v-apuri"
+      ],
+      "grammarIds": [
+        "g-kotogadekiru"
+      ],
+      "audioPath": "data/audio/2026-12-18/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-tsukau",
+    "word": "使う",
+    "reading": "つかう",
+    "ruby": "使《つか》う",
+    "pos": "五段動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "使用、運用",
+    "nuance": "表示使用工具、軟體或功能，受詞用助詞「を」標示，例如「アプリを使う」（使用 App）。",
+    "exampleIds": [
+      "E02",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-18/beg_vocab_v-tsukau.mp3",
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "AIを使うと、後ろの人をかんたんに消すことができます。",
+      "kana": "AIをつかうと、うしろのひとをかんたんにけすことができます。",
+      "ruby": "AIを使《つか》うと、後《うし》ろの人《ひと》をかんたんに消《け》すことができます。",
+      "zh": "使用 AI 的話，就可以輕鬆把後面的人消掉。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-tsukau",
+        "v-kesu"
+      ],
+      "grammarIds": [
+        "g-kotogadekiru"
+      ],
+      "audioPath": "data/audio/2026-12-18/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-kesu",
+    "word": "消す",
+    "reading": "けす",
+    "ruby": "消《け》す",
+    "pos": "五段動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "消除、關掉、擦掉",
+    "nuance": "除了關燈、關電視，也可以用來表示修圖時把背景的人或不需要的東西「消掉」。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-18/beg_vocab_v-kesu.mp3",
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "AIを使うと、後ろの人をかんたんに消すことができます。",
+      "kana": "AIをつかうと、うしろのひとをかんたんにけすことができます。",
+      "ruby": "AIを使《つか》うと、後《うし》ろの人《ひと》をかんたんに消《け》すことができます。",
+      "zh": "使用 AI 的話，就可以輕鬆把後面的人消掉。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-tsukau",
+        "v-kesu"
+      ],
+      "grammarIds": [
+        "g-kotogadekiru"
+      ],
+      "audioPath": "data/audio/2026-12-18/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-akarui",
+    "word": "明るい",
+    "reading": "あかるい",
+    "ruby": "明《あか》るい",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "明亮的",
+    "nuance": "形容光線充足或畫面亮麗；修圖時想讓照片變亮，常搭配動詞變成「明るくする」（調亮）。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-18/beg_vocab_v-akarui.mp3",
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "この写真は色が少し暗いから、明るくします。",
+      "kana": "このしゃしんはいろがすこしくらいから、あかるくします。",
+      "ruby": "この写《しゃ》真《しん》は色《いろ》が少《すこ》し暗《くら》いから、明《あか》るくします。",
+      "zh": "因為這張照片的顏色有點暗，所以把它調亮。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-iro",
+        "v-akarui"
+      ],
+      "grammarIds": [
+        "g-kara"
+      ],
+      "audioPath": "data/audio/2026-12-18/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-iro",
+    "word": "色",
+    "reading": "いろ",
+    "ruby": "色《いろ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "顏色、色彩",
+    "nuance": "指各種色彩或照片的色調；調整照片色調時常說「色を変える」（改變顏色）或「色を直す」（調整顏色）。",
+    "exampleIds": [
+      "E03",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-18/beg_vocab_v-iro.mp3",
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "この写真は色が少し暗いから、明るくします。",
+      "kana": "このしゃしんはいろがすこしくらいから、あかるくします。",
+      "ruby": "この写《しゃ》真《しん》は色《いろ》が少《すこ》し暗《くら》いから、明《あか》るくします。",
+      "zh": "因為這張照片的顏色有點暗，所以把它調亮。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-iro",
+        "v-akarui"
+      ],
+      "grammarIds": [
+        "g-kara"
+      ],
+      "audioPath": "data/audio/2026-12-18/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-atarashii",
+    "word": "新しい",
+    "reading": "あたらしい",
+    "ruby": "新《あたら》しい",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "新的",
+    "nuance": "用來形容剛推出的功能、設定或物品，可直接放在名詞前面修飾，如「新しい設定」（新設定）。",
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-18/beg_vocab_v-atarashii.mp3",
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "新しい設定があるから、このアプリは人気です。",
+      "kana": "あたらしいせっていがあるから、このアプリはにんきです。",
+      "ruby": "新《あたら》しい設《せっ》定《てい》があるから、このアプリは人《にん》気《き》です。",
+      "zh": "因為有新的設定，所以這個 App 很受歡迎。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-atarashii",
+        "v-apuri"
+      ],
+      "grammarIds": [
+        "g-kara"
+      ],
+      "audioPath": "data/audio/2026-12-18/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-erabu",
+    "word": "選ぶ",
+    "reading": "えらぶ",
+    "ruby": "選《えら》ぶ",
+    "pos": "五段動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "選擇、挑選",
+    "nuance": "表示從多個選項中挑出自己想要的，無論是挑選照片或選擇開啟、關閉功能都很常用。",
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-18/beg_vocab_v-erabu.mp3",
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "使う設定と使わない設定を選ぶことができます。",
+      "kana": "つかうせっていとつかわないせっていをえらぶことができます。",
+      "ruby": "使《つか》う設《せっ》定《てい》と使《つか》わない設《せっ》定《てい》を選《えら》ぶことができます。",
+      "zh": "可以選擇要使用的設定和不使用的設定。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-tsukau",
+        "v-erabu"
+      ],
+      "grammarIds": [
+        "g-kotogadekiru"
+      ],
+      "audioPath": "data/audio/2026-12-18/beg_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-settei",
+    "word": "設定",
+    "reading": "せってい",
+    "ruby": "設《せっ》定《てい》",
+    "pos": "名詞・する動詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "設定、配置",
+    "nuance": "指在手機、電腦或應用程式中調整功能開關與偏好選項，常見搭配如「設定する」（進行設定）或「設定をオフにする」（關閉設定）。",
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-18/vocab_v-settei.mp3",
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "新しい設定ができて、AIを使うかどうか自分で選べるようになりました。",
+      "kana": "あたらしいせっていができて、AIをつかうかどうかじぶんでえらべるようになりました。",
+      "ruby": "新《あたら》しい設《せっ》定《てい》ができて、AIを使《つか》うかどうか自《じ》分《ぶん》で選《えら》べるようになりました。",
+      "zh": "有了新的設定之後，變得可以自己選擇是否要使用 AI。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-settei",
+        "v-erabu"
+      ],
+      "grammarIds": [
+        "g-youninaru"
+      ],
+      "audioPath": "data/audio/2026-12-18/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-gijutsu",
+    "word": "技術",
+    "reading": "ぎじゅつ",
+    "ruby": "技《ぎ》術《じゅつ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "技術、科技",
+    "nuance": "既可用來指軟體、AI 等科技層面的技術，也能指攝影或創作等專業技巧。",
+    "exampleIds": [
+      "E01",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-18/vocab_v-gijutsu.mp3",
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "新しい技術のおかげで、写真のアプリがとても便利になりました。",
+      "kana": "あたらしいぎじゅつのおかげで、しゃしんのアプリがとてもべんりになりました。",
+      "ruby": "新《あたら》しい技《ぎ》術《じゅつ》のおかげで、写《しゃ》真《しん》のアプリがとても便《べん》利《り》になりました。",
+      "zh": "多虧了新技術，相片應用程式變得非常方便。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-gijutsu",
+        "v-benri"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-18/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-benri",
+    "word": "便利",
+    "reading": "べんり",
+    "ruby": "便《べん》利《り》",
+    "pos": "な形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "方便、便利",
+    "nuance": "形容工具、應用程式或生活方式好用且省時省力，反義詞是「不便」（不方便）。",
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-18/vocab_v-benri.mp3",
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "新しい技術のおかげで、写真のアプリがとても便利になりました。",
+      "kana": "あたらしいぎじゅつのおかげで、しゃしんのアプリがとてもべんりになりました。",
+      "ruby": "新《あたら》しい技《ぎ》術《じゅつ》のおかげで、写《しゃ》真《しん》のアプリがとても便《べん》利《り》になりました。",
+      "zh": "多虧了新技術，相片應用程式變得非常方便。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-gijutsu",
+        "v-benri"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-18/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-shizen",
+    "word": "自然",
+    "reading": "しぜん",
+    "ruby": "自《し》然《ぜん》",
+    "pos": "な形容詞・名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "自然、不造作",
+    "nuance": "作「な形容詞」時表示看起來毫不刻意、符合真實模樣（如「自然な写真」）；加「に」可當副詞使用。",
+    "exampleIds": [
+      "E03",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-18/vocab_v-shizen.mp3",
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "色を直しすぎると、自然な明るさがなくなります。",
+      "kana": "いろをなおしすぎると、しぜんなあかるさがなくなります。",
+      "ruby": "色《いろ》を直《なお》しすぎると、自《し》然《ぜん》な明《あか》るさがなくなります。",
+      "zh": "顏色如果修得太過頭，就會失去自然的亮度。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-naosu",
+        "v-shizen"
+      ],
+      "grammarIds": [
+        "g-sugiru"
+      ],
+      "audioPath": "data/audio/2026-12-18/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-naosu",
+    "word": "直す",
+    "reading": "なおす",
+    "ruby": "直《なお》す",
+    "pos": "五段動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "修改、調整、修理",
+    "nuance": "除了修理故障物品之外，也常指修正文字錯誤，或是微調相片的亮度與色彩。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-18/vocab_v-naosu.mp3",
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "色を直しすぎると、自然な明るさがなくなります。",
+      "kana": "いろをなおしすぎると、しぜんなあかるさがなくなります。",
+      "ruby": "色《いろ》を直《なお》しすぎると、自《し》然《ぜん》な明《あか》るさがなくなります。",
+      "zh": "顏色如果修得太過頭，就會失去自然的亮度。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-naosu",
+        "v-shizen"
+      ],
+      "grammarIds": [
+        "g-sugiru"
+      ],
+      "audioPath": "data/audio/2026-12-18/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-nokosu",
+    "word": "残す",
+    "reading": "のこす",
+    "ruby": "残《のこ》す",
+    "pos": "五段動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "保留、留下",
+    "nuance": "表示刻意不刪除或不做更動，把原本的相片、紀錄或真實感完整保存下來。",
+    "exampleIds": [
+      "E06",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-18/vocab_v-nokosu.mp3",
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "旅行の思い出を自然に残したいときは、AIを使わなくてもいいです。",
+      "kana": "りょこうのおもいでをしぜんにのこしたいときは、AIをつかわなくてもいいです。",
+      "ruby": "旅《りょ》行《こう》の思《おも》い出《で》を自《し》然《ぜん》に残《のこ》したいときは、AIを使《つか》わなくてもいいです。",
+      "zh": "想自然地保留旅行回憶時，不用使用 AI 也可以。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-nokosu",
+        "v-shizen"
+      ],
+      "grammarIds": [
+        "g-nakutemoii"
+      ],
+      "audioPath": "data/audio/2026-12-18/example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-kakou",
+    "word": "加工",
+    "reading": "かこう",
+    "ruby": "加《か》工《こう》",
+    "pos": "名詞・サ変動詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "加工、修圖後製",
+    "nuance": "原指對材料進行處理或改造，在數位與攝影語境中常用於指相片修圖與影像後製，如「写真加工（相片編修）」。",
+    "exampleIds": [
+      "E01",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-18/adv_vocab_v-kakou.mp3",
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "写真の加工機能はとても便利な一方で、やりすぎると不自然になりがちです。",
+      "kana": "しゃしんのかこうきのうはとてもべんりないっぽうで、やりすぎるとふしぜんになりがちです。",
+      "ruby": "写《しゃ》真《しん》の加《か》工《こう》機《き》能《のう》はとても便《べん》利《り》な一《いっ》方《ぽう》で、やりすぎると不《ふ》自《し》然《ぜん》になりがちです。",
+      "zh": "相片的修圖功能雖然非常方便，但另一方面，修過頭往往會變得不自然。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-kakou",
+        "v-kinou"
+      ],
+      "grammarIds": [
+        "g-ippo-de"
+      ],
+      "audioPath": "data/audio/2026-12-18/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-kinou",
+    "word": "機能",
+    "reading": "きのう",
+    "ruby": "機《き》能《のう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "功能、機能",
+    "nuance": "指軟體、機器或系統所具備的各項運作能力，常搭配「便利な（方便的）」或「新しい（新的）」等修飾語。",
+    "exampleIds": [
+      "E01",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-18/adv_vocab_v-kinou.mp3",
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "写真の加工機能はとても便利な一方で、やりすぎると不自然になりがちです。",
+      "kana": "しゃしんのかこうきのうはとてもべんりないっぽうで、やりすぎるとふしぜんになりがちです。",
+      "ruby": "写《しゃ》真《しん》の加《か》工《こう》機《き》能《のう》はとても便《べん》利《り》な一《いっ》方《ぽう》で、やりすぎると不《ふ》自《し》然《ぜん》になりがちです。",
+      "zh": "相片的修圖功能雖然非常方便，但另一方面，修過頭往往會變得不自然。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-kakou",
+        "v-kinou"
+      ],
+      "grammarIds": [
+        "g-ippo-de"
+      ],
+      "audioPath": "data/audio/2026-12-18/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-kirikaeru",
+    "word": "切り替える",
+    "reading": "きりかえる",
+    "ruby": "切《き》り替《か》える",
+    "pos": "一段動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "切換、轉換（模式或開關）",
+    "nuance": "指將操作模式、開關狀態或思考方向從原本的狀態轉為另一種，例如「手動モードに切り替える（切換成手動模式）」。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-18/adv_vocab_v-kirikaeru.mp3",
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "新しい設定では、生成AIを使うかどうかをワンクリックで切り替えられます。",
+      "kana": "あたらしいせっていでは、せいせいAIをつかうかどうかをワンクリックできりかえられます。",
+      "ruby": "新《あたら》しい設《せっ》定《てい》では、生《せい》成《せい》AIを使《つか》うかどうかをワンクリックで切《き》り替《か》えられます。",
+      "zh": "在新的設定中，可以一鍵切換是否要使用生成式 AI。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-settei",
+        "v-kirikaeru"
+      ],
+      "grammarIds": [
+        "g-ka-dou-ka"
+      ],
+      "audioPath": "data/audio/2026-12-18/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-chousei-suru",
+    "word": "調整する",
+    "reading": "ちょうせいする",
+    "ruby": "調《ちょう》整《せい》する",
+    "pos": "サ変動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "調整、微調",
+    "nuance": "指為了達到理想狀態而細部修正數值、亮度、色彩或時間安排，如「明るさを調整する（調整亮度）」。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-18/adv_vocab_v-chousei-suru.mp3",
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "AIに頼る人が増えている一方で、自分で明るさを調整する楽しみを大切にする人もいます。",
+      "kana": "AIにたよるひとがふえているいっぽうで、じぶんであかるさをちょうせいするたのしみをたいせつにするひともいます。",
+      "ruby": "AIに頼《たよ》る人《ひと》が増《ふ》えている一《いっ》方《ぽう》で、自《じ》分《ぶん》で明《あか》るさを調《ちょう》整《せい》する楽《たの》しみを大《たい》切《せつ》にする人《ひと》もいます。",
+      "zh": "依賴 AI 的人不斷增加，但另一方面，也有人重視親手調整亮度的樂趣。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-tayoru",
+        "v-chousei-suru"
+      ],
+      "grammarIds": [
+        "g-ippo-de"
+      ],
+      "audioPath": "data/audio/2026-12-18/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-kiroku",
+    "word": "記録",
+    "reading": "きろく",
+    "ruby": "記《き》録《ろく》",
+    "pos": "名詞・サ変動詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "紀錄、記載",
+    "nuance": "指將發生的事實、影像或生活點滴保存下來作為憑證或回憶，在新聞攝影中常強調「事実の記録（事實的紀錄）」。",
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-18/adv_vocab_v-kiroku.mp3",
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "報道写真家は、事実の記録として一枚の写真をありのまま残すことを重視します。",
+      "kana": "ほうどうしゃしんかは、じじつのきろくとしていちまいのしゃしんをありのままのこすことをじゅうしします。",
+      "ruby": "報《ほう》道《どう》写《しゃ》真《しん》家《か》は、事《じ》実《じつ》の記《き》録《ろく》として一《いち》枚《まい》の写《しゃ》真《しん》をありのまま残《のこ》すことを重《じゅう》視《し》します。",
+      "zh": "新聞攝影師重視將一張照片作為事實的紀錄，如實地保留下來。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-kiroku",
+        "v-nokosu"
+      ],
+      "grammarIds": [
+        "g-to-shite"
+      ],
+      "audioPath": "data/audio/2026-12-18/adv_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-tayoru",
+    "word": "頼る",
+    "reading": "たよる",
+    "ruby": "頼《たよ》る",
+    "pos": "五段動詞（自動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "依賴、仰賴",
+    "nuance": "表示依靠某人或某項技術來解決問題，助詞固定使用「に」，如「AIに頼る（依賴 AI）」，有時帶有過度依賴的提醒語氣。",
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-18/adv_vocab_v-tayoru.mp3",
+    "dates": [
+      "2026-12-18"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "AIに頼る人が増えている一方で、自分で明るさを調整する楽しみを大切にする人もいます。",
+      "kana": "AIにたよるひとがふえているいっぽうで、じぶんであかるさをちょうせいするたのしみをたいせつにするひともいます。",
+      "ruby": "AIに頼《たよ》る人《ひと》が増《ふ》えている一《いっ》方《ぽう》で、自《じ》分《ぶん》で明《あか》るさを調《ちょう》整《せい》する楽《たの》しみを大《たい》切《せつ》にする人《ひと》もいます。",
+      "zh": "依賴 AI 的人不斷增加，但另一方面，也有人重視親手調整亮度的樂趣。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-tayoru",
+        "v-chousei-suru"
+      ],
+      "grammarIds": [
+        "g-ippo-de"
+      ],
+      "audioPath": "data/audio/2026-12-18/adv_example_E02.mp3"
+    }
   }
 ];

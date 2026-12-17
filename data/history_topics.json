@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-17T00:00:32+08:00",
+  "updatedAt": "2026-12-17T11:40:26+08:00",
   "entries": [
     {
       "date": "2026-12-15",
@@ -34,6 +34,17 @@
       "titleKey": "バンクシーの新しい作品と街のアートについての会話",
       "urls": [
         "https://www.bbc.co.uk/news/articles/cw8dvznpd19yo?at_medium=RSS&at_campaign=rss"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "week": "2026-W51",
+      "categoryCode": "med_tech",
+      "titleZh": "修圖可一鍵關AI，數位創作自由選",
+      "subtitleJa": "写真加工アプリで生成AIをオフにする新しい設定",
+      "titleKey": "写真加工アプリで生成aiをオフにする新しい設定",
+      "urls": [
+        "https://www.itmedia.co.jp/news/article/2612/17/2000004110/"
       ]
     }
   ]

@@ -1605,5 +1605,6 @@
     "verdict": "PASS",
     "summaryZh": "經三輪獨立校對修訂，多音字、振假名、助詞搭配與寫作多解均已驗證修正並通過硬驗證。",
     "polyphonicNotesChecked": 7
-  }
+  },
+  "subtitleAudioPath": "data/audio/2026-12-15/subtitle.mp3"
 }

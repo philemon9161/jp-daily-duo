@@ -9,31 +9,79 @@ from pathlib import Path
 
 from pipeline.build_site_data import build_site_data
 from pipeline.schemas import DailyLesson
-from pipeline.tts_builder import build_lesson_audio, collect_audio_tasks
+from pipeline.tts_builder import build_lesson_audio, collect_audio_tasks, prepare_tts_text
 from tests.test_schemas_and_validator import make_valid_v3_lesson
 
 
 class TestV3BuildAndTts(unittest.TestCase):
+    def test_prepare_tts_text_aligns_polyphonic_kanji_with_ruby(self) -> None:
+        ja = "忘年会ではおいしい料理を食べたり、面白い絵を描いたりしました。"
+        ruby = "忘《ぼう》年《ねん》会《かい》ではおいしい料《りょう》理《り》を食《た》べたり、面《おも》白《しろ》い絵《え》を描《えが》いたりしました。"
+        aligned = prepare_tts_text(ja, ruby)
+        self.assertIn("忘年会", aligned)
+        self.assertIn("料理", aligned)
+        self.assertIn("絵をえがいたり", aligned)
+        self.assertNotIn("描", aligned)
+
+        ja_kabe = "街の壁に新しい作品を描きました。"
+        ruby_kabe = "街《まち》の壁《かべ》に新《あたら》しい作《さく》品《ひん》を描《えが》きました。"
+        aligned_kabe = prepare_tts_text(ja_kabe, ruby_kabe)
+        self.assertIn("かべに", aligned_kabe)
+        self.assertIn("えがきました", aligned_kabe)
+
     def test_tts_collect_and_mock_build_populates_all_v3_audio_paths(self) -> None:
         lesson_dict = make_valid_v3_lesson()
+        lesson_dict["grammar"][0]["contrast"]["mainExamples"] = [
+            {
+                "ja": "雨が降るので、傘を持っていきます。",
+                "kana": "あめがふるので、かさをもっていきます。",
+                "ruby": "雨《あめ》が降《ふ》るので、傘《かさ》を持《も》っていきます。",
+                "zh": "因為會下雨，所以我帶著傘去。",
+            },
+            {
+                "ja": "道が混んでいるので、電車に乗ります。",
+                "kana": "みちがこんでいるので、でんしゃにのります。",
+                "ruby": "道《みち》が混《こ》んでいるので、電《でん》車《しゃ》に乗《の》ります。",
+                "zh": "因為路很塞，所以我搭電車。",
+            },
+        ]
+        lesson_dict["grammar"][0]["contrast"]["targetExamples"] = [
+            {
+                "ja": "危ないから、走らないでください。",
+                "kana": "あぶないから、はしらないでください。",
+                "ruby": "危《あぶ》ないから、走《はし》らないでください。",
+                "zh": "因為很危險，請不要奔跑。",
+            },
+            {
+                "ja": "もう遅いから、早く帰りましょう。",
+                "kana": "もうおそいから、はやくかえりましょう。",
+                "ruby": "もう遅《おそ》いから、早《はや》く帰《かえ》りましょう。",
+                "zh": "因為已經很晚了，早點回家吧。",
+            },
+        ]
         lesson = DailyLesson.model_validate(lesson_dict)
 
         with tempfile.TemporaryDirectory() as tmp:
             audio_root = Path(tmp) / "audio"
             tasks = collect_audio_tasks(lesson, audio_root=audio_root)
-            # 10 vocab + 5 grammar pattern + 5 grammar demo + 10 examples + 4 reading + 4 dialogue + 2 listening clips + 2 writing models + 6 exercises + 2 dialogue_reply contextLines = 50
-            self.assertEqual(len(tasks), 50)
+            # 1 subtitle + 10 vocab + 5 grammar pattern + 5 grammar demo + 4 contrast examples + 10 examples + 4 reading + 4 dialogue + 2 listening clips + 2 writing models + 6 exercises + 2 dialogue_reply contextLines = 55
+            self.assertEqual(len(tasks), 55)
+            vocab_task = [t for t in tasks if t.audio_id == "vocab_v-densha"][0]
+            self.assertEqual(vocab_task.text, "でんしゃ")
 
             async def fake_synth(text: str, voice_name: str, out_path: Path) -> None:
                 out_path.parent.mkdir(parents=True, exist_ok=True)
                 out_path.write_bytes(b"ID3" + b"\x00" * 256)
 
             updated, stats1 = build_lesson_audio(lesson_dict, audio_root=audio_root, synth_func=fake_synth)
-            self.assertEqual(stats1["generated"], 50)
+            self.assertEqual(stats1["generated"], 55)
             self.assertEqual(stats1["failedCount"], 0)
+            self.assertTrue(updated["subtitleAudioPath"].endswith("subtitle.mp3"))
             self.assertTrue(updated["vocab"][0]["audioPath"].endswith(".mp3"))
             self.assertTrue(updated["grammar"][0]["patternAudioPath"].endswith(".mp3"))
             self.assertTrue(updated["grammar"][0]["demoAudioPath"].endswith(".mp3"))
+            self.assertTrue(updated["grammar"][0]["contrast"]["mainExamples"][0]["audioPath"].endswith("_cmain1.mp3"))
+            self.assertTrue(updated["grammar"][0]["contrast"]["targetExamples"][1]["audioPath"].endswith("_ctarget2.mp3"))
             self.assertTrue(updated["examples"][0]["audioPath"].endswith(".mp3"))
             self.assertTrue(updated["reading"]["sentences"][0]["audioPath"].endswith(".mp3"))
             self.assertTrue(updated["writingTasks"][0]["modelAudioPath"].endswith(".mp3"))
@@ -44,7 +92,7 @@ class TestV3BuildAndTts(unittest.TestCase):
             # Second run should hit 100% cache
             _, stats2 = build_lesson_audio(lesson_dict, audio_root=audio_root, synth_func=fake_synth)
             self.assertEqual(stats2["generated"], 0)
-            self.assertEqual(stats2["cached"], 50)
+            self.assertEqual(stats2["cached"], 55)
 
     def test_build_site_data_writes_v3_bundles_and_histories(self) -> None:
         lesson_dict = make_valid_v3_lesson()

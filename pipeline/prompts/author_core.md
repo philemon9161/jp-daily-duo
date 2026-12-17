@@ -19,7 +19,12 @@
    - 若為 `beginner`／`advanced`，詞彙 ID 可加上直覺 romaji（同日三級若選不同詞更佳，讓學習者切換級別時有明確的深淺梯度）。
    - 每個生字必須設定 `exampleIds`（至少 1 個，指向下方 `examples` 的 `E01`–`E09`）。
 2. **`grammar`：產出 2–3 條重要文法（預設目標 3 條）**（`g-<romaji>`），不可與 `avoidGrammar60d` 重複：
-   - 皆為當日精選重點文法（至少 1 條 `tier: "core"`，且至少 1 條附完整 `contrast`，含 `target`, `difference`, `wrongExample`, `rightExample`）。
+   - 皆為當日精選重點文法（至少 1 條 `tier: "core"`，且至少 1 條附完整 `contrast`）。
+   - 凡設有 `contrast` 的文法，**必須同時提供雙方文法各 2 個自然例句**：
+     - `target`（對比文法，如 `～から`）、`difference`（台灣繁中差異說明）
+     - `mainExamples`：本課文法 2 句，每句含 `ja`, `kana`, `ruby`, `zh`
+     - `targetExamples`：對比文法 2 句，每句含 `ja`, `kana`, `ruby`, `zh`
+     - （可選保留 `wrongExample`、`rightExample` 作補充，但 `mainExamples` 與 `targetExamples` 各 2 句為必填！）
    - 每條文法都要寫 `demoJa`、`demoKana`、`demoRuby`、`demoZh`（獨立核心示範句），並設定 `exampleIds`（至少 1 個，指向 `E01`–`E09`）。
 3. **`examples`：產出 6–9 句精選共用例句（預設目標 8 句，`E01`–`E08`）**：
    - 每句自然融合 1–2 個今日生字與 0–2 條今日文法，確保每個生字與每條文法皆有對應例句。

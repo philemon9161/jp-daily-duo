@@ -142,7 +142,8 @@
         lastStep: "vocab",
         quizScore: null,
         completedAt: null,
-        isMakeup: false
+        isMakeup: false,
+        isAdvance: false
       };
     }
     return state.lessonProgress[lessonDate];
@@ -168,11 +169,13 @@
     // Check if lesson is completed (quiz done or all 7 steps done)
     var allCoreDone = STEP_KEYS.every(function (k) { return Boolean(rec.stepsDone[k]); });
     if ((stepKey === "quiz" || allCoreDone) && !rec.completedAt) {
+      var today = todayLocalIso();
       rec.completedAt = new Date().toISOString();
-      rec.isMakeup = lessonDate < todayLocalIso();
+      rec.isMakeup = lessonDate < today;
+      rec.isAdvance = lessonDate > today;
       appendLog(state, {
         lessonDate: lessonDate,
-        section: rec.isMakeup ? "補課完成" : "今日完成",
+        section: rec.isMakeup ? "補課完成" : (rec.isAdvance ? "超前完成" : "今日完成"),
         detail: "完成課程" + (rec.quizScore != null ? "（綜合 " + rec.quizScore + "%）" : "")
       });
     }
@@ -187,16 +190,23 @@
       lastStep: "vocab",
       quizScore: null,
       completedAt: null,
-      isMakeup: false
+      isMakeup: false,
+      isAdvance: false
     };
   }
 
   function getLessonStatus(lessonDate) {
     var rec = getLessonProgress(lessonDate);
-    if (rec.completedAt) return rec.isMakeup ? "makeup" : "done";
+    if (rec.completedAt) {
+      if (rec.isMakeup) return "makeup";
+      if (rec.isAdvance) return "advance";
+      return "done";
+    }
     var doneCount = Object.keys(rec.stepsDone || {}).filter(function (k) { return rec.stepsDone[k]; }).length;
     if (doneCount > 0) return "in_progress";
-    if (lessonDate < todayLocalIso()) return "missed";
+    var today = todayLocalIso();
+    if (lessonDate < today) return "missed";
+    if (lessonDate > today) return "upcoming";
     return "pending";
   }
 
@@ -206,6 +216,15 @@
       if (dt >= today) return false;
       var st = getLessonStatus(dt);
       return st === "missed" || st === "in_progress";
+    });
+  }
+
+  function getAdvanceLessonDates(allLessonDates) {
+    var today = todayLocalIso();
+    return (allLessonDates || []).filter(function (dt) {
+      if (dt <= today) return false;
+      var st = getLessonStatus(dt);
+      return st === "upcoming" || st === "in_progress";
     });
   }
 
@@ -424,11 +443,13 @@
     var state = load();
     var completedCount = 0;
     var makeupCount = 0;
+    var advanceCount = 0;
     Object.keys(state.lessonProgress).forEach(function (dt) {
       var rec = state.lessonProgress[dt];
       if (rec && rec.completedAt) {
         completedCount++;
         if (rec.isMakeup) makeupCount++;
+        if (rec.isAdvance) advanceCount++;
       }
     });
     var bookmarkedCount = Object.keys(state.bookmarks).length;
@@ -437,6 +458,7 @@
       streak: getStreak(),
       completedCount: completedCount,
       makeupCount: makeupCount,
+      advanceCount: advanceCount,
       bookmarkedCount: bookmarkedCount,
       notesCount: notesCount,
       dueMistakesCount: getDueMistakes().length,
@@ -478,6 +500,7 @@
     markStepDone: markStepDone,
     getLessonStatus: getLessonStatus,
     getMissedLessonDates: getMissedLessonDates,
+    getAdvanceLessonDates: getAdvanceLessonDates,
     getStreak: getStreak,
     toggleBookmark: toggleBookmark,
     isBookmarked: isBookmarked,

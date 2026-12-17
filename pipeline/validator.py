@@ -148,6 +148,8 @@ POLYPHONIC_WATCHLIST: dict[str, str] = {
     "大家": "多音漢字「大家」（おおや／たいか），請依語境確認讀音",
     "十分": "多音漢字「十分」（じゅうぶん／じゅっぷん），請依語境確認讀音",
     "生物": "多音漢字「生物」（せいぶつ／なまもの），請依語境確認讀音",
+    "描": "多音漢字「描く」（えがく／かく），請依語境確認讀音與振假名一致",
+    "壁": "單漢字易誤讀「壁」（かべ／へき），請確認單詞與例句讀音一致",
 }
 
 _SUDACHI_TOKENIZER: Any = None
@@ -420,6 +422,12 @@ def _collect_zh_fields_for_block(
             contrast = g.get("contrast")
             if isinstance(contrast, dict):
                 _add(f"grammar[{i}].contrast.difference", contrast.get("difference"), True)
+                for j, cex in enumerate(contrast.get("mainExamples") or []):
+                    if isinstance(cex, dict):
+                        _add(f"grammar[{i}].contrast.mainExamples[{j}].zh", cex.get("zh"), True)
+                for j, cex in enumerate(contrast.get("targetExamples") or []):
+                    if isinstance(cex, dict):
+                        _add(f"grammar[{i}].contrast.targetExamples[{j}].zh", cex.get("zh"), True)
 
     for i, ex in enumerate(block.get("examples") or []):
         if isinstance(ex, dict):
@@ -495,6 +503,11 @@ def _iter_ja_kana_pairs(lesson: DailyLesson) -> list[tuple[str, str, str]]:
             pairs.append((f"{tag}vocab.{v.id}.word", v.word, v.reading))
         for g in block.grammar:
             pairs.append((f"{tag}grammar.{g.id}.demo", g.demoJa, g.demoKana))
+            if g.contrast:
+                for m_idx, cex in enumerate(g.contrast.mainExamples or []):
+                    pairs.append((f"{tag}grammar.{g.id}.contrast.mainExamples[{m_idx}]", cex.ja, cex.kana))
+                for t_idx, cex in enumerate(g.contrast.targetExamples or []):
+                    pairs.append((f"{tag}grammar.{g.id}.contrast.targetExamples[{t_idx}]", cex.ja, cex.kana))
         for ex_item in block.examples:
             pairs.append((f"{tag}examples.{ex_item.id}", ex_item.ja, ex_item.kana))
         for sent in block.reading.sentences:
@@ -601,7 +614,7 @@ def validate_lesson_dict(
             msg = err.get("msg", "validation error")
             hard_errors.append(f"Schema[{loc}]: {msg}")
 
-    # 2. 365-day vocab dedup & 60-day grammar dedup
+    # 2. 365-day vocab dedup, 60-day grammar dedup & v3.2+ contrast dual-example check
     if lesson_model is not None:
         hard_errors.extend(
             check_vocab_history_duplicates(lesson_model, history_vocab_path=history_vocab_path)
@@ -609,6 +622,19 @@ def validate_lesson_dict(
         hard_errors.extend(
             check_grammar_history_duplicates(lesson_model, history_grammar_path=history_grammar_path)
         )
+        if lesson_model.date >= "2026-12-18":
+            for prefix, block in _iter_lesson_blocks(lesson_model):
+                tag = f"{prefix}." if prefix else ""
+                for g in block.grammar:
+                    if g.contrast is not None:
+                        if not g.contrast.mainExamples or len(g.contrast.mainExamples) != 2:
+                            hard_errors.append(
+                                f"{tag}grammar[{g.id}].contrast.mainExamples: 易混淆對比必須為本課文法提供 2 個自然例句（含 ja/kana/ruby/zh）。"
+                            )
+                        if not g.contrast.targetExamples or len(g.contrast.targetExamples) != 2:
+                            hard_errors.append(
+                                f"{tag}grammar[{g.id}].contrast.targetExamples: 易混淆對比必須為對比文法「{g.contrast.target}」提供 2 個自然例句（含 ja/kana/ruby/zh）。"
+                            )
 
     # 3. Chinese field checks
     for field_path, text, strict_no_hira in _iter_zh_fields(lesson_data):

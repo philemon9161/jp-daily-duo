@@ -10,6 +10,7 @@ window.JP_V3_LESSONS["2026-12-16"] = {
   "categoryName": "社群熱議",
   "titleZh": "日本限定商品推抽選制，防範轉賣引討論",
   "subtitleJa": "限定コラボ商品の事前抽選と転売対策をめぐる話題",
+  "subtitleAudioPath": "data/audio/2026-12-16/subtitle.mp3",
   "canDoZh": "能聽懂日本店家實施事前抽籤與限購的原因及報名步驟，並能用自然複句向他人說明購買規則，或表達對轉賣對策的看法。",
   "backgroundZh": "日本麥當勞預告將推出《鬼滅之刃》聯名商品，並於十二月十七日起開放事前抽籤登記。消息傳出後，社群上隨即出現擔心高價轉賣的討論。近年日本店家常改用官方應用程式進行抽選，藉此防止黃牛囤貨並避免門市排隊混亂。",
   "sources": [
@@ -173,7 +174,9 @@ window.JP_V3_LESSONS["2026-12-16"] = {
         "target": "～ことにする",
         "difference": "「～ようにする」強調有意識地努力養成習慣或持續維持某種狀態（如盡量不遲到、設法避免混亂）；「～ことにする」則單純表示說話者當下做出的個人決定。",
         "wrongExample": "いつも時間に遅れないことにしました。",
-        "rightExample": "いつも時間に遅れないようにしています。"
+        "rightExample": "いつも時間に遅れないようにしています。",
+        "mainExamples": null,
+        "targetExamples": null
       },
       "exampleIds": [
         "E01",
@@ -199,7 +202,9 @@ window.JP_V3_LESSONS["2026-12-16"] = {
         "target": "～てある",
         "difference": "「～ておく」強調動作主體「為了接下來的需要事先做某事」；「～てある」則描寫「某事已經被事先做好並維持著該狀態」。",
         "wrongExample": "明日の抽選のために、今から申し込んであります。",
-        "rightExample": "明日の抽選のために、今から申し込んでおきます。"
+        "rightExample": "明日の抽選のために、今から申し込んでおきます。",
+        "mainExamples": null,
+        "targetExamples": null
       },
       "exampleIds": [
         "E03",
@@ -225,7 +230,9 @@ window.JP_V3_LESSONS["2026-12-16"] = {
         "target": "～なくて",
         "difference": "「～ずに」表示「在沒有做前項動作的情況下進行後項」（如「並ばずに買う」）；「～なくて」則多用於說明原因或單純連接兩個否定狀態，不能隨意互換。",
         "wrongExample": "朝早くから並ばなくて買うことができました。",
-        "rightExample": "朝早くから並ばずに買うことができました。"
+        "rightExample": "朝早くから並ばずに買うことができました。",
+        "mainExamples": null,
+        "targetExamples": null
       },
       "exampleIds": [
         "E04",
