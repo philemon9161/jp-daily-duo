@@ -11,6 +11,9 @@ window.JP_V3_LESSONS["2026-12-16"] = {
   "titleZh": "日本限定商品推抽選制，防範轉賣引討論",
   "subtitleJa": "限定コラボ商品の事前抽選と転売対策をめぐる話題",
   "subtitleAudioPath": "data/audio/2026-12-16/subtitle.mp3",
+  "subTopic": null,
+  "selectionMode": null,
+  "featuredWork": null,
   "canDoZh": "能聽懂日本店家實施事前抽籤與限購的原因及報名步驟，並能用自然複句向他人說明購買規則，或表達對轉賣對策的看法。",
   "backgroundZh": "日本麥當勞預告將推出《鬼滅之刃》聯名商品，並於十二月十七日起開放事前抽籤登記。消息傳出後，社群上隨即出現擔心高價轉賣的討論。近年日本店家常改用官方應用程式進行抽選，藉此防止黃牛囤貨並避免門市排隊混亂。",
   "sources": [

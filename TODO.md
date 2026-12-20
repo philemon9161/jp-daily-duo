@@ -1,8 +1,8 @@
 # jp_daily_duo（日々日本語）專案交接與待辦清單
 
-> 最後更新：2026-12-17（v3.3）  
+> 最後更新：2026-12-17（v3.4）  
 > 線上網址：https://philemon9161.github.io/jp-daily-duo/  
-> 最新版本：v3.3（含 8 項手機實測優化與 `2026-12-18` 三段實質分級課程）
+> 最新版本：v3.4（六日分流選題與產課引擎全面升級：30 部日劇動漫片單庫、30 個職場旅遊實戰情境庫、週一四面向＋店內實戰備援池、週三 SNS 媒體＋Google Trends JP＋口袋靈感箱、週四 80/20 季節風物、週五健康↔科技單雙週輪替，以及共用分級獨立主題前後端底座）
 
 ---
 
@@ -30,17 +30,52 @@
   - `2026-12-16`（v3.1，已補齊副標題／假名生字／多音字對齊與對話題幹音檔）
   - `2026-12-17`（v3.2 三段實質分級：週四時事文化《班克西街頭新作亮相，幽默聊年末日常》，134 個 MP3，已修正「壁」與「描いたり」發音並補齊副標題音檔）
   - `2026-12-18`（v3.3 三段實質分級＋文法雙例句對比：週五醫療科技《修圖可一鍵關AI，數位創作自由選》，168 個 MP3，可供今日超前學習）
-- **測試指令**：`uv run python -m unittest discover -s tests -v`（17 項執行測試全數通過）
+- **測試指令**：`uv run python -m unittest discover -s tests -v`（22 項執行測試全數通過、2 項 Node 測試於未安裝 Node 環境自動略過）
 
 ---
 
 ## 二、待辦事項
 
-目前手機實測回饋項目已全數完成，暫無待辦項目。後續若有新體驗回饋或功能需求可再新增於此。
+### 1. 修正 TTS 英文縮寫發音異常（`2026-12-18` 多句「AI」唸成只有「I」）
+- **問題現象**：`2026-12-18` 課程中許多含 `"AI"` 的例句／短文／對話／練習音檔，`edge-tts` 日文語音將 `AI` 吞掉開頭的 `A` 音，聽起來變成只有 `"I"`。
+- **預定做法**：
+  - 於 `pipeline/tts_builder.py` 的 `prepare_tts_text()` 新增獨立英文縮寫轉日文片假名讀音對照（例如以詞邊界替換 `AI` → `エーアイ`，並一併檢視 `SNS`、`IT`、`QR`、`IC`、`Wi-Fi` 等常見縮寫是否需要保護），確保發音清晰自然。
+  - 重新合成 `2026-12-18`（及既有課程若有出現之）受影響 MP3 音檔，並補齊單元測試驗證。
+
+### 2. 收藏庫「單字／文法條列清單」改為精簡 ICON 按鈕收合（不直接展開長頁）
+- **需求說明**：收藏夾（`renderNotebookTab`）中目前會在主頁直接以條列式捲動呈現所篩選出的單字／文法內容，改為**不要直接呈現長清單**，比照其他次要列表改用精簡 SVG ICON 按鈕收合起來（顯示筆數），點擊後再於 Modal 彈窗展開瀏覽所選單字／文法清單，讓收藏夾主頁更俐落好操作。
+- **預定做法**：
+  - 於 `js/app.js` 的 `renderNotebookTab()` 移除主頁直接展開的條列卡片牆，改以精簡 SVG ICON 入口按鈕（如「檢視單字清單（N 筆）」／「檢視文法清單（N 筆）」）呈現，點擊開啟 Modal 彈窗瀏覽（保留發音與取消收藏操作）。
+
+> （另：v3.4 六大選題與產課引擎已就緒，後續可視需求產出週六 `2026-12-19` 首堂三級獨立作品之「日劇動漫」課程，並提交推送至 GitHub。）
 
 ---
 
 ## 三、已完成事項
+
+### v3.4（2026-12-17）
+- [x] **1. 升級週六「日劇動漫（`drama_anime`）」產課機制（30 部片單庫 × 熱門時事雙軌制 × 三級各自 1 部作品）**：
+  - 新增 30 部精選片單庫 [drama_anime_catalog.json](file:///c:/Users/gemini/Documents/gemini/jp_daily_duo/pipeline/drama_anime_catalog.json)（初級 N5 10 部、中級 N5–N4 10 部、高級 N5–N3 10 部）與輪替紀錄 [history_drama_anime.json](file:///c:/Users/gemini/Documents/gemini/jp_daily_duo/data/history_drama_anime.json)。
+  - 擴充共用分級獨立主題底座：`pipeline/schemas.py` 新增 `FeaturedWorkInfo` 與 `LessonTierContent` 可選欄位（`titleZh`, `subtitleJa`, `subtitleAudioPath`, `backgroundZh`, `featuredWork`）；`pipeline/tts_builder.py` 支援分級獨立副標題音檔（`beg_subtitle.mp3` / `adv_subtitle.mp3`）；`pipeline/validator.py` 補齊分級主題中文檢查；`js/app.js` 的 `resolveLessonTier()` 同步切換該級標題、副標題朗讀、作品導讀卡（`.featured-work-box`）與背景說明；`pipeline/build_site_data.py` 自動彙整寫入輪替紀錄。
+  - `rss_sources.json` 補入即時驗證通過之 `CINRA（影劇文化）` 與 `Yahoo!ニュース（エンタメ）`。
+- [x] **2. 升級週二「職場旅遊（`work_travel`）」產課機制（RSS 分組清理 ＋ 單雙週輪替 ＋ 30 實戰情境庫 × 方案 B 三級分流）**：
+  - `rss_sources.json` 拆分為 `subTopic: "travel"`（`トラベル Watch`, `乗りものニュース`, `MATCHA`, `Guardian Travel`, `NYT Travel`）與 `subTopic: "work"`（`ITmedia ビジネス`, `東洋経済`, `PRESIDENT Online`, `ダイヤモンド・オンライン`, `WIRED.jp`），移除 `BBC News Japan`、`朝日新聞（経済）` 與促銷過多之 `TRAICY`。
+  - 新增 30 個實戰情境庫 [work_travel_catalog.json](file:///c:/Users/gemini/Documents/gemini/jp_daily_duo/pipeline/work_travel_catalog.json)（旅遊 15 題＋職場 15 題，各級 5 題）與輪替紀錄 [history_work_travel.json](file:///c:/Users/gemini/Documents/gemini/jp_daily_duo/data/history_work_travel.json)，共用 `drama_anime` 之分級獨立主題底座與雙軌載入器。
+  - `fetch_candidates.py` 新增單雙週自動輪替 `resolve_active_subtopic()` 與財報／促銷／人事雜訊濾網。
+- [x] **3. 輕量優化週一「生活消費（`life`）」選題機制**：
+  - `rss_sources.json` 移除 `CNN.co.jp`，新增即時驗證存活之 `食品産業新聞社ニュースWEB`、`流通ニュース` 與 `メシ通（ホットペッパーグルメ）`。
+  - 新增 12 情境輕量備援池 [life_fallback_catalog.json](file:///c:/Users/gemini/Documents/gemini/jp_daily_duo/pipeline/life_fallback_catalog.json) 與 4 大日常面向輪替脈絡（`load_life_context()`），並於 `researcher.md`／`author_core.md` 強制落地店內實戰對話。
+- [x] **4. 優化週四「時事文化（`culture`）」選題質感（80% 日本文化季節藝文 ＋ 20% 國際／社會軟新聞）**：
+  - `rss_sources.json` 移除 `毎日新聞（速報）`、`読売新聞オンライン`、`東洋経済`、`BBC News Japan`、`CNN.co.jp`，新增即時驗證存活之 `nippon.com（日本語）`、`和樂web`、`CINRA`、`Japaaan` 與 `ハフポスト日本版`。
+  - `fetch_candidates.py` 新增 1～12 月日本季節風物詩（`JAPAN_SEASONAL_MOTIFS`）自動注入 `seasonalGuide`。
+- [x] **5. 優化週五「醫療科技（`med_tech`）」選題機制（健康醫療 ↔ 生活科技單雙週輪替 ＋ 日常就醫保健場景）**：
+  - `rss_sources.json` 移除 `CNN.co.jp`、`PC Watch`、`Economist SciTech`，拆分為 `subTopic: "health"`（增補實測存活之 `ヨミドクター`、`FYTTE`、`オトナンサー`）與 `subTopic: "tech"`，共用單雙週自動輪替與 3C 特價／硬核資安雜訊濾網。
+  - `researcher.md` 與 `author_core.md` 加入健康週強制落地就醫／藥局／症狀描述／作息保健實戰對話規範。
+- [x] **6. 輕量優化週三「社群熱議（`social`）」選題與口語特色**：
+  - `rss_sources.json` 移除 `CNN.co.jp`、`ダイヤモンド・オンライン`、`ライフハッカー`、`GIGAZINE`，新增即時驗證存活之日本 SNS 授權整理媒體 `grape（グレイプ）`、`オトナンサー` 與 `おたくま経済新聞`。
+  - `fetch_candidates.py` 串接 `Google Trends JP` 公開 RSS（`googleTrendsJp`）與個人口袋靈感箱 [social_inbox.json](file:///c:/Users/gemini/Documents/gemini/jp_daily_duo/data/social_inbox.json)；`workflow_daily.py` 於採用靈感箱題材並完成建置後自動標記已使用；`researcher.md`／`author_core.md` 強化 SNS 共鳴與聊天表態口語。
+- [x] **7. 補齊自動化測試與實測驗證**：新增 [test_v34_topic_engines.py](file:///c:/Users/gemini/Documents/gemini/jp_daily_duo/tests/test_v34_topic_engines.py)，全套 24 項單元測試（22 執行＋2 略過）與 6 類 RSS 即時抓稿驗證全數通過。
+- [x] **8. 改善各單元句內 ICON 擠壓句子寬度問題（2026-12-18）**：將聽力對話（`.dialogue-line-head`）、短文單句（`.reading-sent-actions`）、生字／文法例句與對比例句（`.sent-row-head`／`.sent-icon-bar`）及測驗日文題幹（`.quiz-prompt-row`）的操作 ICON 獨立成列，讓每行日文句子與中譯享有 100% 完整寬度。
 
 ### v3.3（2026-12-17）
 - [x] **1. 每日課程日文副標題朗讀**：`schemas.py` 新增 `subtitleAudioPath`，`tts_builder.py` 合成 `subtitle.mp3`（已補齊 `2026-12-15`～`2026-12-18`），`app.js` 於 `lesson-subtitle-ja` 旁新增發音喇叭按鈕。

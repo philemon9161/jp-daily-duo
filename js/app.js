@@ -99,13 +99,24 @@
     var targetDiff = diffKey || "intermediate";
     if (rawLesson.tiers && rawLesson.tiers[targetDiff]) {
       var tier = rawLesson.tiers[targetDiff];
+      var resolvedTitleZh = tier.titleZh || rawLesson.titleZh;
+      var resolvedSubtitleJa = tier.subtitleJa || rawLesson.subtitleJa;
+      var resolvedSubtitleAudio = tier.subtitleAudioPath || (tier.subtitleJa && tier.subtitleJa !== rawLesson.subtitleJa ? "" : rawLesson.subtitleAudioPath);
+      var resolvedBackgroundZh = tier.backgroundZh || rawLesson.backgroundZh;
+      var resolvedFeaturedWork = tier.featuredWork || rawLesson.featuredWork || null;
       return Object.assign({}, rawLesson, tier, {
         difficulty: targetDiff,
+        titleZh: resolvedTitleZh,
+        subtitleJa: resolvedSubtitleJa,
+        subtitleAudioPath: resolvedSubtitleAudio,
+        backgroundZh: resolvedBackgroundZh,
+        featuredWork: resolvedFeaturedWork,
         canDoZh: tier.canDoZh || rawLesson.canDoZh,
-        _hasTiers: true
+        _hasTiers: true,
+        _hasPerTierTopic: Boolean(tier.titleZh && tier.titleZh !== rawLesson.titleZh)
       });
     }
-    return Object.assign({}, rawLesson, { _hasTiers: false });
+    return Object.assign({}, rawLesson, { _hasTiers: false, _hasPerTierTopic: false });
   }
 
   function buildMatchReviewContext(lesson, diffKey) {
@@ -582,7 +593,31 @@
 
     html.push('<div class="cando-box"><span class="cando-label">今日目標</span>' + esc(lesson.canDoZh) + '</div>');
 
-    html.push('<details class="background-toggle"><summary>展開話題背景與新聞出處（' + (lesson.sources || []).length + ' 筆）</summary>');
+    if (lesson.featuredWork && (lesson.featuredWork.titleZh || lesson.featuredWork.watchNoteZh)) {
+      var fw = lesson.featuredWork;
+      var fwKindLabel = fw.kind === "drama" ? "推薦日劇" : fw.kind === "anime" ? "推薦動漫" : fw.kind === "travel" ? "旅遊情境" : fw.kind === "work" ? "職場情境" : "情境預習";
+      html.push('<div class="featured-work-box">');
+      html.push('<div class="featured-work-head">');
+      html.push('<span class="featured-work-badge">' + esc(fwKindLabel) + '</span>');
+      if (fw.titleZh) {
+        html.push('<strong class="featured-work-title">' + esc(fw.titleZh) + '</strong>');
+      }
+      if (fw.titleJa) {
+        html.push('<span class="featured-work-ja">' + esc(fw.titleJa) + '</span>');
+      }
+      html.push('</div>');
+      if (fw.speechStyle) {
+        html.push('<div class="featured-work-meta">語氣風格：' + esc(fw.speechStyle) + '</div>');
+      }
+      if (fw.watchNoteZh) {
+        html.push('<div class="featured-work-note">' + esc(fw.watchNoteZh) + '</div>');
+      }
+      html.push('</div>');
+    }
+
+    var srcCount = (lesson.sources || []).length;
+    var bgSummaryText = srcCount > 0 ? ("展開話題背景與新聞出處（" + srcCount + " 筆）") : "展開話題背景與情境導讀";
+    html.push('<details class="background-toggle"><summary>' + bgSummaryText + '</summary>');
     html.push('<div class="background-body"><p style="margin:0 0 8px;">' + esc(lesson.backgroundZh) + '</p>');
     if (lesson.sources && lesson.sources.length) {
       html.push('<ul class="source-list">');
@@ -633,7 +668,7 @@
       subSpeakBtn.addEventListener("click", function () {
         if (global.JP_AUDIO) {
           global.JP_AUDIO.play({
-            id: "subtitle_" + lesson.date,
+            id: "subtitle_" + lesson.date + "_" + curDiff,
             audioPath: lesson.subtitleAudioPath || "",
             text: lesson.subtitleJa
           });
@@ -798,8 +833,8 @@
         html.push('<div class="linked-ex-box">');
         linkedExs.forEach(function (ex) {
           html.push('<div class="linked-ex-row" data-audio-sub="v_' + esc(v.id) + '_ex_' + esc(ex.id) + '">');
-          html.push('<div><p class="ex-ja jp-text">' + renderRuby(ex.ruby) + '</p><p class="ex-zh">' + esc(ex.zh) + '</p></div>');
-          html.push('<button type="button" class="speak-btn js-speak-ex" data-eid="' + esc(ex.id) + '" title="朗讀例句">' + speakSvg() + '</button>');
+          html.push('<div class="sent-body"><p class="ex-ja jp-text">' + renderRuby(ex.ruby) + '</p><p class="ex-zh">' + esc(ex.zh) + '</p></div>');
+          html.push('<div class="sent-icon-bar"><button type="button" class="inline-icon-btn js-speak-ex" data-eid="' + esc(ex.id) + '" title="朗讀例句" aria-label="朗讀例句">' + speakSvg() + '</button></div>');
           html.push('</div>');
         });
         html.push('</div>');
@@ -900,10 +935,10 @@
       html.push('<div class="card-nuance">' + esc(g.nuance) + '</div>');
 
       html.push('<div class="linked-ex-box">');
-      html.push('<div class="linked-ex-row" data-audio-sub="g_' + esc(g.id) + '_demo"><div><div class="ex-label">核心示範句</div><p class="ex-ja jp-text">' + renderRuby(g.demoRuby) + '</p><p class="ex-zh">' + esc(g.demoZh) + '</p></div><button type="button" class="speak-btn js-speak-gdemo" data-gid="' + esc(g.id) + '" title="朗讀示範句">' + speakSvg() + '</button></div>');
+      html.push('<div class="linked-ex-row" data-audio-sub="g_' + esc(g.id) + '_demo"><div class="sent-row-head"><div class="ex-label">核心示範句</div><button type="button" class="inline-icon-btn js-speak-gdemo" data-gid="' + esc(g.id) + '" title="朗讀示範句" aria-label="朗讀示範句">' + speakSvg() + '</button></div><div class="sent-body"><p class="ex-ja jp-text">' + renderRuby(g.demoRuby) + '</p><p class="ex-zh">' + esc(g.demoZh) + '</p></div></div>');
 
       (g.exampleIds || []).map(function (eid) { return exById[eid]; }).filter(Boolean).forEach(function (ex) {
-        html.push('<div class="linked-ex-row" data-audio-sub="g_' + esc(g.id) + '_ex_' + esc(ex.id) + '"><div><div class="ex-label">關聯例句 ' + esc(ex.id) + '</div><p class="ex-ja jp-text">' + renderRuby(ex.ruby) + '</p><p class="ex-zh">' + esc(ex.zh) + '</p></div><button type="button" class="speak-btn js-speak-ex" data-eid="' + esc(ex.id) + '" title="朗讀例句">' + speakSvg() + '</button></div>');
+        html.push('<div class="linked-ex-row" data-audio-sub="g_' + esc(g.id) + '_ex_' + esc(ex.id) + '"><div class="sent-row-head"><div class="ex-label">關聯例句 ' + esc(ex.id) + '</div><button type="button" class="inline-icon-btn js-speak-ex" data-eid="' + esc(ex.id) + '" title="朗讀例句" aria-label="朗讀例句">' + speakSvg() + '</button></div><div class="sent-body"><p class="ex-ja jp-text">' + renderRuby(ex.ruby) + '</p><p class="ex-zh">' + esc(ex.zh) + '</p></div></div>');
       });
       html.push('</div>');
 
@@ -919,7 +954,7 @@
             html.push('<div class="contrast-group">');
             html.push('<div class="contrast-group-title is-main">本課文法「' + esc(g.pattern) + '」例句</div>');
             mainExs.forEach(function (cex) {
-              html.push('<div class="contrast-ex-row"><div><p class="ex-ja jp-text">' + renderRuby(cex.ruby || cex.ja) + '</p><p class="ex-zh">' + esc(cex.zh) + '</p></div><button type="button" class="speak-btn js-speak-contrast" data-audio="' + esc(cex.audioPath || "") + '" data-text="' + esc(cex.ja) + '" title="朗讀本課文法例句">' + speakSvg() + '</button></div>');
+              html.push('<div class="contrast-ex-row"><div class="sent-body"><p class="ex-ja jp-text">' + renderRuby(cex.ruby || cex.ja) + '</p><p class="ex-zh">' + esc(cex.zh) + '</p></div><div class="sent-icon-bar"><button type="button" class="inline-icon-btn js-speak-contrast" data-audio="' + esc(cex.audioPath || "") + '" data-text="' + esc(cex.ja) + '" title="朗讀本課文法例句" aria-label="朗讀本課文法例句">' + speakSvg() + '</button></div></div>');
             });
             html.push('</div>');
           }
@@ -927,7 +962,7 @@
             html.push('<div class="contrast-group">');
             html.push('<div class="contrast-group-title is-target">對比文法「' + esc(g.contrast.target) + '」例句</div>');
             targetExs.forEach(function (cex) {
-              html.push('<div class="contrast-ex-row"><div><p class="ex-ja jp-text">' + renderRuby(cex.ruby || cex.ja) + '</p><p class="ex-zh">' + esc(cex.zh) + '</p></div><button type="button" class="speak-btn js-speak-contrast" data-audio="' + esc(cex.audioPath || "") + '" data-text="' + esc(cex.ja) + '" title="朗讀對比文法例句">' + speakSvg() + '</button></div>');
+              html.push('<div class="contrast-ex-row"><div class="sent-body"><p class="ex-ja jp-text">' + renderRuby(cex.ruby || cex.ja) + '</p><p class="ex-zh">' + esc(cex.zh) + '</p></div><div class="sent-icon-bar"><button type="button" class="inline-icon-btn js-speak-contrast" data-audio="' + esc(cex.audioPath || "") + '" data-text="' + esc(cex.ja) + '" title="朗讀對比文法例句" aria-label="朗讀對比文法例句">' + speakSvg() + '</button></div></div>');
             });
             html.push('</div>');
           }
@@ -937,7 +972,7 @@
             html.push('<div class="contrast-line"><span>誤：' + esc(g.contrast.wrongExample) + '</span></div>');
           }
           if (g.contrast.rightExample) {
-            html.push('<div class="contrast-line"><span>正：' + esc(g.contrast.rightExample) + '</span><button type="button" class="speak-btn js-speak-raw" data-text="' + esc(g.contrast.rightExample) + '" title="聽正確句發音">' + speakSvg() + '</button></div>');
+            html.push('<div class="contrast-line"><span>正：' + esc(g.contrast.rightExample) + '</span><div class="sent-icon-bar"><button type="button" class="inline-icon-btn js-speak-raw" data-text="' + esc(g.contrast.rightExample) + '" title="聽正確句發音" aria-label="聽正確句發音">' + speakSvg() + '</button></div></div>');
           }
           html.push('</div>');
         }
@@ -1235,18 +1270,18 @@
 
       html.push('<h2 class="reading-title-ja jp-text">' + renderRuby(r.titleRuby) + '</h2>');
       if (showZh) html.push('<p class="section-sub">' + esc(r.titleZh) + '</p>');
-      html.push('<p class="article-tip">提示：點虛線詞可快查生字；每句後方的喇叭與麥克風圖示可單句發音或錄音練習。</p>');
+      html.push('<p class="article-tip">提示：點虛線詞可快查生字；每句下方的喇叭與麥克風圖示可單句發音或錄音練習。</p>');
 
-      // Unified whole-article flow
+      // Full-width sentence blocks with dedicated icon bar underneath
       html.push('<div class="reading-flow">');
       r.sentences.forEach(function (sent) {
-        html.push('<span class="reading-inline-sent" data-read-row="reading_' + esc(sent.id) + '">');
-        html.push('<span class="reading-sent-ja jp-text">' + renderReadingSentenceHtml(sent, vocabById) + '</span>');
-        html.push('<span class="inline-sent-icons">');
+        html.push('<div class="reading-inline-sent" data-read-row="reading_' + esc(sent.id) + '">');
+        html.push('<div class="reading-sent-ja jp-text">' + renderReadingSentenceHtml(sent, vocabById) + '</div>');
+        html.push('<div class="reading-sent-actions"><div class="inline-sent-icons">');
         html.push('<button type="button" class="inline-icon-btn js-read-sent" data-sid="' + esc(sent.id) + '" title="朗讀此句" aria-label="朗讀此句">' + speakSvg() + '</button>');
         html.push(buildInlineMicIconsHtml("read_" + sent.id));
-        html.push('</span>');
-        html.push('</span>');
+        html.push('</div></div>');
+        html.push('</div>');
       });
       html.push('</div>');
 
@@ -1375,10 +1410,16 @@
       html.push('<div class="dialogue-unified">');
       lesson.dialogue.forEach(function (line) {
         html.push('<div class="dialogue-script-line speaker-' + esc(line.speaker) + '" data-dlg-row="dlg_' + esc(line.id) + '">');
+        html.push('<div class="dialogue-line-head">');
         html.push('<span class="speaker-tag">' + esc(line.speakerName) + '</span>');
+        html.push('<div class="inline-sent-icons">');
+        html.push('<button type="button" class="inline-icon-btn js-dlg-one" data-lid="' + esc(line.id) + '" title="朗讀此句" aria-label="朗讀此句">' + speakSvg() + '</button>');
+        html.push(buildInlineMicIconsHtml("dlg_" + line.id));
+        html.push('</div>');
+        html.push('</div>');
         html.push('<div class="dialogue-script-content">');
         if (subMode === "blind") {
-          html.push('<span class="blind-hint">［盲聽中 — 點右側喇叭收聽］</span>');
+          html.push('<span class="blind-hint">［盲聽中 — 點上方喇叭收聽］</span>');
         } else if (subMode === "ja") {
           html.push('<span class="ex-ja">' + esc(line.ja) + '</span>');
         } else if (subMode === "ruby") {
@@ -1387,10 +1428,6 @@
           html.push('<span class="ex-ja jp-text">' + renderRuby(line.ruby) + '</span>');
           html.push('<div class="ex-zh">' + esc(line.zh) + '</div>');
         }
-        html.push('</div>');
-        html.push('<div class="inline-sent-icons">');
-        html.push('<button type="button" class="inline-icon-btn js-dlg-one" data-lid="' + esc(line.id) + '" title="朗讀此句" aria-label="朗讀此句">' + speakSvg() + '</button>');
-        html.push(buildInlineMicIconsHtml("dlg_" + line.id));
         html.push('</div>');
         html.push('</div>');
       });

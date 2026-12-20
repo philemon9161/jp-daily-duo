@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "3.2",
+  "updatedAt": "2026-12-20T20:34:37+08:00",
+  "entries": [
+    {
+      "date": "2026-12-19",
+      "week": "2026-W51",
+      "selectionMode": "catalog",
+      "titleZh": "重啟人生：家庭餐廳的懷舊與假設閒聊",
+      "tierCatalogIds": {
+        "beginner": "da-beg-03",
+        "intermediate": "da-int-04",
+        "advanced": "da-adv-03"
+      },
+      "catalogIds": [
+        "da-int-04",
+        "da-beg-03",
+        "da-adv-03"
+      ]
+    }
+  ]
+}

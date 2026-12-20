@@ -19,6 +19,7 @@ from pathlib import Path
 workspace = Path(WORKSPACES[0]) if WORKSPACES else Path.cwd()
 target_date = args.get("date")
 category_override = args.get("category")
+subtopic_override = args.get("subtopic")
 multi_tier = bool(args.get("multi_tier", True))
 single_difficulty = args.get("difficulty", "intermediate")
 offline_mock = bool(args.get("offline_mock", False))
@@ -64,6 +65,8 @@ if target_date:
     fetch_cmd += ["--date", target_date]
 if category_override:
     fetch_cmd += ["--category", category_override]
+if subtopic_override:
+    fetch_cmd += ["--subtopic", subtopic_override]
 if offline_mock:
     fetch_cmd.append("--offline-mock")
 
@@ -81,11 +84,14 @@ lesson_weekday = candidates_data.get("weekday", 0)
 category_code = candidates_data["categoryCode"]
 category_name = candidates_data.get("categoryName", "")
 category_desc = candidates_data.get("categoryDescription", "")
+active_subtopic = candidates_data.get("activeSubTopic")
+per_tier_topic_mode = bool(candidates_data.get("perTierTopicMode", False))
 recent_lessons_7d = candidates_data.get("recentLessons7d", [])
 avoid_vocab = candidates_data.get("avoidVocab365d", [])
 avoid_grammar = candidates_data.get("avoidGrammar60d", [])
 log(
     f"Target lesson: date={lesson_date}, week={lesson_week}, category={category_code} ({category_name}), "
+    f"subTopic={active_subtopic}, perTierTopic={per_tier_topic_mode}, "
     f"tiers={candidates_data.get('tierCounts')}, recent7d={len(recent_lessons_7d)}, "
     f"avoid_vocab={len(avoid_vocab)}, avoid_grammar={len(avoid_grammar)}"
 )
@@ -125,6 +131,7 @@ tiers_to_build = ["beginner", "intermediate", "advanced"] if multi_tier else [si
 phase(f"3. Author & Verify {len(tiers_to_build)} Difficulty Tier(s) in Parallel")
 
 tier_can_dos = research_brief.get("tierCanDo") if isinstance(research_brief.get("tierCanDo"), dict) else {}
+tier_topics = research_brief.get("tierTopics") if isinstance(research_brief.get("tierTopics"), dict) else {}
 
 
 async def build_single_tier(diff_key):
@@ -133,6 +140,12 @@ async def build_single_tier(diff_key):
     tier_brief = dict(research_brief)
     if tier_cando:
         tier_brief["canDoZh"] = tier_cando
+    if diff_key in tier_topics and isinstance(tier_topics[diff_key], dict):
+        tt = tier_topics[diff_key]
+        for k in ("titleZh", "subtitleJa", "backgroundZh", "featuredWork", "dialogueSetting", "readingAngle", "writingScenarios", "canDoZh"):
+            if tt.get(k):
+                tier_brief[k] = tt[k]
+    tier_writing_scenarios = tier_brief.get("writingScenarios") or research_brief.get("writingScenarios", [])
 
     core_draft = await agent(
         prompt=(
@@ -161,7 +174,7 @@ async def build_single_tier(diff_key):
         prompt=(
             f"{author_practice_sys}\n\n"
             f"## 目標難易度\n- difficulty: \"{diff_key}\"（{diff_desc}）\n\n"
-            f"## Researcher 寫作情境建議\n```json\n{json.dumps(research_brief.get('writingScenarios', []), ensure_ascii=False, indent=2)}\n```\n\n"
+            f"## Researcher 寫作情境建議\n```json\n{json.dumps(tier_writing_scenarios, ensure_ascii=False, indent=2)}\n```\n\n"
             f"## Core 教材 JSON（請嚴格引用其中的 vocab / grammar / dialogue ID）\n"
             f"```json\n{json.dumps(core_draft, ensure_ascii=False, indent=2)}\n```\n"
         ),
@@ -173,6 +186,12 @@ async def build_single_tier(diff_key):
     tier_lesson = dict(core_draft)
     tier_lesson["schemaVersion"] = "3.2"
     tier_lesson["difficulty"] = diff_key
+    if research_brief.get("selectionMode"):
+        tier_lesson["selectionMode"] = research_brief["selectionMode"]
+    if active_subtopic or research_brief.get("subTopic"):
+        tier_lesson["subTopic"] = research_brief.get("subTopic") or active_subtopic
+    if tier_brief.get("featuredWork") and not tier_lesson.get("featuredWork"):
+        tier_lesson["featuredWork"] = tier_brief["featuredWork"]
     tier_lesson["listeningTasks"] = practice_draft.get("listeningTasks", [])
     tier_lesson["writingTasks"] = practice_draft.get("writingTasks", [])
     tier_lesson["exercises"] = practice_draft.get("exercises", [])
@@ -295,18 +314,27 @@ default_key = "intermediate" if "intermediate" in by_diff else tiers_to_build[0]
 base_lesson = dict(by_diff[default_key]["lesson"])
 base_lesson["schemaVersion"] = "3.2"
 base_lesson["difficulty"] = default_key
-# Keep canonical top-level metadata from Researcher so all tiers share identical masthead
+# Keep canonical top-level metadata from Researcher so masthead stays consistent
 base_lesson["titleZh"] = research_brief.get("titleZh") or base_lesson.get("titleZh")
 base_lesson["subtitleJa"] = research_brief.get("subtitleJa") or base_lesson.get("subtitleJa")
 base_lesson["backgroundZh"] = research_brief.get("backgroundZh") or base_lesson.get("backgroundZh")
-if research_brief.get("sources"):
+if active_subtopic or research_brief.get("subTopic"):
+    base_lesson["subTopic"] = research_brief.get("subTopic") or active_subtopic
+if research_brief.get("selectionMode"):
+    base_lesson["selectionMode"] = research_brief["selectionMode"]
+if research_brief.get("featuredWork"):
+    base_lesson["featuredWork"] = research_brief["featuredWork"]
+elif default_key in tier_topics and isinstance(tier_topics[default_key], dict) and tier_topics[default_key].get("featuredWork"):
+    base_lesson["featuredWork"] = tier_topics[default_key]["featuredWork"]
+if research_brief.get("sources") is not None:
     base_lesson["sources"] = research_brief["sources"]
 
 if multi_tier:
     tiers_payload = {}
     for dk in ("beginner", "intermediate", "advanced"):
         tl = by_diff[dk]["lesson"]
-        tiers_payload[dk] = {
+        tt = tier_topics.get(dk) if isinstance(tier_topics.get(dk), dict) else {}
+        tier_entry = {
             "difficulty": dk,
             "canDoZh": tl.get("canDoZh"),
             "vocab": tl["vocab"],
@@ -318,6 +346,16 @@ if multi_tier:
             "writingTasks": tl["writingTasks"],
             "exercises": tl["exercises"],
         }
+        if per_tier_topic_mode or tt:
+            if tt.get("titleZh") or tl.get("titleZh"):
+                tier_entry["titleZh"] = tt.get("titleZh") or tl.get("titleZh")
+            if tt.get("subtitleJa") or tl.get("subtitleJa"):
+                tier_entry["subtitleJa"] = tt.get("subtitleJa") or tl.get("subtitleJa")
+            if tt.get("backgroundZh") or tl.get("backgroundZh"):
+                tier_entry["backgroundZh"] = tt.get("backgroundZh") or tl.get("backgroundZh")
+            if tt.get("featuredWork") or tl.get("featuredWork"):
+                tier_entry["featuredWork"] = tt.get("featuredWork") or tl.get("featuredWork")
+        tiers_payload[dk] = tier_entry
     base_lesson["tiers"] = tiers_payload
     base_lesson["reviewMeta"] = {
         "verdict": "PASS",
@@ -357,6 +395,25 @@ rc, out, err = run_uv(["pipeline/build_site_data.py"])
 log(out.strip() or err.strip())
 if rc != 0:
     raise RuntimeError(f"build_site_data failed: {err}")
+
+# Mark consumed social_inbox item as used if applicable
+used_inbox_id = research_brief.get("usedSocialInboxId")
+if used_inbox_id:
+    inbox_path = workspace / "data" / "social_inbox.json"
+    if inbox_path.exists():
+        try:
+            inbox_data = json.loads(inbox_path.read_text(encoding="utf-8"))
+            changed = False
+            for it in inbox_data.get("items", []):
+                if isinstance(it, dict) and it.get("id") == used_inbox_id and not it.get("used"):
+                    it["used"] = True
+                    it["usedDate"] = lesson_date
+                    changed = True
+            if changed:
+                inbox_path.write_text(json.dumps(inbox_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                log(f"Marked social_inbox item {used_inbox_id!r} as used on {lesson_date}")
+        except Exception as exc:
+            log(f"WARN: failed updating social_inbox.json: {exc}")
 
 return {
     "date": lesson_date,

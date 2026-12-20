@@ -11,6 +11,9 @@ window.JP_V3_LESSONS["2026-12-15"] = {
   "titleZh": "從3COINS看日本新品停售公告",
   "subtitleJa": "お店での在庫確認と「発売中止」のお知らせ",
   "subtitleAudioPath": "data/audio/2026-12-15/subtitle.mp3",
+  "subTopic": null,
+  "selectionMode": null,
+  "featuredWork": null,
   "canDoZh": "能看懂日本門市與企業官網常見的「發售中止」及致歉公告重點，並在旅日逛街或職場溝通時，禮貌詢問商品販售狀況與替代方案。",
   "backgroundZh": "日本知名平價雜貨品牌「3COINS」日前宣布取消多款新作桌遊發售，並公開致歉。在日本職場與零售業，遇到商品調整或停售時，常會以「お詫びとお知らせ」正式說明；旅日購物若找不到預期新品，也能透過門市公告快速確認狀況。",
   "sources": [

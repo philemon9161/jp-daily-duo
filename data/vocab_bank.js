@@ -16,10 +16,12 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-15/vocab_v-tenin.mp3",
     "dates": [
-      "2026-12-15"
+      "2026-12-15",
+      "2026-12-20"
     ],
     "difficulties": [
-      "intermediate"
+      "intermediate",
+      "beginner"
     ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
@@ -100,10 +102,12 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-15/vocab_v-sagasu.mp3",
     "dates": [
-      "2026-12-15"
+      "2026-12-15",
+      "2026-12-20"
     ],
     "difficulties": [
-      "intermediate"
+      "intermediate",
+      "beginner"
     ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
@@ -435,7 +439,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-15/vocab_v-kawari.mp3",
     "dates": [
-      "2026-12-15"
+      "2026-12-15",
+      "2026-12-20"
     ],
     "difficulties": [
       "intermediate"
@@ -642,10 +647,12 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-16/vocab_v-gentei.mp3",
     "dates": [
-      "2026-12-16"
+      "2026-12-16",
+      "2026-12-20"
     ],
     "difficulties": [
-      "intermediate"
+      "intermediate",
+      "advanced"
     ],
     "categoryCode": "social",
     "categoryName": "社群熱議",
@@ -769,10 +776,12 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-16/vocab_v-moushikomu.mp3",
     "dates": [
-      "2026-12-16"
+      "2026-12-16",
+      "2026-12-20"
     ],
     "difficulties": [
-      "intermediate"
+      "intermediate",
+      "advanced"
     ],
     "categoryCode": "social",
     "categoryName": "社群熱議",
@@ -853,10 +862,12 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-16/vocab_v-narabu.mp3",
     "dates": [
-      "2026-12-16"
+      "2026-12-16",
+      "2026-12-20"
     ],
     "difficulties": [
-      "intermediate"
+      "intermediate",
+      "beginner"
     ],
     "categoryCode": "social",
     "categoryName": "社群熱議",
@@ -980,7 +991,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-17/beg_vocab_v-e.mp3",
     "dates": [
-      "2026-12-17"
+      "2026-12-17",
+      "2026-12-20"
     ],
     "difficulties": [
       "beginner"
@@ -1353,10 +1365,12 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-17/vocab_v-bijutsukan.mp3",
     "dates": [
-      "2026-12-17"
+      "2026-12-17",
+      "2026-12-20"
     ],
     "difficulties": [
-      "intermediate"
+      "intermediate",
+      "beginner"
     ],
     "categoryCode": "culture",
     "categoryName": "時事文化",
@@ -1520,10 +1534,12 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-17/vocab_v-bounenkai.mp3",
     "dates": [
-      "2026-12-17"
+      "2026-12-17",
+      "2026-12-20"
     ],
     "difficulties": [
-      "intermediate"
+      "intermediate",
+      "advanced"
     ],
     "categoryCode": "culture",
     "categoryName": "時事文化",
@@ -1856,7 +1872,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-18/beg_vocab_v-shashin.mp3",
     "dates": [
-      "2026-12-18"
+      "2026-12-18",
+      "2026-12-20"
     ],
     "difficulties": [
       "beginner"
@@ -2151,7 +2168,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-18/beg_vocab_v-erabu.mp3",
     "dates": [
-      "2026-12-18"
+      "2026-12-18",
+      "2026-12-20"
     ],
     "difficulties": [
       "beginner",
@@ -2194,7 +2212,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-18/vocab_v-settei.mp3",
     "dates": [
-      "2026-12-18"
+      "2026-12-18",
+      "2026-12-20"
     ],
     "difficulties": [
       "intermediate",
@@ -2317,7 +2336,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-18/vocab_v-shizen.mp3",
     "dates": [
-      "2026-12-18"
+      "2026-12-18",
+      "2026-12-20"
     ],
     "difficulties": [
       "intermediate"
@@ -2678,6 +2698,1251 @@ window.JP_V3_VOCAB = [
         "g-ippo-de"
       ],
       "audioPath": "data/audio/2026-12-18/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-shukudai",
+    "word": "宿題",
+    "reading": "しゅくだい",
+    "ruby": "宿《しゅく》題《だい》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "作業；功課",
+    "nuance": "學校老師指派回家寫的練習或作業。常用搭配為「宿題をする」（做功課）或「宿題が終わる」（功課寫完）。",
+    "exampleIds": [
+      "E06",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-19/beg_vocab_v-shukudai.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "漢字の宿題はまだ終わっていません。",
+      "kana": "かんじのしゅくだいはまだおわっていません。",
+      "ruby": "漢《かん》字《じ》の宿《しゅく》題《だい》はまだ終《お》わっていません。",
+      "zh": "漢字的作業還沒寫完。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-shukudai",
+        "v-owaru"
+      ],
+      "grammarIds": [
+        "g-mada-teimasen"
+      ],
+      "audioPath": "data/audio/2026-12-19/beg_example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-kashi",
+    "word": "お菓子",
+    "reading": "おかし",
+    "ruby": "お菓《か》子《し》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "點心；零食",
+    "nuance": "包含餅乾、糖果、蛋糕等各式零嘴點心，前面通常加上禮貌接頭詞「お」。是朋友聚會或放學後聊天時的常見詞彙。",
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-19/beg_vocab_v-kashi.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "私はりんごのお菓子が大好きです。",
+      "kana": "わたしはりんごのおかしがだいすきです。",
+      "ruby": "私《わたし》はりんごのお菓《か》子《し》が大《だい》好《す》きです。",
+      "zh": "我非常喜歡蘋果口味的點心。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-kashi",
+        "v-daisuki"
+      ],
+      "grammarIds": [
+        "g-ga-daisuki"
+      ],
+      "audioPath": "data/audio/2026-12-19/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-kouen",
+    "word": "公園",
+    "reading": "こうえん",
+    "ruby": "公《こう》園《えん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "公園",
+    "nuance": "指社區或城市裡供人散步、玩耍、休息的公共綠地。小學生放學後或週末常會約在「公園」一起玩。",
+    "exampleIds": [
+      "E02",
+      "E03"
+    ],
+    "audioPath": "data/audio/2026-12-19/beg_vocab_v-kouen.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "子どもたちは大きい公園が大好きです。",
+      "kana": "こどもたちはおおきいこうえんがだいすきです。",
+      "ruby": "子《こ》どもたちは大《おお》きい公《こう》園《えん》が大《だい》好《す》きです。",
+      "zh": "孩子們非常喜歡大公園。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-kouen",
+        "v-daisuki"
+      ],
+      "grammarIds": [
+        "g-ga-daisuki"
+      ],
+      "audioPath": "data/audio/2026-12-19/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-asobu",
+    "word": "遊ぶ",
+    "reading": "あそぶ",
+    "ruby": "遊《あそ》ぶ",
+    "pos": "動詞（一類）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "玩耍；遊玩",
+    "nuance": "一類（五段）動詞，ます形為「遊びます」。除了指小朋友玩遊戲之外，也可以指和朋友出門逛街、聚會放鬆。",
+    "exampleIds": [
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-19/beg_vocab_v-asobu.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "明日の午後、うちで一緒に遊びましょう。",
+      "kana": "あしたのごご、うちでいっしょにあそびましょう。",
+      "ruby": "明日《あした》の午《ご》後《ご》、うちで一《いっ》緒《しょ》に遊《あそ》びましょう。",
+      "zh": "明天下午，一起在我家玩吧。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-isshoni",
+        "v-asobu"
+      ],
+      "grammarIds": [
+        "g-mashou"
+      ],
+      "audioPath": "data/audio/2026-12-19/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-owaru",
+    "word": "終わる",
+    "reading": "おわる",
+    "ruby": "終《お》わる",
+    "pos": "動詞（一類）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "結束；完成",
+    "nuance": "一類（五段）自動詞，ます形為「終わります」。常用「宿題が終わる」或「学校が終わる」來表示功課、課程或活動告一段落。",
+    "exampleIds": [
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-19/beg_vocab_v-owaru.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "漢字の宿題はまだ終わっていません。",
+      "kana": "かんじのしゅくだいはまだおわっていません。",
+      "ruby": "漢《かん》字《じ》の宿《しゅく》題《だい》はまだ終《お》わっていません。",
+      "zh": "漢字的作業還沒寫完。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-shukudai",
+        "v-owaru"
+      ],
+      "grammarIds": [
+        "g-mada-teimasen"
+      ],
+      "audioPath": "data/audio/2026-12-19/beg_example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-isshoni",
+    "word": "一緒に",
+    "reading": "いっしょに",
+    "ruby": "一《いっ》緒《しょ》に",
+    "pos": "副詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "一起；一同",
+    "nuance": "表示兩個人以上共同進行某個動作，常與「～ましょう」（一起～吧）搭配使用，語氣親切自然。",
+    "exampleIds": [
+      "E03",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-19/beg_vocab_v-isshoni.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "学校の後で、一緒に公園へ行きましょう。",
+      "kana": "がっこうのあとで、いっしょにこうえんへいきましょう。",
+      "ruby": "学《がっ》校《こう》の後《あと》で、一《いっ》緒《しょ》に公《こう》園《えん》へ行《い》きましょう。",
+      "zh": "放學後，我們一起去公園吧。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-isshoni",
+        "v-kouen"
+      ],
+      "grammarIds": [
+        "g-mashou"
+      ],
+      "audioPath": "data/audio/2026-12-19/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-daisuki",
+    "word": "大好き",
+    "reading": "だいすき",
+    "ruby": "大《だい》好《す》き",
+    "pos": "な形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "非常喜歡；最喜歡",
+    "nuance": "比「好き」程度更強烈的な形容詞，用來表達對食物、動畫、季節或活動的喜愛，口語對話中十分常見。",
+    "exampleIds": [
+      "E01",
+      "E02"
+    ],
+    "audioPath": "data/audio/2026-12-19/beg_vocab_v-daisuki.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "私はりんごのお菓子が大好きです。",
+      "kana": "わたしはりんごのおかしがだいすきです。",
+      "ruby": "私《わたし》はりんごのお菓《か》子《し》が大《だい》好《す》きです。",
+      "zh": "我非常喜歡蘋果口味的點心。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-kashi",
+        "v-daisuki"
+      ],
+      "grammarIds": [
+        "g-ga-daisuki"
+      ],
+      "audioPath": "data/audio/2026-12-19/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-kau",
+    "word": "買う",
+    "reading": "かう",
+    "ruby": "買《か》う",
+    "pos": "動詞（一類）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "買；購買",
+    "nuance": "一類（五段）動詞，ます形為「買います」。在商店買點心、飲料或日常用品時一定會用到的基礎動詞。",
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-19/beg_vocab_v-kau.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "駅の前のお店でお菓子を買いましょう。",
+      "kana": "えきのまえのおみせでおかしをかいましょう。",
+      "ruby": "駅《えき》の前《まえ》のお店《みせ》でお菓《か》子《し》を買《か》いましょう。",
+      "zh": "我們在車站前面的店買點心吧。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-kashi",
+        "v-kau"
+      ],
+      "grammarIds": [
+        "g-mashou"
+      ],
+      "audioPath": "data/audio/2026-12-19/beg_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-dezato",
+    "word": "デザート",
+    "reading": "デザート",
+    "ruby": "デザート",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "甜點、飯後點心",
+    "nuance": "指正餐之後享用的蛋糕、冰淇淋或聖代等甜食，在家庭餐廳與朋友聚餐聊天時常點來搭配熱飲。",
+    "exampleIds": [
+      "E01",
+      "E03"
+    ],
+    "audioPath": "data/audio/2026-12-19/vocab_v-dezato.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "仕事の後で友達に会って、ファミレスでデザートを注文しました。",
+      "kana": "しごとのあとでともだちにあって、ファミレスでデザートをちゅうもんしました。",
+      "ruby": "仕《し》事《ごと》の後《あと》で友《とも》達《だち》に会《あ》って、ファミレスでデザートを注《ちゅう》文《もん》しました。",
+      "zh": "下班後和朋友見面，在家庭餐廳點了甜點。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-au",
+        "v-dezato",
+        "v-chuumon"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-19/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-amai",
+    "word": "甘い",
+    "reading": "あまい",
+    "ruby": "甘《あま》い",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "甜的、甜美的",
+    "nuance": "形容糖果、蛋糕或飲料帶有甜味；在口語中也可用來形容標準寬鬆或想法天真。",
+    "exampleIds": [
+      "E02",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-19/vocab_v-amai.mp3",
+    "dates": [
+      "2026-12-19",
+      "2026-12-20"
+    ],
+    "difficulties": [
+      "intermediate",
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "甘いケーキと温かいコーヒーを一つずつ注文します。",
+      "kana": "あまいケーキとあたたかいコーヒーをひとつずつちゅうもんします。",
+      "ruby": "甘《あま》いケーキと温《あたた》かいコーヒーを一《ひと》つずつ注《ちゅう》文《もん》します。",
+      "zh": "我要點一份甜蛋糕和一杯熱咖啡。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-amai",
+        "v-chuumon"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-19/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-au",
+    "word": "会う",
+    "reading": "あう",
+    "ruby": "会《あ》う",
+    "pos": "五段動詞（自動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "見面、碰面",
+    "nuance": "指與朋友、同事或家人約時間見面，對象後方通常接助詞「に」或「と」（如「友達に会う」）。",
+    "exampleIds": [
+      "E01",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-19/vocab_v-au.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "仕事の後で友達に会って、ファミレスでデザートを注文しました。",
+      "kana": "しごとのあとでともだちにあって、ファミレスでデザートをちゅうもんしました。",
+      "ruby": "仕《し》事《ごと》の後《あと》で友《とも》達《だち》に会《あ》って、ファミレスでデザートを注《ちゅう》文《もん》しました。",
+      "zh": "下班後和朋友見面，在家庭餐廳點了甜點。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-au",
+        "v-dezato",
+        "v-chuumon"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-19/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-mukashi",
+    "word": "昔",
+    "reading": "むかし",
+    "ruby": "昔《むかし》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "以前、過去、從前",
+    "nuance": "指距離現在有一段時間的過去（如學生時代或童年），常用搭配如「昔の話」（以前的事）或「昔に比べて」（和以前相比）。",
+    "exampleIds": [
+      "E05",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-19/vocab_v-mukashi.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "昔に比べて、最近はあまり甘いものを食べなくなりました。",
+      "kana": "むかしにくらべて、さいきんはあまりあまいものをたべなくなりました。",
+      "ruby": "昔《むかし》に比《くら》べて、最《さい》近《きん》はあまり甘《あま》いものを食《た》べなくなりました。",
+      "zh": "和以前相比，最近變得不太吃甜食了。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-mukashi",
+        "v-amai"
+      ],
+      "grammarIds": [
+        "g-nikurabete"
+      ],
+      "audioPath": "data/audio/2026-12-19/example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-natsukashii",
+    "word": "懐かしい",
+    "reading": "なつかしい",
+    "ruby": "懐《なつ》かしい",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "懷念的、令人想念的",
+    "nuance": "看到過去流行的小物、聽見老歌或想起學生時代時，心中湧起溫暖懷念之情時使用。",
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-19/vocab_v-natsukashii.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "懐かしい音楽を聞きながら、あのころ流行ったものの話をしました。",
+      "kana": "なつかしいおんがくをききながら、あのころはやったもののはなしをしました。",
+      "ruby": "懐《なつ》かしい音《おん》楽《がく》を聞《き》きながら、あのころ流行《はや》ったものの話《はなし》をしました。",
+      "zh": "一邊聽著懷舊的音樂，一邊聊起那時候流行的東西。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-natsukashii",
+        "v-hayaru"
+      ],
+      "grammarIds": [
+        "g-nagara"
+      ],
+      "audioPath": "data/audio/2026-12-19/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-omoidasu",
+    "word": "思い出す",
+    "reading": "おもいだす",
+    "ruby": "思《おも》い出《だ》す",
+    "pos": "五段動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "想起、回想起來",
+    "nuance": "指原本暫時忘記或放在記憶深處的事情，因某個契機而重新浮現在腦海中；與表示一直記得的「覚えている」不同。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-19/vocab_v-omoidasu.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "デザートを食べながら、学生のころの楽しい話を思い出しました。",
+      "kana": "デザートをたべながら、がくせいのころのたのしいはなしをおもいだしました。",
+      "ruby": "デザートを食《た》べながら、学《がく》生《せい》のころの楽《たの》しい話《はなし》を思《おも》い出《だ》しました。",
+      "zh": "一邊吃著甜點，一邊想起了學生時期的有趣往事。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-dezato",
+        "v-omoidasu"
+      ],
+      "grammarIds": [
+        "g-nagara"
+      ],
+      "audioPath": "data/audio/2026-12-19/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-hayaru",
+    "word": "流行る",
+    "reading": "はやる",
+    "ruby": "流行《はや》る",
+    "pos": "五段動詞（自動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "流行、盛行",
+    "nuance": "表示某種小物、歌曲、戲劇或習慣在某段時期受到許多人歡迎，回憶過去流行時常使用「流行っていた」。",
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-19/vocab_v-hayaru.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "懐かしい音楽を聞きながら、あのころ流行ったものの話をしました。",
+      "kana": "なつかしいおんがくをききながら、あのころはやったもののはなしをしました。",
+      "ruby": "懐《なつ》かしい音《おん》楽《がく》を聞《き》きながら、あのころ流行《はや》ったものの話《はなし》をしました。",
+      "zh": "一邊聽著懷舊的音樂，一邊聊起那時候流行的東西。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-natsukashii",
+        "v-hayaru"
+      ],
+      "grammarIds": [
+        "g-nagara"
+      ],
+      "audioPath": "data/audio/2026-12-19/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-chuumon",
+    "word": "注文する",
+    "reading": "ちゅうもんする",
+    "ruby": "注《ちゅう》文《もん》する",
+    "pos": "する動詞",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "點餐、訂購",
+    "nuance": "在餐廳看菜單點食物與飲料時最常用，也可指在網路上訂購商品。",
+    "exampleIds": [
+      "E01",
+      "E02"
+    ],
+    "audioPath": "data/audio/2026-12-19/vocab_v-chuumon.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "仕事の後で友達に会って、ファミレスでデザートを注文しました。",
+      "kana": "しごとのあとでともだちにあって、ファミレスでデザートをちゅうもんしました。",
+      "ruby": "仕《し》事《ごと》の後《あと》で友《とも》達《だち》に会《あ》って、ファミレスでデザートを注《ちゅう》文《もん》しました。",
+      "zh": "下班後和朋友見面，在家庭餐廳點了甜點。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-au",
+        "v-dezato",
+        "v-chuumon"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-19/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-tegakari",
+    "word": "手がかり",
+    "reading": "てがかり",
+    "ruby": "手《て》がかり",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "線索、線頭",
+    "nuance": "指解決謎團、尋找遺失物或查明真相時的重要線索，常用搭配為「手がかりをつかむ」（掌握線索）或「手がかりにする」（當作線索）。",
+    "exampleIds": [
+      "E01",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-19/adv_vocab_v-tegakari.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "ノートに書かれた手がかりからすると、持ち主はまだ近くにいると推理できる。",
+      "kana": "ノートにかかれたてがかりからすると、もちぬしはまだちかくにいるとすいりできる。",
+      "ruby": "ノートに書《か》かれた手《て》がかりからすると、持《も》ち主《ぬし》はまだ近《ちか》くにいると推《すい》理《り》できる。",
+      "zh": "從筆記本上寫的線索來看，可以推理出物主還在附近。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-tegakari",
+        "v-suiri-suru"
+      ],
+      "grammarIds": [
+        "g-kara-suru-to"
+      ],
+      "audioPath": "data/audio/2026-12-19/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-suiri-suru",
+    "word": "推理する",
+    "reading": "すいりする",
+    "ruby": "推《すい》理《り》する",
+    "pos": "名詞・する動詞",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "推理、推論",
+    "nuance": "依據已知的事實與線索進行邏輯思考與推測；除偵探故事外，日常猜測事情來龍去脈時也很常用。",
+    "exampleIds": [
+      "E01",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-19/adv_vocab_v-suiri-suru.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "ノートに書かれた手がかりからすると、持ち主はまだ近くにいると推理できる。",
+      "kana": "ノートにかかれたてがかりからすると、もちぬしはまだちかくにいるとすいりできる。",
+      "ruby": "ノートに書《か》かれた手《て》がかりからすると、持《も》ち主《ぬし》はまだ近《ちか》くにいると推《すい》理《り》できる。",
+      "zh": "從筆記本上寫的線索來看，可以推理出物主還在附近。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-tegakari",
+        "v-suiri-suru"
+      ],
+      "grammarIds": [
+        "g-kara-suru-to"
+      ],
+      "audioPath": "data/audio/2026-12-19/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-shoko",
+    "word": "証拠",
+    "reading": "しょうこ",
+    "ruby": "証《しょう》拠《こ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "證據、憑證",
+    "nuance": "能夠證明事實真偽的客觀根據，語氣比「手がかり」更確鑿，常見搭配如「証拠を集める」（蒐集證據）或「証拠が残る」（留下證據）。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-19/adv_vocab_v-shoko.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "窓にも鍵をかけていたし、誰かが入った証拠もないから、盗まれたはずがない。",
+      "kana": "まどにもかぎをかけていたし、だれかがはいったしょうこもないから、ぬすまれたはずがない。",
+      "ruby": "窓《まど》にも鍵《かぎ》をかけていたし、誰《だれ》かが入《はい》った証《しょう》拠《こ》もないから、盗《ぬす》まれたはずがない。",
+      "zh": "窗戶也有上鎖，而且也沒有別人進來的證據，所以不可能是被偷走了。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-kagi-wo-kakeru",
+        "v-shoko"
+      ],
+      "grammarIds": [
+        "g-hazu-ga-nai"
+      ],
+      "audioPath": "data/audio/2026-12-19/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-yukue",
+    "word": "行方",
+    "reading": "ゆくえ",
+    "ruby": "行方《ゆくえ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "下落、去向",
+    "nuance": "指人或物品消失後的去向與下落，常用於尋找遺失物或追蹤行蹤，常見搭配如「行方を追う」（追蹤去向）或「行方がわからない」（下落不明）。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-19/adv_vocab_v-yukue.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "行動を順番に思い出せば、忘れ物の行方がすぐにわかるに違いない。",
+      "kana": "こうどうをじゅんばんにおもいだせば、わすれもののゆくえがすぐにわかるにちがいない。",
+      "ruby": "行《こう》動《どう》を順《じゅん》番《ばん》に思《おも》い出《だ》せば、忘《わす》れ物《もの》の行方《ゆくえ》がすぐにわかるに違《ちが》いない。",
+      "zh": "只要依序回想行動過程，一定馬上就能知道遺失物的下落。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-junban",
+        "v-omoidasu",
+        "v-yukue"
+      ],
+      "grammarIds": [
+        "g-ni-chigainai"
+      ],
+      "audioPath": "data/audio/2026-12-19/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-miotosu",
+    "word": "見落とす",
+    "reading": "みおとす",
+    "ruby": "見《み》落《お》とす",
+    "pos": "動詞（五段・他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "看漏、忽略",
+    "nuance": "原本應該注意到卻沒看見或疏忽了某個細節、線索或錯誤，常用於檢討原因或推理時提醒自己重新確認。",
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-19/adv_vocab_v-miotosu.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "何か小さな手がかりを見落としているに違いないから、もう一度机の周りを見直そう。",
+      "kana": "なにかちいさなてがかりをみおとしているにちがいないから、もういちどつくえのまわりをみなおそう。",
+      "ruby": "何《なに》か小《ちい》さな手《て》がかりを見《み》落《お》としているに違《ちが》いないから、もう一《いち》度《ど》机《つくえ》の周《まわ》りを見《み》直《なお》そう。",
+      "zh": "一定是忽略了某個小線索，我們再重新檢查一次書桌周圍吧。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-tegakari",
+        "v-miotosu"
+      ],
+      "grammarIds": [
+        "g-ni-chigainai"
+      ],
+      "audioPath": "data/audio/2026-12-19/adv_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-junban",
+    "word": "順番",
+    "reading": "じゅんばん",
+    "ruby": "順《じゅん》番《ばん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "順序、次序",
+    "nuance": "指時間先後、步驟排列或輪流的順序；整理移動動線或活動流程時，常說「順番に並べる」（依序排列）或「順番を思い出す」（回想順序）。",
+    "exampleIds": [
+      "E03",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-19/adv_vocab_v-junban.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "行動を順番に思い出せば、忘れ物の行方がすぐにわかるに違いない。",
+      "kana": "こうどうをじゅんばんにおもいだせば、わすれもののゆくえがすぐにわかるにちがいない。",
+      "ruby": "行《こう》動《どう》を順《じゅん》番《ばん》に思《おも》い出《だ》せば、忘《わす》れ物《もの》の行方《ゆくえ》がすぐにわかるに違《ちが》いない。",
+      "zh": "只要依序回想行動過程，一定馬上就能知道遺失物的下落。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-junban",
+        "v-omoidasu",
+        "v-yukue"
+      ],
+      "grammarIds": [
+        "g-ni-chigainai"
+      ],
+      "audioPath": "data/audio/2026-12-19/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-kagi-wo-kakeru",
+    "word": "鍵をかける",
+    "reading": "かぎをかける",
+    "ruby": "鍵《かぎ》をかける",
+    "pos": "常用搭配（名詞＋動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "上鎖、鎖門",
+    "nuance": "表示把門、窗戶或抽屜鎖上；若要表示開鎖則說「鍵を開ける」。",
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-19/adv_vocab_v-kagi-wo-kakeru.mp3",
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "窓にも鍵をかけていたし、誰かが入った証拠もないから、盗まれたはずがない。",
+      "kana": "まどにもかぎをかけていたし、だれかがはいったしょうこもないから、ぬすまれたはずがない。",
+      "ruby": "窓《まど》にも鍵《かぎ》をかけていたし、誰《だれ》かが入《はい》った証《しょう》拠《こ》もないから、盗《ぬす》まれたはずがない。",
+      "zh": "窗戶也有上鎖，而且也沒有別人進來的證據，所以不可能是被偷走了。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-kagi-wo-kakeru",
+        "v-shoko"
+      ],
+      "grammarIds": [
+        "g-hazu-ga-nai"
+      ],
+      "audioPath": "data/audio/2026-12-19/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-toru",
+    "word": "撮る",
+    "reading": "とる",
+    "ruby": "撮《と》る",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "拍攝（照片）",
+    "nuance": "五段（一類）他動詞，「ます形」為「撮ります」。專門用於拍攝照片或影片，「た形」會發生促音便變成「撮った」。",
+    "exampleIds": [
+      "E02",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-20/beg_vocab_v-toru.mp3",
+    "dates": [
+      "2026-12-20"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "今は写真を撮らなくてもいいです。",
+      "kana": "いまはしゃしんをとらなくてもいいです。",
+      "ruby": "今《いま》は写真《しゃしん》を撮《と》らなくてもいいです。",
+      "zh": "現在不用拍照也可以。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-shashin",
+        "v-toru"
+      ],
+      "grammarIds": [
+        "g-nakutemoii"
+      ],
+      "audioPath": "data/audio/2026-12-20/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-shuumatsu",
+    "word": "週末",
+    "reading": "しゅうまつ",
+    "ruby": "週《しゅう》末《まつ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "週末",
+    "nuance": "指星期六與星期日這兩天休息時間，常用於安排出遊、聚餐或休息計畫，如「週末の予定」。",
+    "exampleIds": [
+      "E01",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-20/vocab_v-shuumatsu.mp3",
+    "dates": [
+      "2026-12-20"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "週末は友達と駅前のカフェでゆっくり話します。",
+      "kana": "しゅうまつはともだちとえきまえのカフェでゆっくりはなします。",
+      "ruby": "週《しゅう》末《まつ》は友《とも》達《だち》と駅《えき》前《まえ》のカフェでゆっくり話《はな》します。",
+      "zh": "週末我和朋友在車站前的咖啡廳悠閒聊天。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-shuumatsu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-20/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-kazaru",
+    "word": "飾る",
+    "reading": "かざる",
+    "ruby": "飾《かざ》る",
+    "pos": "五段動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "裝飾、擺設展示",
+    "nuance": "將畫作、花朵或年末飾品擺放在牆面或店內以增添美感；若要表達「正展示著」，常使用「飾ってある」。",
+    "exampleIds": [
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-20/vocab_v-kazaru.mp3",
+    "dates": [
+      "2026-12-20"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "年末の忘年会では、広い部屋の代わりに、おしゃれな絵を飾ったカフェを使うことになりました。",
+      "kana": "ねんまつのぼうねんかいでは、ひろいへやのかわりに、おしゃれなえをかざったカフェをつかうことになりました。",
+      "ruby": "年《ねん》末《まつ》の忘《ぼう》年《ねん》会《かい》では、広《ひろ》い部《へ》屋《や》の代《か》わりに、おしゃれな絵《え》を飾《かざ》ったカフェを使《つか》うことになりました。",
+      "zh": "年末的忘年會決定不用大包廂，改去一間裝飾著時髦畫作的咖啡廳舉辦。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-kawari",
+        "v-kazaru"
+      ],
+      "grammarIds": [
+        "g-kotoninaru"
+      ],
+      "audioPath": "data/audio/2026-12-20/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-urikireru",
+    "word": "売り切れる",
+    "reading": "うりきれる",
+    "ruby": "売《う》り切《き》れる",
+    "pos": "自動詞（一段）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "賣完、售罄",
+    "nuance": "指商品全部賣光、架上已經沒有存貨的狀態；名詞形為「売り切れ」。",
+    "exampleIds": [
+      "E01",
+      "E02"
+    ],
+    "audioPath": "data/audio/2026-12-20/adv_vocab_v-urikireru.mp3",
+    "dates": [
+      "2026-12-20"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "店員に人気のお菓子がまだあるか確かめたが、午前中に売り切れていた。",
+      "kana": "てんいんににんきのおかしがまだあるかたしかめたが、ごぜんちゅうにうりきれていた。",
+      "ruby": "店員《てんいん》に人気《にんき》のお菓子《かし》がまだあるか確《たし》かめたが、午前中《ごぜんちゅう》に売《う》り切《き》れていた。",
+      "zh": "我向店員確認熱門點心是否還有貨，但上午就已經賣完了。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-tashikameru",
+        "v-urikireru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-20/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-tashikameru",
+    "word": "確かめる",
+    "reading": "たしかめる",
+    "ruby": "確《たし》かめる",
+    "pos": "他動詞（一段）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "確認、核實",
+    "nuance": "指為了消除疑慮而仔細查看或詢問確認事實，例如向店員確認庫存或核對時間。",
+    "exampleIds": [
+      "E01"
+    ],
+    "audioPath": "data/audio/2026-12-20/adv_vocab_v-tashikameru.mp3",
+    "dates": [
+      "2026-12-20"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "店員に人気のお菓子がまだあるか確かめたが、午前中に売り切れていた。",
+      "kana": "てんいんににんきのおかしがまだあるかたしかめたが、ごぜんちゅうにうりきれていた。",
+      "ruby": "店員《てんいん》に人気《にんき》のお菓子《かし》がまだあるか確《たし》かめたが、午前中《ごぜんちゅう》に売《う》り切《き》れていた。",
+      "zh": "我向店員確認熱門點心是否還有貨，但上午就已經賣完了。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-tashikameru",
+        "v-urikireru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-20/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-inshou",
+    "word": "印象",
+    "reading": "いんしょう",
+    "ruby": "印象《いんしょう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "印象",
+    "nuance": "指人、事物或作品在心中留下的感受，常用搭配為「印象に残る」（留下深刻印象）。",
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-20/adv_vocab_v-inshou.mp3",
+    "dates": [
+      "2026-12-20"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "忘年会の帰り道に見た壁のアートが、とても強い印象に残っている。",
+      "kana": "ぼうねんかいのかえりみちにみたかべのアートが、とてもつよいいんしょうにのこっている。",
+      "ruby": "忘年会《ぼうねんかい》の帰《かえ》り道《みち》に見《み》た壁《かべ》のアートが、とても強《つよ》い印象《いんしょう》に残《のこ》っている。",
+      "zh": "忘年會回家路上看到的牆壁藝術，讓我留下非常深刻的印象。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-bounenkai",
+        "v-inshou"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-20/adv_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-omoide",
+    "word": "思い出",
+    "reading": "おもいで",
+    "ruby": "思《おも》い出《で》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "回憶、往事",
+    "nuance": "多指過去令人懷念、珍貴的記憶；動詞「思い出す」則表示突然想起或回想起來。",
+    "exampleIds": [
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-20/adv_vocab_v-omoide.mp3",
+    "dates": [
+      "2026-12-20"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E07",
+      "ja": "学生時代に比べて今は忙しいけれど、昔の思い出を話すと心が温まる。",
+      "kana": "がくせいじだいにくらべていまはいそがしいけれど、むかしのおもいでをはなすとこころがあたたまる。",
+      "ruby": "学生時代《がくせいじだい》に比《くら》べて今《いま》は忙《いそが》しいけれど、昔《むかし》の思《おも》い出《で》を話《はな》すと心《こころ》が温《あたた》まる。",
+      "zh": "雖然跟學生時代相比現在很忙碌，但聊起以前的回憶時心裡會感到溫暖。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-omoide"
+      ],
+      "grammarIds": [
+        "g-ni-kurabete"
+      ],
+      "audioPath": "data/audio/2026-12-20/adv_example_E07.mp3"
     }
   }
 ];

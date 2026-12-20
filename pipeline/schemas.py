@@ -1056,10 +1056,28 @@ def _validate_content_block(
             )
 
 
+class FeaturedWorkInfo(BaseModel):
+    """Optional per-tier featured work (drama/anime) or practical scenario metadata."""
+
+    model_config = ConfigDict(extra="ignore")
+
+    catalogId: str | None = None
+    kind: Literal["drama", "anime", "travel", "work", "life"] | None = None
+    titleZh: str | None = None
+    titleJa: str | None = None
+    speechStyle: str | None = None
+    watchNoteZh: str | None = None
+
+
 class LessonTierContent(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
     difficulty: DifficultyLiteral
+    titleZh: str | None = None
+    subtitleJa: str | None = None
+    subtitleAudioPath: str | None = None
+    backgroundZh: str | None = None
+    featuredWork: FeaturedWorkInfo | None = None
     canDoZh: str | None = None
     vocab: list[VocabItem] = Field(min_length=MIN_VOCAB, max_length=MAX_VOCAB)
     grammar: list[GrammarItem] = Field(min_length=MIN_GRAMMAR, max_length=MAX_GRAMMAR)
@@ -1111,6 +1129,9 @@ class DailyLesson(BaseModel):
     titleZh: str = Field(min_length=4)
     subtitleJa: str = Field(min_length=4)
     subtitleAudioPath: str | None = None
+    subTopic: str | None = None
+    selectionMode: str | None = None
+    featuredWork: FeaturedWorkInfo | None = None
     canDoZh: str = Field(min_length=8)
     backgroundZh: str = Field(min_length=20)
     sources: list[SourceLink] = Field(default_factory=list, max_length=3)
@@ -1154,8 +1175,8 @@ class DailyLesson(BaseModel):
                 f"(expected {expected_cat_name!r})"
             )
 
-        # 3. Non-review lessons must include 1-3 source links
-        if self.categoryCode != "review" and len(self.sources) < 1:
+        # 3. Non-review RSS lessons must include 1-3 source links (pure catalog mode may omit external links)
+        if self.categoryCode != "review" and self.selectionMode != "catalog" and len(self.sources) < 1:
             raise ValueError("Non-review daily lesson must include at least 1 news source link.")
 
         # 4. Validate root content block (strict tier JLPT only on v3.2+)
@@ -1198,6 +1219,7 @@ class CandidateItem(BaseModel):
     sourceName: str
     tier: str = "jp_main"
     lang: str = "ja"
+    subTopic: str | None = None
     title: str
     summary: str = ""
     url: str
@@ -1214,6 +1236,9 @@ class HistoryEntry(BaseModel):
     subtitleJa: str
     titleKey: str
     urls: list[str] = Field(default_factory=list)
+    subTopic: str | None = None
+    selectionMode: str | None = None
+    catalogIds: list[str] = Field(default_factory=list)
 
 
 class HistoryTopicsFile(BaseModel):

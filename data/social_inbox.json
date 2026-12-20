@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "3.4",
+  "description": "週三「社群熱議（social）」個人口袋靈感箱：平常滑 FB、IG、X（Twitter）或 Threads 看到想學的日本生活話題，可隨時新增到 items 陣列中。產課時會優先挑選 used=false 的第一筆題材，用完後標記 used=true 與 usedDate。箱內無未用存貨時，自動由日本 SNS 媒體 RSS 與 Google Trends JP 接手。",
+  "exampleItemFormat": {
+    "id": "inbox-001",
+    "platform": "X",
+    "topicZh": "範例：日本網友熱議「LINE 回覆已讀不回多久才算失禮」",
+    "note": "可貼上關鍵詞、截圖摘要或公開貼文網址（僅作題材靈感，不抄錄原文）",
+    "url": "https://example.com/optional-reference",
+    "addedAt": "2026-12-17",
+    "used": false,
+    "usedDate": null
+  },
+  "items": []
+}

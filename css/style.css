@@ -681,6 +681,58 @@ body.hide-ruby .jp-text {
   margin-right: 6px;
 }
 
+.featured-work-box {
+  padding: 10px 12px;
+  background: var(--washi-subtle);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--vermilion);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  font-size: 13px;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.featured-work-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.featured-work-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 3px;
+  background: var(--vermilion-tint);
+  color: var(--vermilion);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.featured-work-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.featured-work-ja {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.featured-work-meta {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin-bottom: 3px;
+}
+
+.featured-work-note {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
 .background-toggle {
   font-size: 13px;
   color: var(--ink-secondary);
@@ -1012,12 +1064,35 @@ body.hide-ruby .jp-text {
 
 .linked-ex-row {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 6px 8px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 8px 8px;
   border-radius: var(--radius-xs);
   transition: background 0.15s ease;
+}
+
+.sent-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sent-row-head .ex-label {
+  margin-bottom: 0;
+}
+
+.sent-body {
+  width: 100%;
+  min-width: 0;
+}
+
+.sent-icon-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
 }
 
 .linked-ex-row.is-speaking {
@@ -1103,9 +1178,9 @@ body.hide-ruby .jp-text {
 
 .contrast-ex-row {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
   padding: 6px 0;
 }
 
@@ -1124,9 +1199,9 @@ body.hide-ruby .jp-text {
 
 .contrast-line {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
   font-size: 14px;
 }
 
@@ -1540,18 +1615,22 @@ body.hide-ruby .jp-text {
 }
 
 .reading-flow {
-  padding: 14px 16px;
+  padding: 10px 14px;
   background: var(--washi-warm);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  line-height: 2.55;
 }
 
 .reading-inline-sent {
-  display: inline;
-  padding: 2px 3px;
+  display: block;
+  padding: 10px 6px;
   border-radius: 4px;
+  border-bottom: 1px dashed var(--line);
   transition: background 0.15s ease;
+}
+
+.reading-inline-sent:last-child {
+  border-bottom: none;
 }
 
 .reading-inline-sent.is-speaking {
@@ -1559,7 +1638,22 @@ body.hide-ruby .jp-text {
 }
 
 .reading-sent-ja {
+  display: block;
+  width: 100%;
   font-size: var(--fs-jp);
+  line-height: 2.15;
+}
+
+.reading-sent-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.reading-sent-actions .inline-sent-icons,
+.dialogue-line-head .inline-sent-icons {
+  margin: 0;
 }
 
 .reading-zh-block {
@@ -1713,11 +1807,19 @@ body.hide-ruby .jp-text {
 
 .dialogue-script-line {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
   padding: 12px 14px;
   border-bottom: 1px dashed var(--line);
   transition: background 0.15s ease;
+}
+
+.dialogue-line-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .dialogue-script-line:last-child {
@@ -1734,8 +1836,7 @@ body.hide-ruby .jp-text {
 
 .speaker-tag {
   min-width: 52px;
-  padding: 3px 8px;
-  margin-top: 6px;
+  padding: 3px 10px;
   border-radius: var(--radius-xs);
   border: 1.5px solid var(--indigo);
   color: var(--indigo);
@@ -1752,7 +1853,7 @@ body.hide-ruby .jp-text {
 }
 
 .dialogue-script-content {
-  flex: 1;
+  width: 100%;
   min-width: 0;
 }
 
@@ -1782,9 +1883,14 @@ body.hide-ruby .jp-text {
 
 .quiz-prompt-row {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
   margin: 10px 0 14px;
+}
+
+.quiz-prompt-row .js-prompt-speak {
+  align-self: flex-end;
 }
 
 .quiz-prompt {

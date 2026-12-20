@@ -11,6 +11,9 @@ window.JP_V3_LESSONS["2026-12-17"] = {
   "titleZh": "班克西街頭新作亮相，幽默聊年末日常",
   "subtitleJa": "バンクシーの新しい作品と街のアートについての会話",
   "subtitleAudioPath": "data/audio/2026-12-17/subtitle.mp3",
+  "subTopic": null,
+  "selectionMode": null,
+  "featuredWork": null,
   "canDoZh": "中級（N5–N4）達成目標：能聽懂並說明街頭藝術新聞的亮點，比較街角創作與美術館的不同，並連結年末職場聚會話題。",
   "backgroundZh": "英國街頭藝術家班克西證實，近日出現在威爾斯街頭、名為「辦公室派對」的幽默作品出自他手。對日本上班族而言，十二月也是舉辦年終「忘年會」的時節。透過這則國際藝文消息，一起練習用日語聊聊街頭藝術、幽默創意與年末的職場日常。",
   "sources": [
@@ -1032,6 +1035,11 @@ window.JP_V3_LESSONS["2026-12-17"] = {
   "tiers": {
     "beginner": {
       "difficulty": "beginner",
+      "titleZh": null,
+      "subtitleJa": null,
+      "subtitleAudioPath": null,
+      "backgroundZh": null,
+      "featuredWork": null,
       "canDoZh": "初級（N5）達成目標：能用簡單句型與基礎詞彙說出街上出現有趣的畫作，並表達想去看或覺得有趣的感想。",
       "vocab": [
         {
@@ -2041,6 +2049,11 @@ window.JP_V3_LESSONS["2026-12-17"] = {
     },
     "intermediate": {
       "difficulty": "intermediate",
+      "titleZh": null,
+      "subtitleJa": null,
+      "subtitleAudioPath": null,
+      "backgroundZh": null,
+      "featuredWork": null,
       "canDoZh": "中級（N5–N4）達成目標：能聽懂並說明街頭藝術新聞的亮點，比較街角創作與美術館的不同，並連結年末職場聚會話題。",
       "vocab": [
         {
@@ -3054,6 +3067,11 @@ window.JP_V3_LESSONS["2026-12-17"] = {
     },
     "advanced": {
       "difficulty": "advanced",
+      "titleZh": null,
+      "subtitleJa": null,
+      "subtitleAudioPath": null,
+      "backgroundZh": null,
+      "featuredWork": null,
       "canDoZh": "高級（N5–N3）達成目標：能理解街頭藝術結合幽默與社會觀察的文化脈絡，並對公共空間中的藝術表現表達個人看法。",
       "vocab": [
         {

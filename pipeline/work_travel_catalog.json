@@ -1,0 +1,306 @@
+{
+  "schemaVersion": "3.4",
+  "policyNote": "週二「職場旅遊（work_travel）」30 個實戰情境庫：單週旅遊交通（travel 15 題）↔ 雙週職場溝通（work 15 題），並依初級（N5）／中級（N5–N4）／高級（N5–N3）方案 B 分流。",
+  "items": [
+    {
+      "id": "wt-trv-beg-01",
+      "subTopic": "travel",
+      "tier": "beginner",
+      "titleZh": "電車購票與交通 IC 卡加值",
+      "titleJa": "切符の買い方とICカードのチャージ",
+      "typicalScenes": ["在車站售票機加值 Suica／ICOCA", "向站務員詢問搭車月台與票價"],
+      "speechStyle": "簡明丁寧體短句，聚焦數字、場所與基本請求",
+      "focusExpressions": ["チャージしたいです", "何番線ですか", "いくらですか"]
+    },
+    {
+      "id": "wt-trv-beg-02",
+      "subTopic": "travel",
+      "tier": "beginner",
+      "titleZh": "餐廳入座、點餐與飲食忌口",
+      "titleJa": "レストランでの注文と苦手な食べ物",
+      "typicalScenes": ["告知店員人數與座位需求", "點餐並簡單說明不吃辣或不吃蔥"],
+      "speechStyle": "實用點餐基本句型，N5 食物與喜好詞彙",
+      "focusExpressions": ["二人です", "～をお願いします", "辛いものは苦手です"]
+    },
+    {
+      "id": "wt-trv-beg-03",
+      "subTopic": "travel",
+      "tier": "beginner",
+      "titleZh": "飯店辦理入住與寄放行李",
+      "titleJa": "ホテルのチェックインと荷物預かり",
+      "typicalScenes": ["提早抵達飯店櫃檯寄放行李", "確認早餐時間、退房時間與 Wi-Fi 密碼"],
+      "speechStyle": "清楚有禮的櫃檯基本問答",
+      "focusExpressions": ["予約した～です", "荷物を預けたいです", "何時までですか"]
+    },
+    {
+      "id": "wt-trv-beg-04",
+      "subTopic": "travel",
+      "tier": "beginner",
+      "titleZh": "街頭問路與確認地標出口",
+      "titleJa": "道案内と駅の出口の確認",
+      "typicalScenes": ["在車站詢問前往美術館或藥妝店要走哪個出口", "聽懂直走、右轉、左轉與步行時間"],
+      "speechStyle": "N5 方位詞與短句指示，搭配重複確認語氣",
+      "focusExpressions": ["すみません、～はどこですか", "まっすぐ行って右に曲がります", "歩いて何分ですか"]
+    },
+    {
+      "id": "wt-trv-beg-05",
+      "subTopic": "travel",
+      "tier": "beginner",
+      "titleZh": "商店結帳、免稅與詢問尺寸",
+      "titleJa": "お店での会計とサイズの確認",
+      "typicalScenes": ["在服飾店或伴手禮店詢問是否有其他顏色與尺寸", "結帳時確認是否可用信用卡或行動支付"],
+      "speechStyle": "基礎購物問答，句子短而明確",
+      "focusExpressions": ["これをください", "カードで払えますか", "大きいサイズはありますか"]
+    },
+    {
+      "id": "wt-trv-int-01",
+      "subTopic": "travel",
+      "tier": "intermediate",
+      "titleZh": "新幹線改票、劃位與班次誤點應變",
+      "titleJa": "新幹線の時間変更と遅延への対応",
+      "typicalScenes": ["因行程變動到綠色窗口更換下一班指定席", "遇到列車誤點確認轉乘接駁時間"],
+      "speechStyle": "實務旅遊對話，運用原因句（～ので）與禮貌請求（～ていただけますか）",
+      "focusExpressions": ["次の便に変更できますか", "窓側の席は空いていますか", "遅れているようなので"]
+    },
+    {
+      "id": "wt-trv-int-02",
+      "subTopic": "travel",
+      "tier": "intermediate",
+      "titleZh": "溫泉旅館入住導覽與泡湯禮儀",
+      "titleJa": "温泉旅館の案内と入浴マナー",
+      "typicalScenes": ["預約貸切風呂與晚餐懷石料理時間", "確認浴衣穿法、大浴場毛巾規定與隔日接駁巴士"],
+      "speechStyle": "親切自然的旅宿應對，融合條件與禁止／許可句型",
+      "focusExpressions": ["貸切風呂を予約したいんですが", "タオルは部屋から持って行ったほうがいいですか", "送迎バスは何時発ですか"]
+    },
+    {
+      "id": "wt-trv-int-03",
+      "subTopic": "travel",
+      "tier": "intermediate",
+      "titleZh": "車站與商店遺失物通報查詢",
+      "titleJa": "忘れ物の届け出と特徴の説明",
+      "typicalScenes": ["把雨傘或小包忘在電車上向站務處說明顏色與外觀", "留下聯絡方式並確認尋獲後的領取辦法"],
+      "speechStyle": "條理清楚的狀況描述，包含「～てしまいました」與細節形容",
+      "focusExpressions": ["電車に傘を忘れてしまいました", "黒い折りたたみ傘です", "見つかったら連絡してもらえますか"]
+    },
+    {
+      "id": "wt-trv-int-04",
+      "subTopic": "travel",
+      "tier": "intermediate",
+      "titleZh": "機場與飯店行李宅配寄送",
+      "titleJa": "ホテルから空港への荷物宅配サービス",
+      "typicalScenes": ["請飯店櫃檯協助把大行李箱提前寄到下一個城市或機場", "確認最晚寄件期限、到貨日期與運費支付"],
+      "speechStyle": "標準 N4 旅遊實務溝通，涵蓋期限（～までに）與步驟確認",
+      "focusExpressions": ["明後日までに届きますか", "伝票の書き方を教えてもらえますか", "着払いと元払いのどちらがいいですか"]
+    },
+    {
+      "id": "wt-trv-int-05",
+      "subTopic": "travel",
+      "tier": "intermediate",
+      "titleZh": "租車取車、保險確認與觀光預約",
+      "titleJa": "レンタカーの手続きと観光スポット予約",
+      "typicalScenes": ["在租車櫃檯確認 ETC 卡、雪胎與滿油還車規定", "詢問附近免費停車場與景點預約入場時段"],
+      "speechStyle": "條理分明的行前確認對話，運用「～ておく」「～かどうか」",
+      "focusExpressions": ["ガソリンは満タンにして返せばいいですか", "念のため保険に入っておきたいです", "当日でも予約できますか"]
+    },
+    {
+      "id": "wt-trv-adv-01",
+      "subTopic": "travel",
+      "tier": "advanced",
+      "titleZh": "日本觀光公害對策與預約分流制度",
+      "titleJa": "オーバーツーリズム対策と予約分散の取り組み",
+      "typicalScenes": ["討論京都、富士山等熱門景點的入山費、分時預約與在地居民生活平衡", "聊旅人如何透過錯峰移動實踐負責任觀光"],
+      "speechStyle": "N3 時事評論與文化觀察對話，涵蓋利弊衡量與建議",
+      "focusExpressions": ["～一方で", "混雑を緩和するために", "地域住民に配慮する"]
+    },
+    {
+      "id": "wt-trv-adv-02",
+      "subTopic": "travel",
+      "tier": "advanced",
+      "titleZh": "古民家旅宿再生與地方深度旅行",
+      "titleJa": "古民家宿の再生と地域に根ざした旅",
+      "typicalScenes": ["討論改造百年老屋成特色旅宿如何帶動地方創生", "與旅宿主人交流在地飲食文化與職人體驗"],
+      "speechStyle": "具文化深度的訪談與意見交流，運用推測與評價句型",
+      "focusExpressions": ["～を活かした取り組み", "ならではの体験", "～という魅力がある"]
+    },
+    {
+      "id": "wt-trv-adv-03",
+      "subTopic": "travel",
+      "tier": "advanced",
+      "titleZh": "無現金旅遊趨勢與數位交通票券變革",
+      "titleJa": "キャッシュレス旅の普及とデジタル乗車券",
+      "typicalScenes": ["比較實體交通卡、信用卡感應搭車與手機 QR 車票的便利與盲點", "討論地方小店仍偏好現金的理由與旅人應對方式"],
+      "speechStyle": "理性的生活趨勢分析與實務經驗分享",
+      "focusExpressions": ["～に伴い", "～とは限らない", "利便性が高まる一方で"]
+    },
+    {
+      "id": "wt-trv-adv-04",
+      "subTopic": "travel",
+      "tier": "advanced",
+      "titleZh": "日本鐵道無人站活化與觀光列車魅力",
+      "titleJa": "地方鉄道の観光列車と無人駅の新たな活用",
+      "typicalScenes": ["聊地方鐵道如何透過景觀列車與咖啡廳化車站吸引回訪旅人", "討論慢步調鐵道旅行與高效率移動的價值取捨"],
+      "speechStyle": "知性旅遊專欄語調與自然對談",
+      "focusExpressions": ["～をきっかけに", "移動そのものを楽しむ", "～にとって欠かせない"]
+    },
+    {
+      "id": "wt-trv-adv-05",
+      "subTopic": "travel",
+      "tier": "advanced",
+      "titleZh": "颱風與大雪時的日本交通預警與退改協商",
+      "titleJa": "悪天候時の計画運休と丁寧な予約調整",
+      "typicalScenes": ["面對「計画運休」提前致電旅館與航空公司以禮貌敬語協商延期或免手續費取消", "評估備案路線並重視旅途安全"],
+      "speechStyle": "正式禮貌的應變協商敬語＋危機處理資訊整理",
+      "focusExpressions": ["あいにくの天候で恐れ入りますが", "～せいで／～により", "日程を振り替えていただくことは可能でしょうか"]
+    },
+    {
+      "id": "wt-wrk-beg-01",
+      "subTopic": "work",
+      "tier": "beginner",
+      "titleZh": "職場新人自我介紹與交換名片",
+      "titleJa": "新しい職場での自己紹介と名刺交換",
+      "typicalScenes": ["報到第一天向部門同事打招呼與自我介紹", "介紹自己的部門、來自哪裡與請多指教"],
+      "speechStyle": "標準初級丁寧體，簡潔大方",
+      "focusExpressions": ["はじめまして", "台湾から来ました", "これからよろしくお願いします"]
+    },
+    {
+      "id": "wt-wrk-beg-02",
+      "subTopic": "work",
+      "tier": "beginner",
+      "titleZh": "上下班寒暄與辦公室基本問候",
+      "titleJa": "出社・退社時のあいさつと声かけ",
+      "typicalScenes": ["早上進公司打招呼與午休邀約", "下班先離開辦公室時向同事道別"],
+      "speechStyle": "日本職場最核心的高頻固定問候語",
+      "focusExpressions": ["おはようございます", "お疲れさまでした", "お先に失礼します"]
+    },
+    {
+      "id": "wt-wrk-beg-03",
+      "subTopic": "work",
+      "tier": "beginner",
+      "titleZh": "通勤遲到與身體不適請假聯絡",
+      "titleJa": "電車の遅れや体調不良の連絡",
+      "typicalScenes": ["因為電車誤點傳訊息告知主管會晚十分鐘到", "發燒感冒向公司請假一天休息"],
+      "speechStyle": "簡明有禮的原因說明與時間報備",
+      "focusExpressions": ["電車が遅れています", "十分くらい遅れます", "今日は休んでもいいですか"]
+    },
+    {
+      "id": "wt-wrk-beg-04",
+      "subTopic": "work",
+      "tier": "beginner",
+      "titleZh": "請同事幫忙與借用辦公用品",
+      "titleJa": "同僚へのお願いと備品の貸し借り",
+      "typicalScenes": ["影印機不會操作時向旁邊前輩請教", "借用釘書機、資料夾並歸還道謝"],
+      "speechStyle": "N5 依頼（～てください）與許可（～てもいいですか）實戰",
+      "focusExpressions": ["すみません、今いいですか", "使い方を教えてください", "借りてもいいですか"]
+    },
+    {
+      "id": "wt-wrk-beg-05",
+      "subTopic": "work",
+      "tier": "beginner",
+      "titleZh": "確認開會時間與會議室地點",
+      "titleJa": "会議の時間と場所の確認",
+      "typicalScenes": ["確認下午會議幾點開始、在哪間會議室", "準備資料並詢問是否需要帶筆電"],
+      "speechStyle": "簡短清楚的時間地點核對對話",
+      "focusExpressions": ["会議は何時からですか", "三階の会議室です", "資料を持って行きます"]
+    },
+    {
+      "id": "wt-wrk-int-01",
+      "subTopic": "work",
+      "tier": "intermediate",
+      "titleZh": "日本職場「報連相」進度回報與提早商量",
+      "titleJa": "仕事の進捗報告と早めの相談（報連相）",
+      "typicalScenes": ["向主管回報專案進度與遇到的卡關點", "在截止日前提早提出兩個解方請主管確認"],
+      "speechStyle": "流暢實用的 N4 職場對話，結合進度表達與徵詢建議",
+      "focusExpressions": ["進捗をご報告します", "少しご相談があるのですが", "～ておきました"]
+    },
+    {
+      "id": "wt-wrk-int-02",
+      "subTopic": "work",
+      "tier": "intermediate",
+      "titleZh": "跨團隊協調會議時間與日程微調",
+      "titleJa": "打ち合わせの日程調整とオンライン会議",
+      "typicalScenes": ["提出兩三個候補時段約跨部門討論", "因臨時行程衝突禮貌請求改期"],
+      "speechStyle": "客氣自然的排程協調句型",
+      "focusExpressions": ["ご都合はいかがでしょうか", "別の日に変更してもよろしいでしょうか", "リンクを送っておきます"]
+    },
+    {
+      "id": "wt-wrk-int-03",
+      "subTopic": "work",
+      "tier": "intermediate",
+      "titleZh": "代接辦公室電話與正確轉達留言",
+      "titleJa": "電話の取り次ぎと伝言メモの共有",
+      "typicalScenes": ["同事外出時禮貌應對來電並記下對方姓名與聯絡事項", "同事回座後轉述留言內容"],
+      "speechStyle": "基礎電話應對禮儀與間接轉述（～とおっしゃっていました）",
+      "focusExpressions": ["あいにく席を外しております", "折り返しお電話させます", "～から伝言がありました"]
+    },
+    {
+      "id": "wt-wrk-int-04",
+      "subTopic": "work",
+      "tier": "intermediate",
+      "titleZh": "遠距上班與線上會議溝通禮儀",
+      "titleJa": "テレワークの連絡とオンライン会議のコツ",
+      "typicalScenes": ["居家辦公開始與結束時的線上報備", "線上會議確認麥克風音量與畫面共享是否清楚"],
+      "speechStyle": "現代混合辦公必備的清楚確認句型",
+      "focusExpressions": ["画面は共有できていますか", "音声が少し途切れているようです", "チャットに貼っておきますね"]
+    },
+    {
+      "id": "wt-wrk-int-05",
+      "subTopic": "work",
+      "tier": "intermediate",
+      "titleZh": "職場聚餐邀約與禮貌婉拒",
+      "titleJa": "歓迎会・ランチの誘いと角の立たない断り方",
+      "typicalScenes": ["籌辦新人歡迎會並確認大家飲食需求", "當天已有家事或約定時不傷和氣地委婉婉拒"],
+      "speechStyle": "溫暖得體的職場人際對話，掌握緩衝語氣",
+      "focusExpressions": ["せっかくのお誘いですが", "あいにく先約がありまして", "また次の機会にぜひ"]
+    },
+    {
+      "id": "wt-wrk-adv-01",
+      "subTopic": "work",
+      "tier": "advanced",
+      "titleZh": "商務尊敬語與謙讓語的精準切換",
+      "titleJa": "取引先対応における尊敬語と謙譲語の使い分け",
+      "typicalScenes": ["接待來訪客戶、引導入座與遞交資料", "向客戶確認是否已閱覽提案並表示我方將儘速回覆"],
+      "speechStyle": "精準道地的 N3 商務敬語（ご覧になる／拝見する／伺う／いらっしゃる）",
+      "focusExpressions": ["資料をご覧いただけましたでしょうか", "明日こちらから伺います", "確認のうえご連絡いたします"]
+    },
+    {
+      "id": "wt-wrk-adv-02",
+      "subTopic": "work",
+      "tier": "advanced",
+      "titleZh": "不傷和氣的委婉拒絕與交期協商",
+      "titleJa": "角を立てない断り方と納期の調整交渉",
+      "typicalScenes": ["面對過於緊湊的追加需求，先致謝肯定再提出折衷交期", "在維持合作關係下明確劃定工作範圍"],
+      "speechStyle": "高情商日系商務協商語氣（クッション言葉＋替代提案）",
+      "focusExpressions": ["ご期待に添えず大変恐縮ですが", "～の点につきましては", "代わりに来週月曜までであれば対応可能です"]
+    },
+    {
+      "id": "wt-wrk-adv-03",
+      "subTopic": "work",
+      "tier": "advanced",
+      "titleZh": "日本週休三日制與彈性工時的職場討論",
+      "titleJa": "週休三日制と柔軟な働き方のメリット・課題",
+      "typicalScenes": ["討論日本企業試行週休三日對生產力、薪資與育兒進修的影響", "交流自己對工作與生活平衡的看法"],
+      "speechStyle": "N3 職場趨勢評論與理性正反論述",
+      "focusExpressions": ["～というメリットがある反面", "生産性を維持したまま", "働き方を見直す動き"]
+    },
+    {
+      "id": "wt-wrk-adv-04",
+      "subTopic": "work",
+      "tier": "advanced",
+      "titleZh": "日本轉職潮與副業解禁下的職涯規劃",
+      "titleJa": "転職・副業の広がりと自律的なキャリア形成",
+      "typicalScenes": ["從終身雇用轉向多元職涯，討論技能累積與跨領域學習", "和同事聊如何評估現職成長空間與副業規範"],
+      "speechStyle": "當代日本社會與職場文化深度對話",
+      "focusExpressions": ["～に限らず", "スキルを磨く", "～を視野に入れて"]
+    },
+    {
+      "id": "wt-wrk-adv-05",
+      "subTopic": "work",
+      "tier": "advanced",
+      "titleZh": "簡報開場、回應提問與危機致歉說明",
+      "titleJa": "ビジネスプレゼンの構成と誠実なフォロー対応",
+      "typicalScenes": ["在會議中結構化簡報重點並回應難題", "發現作業疏失時誠懇致歉、說明原因與防再發對策"],
+      "speechStyle": "簡潔有力的正式會議敬語與問題解決表述",
+      "focusExpressions": ["ご迷惑をおかけし申し訳ございません", "再発防止策として", "ご質問ありがとうございます"]
+    }
+  ]
+}

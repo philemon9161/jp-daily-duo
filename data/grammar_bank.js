@@ -1216,10 +1216,12 @@ window.JP_V3_GRAMMAR = [
       "E07"
     ],
     "dates": [
-      "2026-12-17"
+      "2026-12-17",
+      "2026-12-20"
     ],
     "difficulties": [
-      "intermediate"
+      "intermediate",
+      "beginner"
     ],
     "categoryCode": "culture",
     "categoryName": "時事文化",
@@ -1877,7 +1879,8 @@ window.JP_V3_GRAMMAR = [
       "E04"
     ],
     "dates": [
-      "2026-12-18"
+      "2026-12-18",
+      "2026-12-20"
     ],
     "difficulties": [
       "intermediate"
@@ -2080,10 +2083,12 @@ window.JP_V3_GRAMMAR = [
       "E07"
     ],
     "dates": [
-      "2026-12-18"
+      "2026-12-18",
+      "2026-12-20"
     ],
     "difficulties": [
-      "intermediate"
+      "intermediate",
+      "beginner"
     ],
     "categoryCode": "med_tech",
     "categoryName": "醫療科技",
@@ -2464,6 +2469,1533 @@ window.JP_V3_GRAMMAR = [
           "g-to-shite"
         ],
         "audioPath": "data/audio/2026-12-18/adv_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ga-daisuki",
+    "pattern": "～が大好きです",
+    "tier": "core",
+    "level": "N5",
+    "connection": "名詞＋が大好きです",
+    "meaning": "非常喜歡～；最喜歡～",
+    "nuance": "表示對人、食物、動物或活動有強烈的喜愛心情。「好き・大好き」在日文中屬於な形容詞，因此喜歡的對象必須用助詞「が」標示，不能用「を」。",
+    "patternAudioPath": "data/audio/2026-12-19/beg_grammar_g-ga-daisuki_pattern.mp3",
+    "demoJa": "私は甘いお菓子が大好きです。",
+    "demoKana": "わたしはあまいおかしがだいすきです。",
+    "demoRuby": "私《わたし》は甘《あま》いお菓《か》子《し》が大《だい》好《す》きです。",
+    "demoZh": "我非常喜歡甜的點心。",
+    "demoAudioPath": "data/audio/2026-12-19/beg_grammar_g-ga-daisuki_demo.mp3",
+    "contrast": {
+      "target": "～がほしいです",
+      "difference": "「～が大好きです」表達長期且強烈的喜愛心情；「～がほしいです」則表示當下「想要得到某樣東西」。兩者前面的對象助詞都使用「が」。",
+      "wrongExample": "私はお菓子を大好きです。",
+      "rightExample": "私はお菓子が大好きです。",
+      "mainExamples": [
+        {
+          "ja": "妹はかわいい犬が大好きです。",
+          "kana": "いもうとはかわいいいぬがだいすきです。",
+          "ruby": "妹《いもうと》はかわいい犬《いぬ》が大《だい》好《す》きです。",
+          "zh": "妹妹非常喜歡可愛的小狗。",
+          "audioPath": "data/audio/2026-12-19/beg_grammar_g-ga-daisuki_cmain1.mp3"
+        },
+        {
+          "ja": "私は休みの日の朝が大好きです。",
+          "kana": "わたしはやすみのひのあさがだいすきです。",
+          "ruby": "私《わたし》は休《やす》みの日《ひ》の朝《あさ》が大《だい》好《す》きです。",
+          "zh": "我非常喜歡放假日的早晨。",
+          "audioPath": "data/audio/2026-12-19/beg_grammar_g-ga-daisuki_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "私は新しいかばんがほしいです。",
+          "kana": "わたしはあたらしいかばんがほしいです。",
+          "ruby": "私《わたし》は新《あたら》しいかばんがほしいです。",
+          "zh": "我想要一個新書包。",
+          "audioPath": "data/audio/2026-12-19/beg_grammar_g-ga-daisuki_ctarget1.mp3"
+        },
+        {
+          "ja": "今、冷たいお茶がほしいです。",
+          "kana": "いま、つめたいおちゃがほしいです。",
+          "ruby": "今《いま》、冷《つめ》たいお茶《ちゃ》がほしいです。",
+          "zh": "現在我好想要一杯冰茶。",
+          "audioPath": "data/audio/2026-12-19/beg_grammar_g-ga-daisuki_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E02"
+    ],
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "私はりんごのお菓子が大好きです。",
+        "kana": "わたしはりんごのおかしがだいすきです。",
+        "ruby": "私《わたし》はりんごのお菓《か》子《し》が大《だい》好《す》きです。",
+        "zh": "我非常喜歡蘋果口味的點心。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-kashi",
+          "v-daisuki"
+        ],
+        "grammarIds": [
+          "g-ga-daisuki"
+        ],
+        "audioPath": "data/audio/2026-12-19/beg_example_E01.mp3"
+      },
+      {
+        "id": "E02",
+        "ja": "子どもたちは大きい公園が大好きです。",
+        "kana": "こどもたちはおおきいこうえんがだいすきです。",
+        "ruby": "子《こ》どもたちは大《おお》きい公《こう》園《えん》が大《だい》好《す》きです。",
+        "zh": "孩子們非常喜歡大公園。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-kouen",
+          "v-daisuki"
+        ],
+        "grammarIds": [
+          "g-ga-daisuki"
+        ],
+        "audioPath": "data/audio/2026-12-19/beg_example_E02.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-mashou",
+    "pattern": "～ましょう",
+    "tier": "core",
+    "level": "N5",
+    "connection": "動詞ます形去ます＋ましょう",
+    "meaning": "一起～吧",
+    "nuance": "用來積極邀約對方「我們一起做某件事吧」，常搭配「一緒に」（一起）使用。語氣比疑問句更直接熱情，適合對熟識的朋友或同學提出提議。",
+    "patternAudioPath": "data/audio/2026-12-19/beg_grammar_g-mashou_pattern.mp3",
+    "demoJa": "日曜日に一緒に公園で遊びましょう。",
+    "demoKana": "にちようびにいっしょにこうえんであそびましょう。",
+    "demoRuby": "日《にち》曜《よう》日《び》に一《いっ》緒《しょ》に公《こう》園《えん》で遊《あそ》びましょう。",
+    "demoZh": "星期天一起去公園玩吧。",
+    "demoAudioPath": "data/audio/2026-12-19/beg_grammar_g-mashou_demo.mp3",
+    "contrast": {
+      "target": "～ませんか",
+      "difference": "「～ましょう」語氣較積極肯定，常用於熟識的朋友之間直接提議「一起～吧」；「～ませんか」則是以疑問句禮貌詢問對方意願「要不要一起～呢？」，保留讓對方婉拒的空間。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "放課後、図書館で勉強しましょう。",
+          "kana": "ほうかご、としょかんでべんきょうしましょう。",
+          "ruby": "放《ほう》課《か》後《ご》、図《と》書《しょ》館《かん》で勉《べん》強《きょう》しましょう。",
+          "zh": "放學後，我們在圖書館念書吧。",
+          "audioPath": "data/audio/2026-12-19/beg_grammar_g-mashou_cmain1.mp3"
+        },
+        {
+          "ja": "ここで少し休みましょう。",
+          "kana": "ここですこしやすみましょう。",
+          "ruby": "ここで少《すこ》し休《やす》みましょう。",
+          "zh": "我們在這裡稍微休息一下吧。",
+          "audioPath": "data/audio/2026-12-19/beg_grammar_g-mashou_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "土曜日に映画を見ませんか。",
+          "kana": "どようびにえいがをみませんか。",
+          "ruby": "土《ど》曜《よう》日《び》に映《えい》画《が》を見《み》ませんか。",
+          "zh": "星期六要不要一起去看電影呢？",
+          "audioPath": "data/audio/2026-12-19/beg_grammar_g-mashou_ctarget1.mp3"
+        },
+        {
+          "ja": "一緒にお昼ごはんを食べませんか。",
+          "kana": "いっしょにおひるごはんをたべませんか。",
+          "ruby": "一《いっ》緒《しょ》にお昼《ひる》ごはんを食《た》べませんか。",
+          "zh": "要不要一起吃午餐呢？",
+          "audioPath": "data/audio/2026-12-19/beg_grammar_g-mashou_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E04",
+      "E05"
+    ],
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "学校の後で、一緒に公園へ行きましょう。",
+        "kana": "がっこうのあとで、いっしょにこうえんへいきましょう。",
+        "ruby": "学《がっ》校《こう》の後《あと》で、一《いっ》緒《しょ》に公《こう》園《えん》へ行《い》きましょう。",
+        "zh": "放學後，我們一起去公園吧。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-isshoni",
+          "v-kouen"
+        ],
+        "grammarIds": [
+          "g-mashou"
+        ],
+        "audioPath": "data/audio/2026-12-19/beg_example_E03.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "明日の午後、うちで一緒に遊びましょう。",
+        "kana": "あしたのごご、うちでいっしょにあそびましょう。",
+        "ruby": "明日《あした》の午《ご》後《ご》、うちで一《いっ》緒《しょ》に遊《あそ》びましょう。",
+        "zh": "明天下午，一起在我家玩吧。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-isshoni",
+          "v-asobu"
+        ],
+        "grammarIds": [
+          "g-mashou"
+        ],
+        "audioPath": "data/audio/2026-12-19/beg_example_E04.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "駅の前のお店でお菓子を買いましょう。",
+        "kana": "えきのまえのおみせでおかしをかいましょう。",
+        "ruby": "駅《えき》の前《まえ》のお店《みせ》でお菓《か》子《し》を買《か》いましょう。",
+        "zh": "我們在車站前面的店買點心吧。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-kashi",
+          "v-kau"
+        ],
+        "grammarIds": [
+          "g-mashou"
+        ],
+        "audioPath": "data/audio/2026-12-19/beg_example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-mada-teimasen",
+    "pattern": "まだ～ていません",
+    "tier": "support",
+    "level": "N5",
+    "connection": "まだ＋動詞て形＋いません",
+    "meaning": "還沒～；尚未完成～",
+    "nuance": "表示某件預定要做的事情到目前為止「還沒有做」或「還沒完成」。注意動詞必須用「～ていません」的否定持續狀態，不可只用過去否定「～ませんでした」。",
+    "patternAudioPath": "data/audio/2026-12-19/beg_grammar_g-mada-teimasen_pattern.mp3",
+    "demoJa": "今日の宿題はまだ終わっていません。",
+    "demoKana": "きょうのしゅくだいはまだおわっていません。",
+    "demoRuby": "今日《きょう》の宿《しゅく》題《だい》はまだ終《お》わっていません。",
+    "demoZh": "今天的功課還沒寫完。",
+    "demoAudioPath": "data/audio/2026-12-19/beg_grammar_g-mada-teimasen_demo.mp3",
+    "contrast": {
+      "target": "もう～ました",
+      "difference": "「まだ～ていません」表示事情到現在為止「尚未完成」；相對地，「もう～ました」表示動作「已經完成」。注意「まだ」搭配否定時須用「～ていません」，而非「～ませんでした」。",
+      "wrongExample": "宿題はまだ終わりませんでした。",
+      "rightExample": "宿題はまだ終わっていません。",
+      "mainExamples": [
+        {
+          "ja": "晩ごはんはまだ食べていません。",
+          "kana": "ばんごはんはまだたべていません。",
+          "ruby": "晩《ばん》ごはんはまだ食《た》べていません。",
+          "zh": "晚餐還沒吃。",
+          "audioPath": "data/audio/2026-12-19/beg_grammar_g-mada-teimasen_cmain1.mp3"
+        },
+        {
+          "ja": "その本はまだ読んでいません。",
+          "kana": "そのほんはまだよんでいません。",
+          "ruby": "その本《ほん》はまだ読《よ》んでいません。",
+          "zh": "那本書還沒看。",
+          "audioPath": "data/audio/2026-12-19/beg_grammar_g-mada-teimasen_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "朝ごはんはもう食べました。",
+          "kana": "あさごはんはもうたべました。",
+          "ruby": "朝《あさ》ごはんはもう食《た》べました。",
+          "zh": "早餐已經吃過了。",
+          "audioPath": "data/audio/2026-12-19/beg_grammar_g-mada-teimasen_ctarget1.mp3"
+        },
+        {
+          "ja": "明日の準備はもう終わりました。",
+          "kana": "あしたのじゅんびはもうおわりました。",
+          "ruby": "明日《あした》の準《じゅん》備《び》はもう終《お》わりました。",
+          "zh": "明天的準備已經完成了。",
+          "audioPath": "data/audio/2026-12-19/beg_grammar_g-mada-teimasen_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E06",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E06",
+        "ja": "漢字の宿題はまだ終わっていません。",
+        "kana": "かんじのしゅくだいはまだおわっていません。",
+        "ruby": "漢《かん》字《じ》の宿《しゅく》題《だい》はまだ終《お》わっていません。",
+        "zh": "漢字的作業還沒寫完。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-shukudai",
+          "v-owaru"
+        ],
+        "grammarIds": [
+          "g-mada-teimasen"
+        ],
+        "audioPath": "data/audio/2026-12-19/beg_example_E06.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "今日はまだ飲み物を買っていません。",
+        "kana": "きょうはまだのみものをかっていません。",
+        "ruby": "今日《きょう》はまだ飲《の》み物《もの》を買《か》っていません。",
+        "zh": "今天還沒買飲料。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-kau"
+        ],
+        "grammarIds": [
+          "g-mada-teimasen"
+        ],
+        "audioPath": "data/audio/2026-12-19/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-tara",
+    "pattern": "もし～たら",
+    "tier": "core",
+    "level": "N4",
+    "connection": "もし＋動詞た形／い形容詞かった／な形容詞・名詞だった＋ら",
+    "meaning": "如果……的話、假使……",
+    "nuance": "用來假設某個未必會實現或尚未發生的條件（如「如果能回到過去」），後句可自由接續願望、邀請、建議或推測。",
+    "patternAudioPath": "data/audio/2026-12-19/grammar_g-tara_pattern.mp3",
+    "demoJa": "もし昔に戻れたら、学生時代をもっと楽しみたいです。",
+    "demoKana": "もしむかしにもどれたら、がくせいじだいをもっとたのしみたいです。",
+    "demoRuby": "もし昔《むかし》に戻《もど》れたら、学《がく》生《せい》時《じ》代《だい》をもっと楽《たの》しみたいです。",
+    "demoZh": "如果能回到過去的話，我想更盡情享受學生時代。",
+    "demoAudioPath": "data/audio/2026-12-19/grammar_g-tara_demo.mp3",
+    "contrast": {
+      "target": "～と",
+      "difference": "「もし～たら」用於假設特定條件或想像「如果……的話」，後句可接願望、邀請或推測；「～と」則多表示自然規律、機械操作或「一……就一定會……」的必然結果，後句不能接意志或請求。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "もし明日雨が降ったら、家でのんびりドラマを見ましょう。",
+          "kana": "もしあしたあめがふったら、いえでのんびりドラマをみましょう。",
+          "ruby": "もし明日《あした》雨《あめ》が降《ふ》ったら、家《いえ》でのんびりドラマを見《み》ましょう。",
+          "zh": "如果明天下雨的話，我們就在家悠閒看日劇吧。",
+          "audioPath": "data/audio/2026-12-19/grammar_g-tara_cmain1.mp3"
+        },
+        {
+          "ja": "もし時間があったら、帰りにファミレスへ寄りませんか。",
+          "kana": "もしじかんがあったら、かえりにファミレスへよりませんか。",
+          "ruby": "もし時《じ》間《かん》があったら、帰《かえ》りにファミレスへ寄《よ》りませんか。",
+          "zh": "如果有時間的話，回程要不要順道去家庭餐廳呢？",
+          "audioPath": "data/audio/2026-12-19/grammar_g-tara_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "このボタンを押すと、温かい飲み物が出てきます。",
+          "kana": "このボタンをおすと、あたたかいのみものがでてきます。",
+          "ruby": "このボタンを押《お》すと、温《あたた》かい飲《の》み物《もの》が出《で》てきます。",
+          "zh": "只要按下這個按鈕，熱飲就會出來。",
+          "audioPath": "data/audio/2026-12-19/grammar_g-tara_ctarget1.mp3"
+        },
+        {
+          "ja": "春になると、学校の前の桜がきれいに咲きます。",
+          "kana": "はるになると、がっこうのまえのさくらがきれいにさきます。",
+          "ruby": "春《はる》になると、学《がっ》校《こう》の前《まえ》の桜《さくら》がきれいに咲《さ》きます。",
+          "zh": "一到春天，學校前面的櫻花就會開得很漂亮。",
+          "audioPath": "data/audio/2026-12-19/grammar_g-tara_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E07",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E07",
+        "ja": "もし学生のころに戻れたら、昔流行っていた歌を友達と歌いたいです。",
+        "kana": "もしがくせいのころにもどれたら、むかしはやっていたうたをともだちとうたいたいです。",
+        "ruby": "もし学《がく》生《せい》のころに戻《もど》れたら、昔《むかし》流行《はや》っていた歌《うた》を友《とも》達《だち》と歌《うた》いたいです。",
+        "zh": "如果能回到學生時期的話，我想和朋友一起唱以前流行的歌。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-mukashi",
+          "v-hayaru"
+        ],
+        "grammarIds": [
+          "g-tara"
+        ],
+        "audioPath": "data/audio/2026-12-19/example_E07.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "懐かしい店に行ったら、きっと高校のころの話を思い出しますよ。",
+        "kana": "なつかしいみせにいったら、きっとこうこうのころのはなしをおもいだしますよ。",
+        "ruby": "懐《なつ》かしい店《みせ》に行《い》ったら、きっと高《こう》校《こう》のころの話《はなし》を思《おも》い出《だ》しますよ。",
+        "zh": "如果去那間令人懷念的店，一定會想起高中時期的往事喔。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-natsukashii",
+          "v-omoidasu"
+        ],
+        "grammarIds": [
+          "g-tara"
+        ],
+        "audioPath": "data/audio/2026-12-19/example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-nikurabete",
+    "pattern": "～に比べて",
+    "tier": "core",
+    "level": "N4",
+    "connection": "名詞＋に比べて",
+    "meaning": "與……相比、跟……比起來",
+    "nuance": "將過去與現在或兩項事物放在一起比較，凸顯程度、習慣或生活型態上的差異，常用於「昔に比べて」「あのころに比べて」。",
+    "patternAudioPath": "data/audio/2026-12-19/grammar_g-nikurabete_pattern.mp3",
+    "demoJa": "昔に比べて、今の生活はずっと忙しくなりました。",
+    "demoKana": "むかしにくらべて、いまのせいかつはずっといそがしくなりました。",
+    "demoRuby": "昔《むかし》に比《くら》べて、今《いま》の生《せい》活《かつ》はずっと忙《いそが》しくなりました。",
+    "demoZh": "和以前相比，現在的生活變得忙碌許多。",
+    "demoAudioPath": "data/audio/2026-12-19/grammar_g-nikurabete_demo.mp3",
+    "contrast": {
+      "target": "～より",
+      "difference": "「～より」是最基礎的比較助詞，單純指出「比……更……」；「～に比べて」則有「把兩者並排對照後看出變化或差異」的語氣，特別適合比較今昔或不同時期的狀態。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "学生のころに比べて、社会人になってからは甘いものをあまり食べません。",
+          "kana": "がくせいのころにくらべて、しゃかいじんになってからはあまいものをあまりたべません。",
+          "ruby": "学《がく》生《せい》のころに比《くら》べて、社《しゃ》会《かい》人《じん》になってからは甘《あま》いものをあまり食《た》べません。",
+          "zh": "和學生時期相比，出社會之後不太常吃甜食了。",
+          "audioPath": "data/audio/2026-12-19/grammar_g-nikurabete_cmain1.mp3"
+        },
+        {
+          "ja": "去年のお正月に比べて、今年の冬は少し暖かいですね。",
+          "kana": "きょねんのおしょうがつにくらべて、ことしのふゆはすこしあたたかいですね。",
+          "ruby": "去《きょ》年《ねん》のお正《しょう》月《がつ》に比《くら》べて、今年《ことし》の冬《ふゆ》は少《すこ》し暖《あたた》かいですね。",
+          "zh": "和去年新年相比，今年冬天稍微溫暖一點呢。",
+          "audioPath": "data/audio/2026-12-19/grammar_g-nikurabete_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "ホットコーヒーより、甘い紅茶のほうが好きです。",
+          "kana": "ホットコーヒーより、あまいこうちゃのほうがすきです。",
+          "ruby": "ホットコーヒーより、甘《あま》い紅《こう》茶《ちゃ》のほうが好《す》きです。",
+          "zh": "比起熱咖啡，我更喜歡甜的紅茶。",
+          "audioPath": "data/audio/2026-12-19/grammar_g-nikurabete_ctarget1.mp3"
+        },
+        {
+          "ja": "電車で行くより、歩いて行ったほうが早いですよ。",
+          "kana": "でんしゃでいくより、あるいていったほうがはやいですよ。",
+          "ruby": "電《でん》車《しゃ》で行《い》くより、歩《ある》いて行《い》ったほうが早《はや》いですよ。",
+          "zh": "比起搭電車去，走路去還比較快喔。",
+          "audioPath": "data/audio/2026-12-19/grammar_g-nikurabete_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "昔に比べて、最近はあまり甘いものを食べなくなりました。",
+        "kana": "むかしにくらべて、さいきんはあまりあまいものをたべなくなりました。",
+        "ruby": "昔《むかし》に比《くら》べて、最《さい》近《きん》はあまり甘《あま》いものを食《た》べなくなりました。",
+        "zh": "和以前相比，最近變得不太吃甜食了。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-mukashi",
+          "v-amai"
+        ],
+        "grammarIds": [
+          "g-nikurabete"
+        ],
+        "audioPath": "data/audio/2026-12-19/example_E05.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "学生のころに比べて、社会人になってからは友達に会う時間が少ないです。",
+        "kana": "がくせいのころにくらべて、しゃかいじんになってからはともだちにあうじかんがすくないです。",
+        "ruby": "学《がく》生《せい》のころに比《くら》べて、社《しゃ》会《かい》人《じん》になってからは友《とも》達《だち》に会《あ》う時《じ》間《かん》が少《すく》ないです。",
+        "zh": "和學生時期相比，出社會之後和朋友見面的時間變少了。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-au"
+        ],
+        "grammarIds": [
+          "g-nikurabete"
+        ],
+        "audioPath": "data/audio/2026-12-19/example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-nagara",
+    "pattern": "～ながら",
+    "tier": "support",
+    "level": "N4",
+    "connection": "動詞ます形去ます＋ながら",
+    "meaning": "一邊……一邊……",
+    "nuance": "表示同一位主語同時進行兩個動作，前項為伴隨動作（如邊吃甜點），後項為主要動作（如邊回憶往事）。",
+    "patternAudioPath": "data/audio/2026-12-19/grammar_g-nagara_pattern.mp3",
+    "demoJa": "温かいお茶を飲みながら、ゆっくり本を読みます。",
+    "demoKana": "あたたかいおちゃをのみながら、ゆっくりほんをよみます。",
+    "demoRuby": "温《あたた》かいお茶《ちゃ》を飲《の》みながら、ゆっくり本《ほん》を読《よ》みます。",
+    "demoZh": "一邊喝著熱茶，一邊悠閒地看書。",
+    "demoAudioPath": "data/audio/2026-12-19/grammar_g-nagara_demo.mp3",
+    "contrast": {
+      "target": "～てから",
+      "difference": "「～ながら」表示兩個動作在同一時間同時進行；「～てから」則是強調動作的先後順序（做完前面的動作之後，才做後面的動作）。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "友達とケーキを食べながら、昔流行った歌について話しました。",
+          "kana": "ともだちとケーキをたべながら、むかしはやったうたについてはなしました。",
+          "ruby": "友《とも》達《だち》とケーキを食《た》べながら、昔《むかし》流行《はや》った歌《うた》について話《はな》しました。",
+          "zh": "和朋友一邊吃著蛋糕，一邊聊起以前流行的歌。",
+          "audioPath": "data/audio/2026-12-19/grammar_g-nagara_cmain1.mp3"
+        },
+        {
+          "ja": "ラジオを聞きながら、晩ごはんの用意をしています。",
+          "kana": "ラジオをききながら、ばんごはんのよういをしています。",
+          "ruby": "ラジオを聞《き》きながら、晩《ばん》ごはんの用《よう》意《い》をしています。",
+          "zh": "一邊聽著廣播，一邊準備晚餐。",
+          "audioPath": "data/audio/2026-12-19/grammar_g-nagara_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "ご飯を食べてから、デザートを注文しましょう。",
+          "kana": "ごはんをたべてから、デザートをちゅうもんしましょう。",
+          "ruby": "ご飯《はん》を食《た》べてから、デザートを注《ちゅう》文《もん》しましょう。",
+          "zh": "吃完正餐之後，再來點甜點吧。",
+          "audioPath": "data/audio/2026-12-19/grammar_g-nagara_ctarget1.mp3"
+        },
+        {
+          "ja": "家に帰ってから、友達にメッセージを送りました。",
+          "kana": "いえにかえってから、ともだちにメッセージをおくりました。",
+          "ruby": "家《いえ》に帰《かえ》ってから、友《とも》達《だち》にメッセージを送《おく》りました。",
+          "zh": "回到家之後，才傳訊息給朋友。",
+          "audioPath": "data/audio/2026-12-19/grammar_g-nagara_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E04"
+    ],
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "デザートを食べながら、学生のころの楽しい話を思い出しました。",
+        "kana": "デザートをたべながら、がくせいのころのたのしいはなしをおもいだしました。",
+        "ruby": "デザートを食《た》べながら、学《がく》生《せい》のころの楽《たの》しい話《はなし》を思《おも》い出《だ》しました。",
+        "zh": "一邊吃著甜點，一邊想起了學生時期的有趣往事。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-dezato",
+          "v-omoidasu"
+        ],
+        "grammarIds": [
+          "g-nagara"
+        ],
+        "audioPath": "data/audio/2026-12-19/example_E03.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "懐かしい音楽を聞きながら、あのころ流行ったものの話をしました。",
+        "kana": "なつかしいおんがくをききながら、あのころはやったもののはなしをしました。",
+        "ruby": "懐《なつ》かしい音《おん》楽《がく》を聞《き》きながら、あのころ流行《はや》ったものの話《はなし》をしました。",
+        "zh": "一邊聽著懷舊的音樂，一邊聊起那時候流行的東西。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-natsukashii",
+          "v-hayaru"
+        ],
+        "grammarIds": [
+          "g-nagara"
+        ],
+        "audioPath": "data/audio/2026-12-19/example_E04.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ni-chigainai",
+    "pattern": "～に違いない",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞・い形容詞普通形／な形容詞語幹・名詞＋に違いない",
+    "meaning": "一定是……、肯定……沒錯",
+    "nuance": "根據線索、證據或現場狀況，說話者以高度確信做出主觀判斷與推論，語氣比「～だろう」更肯定，是推理場景中最常見的句型。",
+    "patternAudioPath": "data/audio/2026-12-19/adv_grammar_g-ni-chigainai_pattern.mp3",
+    "demoJa": "机の上のメモからすると、彼はもう帰ったに違いない。",
+    "demoKana": "つくえのうえのメモからすると、かれはもうかえったにちがいない。",
+    "demoRuby": "机《つくえ》の上《うえ》のメモからすると、彼《かれ》はもう帰《かえ》ったに違《ちが》いない。",
+    "demoZh": "從桌上的便條來看，他肯定已經回去了沒錯。",
+    "demoAudioPath": "data/audio/2026-12-19/adv_grammar_g-ni-chigainai_demo.mp3",
+    "contrast": {
+      "target": "～はずだ",
+      "difference": "「～に違いない」著重於說話者依手邊線索推論後的主觀強烈確信（「肯定沒錯」）；「～はずだ」則是根據計畫、日程或客觀常理推算「照理說應該如此」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "傘が玄関にないから、弟はもう出かけたに違いない。",
+          "kana": "かさがげんかんにないから、おとうとはもうでかけたにちがいない。",
+          "ruby": "傘《かさ》が玄《げん》関《かん》にないから、弟《おとうと》はもう出《で》かけたに違《ちが》いない。",
+          "zh": "因為玄關沒有雨傘，弟弟肯定已經出門了沒錯。",
+          "audioPath": "data/audio/2026-12-19/adv_grammar_g-ni-chigainai_cmain1.mp3"
+        },
+        {
+          "ja": "あんなに嬉しそうな顔をしているのだから、試験に合格したに違いない。",
+          "kana": "あんなにうれしそうなかおをしているのだから、しけんにごうかくしたにちがいない。",
+          "ruby": "あんなに嬉《うれ》しそうな顔《かお》をしているのだから、試《し》験《けん》に合《ごう》格《かく》したに違《ちが》いない。",
+          "zh": "她露出那麼開心的表情，一定是考試及格了沒錯。",
+          "audioPath": "data/audio/2026-12-19/adv_grammar_g-ni-chigainai_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "電車は時間どおりに出発したので、三時には駅に着くはずだ。",
+          "kana": "でんしゃはじかんどおりにしゅっぱつしたので、さんじにはえきにつくはずだ。",
+          "ruby": "電《でん》車《しゃ》は時《じ》間《かん》どおりに出《しゅっ》発《ぱつ》したので、三《さん》時《じ》には駅《えき》に着《つ》くはずだ。",
+          "zh": "電車準時發車了，所以三點照理說應該會到車站。",
+          "audioPath": "data/audio/2026-12-19/adv_grammar_g-ni-chigainai_ctarget1.mp3"
+        },
+        {
+          "ja": "先週メールで連絡しておいたから、担当者は予定を知っているはずだ。",
+          "kana": "せんしゅうメールでれんらくしておいたから、たんとうしゃはよていをしっているはずだ。",
+          "ruby": "先《せん》週《しゅう》メールで連《れん》絡《らく》しておいたから、担《たん》当《とう》者《しゃ》は予《よ》定《てい》を知《し》っているはずだ。",
+          "zh": "上週已經用電子郵件聯絡過了，負責人應該知道行程才對。",
+          "audioPath": "data/audio/2026-12-19/adv_grammar_g-ni-chigainai_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E04",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "行動を順番に思い出せば、忘れ物の行方がすぐにわかるに違いない。",
+        "kana": "こうどうをじゅんばんにおもいだせば、わすれもののゆくえがすぐにわかるにちがいない。",
+        "ruby": "行《こう》動《どう》を順《じゅん》番《ばん》に思《おも》い出《だ》せば、忘《わす》れ物《もの》の行方《ゆくえ》がすぐにわかるに違《ちが》いない。",
+        "zh": "只要依序回想行動過程，一定馬上就能知道遺失物的下落。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-junban",
+          "v-omoidasu",
+          "v-yukue"
+        ],
+        "grammarIds": [
+          "g-ni-chigainai"
+        ],
+        "audioPath": "data/audio/2026-12-19/adv_example_E03.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "何か小さな手がかりを見落としているに違いないから、もう一度机の周りを見直そう。",
+        "kana": "なにかちいさなてがかりをみおとしているにちがいないから、もういちどつくえのまわりをみなおそう。",
+        "ruby": "何《なに》か小《ちい》さな手《て》がかりを見《み》落《お》としているに違《ちが》いないから、もう一《いち》度《ど》机《つくえ》の周《まわ》りを見《み》直《なお》そう。",
+        "zh": "一定是忽略了某個小線索，我們再重新檢查一次書桌周圍吧。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-tegakari",
+          "v-miotosu"
+        ],
+        "grammarIds": [
+          "g-ni-chigainai"
+        ],
+        "audioPath": "data/audio/2026-12-19/adv_example_E04.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "レシートの日時という証拠からすると、健太さんは昨日ここに寄ったに違いない。",
+        "kana": "レシートのにちじというしょうこからすると、けんたさんはきのうここによったにちがいない。",
+        "ruby": "レシートの日《にち》時《じ》という証《しょう》拠《こ》からすると、健《けん》太《た》さんは昨日《きのう》ここに寄《よ》ったに違《ちが》いない。",
+        "zh": "從收據上的日期時間這個證據來看，健太昨天一定是來過這裡沒錯。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-shoko"
+        ],
+        "grammarIds": [
+          "g-kara-suru-to",
+          "g-ni-chigainai"
+        ],
+        "audioPath": "data/audio/2026-12-19/adv_example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-kara-suru-to",
+    "pattern": "～からすると",
+    "tier": "core",
+    "level": "N3",
+    "connection": "名詞＋からすると",
+    "meaning": "從……來看、根據……來判斷",
+    "nuance": "以觀察到的跡象、物品狀態或他人立場作為推論或評價的起點，後半句多半搭配推測或判斷表現。",
+    "patternAudioPath": "data/audio/2026-12-19/adv_grammar_g-kara-suru-to_pattern.mp3",
+    "demoJa": "現場に残った手がかりからすると、まだ時間はあまり経っていない。",
+    "demoKana": "げんばにのこったてがかりからすると、まだじかんはあまりたっていない。",
+    "demoRuby": "現《げん》場《ば》に残《のこ》った手《て》がかりからすると、まだ時《じ》間《かん》はあまり経《た》っていない。",
+    "demoZh": "從現場留下的線索來看，時間應該還沒過多久。",
+    "demoAudioPath": "data/audio/2026-12-19/adv_grammar_g-kara-suru-to_demo.mp3",
+    "contrast": {
+      "target": "～によると",
+      "difference": "「～によると」用於引用新聞、天氣預報或他人的話等資訊來源（「據……所說」）；「～からすると」則是根據眼前的線索或立場自行推敲判斷（「從……這點來看」）。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "部屋の明かりがついている様子からすると、誰かまだ中にいるようだ。",
+          "kana": "へやのあかりがついているようすからすると、だれかまだなかにいるようだ。",
+          "ruby": "部《へ》屋《や》の明《あ》かりがついている様《よう》子《す》からすると、誰《だれ》かまだ中《なか》にいるようだ。",
+          "zh": "從房間燈還亮著的樣子來看，裡面似乎還有人。",
+          "audioPath": "data/audio/2026-12-19/adv_grammar_g-kara-suru-to_cmain1.mp3"
+        },
+        {
+          "ja": "彼の普段の性格からすると、約束の時間を忘れるとは考えにくい。",
+          "kana": "かれのふだんのせいかくからすると、やくそくのじかんをわすれるとはかんがえにくい。",
+          "ruby": "彼《かれ》の普《ふ》段《だん》の性《せい》格《かく》からすると、約《やく》束《そく》の時《じ》間《かん》を忘《わす》れるとは考《かんが》えにくい。",
+          "zh": "從他平時的個性來看，很難想像他會忘記約定的時間。",
+          "audioPath": "data/audio/2026-12-19/adv_grammar_g-kara-suru-to_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "天気予報によると、今夜から明日の朝にかけて雨が降るそうだ。",
+          "kana": "てんきよほうによると、こんやからあしたのあさにかけてあめがふるそうだ。",
+          "ruby": "天《てん》気《き》予《よ》報《ほう》によると、今《こん》夜《や》から明日《あした》の朝《あさ》にかけて雨《あめ》が降《ふ》るそうだ。",
+          "zh": "根據氣象預報，今晚到明天早上似乎會下雨。",
+          "audioPath": "data/audio/2026-12-19/adv_grammar_g-kara-suru-to_ctarget1.mp3"
+        },
+        {
+          "ja": "先生のメモによると、次の会議は木曜日の午後に変更されたらしい。",
+          "kana": "せんせいのメモによると、つぎのかいぎはもくようびのごごにへんこうされたらしい。",
+          "ruby": "先《せん》生《せい》のメモによると、次《つぎ》の会《かい》議《ぎ》は木《もく》曜《よう》日《び》の午《ご》後《ご》に変《へん》更《こう》されたらしい。",
+          "zh": "根據老師的筆記，下次會議似乎改到星期四下午了。",
+          "audioPath": "data/audio/2026-12-19/adv_grammar_g-kara-suru-to_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E05",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "ノートに書かれた手がかりからすると、持ち主はまだ近くにいると推理できる。",
+        "kana": "ノートにかかれたてがかりからすると、もちぬしはまだちかくにいるとすいりできる。",
+        "ruby": "ノートに書《か》かれた手《て》がかりからすると、持《も》ち主《ぬし》はまだ近《ちか》くにいると推《すい》理《り》できる。",
+        "zh": "從筆記本上寫的線索來看，可以推理出物主還在附近。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-tegakari",
+          "v-suiri-suru"
+        ],
+        "grammarIds": [
+          "g-kara-suru-to"
+        ],
+        "audioPath": "data/audio/2026-12-19/adv_example_E01.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "さっき聞いた話の順番からすると、このメモは昼休みの後に書かれたようだ。",
+        "kana": "さっききいたはなしのじゅんばんからすると、このメモはひるやすみのあとにかかれたようだ。",
+        "ruby": "さっき聞《き》いた話《はなし》の順《じゅん》番《ばん》からすると、このメモは昼《ひる》休《やす》みの後《あと》に書《か》かれたようだ。",
+        "zh": "從剛才聽到的事情順序來看，這張便條似乎是在午休過後寫的。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-junban"
+        ],
+        "grammarIds": [
+          "g-kara-suru-to"
+        ],
+        "audioPath": "data/audio/2026-12-19/adv_example_E05.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "レシートの日時という証拠からすると、健太さんは昨日ここに寄ったに違いない。",
+        "kana": "レシートのにちじというしょうこからすると、けんたさんはきのうここによったにちがいない。",
+        "ruby": "レシートの日《にち》時《じ》という証《しょう》拠《こ》からすると、健《けん》太《た》さんは昨日《きのう》ここに寄《よ》ったに違《ちが》いない。",
+        "zh": "從收據上的日期時間這個證據來看，健太昨天一定是來過這裡沒錯。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-shoko"
+        ],
+        "grammarIds": [
+          "g-kara-suru-to",
+          "g-ni-chigainai"
+        ],
+        "audioPath": "data/audio/2026-12-19/adv_example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-hazu-ga-nai",
+    "pattern": "～はずがない",
+    "tier": "support",
+    "level": "N3",
+    "connection": "動詞普通形／い形容詞普通形／な形容詞＋な／名詞＋の＋はずがない",
+    "meaning": "不可能……、沒道理……",
+    "nuance": "根據明確的事實、常識或時間條件，強烈否定某件事發生的可能性，在推理過程中常常用來排除不合理的假設。",
+    "patternAudioPath": "data/audio/2026-12-19/adv_grammar_g-hazu-ga-nai_pattern.mp3",
+    "demoJa": "鍵がかかっていた部屋に、誰かが入れたはずがない。",
+    "demoKana": "かぎがかかっていたへやに、だれかがはいれたはずがない。",
+    "demoRuby": "鍵《かぎ》がかかっていた部《へ》屋《や》に、誰《だれ》かが入《はい》れたはずがない。",
+    "demoZh": "上了鎖的房間，不可能有人進得去。",
+    "demoAudioPath": "data/audio/2026-12-19/adv_grammar_g-hazu-ga-nai_demo.mp3",
+    "contrast": {
+      "target": "～わけではない",
+      "difference": "「～はずがない」表示從條件判斷「完全不可能發生」；「～わけではない」則屬於部分否定，表示「並不是……（雖然看起來像，但並非全部如此）」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "五分前に駅を出たばかりだから、もう家に着いているはずがない。",
+          "kana": "ごふんまえにえきをでたばかりだから、もういえについているはずがない。",
+          "ruby": "五《ご》分《ふん》前《まえ》に駅《えき》を出《で》たばかりだから、もう家《いえ》に着《つ》いているはずがない。",
+          "zh": "五分鐘前才剛離開車站而已，不可能現在已經到家了。",
+          "audioPath": "data/audio/2026-12-19/adv_grammar_g-hazu-ga-nai_cmain1.mp3"
+        },
+        {
+          "ja": "いつも真面目な佐藤さんが、連絡せずに休むはずがない。",
+          "kana": "いつもまじめなさとうさんが、れんらくせずにやすむはずがない。",
+          "ruby": "いつも真《ま》面《じ》目《め》な佐《さ》藤《とう》さんが、連《れん》絡《らく》せずに休《やす》むはずがない。",
+          "zh": "向來認真的佐藤，不可能不聯絡就請假。",
+          "audioPath": "data/audio/2026-12-19/adv_grammar_g-hazu-ga-nai_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "推理小説は好きだが、難しい本ばかり読んでいるわけではない。",
+          "kana": "すいりしょうせつはすきだが、むずかしいほんばかりよんでいるわけではない。",
+          "ruby": "推《すい》理《り》小《しょう》説《せつ》は好《す》きだが、難《むずか》しい本《ほん》ばかり読《よ》んでいるわけではない。",
+          "zh": "雖然喜歡推理小說，但並不是只看艱深的書。",
+          "audioPath": "data/audio/2026-12-19/adv_grammar_g-hazu-ga-nai_ctarget1.mp3"
+        },
+        {
+          "ja": "部屋が暗いからといって、誰もいないというわけではない。",
+          "kana": "へやがくらいからといって、だれもいないというわけではない。",
+          "ruby": "部《へ》屋《や》が暗《くら》いからといって、誰《だれ》もいないというわけではない。",
+          "zh": "雖說房間裡暗暗的，但並不代表裡面沒有人。",
+          "audioPath": "data/audio/2026-12-19/adv_grammar_g-hazu-ga-nai_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-19"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "窓にも鍵をかけていたし、誰かが入った証拠もないから、盗まれたはずがない。",
+        "kana": "まどにもかぎをかけていたし、だれかがはいったしょうこもないから、ぬすまれたはずがない。",
+        "ruby": "窓《まど》にも鍵《かぎ》をかけていたし、誰《だれ》かが入《はい》った証《しょう》拠《こ》もないから、盗《ぬす》まれたはずがない。",
+        "zh": "窗戶也有上鎖，而且也沒有別人進來的證據，所以不可能是被偷走了。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-kagi-wo-kakeru",
+          "v-shoko"
+        ],
+        "grammarIds": [
+          "g-hazu-ga-nai"
+        ],
+        "audioPath": "data/audio/2026-12-19/adv_example_E02.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "部屋の中を全部調べたのだから、ファイルの行方を知るためのメモを見落とすはずがない。",
+        "kana": "へやのなかをぜんぶしらべたのだから、ファイルのゆくえをしるためのメモをみおとすはずがない。",
+        "ruby": "部《へ》屋《や》の中《なか》を全《ぜん》部《ぶ》調《しら》べたのだから、ファイルの行方《ゆくえ》を知《し》るためのメモを見《み》落《お》とすはずがない。",
+        "zh": "都已經把房間裡徹底搜查過一遍了，不可能會漏看用來追查資料夾下落的便條。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-yukue",
+          "v-miotosu"
+        ],
+        "grammarIds": [
+          "g-hazu-ga-nai"
+        ],
+        "audioPath": "data/audio/2026-12-19/adv_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-maeni",
+    "pattern": "～まえに",
+    "tier": "support",
+    "level": "N5",
+    "connection": "動詞辭書形／名詞＋の＋まえに",
+    "meaning": "在～之前",
+    "nuance": "接在「動詞辭書形」或「名詞＋の」後面，表示在某個動作或時間發生之前，先行完成主要子句的動作。",
+    "patternAudioPath": "data/audio/2026-12-20/beg_grammar_g-maeni_pattern.mp3",
+    "demoJa": "寝るまえに、本を読みます。",
+    "demoKana": "ねるまえに、ほんをよみます。",
+    "demoRuby": "寝《ね》るまえに、本《ほん》を読《よ》みます。",
+    "demoZh": "睡覺前看書。",
+    "demoAudioPath": "data/audio/2026-12-20/beg_grammar_g-maeni_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E05"
+    ],
+    "dates": [
+      "2026-12-20"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "食事のまえに、ケーキの写真を撮りました。",
+        "kana": "しょくじのまえに、ケーキのしゃしんをとりました。",
+        "ruby": "食事《しょくじ》のまえに、ケーキの写真《しゃしん》を撮《と》りました。",
+        "zh": "吃飯前，拍了蛋糕的照片。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-shashin",
+          "v-toru"
+        ],
+        "grammarIds": [
+          "g-maeni"
+        ],
+        "audioPath": "data/audio/2026-12-20/beg_example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-kotoninaru",
+    "pattern": "～ことになる／～ことになった",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞辭書形・ない形＋ことになる／ことになった",
+    "meaning": "決定……、變成……（客觀決定或結果）",
+    "nuance": "表示由公司、店家、外在規定或情況促成的客觀決定或自然結果，而非說話者個人單方面的心意；常用過去式「～ことになった」向他人說明結果。",
+    "patternAudioPath": "data/audio/2026-12-20/grammar_g-kotoninaru_pattern.mp3",
+    "demoJa": "店に在庫がなかったので、別の商品を買うことになりました。",
+    "demoKana": "みせにざいこがなかったので、べつのしょうひんをかうことになりました。",
+    "demoRuby": "店《みせ》に在《ざい》庫《こ》がなかったので、別《べつ》の商《しょう》品《ひん》を買《か》うことになりました。",
+    "demoZh": "因為店裡沒有庫存，最後變成改買其他商品了。",
+    "demoAudioPath": "data/audio/2026-12-20/grammar_g-kotoninaru_demo.mp3",
+    "contrast": {
+      "target": "～ことにする",
+      "difference": "「～ことになる」強調因外在環境、團體討論或店家規定而形成的客觀決定；「～ことにする」則強調說話者「自己主動下定決心」做某件事。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "来月から新しいチームで働くことになりました。",
+          "kana": "らいげつからあたらしいチームではたらくことになりました。",
+          "ruby": "来《らい》月《げつ》から新《あたら》しいチームで働《はたら》くことになりました。",
+          "zh": "（公司安排）決定下個月起我要在新團隊工作了。",
+          "audioPath": "data/audio/2026-12-20/grammar_g-kotoninaru_cmain1.mp3"
+        },
+        {
+          "ja": "雨が降ってきたので、週末のピクニックは中止することになりました。",
+          "kana": "あめがふってきたので、しゅうまつのピクニックはちゅうしすることになりました。",
+          "ruby": "雨《あめ》が降《ふ》ってきたので、週《しゅう》末《まつ》のピクニックは中《ちゅう》止《し》することになりました。",
+          "zh": "因為下起雨了，大家決定取消週末的野餐。",
+          "audioPath": "data/audio/2026-12-20/grammar_g-kotoninaru_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "健康のために、来月から毎日歩くことにしました。",
+          "kana": "けんこうのために、らいげつからまいにちあるくことにしました。",
+          "ruby": "健《けん》康《こう》のために、来《らい》月《げつ》から毎《まい》日《にち》歩《ある》くことにしました。",
+          "zh": "為了健康，我（自己）決定下個月起每天走路。",
+          "audioPath": "data/audio/2026-12-20/grammar_g-kotoninaru_ctarget1.mp3"
+        },
+        {
+          "ja": "甘いものを食べすぎないように、今日は紅茶だけを飲むことにします。",
+          "kana": "あまいものをたべすぎないように、きょうはこうちゃだけをのむことにします。",
+          "ruby": "甘《あま》いものを食《た》べすぎないように、今日《きょう》は紅《こう》茶《ちゃ》だけを飲《の》むことにします。",
+          "zh": "為了不要吃太多甜食，今天我決定只喝紅茶。",
+          "audioPath": "data/audio/2026-12-20/grammar_g-kotoninaru_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E04"
+    ],
+    "dates": [
+      "2026-12-20"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "ほしいお菓子が売り切れだったので、代わりに別のケーキを選ぶことになりました。",
+        "kana": "ほしいおかしがうりきれだったので、かわりにべつのケーキをえらぶことになりました。",
+        "ruby": "ほしいお菓《か》子《し》が売《う》り切《き》れだったので、代《か》わりに別《べつ》のケーキを選《えら》ぶことになりました。",
+        "zh": "因為想買的點心賣完了，最後改選了別的蛋糕。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-kawari",
+          "v-erabu"
+        ],
+        "grammarIds": [
+          "g-kotoninaru"
+        ],
+        "audioPath": "data/audio/2026-12-20/example_E03.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "年末の忘年会では、広い部屋の代わりに、おしゃれな絵を飾ったカフェを使うことになりました。",
+        "kana": "ねんまつのぼうねんかいでは、ひろいへやのかわりに、おしゃれなえをかざったカフェをつかうことになりました。",
+        "ruby": "年《ねん》末《まつ》の忘《ぼう》年《ねん》会《かい》では、広《ひろ》い部《へ》屋《や》の代《か》わりに、おしゃれな絵《え》を飾《かざ》ったカフェを使《つか》うことになりました。",
+        "zh": "年末的忘年會決定不用大包廂，改去一間裝飾著時髦畫作的咖啡廳舉辦。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-kawari",
+          "v-kazaru"
+        ],
+        "grammarIds": [
+          "g-kotoninaru"
+        ],
+        "audioPath": "data/audio/2026-12-20/example_E04.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-teoku",
+    "pattern": "～ておく",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞て形＋おく",
+    "meaning": "事先……、預先做好……",
+    "nuance": "表示為了接下來的活動順利進行或避免麻煩，事先完成某個準備動作；在口語中「～ておく」常縮略成「～とく」。",
+    "patternAudioPath": "data/audio/2026-12-20/grammar_g-teoku_pattern.mp3",
+    "demoJa": "限定グッズの抽選は、前もってネットで申し込んでおきます。",
+    "demoKana": "げんていグッズのちゅうせんは、まえもってネットでもうしこんでおきます。",
+    "demoRuby": "限《げん》定《てい》グッズの抽《ちゅう》選《せん》は、前《まえ》もってネットで申《もう》し込《こ》んでおきます。",
+    "demoZh": "限定商品的抽選，我會先在網路上報名好。",
+    "demoAudioPath": "data/audio/2026-12-20/grammar_g-teoku_demo.mp3",
+    "contrast": {
+      "target": "～てみる",
+      "difference": "「～ておく」指為了後續目的而「事先準備好」；「～てみる」則是「試著做看看」以了解效果或體驗結果，兩者意圖不同。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "旅行の前に、駅のコインロッカーの場所を調べておきました。",
+          "kana": "りょこうのまえに、えきのコインロッカーのばしょをしらべておきました。",
+          "ruby": "旅《りょ》行《こう》の前《まえ》に、駅《え》のコインロッカーの場《ば》所《しょ》を調《しら》べておきました。",
+          "zh": "旅行前，我事先查好了車站投幣式置物櫃的位置。",
+          "audioPath": "data/audio/2026-12-20/grammar_g-teoku_cmain1.mp3"
+        },
+        {
+          "ja": "友達が来る前に、テーブルの上をきれいにしておきます。",
+          "kana": "ともだちがくるまえに、テーブルのうえをきれいにしておきます。",
+          "ruby": "友《とも》達《だち》が来《く》る前《まえ》に、テーブルの上《うえ》をきれいにしておきます。",
+          "zh": "在朋友來之前，我先把桌面整理乾淨。",
+          "audioPath": "data/audio/2026-12-20/grammar_g-teoku_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "新しい写真アプリが使いやすいか、一度使ってみます。",
+          "kana": "あたらしいしゃしんアプリがつかいやすいか、いちどつかってみます。",
+          "ruby": "新《あたら》しい写《しゃ》真《しん》アプリが使《つか》いやすいか、一《いち》度《ど》使《つか》ってみます。",
+          "zh": "這個新的修圖 App 好不好用，我先用用看。",
+          "audioPath": "data/audio/2026-12-20/grammar_g-teoku_ctarget1.mp3"
+        },
+        {
+          "ja": "店員さんにおすすめの味を聞いてみましょう。",
+          "kana": "てんいんさんにおすすめのあじをきいてみましょう。",
+          "ruby": "店《てん》員《いん》さんにおすすめの味《あじ》を聞《き》いてみましょう。",
+          "zh": "我們來問問看店員推薦什麼口味吧。",
+          "audioPath": "data/audio/2026-12-20/grammar_g-teoku_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-20"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "限定のグッズはネットで申し込んでおけば、その日並ばなくても大丈夫ですよ。",
+        "kana": "げんていのグッズはネットでもうしこんでおけば、そのひならばなくてもだいじょうぶですよ。",
+        "ruby": "限《げん》定《てい》のグッズはネットで申《もう》し込《こ》んでおけば、その日《ひ》並《なら》ばなくても大《だい》丈《じょう》夫《ぶ》ですよ。",
+        "zh": "限定商品只要先在網路上報名好，當天就不用排隊了喔。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-moushikomu",
+          "v-narabu"
+        ],
+        "grammarIds": [
+          "g-teoku"
+        ],
+        "audioPath": "data/audio/2026-12-20/example_E05.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "旅行の前にカメラのアプリを設定しておくと、自然な写真が撮りやすいです。",
+        "kana": "りょこうのまえにカメラのアプリをせっていしておくと、しぜんなしゃしんがとりやすいです。",
+        "ruby": "旅《りょ》行《こう》の前《まえ》にカメラのアプリを設《せっ》定《てい》しておくと、自《し》然《ぜん》な写《しゃ》真《しん》が撮《と》りやすいです。",
+        "zh": "旅行前先設定好相機 App 的話，比較容易拍出自然的照片。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-settei",
+          "v-shizen"
+        ],
+        "grammarIds": [
+          "g-teoku"
+        ],
+        "audioPath": "data/audio/2026-12-20/example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-kawari-ni",
+    "pattern": "～の代わりに／～代わりに",
+    "tier": "core",
+    "level": "N3",
+    "connection": "名詞＋の代わりに／動詞辭書形・た形＋代わりに",
+    "meaning": "代替……；作為……的替代／補償",
+    "nuance": "表示不用原本預定的人事物，改由另一方代替；也可表示做某件事作為另一件事的交換或補償。接名詞時加「の」。",
+    "patternAudioPath": "data/audio/2026-12-20/adv_grammar_g-kawari-ni_pattern.mp3",
+    "demoJa": "品切れだった新作の代わりに、定番のケーキを買って帰った。",
+    "demoKana": "しなぎれだったしんさくのかわりに、ていばんのケーキをかってかえった。",
+    "demoRuby": "品切《しなぎ》れだった新作《しんさく》の代《か》わりに、定番《ていばん》のケーキを買《か》って帰《かえ》った。",
+    "demoZh": "作為售罄新品的替代，買了經典款蛋糕回家。",
+    "demoAudioPath": "data/audio/2026-12-20/adv_grammar_g-kawari-ni_demo.mp3",
+    "contrast": {
+      "target": "～ではなく",
+      "difference": "「～ではなく」單純否定前者、選擇後者（不是前者而是後者）；「～の代わりに」則帶有以某事物替代原本目標或相互補償的語氣。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "電車が止まったので、電車の代わりにバスで通勤した。",
+          "kana": "でんしゃがとまったので、でんしゃのかわりにバスでつうきんした。",
+          "ruby": "電車《でんしゃ》が止《と》まったので、電車《でんしゃ》の代《か》わりにバスで通勤《つうきん》した。",
+          "zh": "因為電車停駛，所以改搭公車代替電車通勤。",
+          "audioPath": "data/audio/2026-12-20/adv_grammar_g-kawari-ni_cmain1.mp3"
+        },
+        {
+          "ja": "料理を作らない代わりに、食後の片付けは私が担当します。",
+          "kana": "りょうりをつくらないかわりに、しょくごのかたづけはわたしがたんとうします。",
+          "ruby": "料理《りょうり》を作《つく》らない代《か》わりに、食後《しょくご》の片付《かたづ》けは私《わたし》が担当《たんとう》します。",
+          "zh": "作為沒做菜的交換，飯後的收拾由我來負責。",
+          "audioPath": "data/audio/2026-12-20/adv_grammar_g-kawari-ni_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "今日はバスではなく、歩いて駅まで行くつもりだ。",
+          "kana": "きょうはバスではなく、あるいてえきまでいくつもりだ。",
+          "ruby": "今日《きょう》はバスではなく、歩《ある》いて駅《えき》まで行《い》くつもりだ。",
+          "zh": "今天不是搭公車，而是打算走路去車站。",
+          "audioPath": "data/audio/2026-12-20/adv_grammar_g-kawari-ni_ctarget1.mp3"
+        },
+        {
+          "ja": "流行ではなく、自分が長く使えるデザインを選びたい。",
+          "kana": "りゅうこうではなく、じぶんがながくつかえるデザインをえらびたい。",
+          "ruby": "流行《りゅうこう》ではなく、自分《じぶん》が長《なが》く使《つか》えるデザインを選《えら》びたい。",
+          "zh": "不是看流行，而是想選擇自己能長久使用的設計。",
+          "audioPath": "data/audio/2026-12-20/adv_grammar_g-kawari-ni_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-20"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "目当ての紅茶が売り切れたので、代わりに季節限定のハーブティーを買った。",
+        "kana": "めあてのこうちゃがうりきれたので、かわりにきせつげんていのハーブティーをかった。",
+        "ruby": "目当《めあ》ての紅茶《こうちゃ》が売《う》り切《き》れたので、代《か》わりに季節限定《きせつげんてい》のハーブティーを買《か》った。",
+        "zh": "原本想買的紅茶賣完了，所以我改買季節限定的花草茶作為替代。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-urikireru",
+          "v-gentei"
+        ],
+        "grammarIds": [
+          "g-kawari-ni"
+        ],
+        "audioPath": "data/audio/2026-12-20/adv_example_E02.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "最近の写真は昔に比べて鮮やかだが、派手な設定の代わりに柔らかな印象を大切にしている。",
+        "kana": "さいきんのしゃしんはむかしにくらべてあざやかだが、はでなせっていのかわりにやわらかないんしょうをたいせつにしている。",
+        "ruby": "最近《さいきん》の写真《しゃしん》は昔《むかし》に比《くら》べて鮮《あざ》やかだが、派手《はで》な設定《せってい》の代《か》わりに柔《やわ》らかな印象《いんしょう》を大切《たいせつ》にしている。",
+        "zh": "最近的照片跟以前相比色彩更鮮豔，但我捨棄華麗設定，改為重視柔和的印象。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-settei",
+          "v-inshou"
+        ],
+        "grammarIds": [
+          "g-ni-kurabete",
+          "g-kawari-ni"
+        ],
+        "audioPath": "data/audio/2026-12-20/adv_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-zu-ni",
+    "pattern": "～ずに",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞ない形（去掉「ない」）＋ずに（する→せずに）",
+    "meaning": "不……就……、沒有……而……",
+    "nuance": "表示在未進行前項動作的狀態下進行後項動作。屬於較精簡、偏書面或正式說明的表現，特別注意「する」會變化為「せずに」。",
+    "patternAudioPath": "data/audio/2026-12-20/adv_grammar_g-zu-ni_pattern.mp3",
+    "demoJa": "事前にネットで申し込んだので、当日は店頭に並ばずに済んだ。",
+    "demoKana": "じぜんにネットでもうしこんだので、とうじつはてんとうにならばずにすんだ。",
+    "demoRuby": "事前《じぜん》にネットで申《もう》し込《こ》んだので、当日《とうじつ》は店頭《てんとう》に並《なら》ばずに済《す》んだ。",
+    "demoZh": "因為事先在網路上報名了，當天不用在店門口排隊就解決了。",
+    "demoAudioPath": "data/audio/2026-12-20/adv_grammar_g-zu-ni_demo.mp3",
+    "contrast": {
+      "target": "～ないで",
+      "difference": "兩者皆表「不……而……」，「～ないで」較口語，且可接「ください」表示請求；「～ずに」語氣較書面精煉，常與「済む」搭配，不可直接接「ください」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "メモを取らずに話を聞いたため、細かい条件を忘れてしまった。",
+          "kana": "メモをとらずにはなしをきいたため、こまかいじょうけんをわすれてしまった。",
+          "ruby": "メモを取《と》らずに話《はなし》を聞《き》いたため、細《こま》かい条件《じょうけん》を忘《わす》れてしまった。",
+          "zh": "因為沒做筆記就聽講，結果忘記了詳細條件。",
+          "audioPath": "data/audio/2026-12-20/adv_grammar_g-zu-ni_cmain1.mp3"
+        },
+        {
+          "ja": "強いフィルターを使わずに、そのままの明るさで写真を保存した。",
+          "kana": "つよいフィルターをつかわずに、そのままのあかるさでしゃしんをほぞんした。",
+          "ruby": "強《つよ》いフィルターを使《つか》わずに、そのままの明《あか》るさで写真《しゃしん》を保存《ほぞん》した。",
+          "zh": "不使用強烈濾鏡，就照原本的亮度保存了照片。",
+          "audioPath": "data/audio/2026-12-20/adv_grammar_g-zu-ni_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "写真を撮る時は、あまり加工しないで自然な色を残したい。",
+          "kana": "しゃしんをとるときは、あまりかこうしないでしぜんないろをのこしたい。",
+          "ruby": "写真《しゃしん》を撮《と》る時《とき》は、あまり加工《かこう》しないで自然《しぜん》な色《いろ》を残《のこ》したい。",
+          "zh": "拍照時不想做太多修圖，想保留自然的色彩。",
+          "audioPath": "data/audio/2026-12-20/adv_grammar_g-zu-ni_ctarget1.mp3"
+        },
+        {
+          "ja": "分からないところがあれば、遠慮しないで店員に聞いてください。",
+          "kana": "わからないところがあれば、えんりょしないでてんいんにきいてください。",
+          "ruby": "分《わ》からないところがあれば、遠慮《えんりょ》しないで店員《てんいん》に聞《き》いてください。",
+          "zh": "如果有不清楚的地方，請別客氣直接問店員。",
+          "audioPath": "data/audio/2026-12-20/adv_grammar_g-zu-ni_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-20"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "限定グッズの抽選に申し込んだので、当日は並ばずに受け取れる。",
+        "kana": "げんていグッズのちゅうせんにもうしこんだので、とうじつはならばずにうけとれる。",
+        "ruby": "限定《げんてい》グッズの抽選《ちゅうせん》に申《もう》し込《こ》んだので、当日《とうじつ》は並《なら》ばずに受《う》け取《と》れる。",
+        "zh": "因為報名了限量周邊商品的抽選，當天不用排隊就能領取。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-gentei",
+          "v-moushikomu"
+        ],
+        "grammarIds": [
+          "g-zu-ni"
+        ],
+        "audioPath": "data/audio/2026-12-20/adv_example_E03.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "写真アプリの設定を見直して、強い加工をせずに自然な色合いで残した。",
+        "kana": "しゃしんアプリのせっていをみなおして、つよいかこうをせずにしぜんないろあいでのこした。",
+        "ruby": "写真《しゃしん》アプリの設定《せってい》を見直《みなお》して、強《つよ》い加工《かこう》をせずに自然《しぜん》な色合《いろあ》いで残《のこ》した。",
+        "zh": "重新調整修圖應用程式的設定，不做強烈加工而保留自然的色調。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-settei"
+        ],
+        "grammarIds": [
+          "g-zu-ni"
+        ],
+        "audioPath": "data/audio/2026-12-20/adv_example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ni-kurabete",
+    "pattern": "～に比べて",
+    "tier": "support",
+    "level": "N3",
+    "connection": "名詞＋に比べて（は）",
+    "meaning": "與……相比、較……而言",
+    "nuance": "將兩項事物放在一起對照，說明另一方的程度、性質或今昔變化。常見於新聞報導、生活感想與文化觀察的比較句中。",
+    "patternAudioPath": "data/audio/2026-12-20/adv_grammar_g-ni-kurabete_pattern.mp3",
+    "demoJa": "十年前に比べて、今はスマートフォンの機能が大きく進化した。",
+    "demoKana": "じゅうねんまえにくらべて、いまはスマートフォンのきのうがおおきくしんかした。",
+    "demoRuby": "十年前《じゅうねんまえ》に比《くら》べて、今《いま》はスマートフォンの機能《きのう》が大《おお》きく進化《しんか》した。",
+    "demoZh": "與十年前相比，現在智慧型手機的功能大幅進化了。",
+    "demoAudioPath": "data/audio/2026-12-20/adv_grammar_g-ni-kurabete_demo.mp3",
+    "contrast": {
+      "target": "～より",
+      "difference": "「～より」單純表示兩者高低或程度比較（前者比後者更……）；「～に比べて」則強調把兩者並置對照後的差異或變化，常用於客觀分析或今昔對比。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "今年の冬は去年に比べて、街のイルミネーションが華やかに見える。",
+          "kana": "ことしのふゆはきょねんにくらべて、まちのイルミネーションがはなやかにみえる。",
+          "ruby": "今年《ことし》の冬《ふゆ》は去年《きょねん》に比《くら》べて、街《まち》のイルミネーションが華《はな》やかに見《み》える。",
+          "zh": "今年的冬天跟去年相比，街上的燈飾看起來更華麗。",
+          "audioPath": "data/audio/2026-12-20/adv_grammar_g-ni-kurabete_cmain1.mp3"
+        },
+        {
+          "ja": "学生時代に比べて自由に使える時間は減ったが、充実感はある。",
+          "kana": "がくせいじだいにくらべてじゆうにつかえるじかんはへったが、じゅうじつかんはある。",
+          "ruby": "学生時代《がくせいじだい》に比《くら》べて自由《じゆう》に使《つか》える時間《じかん》は減《へ》ったが、充実感《じゅうじつかん》はある。",
+          "zh": "與學生時代相比能自由運用的時間變少了，但很有充實感。",
+          "audioPath": "data/audio/2026-12-20/adv_grammar_g-ni-kurabete_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "甘いお菓子より、少し苦味のあるコーヒーのほうが好みです。",
+          "kana": "あまいおかしより、すこしにがみのあるコーヒーのほうがこのみです。",
+          "ruby": "甘《あま》いお菓子《かし》より、少《すこ》し苦味《にがみ》のあるコーヒーのほうが好《この》みです。",
+          "zh": "比起甜食，我更喜歡帶點苦味的咖啡。",
+          "audioPath": "data/audio/2026-12-20/adv_grammar_g-ni-kurabete_ctarget1.mp3"
+        },
+        {
+          "ja": "休日は外へ出かけるより、家でゆっくり読書をする人が多い。",
+          "kana": "きゅうじつはそとへでかけるより、いえでゆっくりどくしょをするひとがおおい。",
+          "ruby": "休日《きゅうじつ》は外《そと》へ出《で》かけるより、家《いえ》でゆっくり読書《どくしょ》をする人《ひと》が多《おお》い。",
+          "zh": "比起假日出門，在家悠閒看書的人更多。",
+          "audioPath": "data/audio/2026-12-20/adv_grammar_g-ni-kurabete_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E07",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-20"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "linkedExamples": [
+      {
+        "id": "E07",
+        "ja": "学生時代に比べて今は忙しいけれど、昔の思い出を話すと心が温まる。",
+        "kana": "がくせいじだいにくらべていまはいそがしいけれど、むかしのおもいでをはなすとこころがあたたまる。",
+        "ruby": "学生時代《がくせいじだい》に比《くら》べて今《いま》は忙《いそが》しいけれど、昔《むかし》の思《おも》い出《で》を話《はな》すと心《こころ》が温《あたた》まる。",
+        "zh": "雖然跟學生時代相比現在很忙碌，但聊起以前的回憶時心裡會感到溫暖。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-omoide"
+        ],
+        "grammarIds": [
+          "g-ni-kurabete"
+        ],
+        "audioPath": "data/audio/2026-12-20/adv_example_E07.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "最近の写真は昔に比べて鮮やかだが、派手な設定の代わりに柔らかな印象を大切にしている。",
+        "kana": "さいきんのしゃしんはむかしにくらべてあざやかだが、はでなせっていのかわりにやわらかないんしょうをたいせつにしている。",
+        "ruby": "最近《さいきん》の写真《しゃしん》は昔《むかし》に比《くら》べて鮮《あざ》やかだが、派手《はで》な設定《せってい》の代《か》わりに柔《やわ》らかな印象《いんしょう》を大切《たいせつ》にしている。",
+        "zh": "最近的照片跟以前相比色彩更鮮豔，但我捨棄華麗設定，改為重視柔和的印象。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-settei",
+          "v-inshou"
+        ],
+        "grammarIds": [
+          "g-ni-kurabete",
+          "g-kawari-ni"
+        ],
+        "audioPath": "data/audio/2026-12-20/adv_example_E08.mp3"
       }
     ]
   }

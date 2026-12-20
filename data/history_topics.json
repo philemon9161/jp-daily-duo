@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-17T11:40:26+08:00",
+  "updatedAt": "2026-12-20T20:34:37+08:00",
   "entries": [
     {
       "date": "2026-12-15",
@@ -11,7 +11,10 @@
       "titleKey": "お店での在庫確認と発売中止のお知らせ",
       "urls": [
         "https://news.yahoo.co.jp/articles/61c1b0df96f5ef94ec2732b3af75d715a7f3f576?source=rss"
-      ]
+      ],
+      "subTopic": null,
+      "selectionMode": null,
+      "catalogIds": []
     },
     {
       "date": "2026-12-16",
@@ -23,7 +26,10 @@
       "urls": [
         "https://www.j-cast.com/2026/12/16519872.html",
         "https://news.yahoo.co.jp/pickup/6606436?source=rss"
-      ]
+      ],
+      "subTopic": null,
+      "selectionMode": null,
+      "catalogIds": []
     },
     {
       "date": "2026-12-17",
@@ -34,7 +40,10 @@
       "titleKey": "バンクシーの新しい作品と街のアートについての会話",
       "urls": [
         "https://www.bbc.co.uk/news/articles/cw8dvznpd19yo?at_medium=RSS&at_campaign=rss"
-      ]
+      ],
+      "subTopic": null,
+      "selectionMode": null,
+      "catalogIds": []
     },
     {
       "date": "2026-12-18",
@@ -45,7 +54,38 @@
       "titleKey": "写真加工アプリで生成aiをオフにする新しい設定",
       "urls": [
         "https://www.itmedia.co.jp/news/article/2612/17/2000004110/"
+      ],
+      "subTopic": null,
+      "selectionMode": null,
+      "catalogIds": []
+    },
+    {
+      "date": "2026-12-19",
+      "week": "2026-W51",
+      "categoryCode": "drama_anime",
+      "titleZh": "重啟人生：家庭餐廳的懷舊與假設閒聊",
+      "subtitleJa": "ファミレスで昔を思い出しながら語り合う夜",
+      "titleKey": "ファミレスで昔を思い出しながら語り合う夜",
+      "urls": [],
+      "subTopic": null,
+      "selectionMode": "catalog",
+      "catalogIds": [
+        "da-int-04",
+        "da-beg-03",
+        "da-adv-03"
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "week": "2026-W51",
+      "categoryCode": "review",
+      "titleZh": "年末週末咖啡聚：一週生活話題總複習",
+      "subtitleJa": "カフェで振り返る一週間の出来事と会話",
+      "titleKey": "カフェで振り返る一週間の出来事と会話",
+      "urls": [],
+      "subTopic": null,
+      "selectionMode": "catalog",
+      "catalogIds": []
     }
   ]
 }

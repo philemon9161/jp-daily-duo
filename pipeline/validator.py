@@ -407,6 +407,14 @@ def _collect_zh_fields_for_block(
             fields.append((full, val, strict_no_hira))
 
     _add("canDoZh", block.get("canDoZh"), True)
+    if prefix:
+        _add("titleZh", block.get("titleZh"), True)
+        _add("backgroundZh", block.get("backgroundZh"), True)
+    fw = block.get("featuredWork")
+    if isinstance(fw, dict):
+        _add("featuredWork.titleZh", fw.get("titleZh"), True)
+        _add("featuredWork.speechStyle", fw.get("speechStyle"), False)
+        _add("featuredWork.watchNoteZh", fw.get("watchNoteZh"), True)
 
     for i, v in enumerate(block.get("vocab") or []):
         if isinstance(v, dict):

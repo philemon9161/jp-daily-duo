@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-17T11:40:26+08:00",
+  "updatedAt": "2026-12-20T20:34:37+08:00",
   "entries": [
     {
       "pattern": "～ことになった",
@@ -261,6 +261,87 @@
       "lastDate": "2026-12-18",
       "dates": [
         "2026-12-18"
+      ]
+    },
+    {
+      "pattern": "～が大好きです",
+      "patternKey": "が大好きです",
+      "firstDate": "2026-12-19",
+      "lastDate": "2026-12-19",
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "pattern": "～ましょう",
+      "patternKey": "ましょう",
+      "firstDate": "2026-12-19",
+      "lastDate": "2026-12-19",
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "pattern": "まだ～ていません",
+      "patternKey": "まだていません",
+      "firstDate": "2026-12-19",
+      "lastDate": "2026-12-19",
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "pattern": "もし～たら",
+      "patternKey": "もしたら",
+      "firstDate": "2026-12-19",
+      "lastDate": "2026-12-19",
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "pattern": "～に比べて",
+      "patternKey": "に比べて",
+      "firstDate": "2026-12-19",
+      "lastDate": "2026-12-19",
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "pattern": "～ながら",
+      "patternKey": "ながら",
+      "firstDate": "2026-12-19",
+      "lastDate": "2026-12-19",
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "pattern": "～に違いない",
+      "patternKey": "に違いない",
+      "firstDate": "2026-12-19",
+      "lastDate": "2026-12-19",
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "pattern": "～からすると",
+      "patternKey": "からすると",
+      "firstDate": "2026-12-19",
+      "lastDate": "2026-12-19",
+      "dates": [
+        "2026-12-19"
+      ]
+    },
+    {
+      "pattern": "～はずがない",
+      "patternKey": "はずがない",
+      "firstDate": "2026-12-19",
+      "lastDate": "2026-12-19",
+      "dates": [
+        "2026-12-19"
       ]
     }
   ]

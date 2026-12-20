@@ -284,19 +284,64 @@ def build_site_data(
         f"window.JP_V3_INDEX = {json.dumps(index_payload, ensure_ascii=False, indent=2)};\n",
     )
 
-    # 4. Update history_topics.json, history_vocab.json (365d), history_grammar.json (60d)
-    history_entries = [
-        HistoryEntry(
-            date=lesson.date,
-            week=lesson.week,
-            categoryCode=lesson.categoryCode,
-            titleZh=lesson.titleZh,
-            subtitleJa=lesson.subtitleJa,
-            titleKey=normalize_title_key(lesson.subtitleJa or lesson.titleZh),
-            urls=[s.url for s in lesson.sources],
+    # 4. Update history_topics.json, history_vocab.json (365d), history_grammar.json (60d),
+    #    plus rotation histories (history_drama_anime.json, history_work_travel.json)
+    history_entries: list[HistoryEntry] = []
+    drama_history_entries: list[dict[str, Any]] = []
+    work_travel_history_entries: list[dict[str, Any]] = []
+
+    for lesson in lessons:
+        tier_catalog_map: dict[str, str] = {}
+        catalog_ids: list[str] = []
+        if lesson.featuredWork and lesson.featuredWork.catalogId:
+            catalog_ids.append(lesson.featuredWork.catalogId)
+        if lesson.tiers:
+            for tk, tb in lesson.tiers.items():
+                if tb.featuredWork and tb.featuredWork.catalogId:
+                    cid = tb.featuredWork.catalogId
+                    tier_catalog_map[tk] = cid
+                    if cid not in catalog_ids:
+                        catalog_ids.append(cid)
+
+        history_entries.append(
+            HistoryEntry(
+                date=lesson.date,
+                week=lesson.week,
+                categoryCode=lesson.categoryCode,
+                titleZh=lesson.titleZh,
+                subtitleJa=lesson.subtitleJa,
+                titleKey=normalize_title_key(lesson.subtitleJa or lesson.titleZh),
+                urls=[s.url for s in lesson.sources],
+                subTopic=lesson.subTopic,
+                selectionMode=lesson.selectionMode,
+                catalogIds=catalog_ids,
+            )
         )
-        for lesson in lessons
-    ]
+
+        if lesson.categoryCode == "drama_anime":
+            drama_history_entries.append(
+                {
+                    "date": lesson.date,
+                    "week": lesson.week,
+                    "selectionMode": lesson.selectionMode or "rss",
+                    "titleZh": lesson.titleZh,
+                    "tierCatalogIds": tier_catalog_map,
+                    "catalogIds": catalog_ids,
+                }
+            )
+        elif lesson.categoryCode == "work_travel":
+            work_travel_history_entries.append(
+                {
+                    "date": lesson.date,
+                    "week": lesson.week,
+                    "subTopic": lesson.subTopic,
+                    "selectionMode": lesson.selectionMode or "rss",
+                    "titleZh": lesson.titleZh,
+                    "tierCatalogIds": tier_catalog_map,
+                    "catalogIds": catalog_ids,
+                }
+            )
+
     _write_utf8(
         data_dir / "history_topics.json",
         json.dumps(
@@ -305,6 +350,32 @@ def build_site_data(
                 updatedAt=generated_at,
                 entries=history_entries,
             ).model_dump(),
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+    )
+    _write_utf8(
+        data_dir / "history_drama_anime.json",
+        json.dumps(
+            {
+                "schemaVersion": SCHEMA_VERSION,
+                "updatedAt": generated_at,
+                "entries": drama_history_entries,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+    )
+    _write_utf8(
+        data_dir / "history_work_travel.json",
+        json.dumps(
+            {
+                "schemaVersion": SCHEMA_VERSION,
+                "updatedAt": generated_at,
+                "entries": work_travel_history_entries,
+            },
             ensure_ascii=False,
             indent=2,
         )

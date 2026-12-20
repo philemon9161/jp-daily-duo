@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "3.4",
+  "policyNote": "週一「生活消費（life）」輕量備援池（12 個超市／超商／居酒屋／餐廳／家計居家固定實戰情境）：僅於當週 RSS 盡是新品廣告或硬財經時無縫補位，仍維持三級共用同一主題並強制落地店內實戰對話。",
+  "aspects": [
+    {
+      "code": "store_shopping",
+      "name": "超商・超市・藥妝／百元店購物",
+      "weightNote": "高優先（與餐飲飲食合計佔一半以上）"
+    },
+    {
+      "code": "dining_izakaya",
+      "name": "居酒屋・餐廳・咖啡廳飲食",
+      "weightNote": "高優先（與超市購物合計佔一半以上）"
+    },
+    {
+      "code": "prices_household",
+      "name": "物價・家計與日常消費",
+      "weightNote": "均衡輪替"
+    },
+    {
+      "code": "home_living",
+      "name": "居家・家電與生活習慣",
+      "weightNote": "均衡輪替"
+    }
+  ],
+  "items": [
+    {
+      "id": "lf-shop-01",
+      "aspect": "store_shopping",
+      "titleZh": "日本超商結帳全攻略：塑膠袋、加熱與點數卡",
+      "subtitleJa": "コンビニのレジでのやり取りと便利なサービス",
+      "sceneFocus": "超商買便當與熱食，回應店員問是否需要袋子、微波加熱、筷子與點數卡"
+    },
+    {
+      "id": "lf-shop-02",
+      "aspect": "store_shopping",
+      "titleZh": "超市傍晚半價貼紙與自助結帳體驗",
+      "subtitleJa": "スーパーの値引きシールとセルフレジの使い方",
+      "sceneFocus": "傍晚逛日本超市找即期折扣熟食、操作自助結帳機與請店員協助刷條碼"
+    },
+    {
+      "id": "lf-shop-03",
+      "aspect": "store_shopping",
+      "titleZh": "藥妝店找商品、比價與免稅打包",
+      "subtitleJa": "ドラッグストアでの商品探しと免税手続き",
+      "sceneFocus": "在藥妝店詢問護手霜或日用品貨架位置、使用折價券與確認免稅拆封規定"
+    },
+    {
+      "id": "lf-shop-04",
+      "aspect": "store_shopping",
+      "titleZh": "百元商店挖寶：尋找廚房與收納實用小物",
+      "subtitleJa": "百円ショップで探す便利なキッチン・収納グッズ",
+      "sceneFocus": "逛百元商店詢問庫存、確認是否為百元以上價格標示與自助裝袋"
+    },
+    {
+      "id": "lf-dine-01",
+      "aspect": "dining_izakaya",
+      "titleZh": "日本居酒屋初體驗：先點飲料與お通し文化",
+      "subtitleJa": "居酒屋での最初の注文とお通し文化",
+      "sceneFocus": "入座居酒屋先點第一杯飲料、了解小菜お通し制度與看平板加點串燒"
+    },
+    {
+      "id": "lf-dine-02",
+      "aspect": "dining_izakaya",
+      "titleZh": "餐廳候位登記、過敏忌口與最後點餐",
+      "subtitleJa": "レストランの順番待ちとアレルギーの伝え方",
+      "sceneFocus": "熱門餐廳填寫候位表、告知食材過敏忌口，以及店員提醒ラストオーダー時加點"
+    },
+    {
+      "id": "lf-dine-03",
+      "aspect": "dining_izakaya",
+      "titleZh": "朋友聚餐結帳：分開付帳與行動支付",
+      "subtitleJa": "食事のあとの割り勘とキャッシュレス決済",
+      "sceneFocus": "在餐廳櫃檯詢問能否分開結帳（別々会計）、平分餐費（割り勘）與索取收據"
+    },
+    {
+      "id": "lf-dine-04",
+      "aspect": "dining_izakaya",
+      "titleZh": "日本咖啡廳內用外帶與客製飲品點法",
+      "subtitleJa": "カフェでの店内利用・持ち帰りと好みの注文",
+      "sceneFocus": "在咖啡廳確認內用或外帶（消費稅差異）、去冰少糖與詢問插座 Wi-Fi"
+    },
+    {
+      "id": "lf-price-01",
+      "aspect": "prices_household",
+      "titleZh": "物價上漲下的超市省錢妙招與自有品牌",
+      "subtitleJa": "物価高のスーパーで活用するプライベートブランド",
+      "sceneFocus": "在超市比較通路自有品牌與特價食材，分享惜食不浪費的日常採買習慣"
+    },
+    {
+      "id": "lf-price-02",
+      "aspect": "prices_household",
+      "titleZh": "網購宅配再配達、置配與商店退換貨",
+      "subtitleJa": "宅配便の再配達・置き配と商品の交換手続き",
+      "sceneFocus": "約定宅配指定送達時段、使用超商取貨，或拿發票到店內辦理尺寸更換"
+    },
+    {
+      "id": "lf-home-01",
+      "aspect": "home_living",
+      "titleZh": "換季家電挑選與日本家庭節電小習慣",
+      "subtitleJa": "季節家電の選び方と毎日の節電の工夫",
+      "sceneFocus": "在電器行詢問加濕器／循環扇功能與耗電量，聊聊日常省電技巧"
+    },
+    {
+      "id": "lf-home-02",
+      "aspect": "home_living",
+      "titleZh": "日本垃圾分類規則與斷捨離二手回收",
+      "subtitleJa": "日本のゴミ分別ルールとリサイクルショップ活用",
+      "sceneFocus": "確認可燃、塑膠瓶與資源回收日，將用不到的生活雜貨帶去二手店估價"
+    }
+  ]
+}

@@ -11,6 +11,9 @@ window.JP_V3_LESSONS["2026-12-18"] = {
   "titleZh": "修圖可一鍵關AI，數位創作自由選",
   "subtitleJa": "写真加工アプリで生成AIをオフにする新しい設定",
   "subtitleAudioPath": "data/audio/2026-12-18/subtitle.mp3",
+  "subTopic": null,
+  "selectionMode": null,
+  "featuredWork": null,
   "canDoZh": "中級（N5–N4）達成目標：能聽懂並說明修圖軟體可以一鍵關閉生成式 AI、保留傳統修圖功能的設定變化，並分享個人偏好。",
   "backgroundZh": "隨著生成式 AI 普及，修圖越來越便利，但也引發影像真實性的討論。Adobe 近期在修圖軟體新增「一鍵關閉生成式 AI」設定，保留傳統修圖功能之餘，也回應新聞攝影師等創作者對真實紀錄的需求，讓使用者能自由選擇是否讓 AI 參與創作。",
   "sources": [
@@ -1107,6 +1110,11 @@ window.JP_V3_LESSONS["2026-12-18"] = {
   "tiers": {
     "beginner": {
       "difficulty": "beginner",
+      "titleZh": null,
+      "subtitleJa": null,
+      "subtitleAudioPath": null,
+      "backgroundZh": null,
+      "featuredWork": null,
       "canDoZh": "初級（N5）達成目標：能用簡單句型與基礎詞彙說出自己是否常用修圖軟體，並表達想要開啟或關閉 AI 功能。",
       "vocab": [
         {
@@ -2200,6 +2208,11 @@ window.JP_V3_LESSONS["2026-12-18"] = {
     },
     "intermediate": {
       "difficulty": "intermediate",
+      "titleZh": null,
+      "subtitleJa": null,
+      "subtitleAudioPath": null,
+      "backgroundZh": null,
+      "featuredWork": null,
       "canDoZh": "中級（N5–N4）達成目標：能聽懂並說明修圖軟體可以一鍵關閉生成式 AI、保留傳統修圖功能的設定變化，並分享個人偏好。",
       "vocab": [
         {
@@ -3288,6 +3301,11 @@ window.JP_V3_LESSONS["2026-12-18"] = {
     },
     "advanced": {
       "difficulty": "advanced",
+      "titleZh": null,
+      "subtitleJa": null,
+      "subtitleAudioPath": null,
+      "backgroundZh": null,
+      "featuredWork": null,
       "canDoZh": "高級（N5–N3）達成目標：能理解新聞攝影師與創作者追求影像真實性的脈絡，並就數位工具中 AI 功能的自主選擇權表達看法。",
       "vocab": [
         {

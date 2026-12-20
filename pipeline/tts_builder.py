@@ -289,6 +289,23 @@ def collect_audio_tasks(
     if lesson.tiers:
         for tier_key, tier_block in lesson.tiers.items():
             pref = _TIER_AUDIO_PREFIX.get(tier_key, f"{tier_key}_")
+            tier_sub = (tier_block.subtitleJa or "").strip()
+            if tier_sub and (tier_sub != sub_text or pref):
+                sub_id = f"{pref}subtitle"
+                if sub_id not in seen_ids:
+                    v_name = TTS_VOICES[DEFAULT_TTS_VOICE]
+                    tasks.append(
+                        AudioTask(
+                            audio_id=sub_id,
+                            text=tier_sub,
+                            voice_key=DEFAULT_TTS_VOICE,
+                            voice_name=v_name,
+                            target_path=date_dir / f"{sub_id}.mp3",
+                            rel_path=f"data/audio/{lesson.date}/{sub_id}.mp3",
+                            content_hash=compute_audio_hash(v_name, tier_sub),
+                        )
+                    )
+                    seen_ids.add(sub_id)
             for t in _collect_block_audio_tasks(
                 tier_block,
                 lesson_date=lesson.date,
@@ -441,6 +458,11 @@ async def build_lesson_audio_async(
         for tier_key, tier_block in tiers_dict.items():
             if isinstance(tier_block, dict):
                 pref = _TIER_AUDIO_PREFIX.get(tier_key, f"{tier_key}_")
+                tier_sub_audio = available_map.get(f"{pref}subtitle")
+                if tier_sub_audio:
+                    tier_block["subtitleAudioPath"] = tier_sub_audio
+                elif tier_block.get("subtitleJa"):
+                    tier_block["subtitleAudioPath"] = available_map.get("subtitle")
                 _inject_block_audio_paths(tier_block, available_map, pref)
 
     stats = {

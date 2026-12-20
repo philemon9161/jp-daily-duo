@@ -1,0 +1,306 @@
+{
+  "schemaVersion": "3.4",
+  "policyNote": "本片單庫專供週六「日劇動漫（drama_anime）」三級各自選定 1 部作品主題。嚴禁抄錄或引用劇中長段台詞，一律改寫為 100% 原創同風格生活對話與追劇預習帖。",
+  "items": [
+    {
+      "id": "da-beg-01",
+      "tier": "beginner",
+      "type": "anime",
+      "titleZh": "白熊咖啡廳",
+      "titleJa": "しろくまカフェ",
+      "typicalScenes": ["咖啡廳點餐與推薦飲品", "和常客朋友閒聊今天行程", "談論喜歡的甜點與季節限定飲料"],
+      "speechStyle": "語速溫和、以親切丁寧體（です・ます）為主，夾雜輕鬆冷笑話語感",
+      "focusExpressions": ["おすすめは何ですか", "～をお願いします", "今日はいい天気ですね"]
+    },
+    {
+      "id": "da-beg-02",
+      "tier": "beginner",
+      "type": "anime",
+      "titleZh": "我們這一家",
+      "titleJa": "あたしンち",
+      "typicalScenes": ["超市特價採買與晚餐菜單討論", "早晨出門前找東西與催促時間", "家人餐桌上的瑣碎日常對話"],
+      "speechStyle": "生活詞彙極高、短句重複度高，適合練習初級家務與飲食動詞",
+      "focusExpressions": ["晩ごはんは何ですか", "もうすぐ時間ですよ", "安くておいしいですね"]
+    },
+    {
+      "id": "da-beg-03",
+      "tier": "beginner",
+      "type": "anime",
+      "titleZh": "櫻桃小丸子",
+      "titleJa": "ちびまる子ちゃん",
+      "typicalScenes": ["放學後和朋友約去公園或買點心", "週末不想做功課想偷懶的可愛煩惱", "與長輩聊季節活動與零用錢"],
+      "speechStyle": "日常口語單純直白、大量 N5 時間與喜好表達，初學容易聽懂",
+      "focusExpressions": ["～が大好きです", "一緒に遊びましょう", "宿題はまだ終わっていません"]
+    },
+    {
+      "id": "da-beg-04",
+      "tier": "beginner",
+      "type": "anime",
+      "titleZh": "哆啦A夢",
+      "titleJa": "ドラえもん",
+      "typicalScenes": ["遇上小困擾向朋友求助", "介紹便利小道具的用途與使用方法", "提醒不可以太依賴便利工具"],
+      "speechStyle": "句型工整清晰、善用基本依頼與可能性基礎表現",
+      "focusExpressions": ["手伝ってください", "これで～ことができます", "気をつけてくださいね"]
+    },
+    {
+      "id": "da-beg-05",
+      "tier": "beginner",
+      "type": "drama",
+      "titleZh": "孤獨的美食家",
+      "titleJa": "孤独のグルメ",
+      "typicalScenes": ["工作空檔肚子餓尋找街角小店", "看菜單點招牌定食與小菜", "品嚐料理並用簡單形容詞讚嘆美味"],
+      "speechStyle": "語速平穩、大量點餐與味覺形容詞，初級點餐實戰絕佳素材",
+      "focusExpressions": ["すみません、注文をお願いします", "とてもおいしいです", "お腹がすきました"]
+    },
+    {
+      "id": "da-beg-06",
+      "tier": "beginner",
+      "type": "drama",
+      "titleZh": "深夜食堂",
+      "titleJa": "深夜食堂",
+      "typicalScenes": ["下班後走進小店點一道懷念的家常菜", "和老闆簡短寒暄今天工作辛苦了", "聊最喜歡吃的家常料理"],
+      "speechStyle": "語氣舒緩溫暖、短句對話留白多，適合練習問候與點餐基礎句",
+      "focusExpressions": ["お疲れさまでした", "いつものをお願いします", "作れますか"]
+    },
+    {
+      "id": "da-beg-07",
+      "tier": "beginner",
+      "type": "anime",
+      "titleZh": "吉伊卡哇",
+      "titleJa": "ちいかわ",
+      "typicalScenes": ["和好朋友分享點心與拉麵", "為了買想要的東西一起努力打工存錢", "互相加油打氣與表達開心心情"],
+      "speechStyle": "極短生活句與高頻情緒形容詞，搭配丁寧體改寫成可愛日常對話",
+      "focusExpressions": ["一緒に食べましょう", "とてもうれしいです", "がんばりましょう"]
+    },
+    {
+      "id": "da-beg-08",
+      "tier": "beginner",
+      "type": "anime",
+      "titleZh": "蠟筆小新（生活日常篇）",
+      "titleJa": "クレヨンしんちゃん",
+      "typicalScenes": ["去超市逛街買零食與水果", "帶寵物散步遇見鄰居打招呼", "週末全家規劃出門郊遊"],
+      "speechStyle": "貼近日本家庭生活與購物場景，教材統一改寫為禮貌易學的 N5 丁寧體",
+      "focusExpressions": ["これを買ってもいいですか", "散歩に行きます", "楽しみですね"]
+    },
+    {
+      "id": "da-beg-09",
+      "tier": "beginner",
+      "type": "anime",
+      "titleZh": "龍貓（田園生活篇）",
+      "titleJa": "となりのトトロ",
+      "typicalScenes": ["搬到鄉下新家整理房間與認識鄰居", "雨天在公車站等車與分享雨傘", "到菜園摘新鮮蔬菜感受自然四季"],
+      "speechStyle": "清澈自然的日常問候與自然景物基礎詞彙",
+      "focusExpressions": ["傘を貸してください", "きれいな森ですね", "バスが来ましたよ"]
+    },
+    {
+      "id": "da-beg-10",
+      "tier": "beginner",
+      "type": "anime",
+      "titleZh": "魔女宅急便（城市獨居篇）",
+      "titleJa": "魔女の宅急便",
+      "typicalScenes": ["初到陌生海邊城市找住處與麵包店打工", "替客人送包裹並確認地址與時間", "學習獨立生活與結交新朋友"],
+      "speechStyle": "真誠有禮的基礎丁寧體，涵蓋問路、送貨與自我介紹基礎句",
+      "focusExpressions": ["はじめまして、よろしくお願いします", "ここへ届けます", "ありがとうございます"]
+    },
+    {
+      "id": "da-int-01",
+      "tier": "intermediate",
+      "type": "anime",
+      "titleZh": "搖曳露營△",
+      "titleJa": "ゆるキャン△",
+      "typicalScenes": ["查詢秋冬露營地天氣與交通班次", "在戶外生火煮火鍋並分享保暖裝備心得", "傳照片給朋友聊聊下次去哪裡泡溫泉"],
+      "speechStyle": "輕鬆自然的朋友閒聊，穿插行前準備（～ておく）與計畫討論",
+      "focusExpressions": ["事前に準備しておく", "～てみようと思います", "暖かくて最高ですね"]
+    },
+    {
+      "id": "da-int-02",
+      "tier": "intermediate",
+      "type": "anime",
+      "titleZh": "間諜家家酒",
+      "titleJa": "SPY×FAMILY",
+      "typicalScenes": ["週末全家出門逛美術館、買衣服與餐廳聚餐", "為準備學校面試與生活禮儀互相練習", "體貼家人並安排驚喜外出行程"],
+      "speechStyle": "家庭內溫柔口語與正式場合禮貌敬體自然切換",
+      "focusExpressions": ["～ように気をつける", "せっかくですから", "喜んでくれると思います"]
+    },
+    {
+      "id": "da-int-03",
+      "tier": "intermediate",
+      "type": "anime",
+      "titleZh": "葬送的芙莉蓮",
+      "titleJa": "葬送のフリーレン",
+      "typicalScenes": ["旅途中走訪小鎮市集挑選紀念品與當地美食", "回憶過去與夥伴相處的點滴並珍惜當下", "規劃下一段慢旅行路線與住宿"],
+      "speechStyle": "沉靜平實的敘事語調，大量回憶、時間推移與體會型 N4 句型",
+      "focusExpressions": ["～たことがあります", "いつの間にか～ようになった", "寄り道してみませんか"]
+    },
+    {
+      "id": "da-int-04",
+      "tier": "intermediate",
+      "type": "drama",
+      "titleZh": "重啟人生",
+      "titleJa": "ブラッシュアップライフ",
+      "typicalScenes": ["下班後與多年好友在家庭餐廳聚餐聊近況", "討論如果能重來一次會怎麼選擇工作與生活", "細數學生時代的懷舊流行與小確幸"],
+      "speechStyle": "極度寫實的日本女性朋友閒聊語感，善用假設與比較句型",
+      "focusExpressions": ["もし～たら", "あのころに比べて", "たしかにそうですね"]
+    },
+    {
+      "id": "da-int-05",
+      "tier": "intermediate",
+      "type": "drama",
+      "titleZh": "月薪嬌妻",
+      "titleJa": "逃げるは恥だが役に立つ",
+      "typicalScenes": ["共同生活家事分工表與採買預算協調", "互相感謝對方打理生活並調整相處步調", "溝通彼此界線與週末休息安排"],
+      "speechStyle": "禮貌中帶著幽默理性的現代都會對話，極適合 N4 協商與感謝表達",
+      "focusExpressions": ["～てくれて助かります", "相談したいことがあるんですが", "無理しないほうがいいですよ"]
+    },
+    {
+      "id": "da-int-06",
+      "tier": "intermediate",
+      "type": "drama",
+      "titleZh": "舞伎家的料理人",
+      "titleJa": "舞妓さんちのまかないさん",
+      "typicalScenes": ["清晨到京都商店街採買當季蔬果", "替忙碌的室友準備暖胃宵夜與便當", "聊家鄉味道與京都四季生活細節"],
+      "speechStyle": "柔和親切的日常對話，融合料理步驟、體貼關懷與季節感",
+      "focusExpressions": ["～てあげます／～てもらいます", "季節の食材を使う", "体が温まりますね"]
+    },
+    {
+      "id": "da-int-07",
+      "tier": "intermediate",
+      "type": "drama",
+      "titleZh": "交響情人夢",
+      "titleJa": "のだめカンタービレ",
+      "typicalScenes": ["音樂會前夕練習準備與訂票看演出", "邀朋友一起去聽現場演奏並分享感想", "鼓勵對方克服緊張並享受過程"],
+      "speechStyle": "活潑明快的校園與藝文對話，包含建議、鼓勵與感受表達",
+      "focusExpressions": ["～たほうがいいですよ", "緊張していますが", "楽しみにしています"]
+    },
+    {
+      "id": "da-int-08",
+      "tier": "intermediate",
+      "type": "anime",
+      "titleZh": "排球少年!!（日常社團篇）",
+      "titleJa": "ハイキュー!!",
+      "typicalScenes": ["社團練習結束後一起去街角買肉包聊天", "檢討練習重點並設定下次目標", "為隊友加油打氣與互相稱讚進步"],
+      "speechStyle": "熱血但生活化的青春對話，常出現努力、進步與經驗累積句型",
+      "focusExpressions": ["少しずつ～ようになってきた", "～ために練習する", "次こそ頑張ろう"]
+    },
+    {
+      "id": "da-int-09",
+      "tier": "intermediate",
+      "type": "anime",
+      "titleZh": "工作細胞",
+      "titleJa": "はたらく細胞",
+      "typicalScenes": ["換季容易感冒時聊作息、補水與預防保健", "身體疲勞時提醒自己早點休息與均衡飲食", "用生活比喻聊免疫力與健康習慣"],
+      "speechStyle": "寓教於樂的說明與日常叮嚀語氣，自然結合因果與預防句型",
+      "focusExpressions": ["～ないように気をつける", "水分をとる必要があります", "休んだほうがいいですよ"]
+    },
+    {
+      "id": "da-int-10",
+      "tier": "intermediate",
+      "type": "drama",
+      "titleZh": "花束般的戀愛",
+      "titleJa": "花束みたいな恋をした",
+      "typicalScenes": ["在咖啡廳聊剛看過的書、電影與獨立樂團", "發現彼此興趣意外合拍而聊到忘記時間", "討論搬家選址與通勤距離的現實考量"],
+      "speechStyle": "貼近日本年輕人真實口語與生活質感討論，包含轉述與委婉意見",
+      "focusExpressions": ["～みたいですね", "趣味が合いますね", "～かどうか迷っています"]
+    },
+    {
+      "id": "da-adv-01",
+      "tier": "advanced",
+      "type": "anime",
+      "titleZh": "躍動青春",
+      "titleJa": "スキップとローファー",
+      "typicalScenes": ["從地方來到東京展開新生活的人際距離拿捏", "讀懂朋友言下之意與委婉關心對方心情", "反思自己對他人的第一印象與成長"],
+      "speechStyle": "細膩敏銳的心理描寫與日本式委婉人際溝通（N3 語氣與推論）",
+      "focusExpressions": ["～というわけではない", "気を遣う", "～にとって大切なこと"]
+    },
+    {
+      "id": "da-adv-02",
+      "tier": "advanced",
+      "type": "anime",
+      "titleZh": "孤獨搖滾！",
+      "titleJa": "ぼっち・ざ・ろっく！",
+      "typicalScenes": ["內向者鼓起勇氣去打工與團隊合作的內心小劇場", "籌備小型演出、協調排練時間與社群宣傳", "在緊張與自我懷疑中找到成就感"],
+      "speechStyle": "現代網路世代內心吐槽與務實團隊溝通交錯，N3 轉折與心情表達豐富",
+      "focusExpressions": ["～にもかかわらず", "思い切って～てみる", "～おかげで自信がついた"]
+    },
+    {
+      "id": "da-adv-03",
+      "tier": "advanced",
+      "type": "anime",
+      "titleZh": "名偵探柯南（日常推理篇）",
+      "titleJa": "名探偵コナン",
+      "typicalScenes": ["依據線索推敲遺失物去向或活動謎題（非血腥日常謎團）", "整理時間軸並驗證各種可能性", "用客觀證據向大家說明推理過程"],
+      "speechStyle": "邏輯嚴謹的推論與驗證語氣，極適合練習 N3 推測、根據與結論句型",
+      "focusExpressions": ["～に違いない", "～からすると", "～はずがない"]
+    },
+    {
+      "id": "da-adv-04",
+      "tier": "advanced",
+      "type": "drama",
+      "titleZh": "昨日的美食",
+      "titleJa": "きのう何食べた？",
+      "typicalScenes": ["下班繞去超市精算食材預算與當季特價菜色", "餐桌上聊聊職場人際、老後規劃與生活價值觀", "體諒伴侶口味差異並分享省時料理訣竅"],
+      "speechStyle": "成熟洗鍊的大人日常對話，兼顧生活實務與社會觀察深度",
+      "focusExpressions": ["～せっかくなら", "～に限る", "～ことにしている"]
+    },
+    {
+      "id": "da-adv-05",
+      "tier": "advanced",
+      "type": "drama",
+      "titleZh": "四重奏",
+      "titleJa": "カルテット",
+      "typicalScenes": ["餐桌旁從一道小菜延伸到人生選擇與夢想的機智辯論", "禮貌笑談背後的弦外之音與立場差異", "分享對「喜歡的事」與「工作」之間平衡的看法"],
+      "speechStyle": "金句感強、善用反詰、比喻與委婉保留（～わけではない／～ものだ）",
+      "focusExpressions": ["～とは限らない", "～どころではない", "～ような気がする"]
+    },
+    {
+      "id": "da-adv-06",
+      "tier": "advanced",
+      "type": "drama",
+      "titleZh": "非自然死亡",
+      "titleJa": "アンナチュラル",
+      "typicalScenes": ["跨專業團隊針對工作壓力、過勞文化與制度盲點展開討論", "堅持查明事實並重視專業倫理的職場對話", "忙碌後一起吃頓熱食為彼此打氣"],
+      "speechStyle": "俐落專業的現代職場與社會議題對談（避開血腥細節，聚焦職場專業與溝通）",
+      "focusExpressions": ["～ざるを得ない／～わけにはいかない", "～に対して", "～をきっかけに"]
+    },
+    {
+      "id": "da-adv-07",
+      "tier": "advanced",
+      "type": "drama",
+      "titleZh": "重版出來！",
+      "titleJa": "重版出来！",
+      "typicalScenes": ["出版編輯、業務與書店店員協作推廣好書", "面對銷售瓶頸討論企劃調整與市場回饋", "在紙本與數位時代重新思考創作與行銷價值"],
+      "speechStyle": "充滿幹勁的日本職場商務敬語＋企劃提案討論語氣",
+      "focusExpressions": ["～を踏まえて", "～に向けて取り組む", "おかげさまで重版が決まりました"]
+    },
+    {
+      "id": "da-adv-08",
+      "tier": "advanced",
+      "type": "drama",
+      "titleZh": "半澤直樹（職場敬語篇）",
+      "titleJa": "半沢直樹",
+      "typicalScenes": ["向主管與客戶進行正式簡報並回應尖銳提問", "以嚴謹敬語委婉堅持立場與要求確認事實", "跨部門協調進度與風險控管"],
+      "speechStyle": "高純度商務尊敬語／謙讓語與正式會議攻防句型（保持理性專業）",
+      "focusExpressions": ["ご検討いただけますでしょうか", "承知いたしました", "～につきましてご報告いたします"]
+    },
+    {
+      "id": "da-adv-09",
+      "tier": "advanced",
+      "type": "anime",
+      "titleZh": "派對咖孔明",
+      "titleJa": "パリピ孔明",
+      "typicalScenes": ["為獨立音樂人規劃社群曝光與現場活動策略", "分析受眾心理與口碑擴散的行銷討論", "以沉穩有禮的語氣說服合作夥伴"],
+      "speechStyle": "略帶書卷氣的條理分析結合現代音樂／社群行銷語彙",
+      "focusExpressions": ["～という観点から", "～次第で変わる", "～を活かす"]
+    },
+    {
+      "id": "da-adv-10",
+      "tier": "advanced",
+      "type": "anime",
+      "titleZh": "藥師少女的獨語（觀察推理日常篇）",
+      "titleJa": "薬屋のひとりごと",
+      "typicalScenes": ["細心觀察日常植物、茶飲與生活細節中的微妙線索", "以謹慎不越矩的口吻向上級提出推測與提醒", "在繁雜資訊中冷靜區分傳言與事實"],
+      "speechStyle": "以現代自然 N3 日語呈現敏銳觀察與委婉進言（不使用難懂古語）",
+      "focusExpressions": ["～かもしれないが", "～によると", "～に気づく"]
+    }
+  ]
+}
