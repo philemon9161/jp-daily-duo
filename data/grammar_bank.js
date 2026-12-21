@@ -3461,10 +3461,12 @@ window.JP_V3_GRAMMAR = [
       "E05"
     ],
     "dates": [
-      "2026-12-20"
+      "2026-12-20",
+      "2026-12-22"
     ],
     "difficulties": [
-      "beginner"
+      "beginner",
+      "intermediate"
     ],
     "categoryCode": "review",
     "categoryName": "週總複習",
@@ -3996,6 +3998,1525 @@ window.JP_V3_GRAMMAR = [
           "g-kawari-ni"
         ],
         "audioPath": "data/audio/2026-12-20/adv_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-tekudasai",
+    "pattern": "～てください",
+    "tier": "core",
+    "level": "N5",
+    "connection": "動詞「て」形＋ください",
+    "meaning": "請（做某事）",
+    "nuance": "用來禮貌地請對方做某個動作，在商店詢問店員、請他人協助或看懂指示標語時非常實用，是初級最核心的請求表現。",
+    "patternAudioPath": "data/audio/2026-12-21/beg_grammar_g-tekudasai_pattern.mp3",
+    "demoJa": "ここにカードを入れてください。",
+    "demoKana": "ここにカードをいれてください。",
+    "demoRuby": "ここにカードを入《い》れてください。",
+    "demoZh": "請把卡片放進這裡。",
+    "demoAudioPath": "data/audio/2026-12-21/beg_grammar_g-tekudasai_demo.mp3",
+    "contrast": {
+      "target": "～ないでください",
+      "difference": "「～てください」表示請對方「做某個動作」；「～ないでください」則接在動詞「ない」形後，表示請對方「不要做某個動作」，兩者剛好是一對肯定與否定的請求句型。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "レジの前で少し待ってください。",
+          "kana": "レジのまえですこしまってください。",
+          "ruby": "レジの前《まえ》で少《すこ》し待《ま》ってください。",
+          "zh": "請在收銀檯前面稍等一下。",
+          "audioPath": "data/audio/2026-12-21/beg_grammar_g-tekudasai_cmain1.mp3"
+        },
+        {
+          "ja": "レシートを袋に入れてください。",
+          "kana": "レシートをふくろにいれてください。",
+          "ruby": "レシートを袋《ふくろ》に入《い》れてください。",
+          "zh": "請把收據放進袋子裡。",
+          "audioPath": "data/audio/2026-12-21/beg_grammar_g-tekudasai_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "このシールを取らないでください。",
+          "kana": "このシールをとらないでください。",
+          "ruby": "このシールを取《と》らないでください。",
+          "zh": "請不要把這張貼紙撕下來。",
+          "audioPath": "data/audio/2026-12-21/beg_grammar_g-tekudasai_ctarget1.mp3"
+        },
+        {
+          "ja": "店の前に荷物を置かないでください。",
+          "kana": "みせのまえににもつをおかないでください。",
+          "ruby": "店《みせ》の前《まえ》に荷《に》物《もつ》を置《お》かないでください。",
+          "zh": "請不要把行李放在店門口。",
+          "audioPath": "data/audio/2026-12-21/beg_grammar_g-tekudasai_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "お弁当をこの袋に入れてください。",
+        "kana": "おべんとうをこのふくろにいれてください。",
+        "ruby": "お弁《べん》当《とう》をこの袋《ふくろ》に入《い》れてください。",
+        "zh": "請把便當放進這個袋子裡。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-obentou",
+          "v-fukuro",
+          "v-ireru"
+        ],
+        "grammarIds": [
+          "g-tekudasai"
+        ],
+        "audioPath": "data/audio/2026-12-21/beg_example_E03.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "わからない時は、店の人に聞いてください。",
+        "kana": "わからないときは、みせのひとにきいてください。",
+        "ruby": "わからない時《とき》は、店《みせ》の人《ひと》に聞《き》いてください。",
+        "zh": "不知道的時候，請詢問店員。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-kiku"
+        ],
+        "grammarIds": [
+          "g-tekudasai"
+        ],
+        "audioPath": "data/audio/2026-12-21/beg_example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-temo-ii-desuka",
+    "pattern": "～てもいいですか",
+    "tier": "core",
+    "level": "N5",
+    "connection": "動詞「て」形＋もいいですか",
+    "meaning": "可以……嗎？",
+    "nuance": "用來向對方徵求許可，詢問「做某件事可以嗎」。在超商或超市結帳時，想確認能否使用自備購物袋或刷卡付款時特別常用。",
+    "patternAudioPath": "data/audio/2026-12-21/beg_grammar_g-temo-ii-desuka_pattern.mp3",
+    "demoJa": "ここで現金で払ってもいいですか。",
+    "demoKana": "ここでげんきんではらってもいいですか。",
+    "demoRuby": "ここで現《げん》金《きん》で払《はら》ってもいいですか。",
+    "demoZh": "可以在這裡用現金付款嗎？",
+    "demoAudioPath": "data/audio/2026-12-21/beg_grammar_g-temo-ii-desuka_demo.mp3",
+    "contrast": {
+      "target": "～てはいけません",
+      "difference": "「～てもいいですか」用來禮貌詢問「可以做……嗎」，對方同意時常回答「はい、いいですよ」；「～てはいけません」則表示明確禁止「不可以做……」，語氣較強烈。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "自分の袋に入れてもいいですか。",
+          "kana": "じぶんのふくろにいれてもいいですか。",
+          "ruby": "自《じ》分《ぶん》の袋《ふくろ》に入《い》れてもいいですか。",
+          "zh": "可以放進自己的袋子裡嗎？",
+          "audioPath": "data/audio/2026-12-21/beg_grammar_g-temo-ii-desuka_cmain1.mp3"
+        },
+        {
+          "ja": "買ったお弁当をここで食べてもいいですか。",
+          "kana": "かったおべんとうをここでたべてもいいですか。",
+          "ruby": "買《か》ったお弁《べん》当《とう》をここで食《た》べてもいいですか。",
+          "zh": "買好的便當可以在這裡吃嗎？",
+          "audioPath": "data/audio/2026-12-21/beg_grammar_g-temo-ii-desuka_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "店の中で走ってはいけません。",
+          "kana": "みせのなかではしってはいけません。",
+          "ruby": "店《みせ》の中《なか》で走《はし》ってはいけません。",
+          "zh": "在店裡面不可以奔跑。",
+          "audioPath": "data/audio/2026-12-21/beg_grammar_g-temo-ii-desuka_ctarget1.mp3"
+        },
+        {
+          "ja": "お金を払うまえに、袋を開けてはいけません。",
+          "kana": "おかねをはらうまえに、ふくろをあけてはいけません。",
+          "ruby": "お金《かね》を払《はら》うまえに、袋《ふくろ》を開《あ》けてはいけません。",
+          "zh": "還沒付錢之前，不可以打開包裝袋。",
+          "audioPath": "data/audio/2026-12-21/beg_grammar_g-temo-ii-desuka_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E04",
+      "E05"
+    ],
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "自分の袋に入れてもいいですか。",
+        "kana": "じぶんのふくろにいれてもいいですか。",
+        "ruby": "自《じ》分《ぶん》の袋《ふくろ》に入《い》れてもいいですか。",
+        "zh": "可以放進我自己的袋子裡嗎？",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-fukuro",
+          "v-ireru"
+        ],
+        "grammarIds": [
+          "g-temo-ii-desuka"
+        ],
+        "audioPath": "data/audio/2026-12-21/beg_example_E04.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "すみません、カードで払ってもいいですか。",
+        "kana": "すみません、カードではらってもいいですか。",
+        "ruby": "すみません、カードで払《はら》ってもいいですか。",
+        "zh": "不好意思，可以用卡片付款嗎？",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-harau"
+        ],
+        "grammarIds": [
+          "g-temo-ii-desuka"
+        ],
+        "audioPath": "data/audio/2026-12-21/beg_example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-tekara",
+    "pattern": "～てから",
+    "tier": "support",
+    "level": "N5",
+    "connection": "動詞「て」形＋から",
+    "meaning": "在……之後（再……）",
+    "nuance": "表示先完成前一個動作，接著再做下一個動作，強調動作發生的先後順序。說明結帳步驟或採買流程時十分清楚實用。",
+    "patternAudioPath": "data/audio/2026-12-21/beg_grammar_g-tekara_pattern.mp3",
+    "demoJa": "晩ごはんを食べてから、お風呂に入ります。",
+    "demoKana": "ばんごはんをたべてから、おふろにはいります。",
+    "demoRuby": "晩《ばん》ごはんを食《た》べてから、お風《ふ》呂《ろ》に入《はい》ります。",
+    "demoZh": "吃完晚餐之後，再去洗澡。",
+    "demoAudioPath": "data/audio/2026-12-21/beg_grammar_g-tekara_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E07",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E07",
+        "ja": "半額の値段を見てから、お金を払います。",
+        "kana": "はんがくのねだんをみてから、おかねをはらいます。",
+        "ruby": "半《はん》額《がく》の値《ね》段《だん》を見《み》てから、お金《かね》を払《はら》います。",
+        "zh": "確認過半價的價格之後，再付錢。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-hangaku",
+          "v-harau"
+        ],
+        "grammarIds": [
+          "g-tekara"
+        ],
+        "audioPath": "data/audio/2026-12-21/beg_example_E07.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "店の人に聞いてから、安いパンを買いました。",
+        "kana": "みせのひとにきいてから、やすいパンをかいました。",
+        "ruby": "店《みせ》の人《ひと》に聞《き》いてから、安《やす》いパンを買《か》いました。",
+        "zh": "詢問店員之後，買了便宜的麵包。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-kiku",
+          "v-yasui"
+        ],
+        "grammarIds": [
+          "g-tekara"
+        ],
+        "audioPath": "data/audio/2026-12-21/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-temoii",
+    "pattern": "～てもいいですか",
+    "tier": "support",
+    "level": "N5",
+    "connection": "動詞て形＋もいいですか／い形容詞（－い→くて）＋もいいですか／名詞・な形容詞＋でもいいですか",
+    "meaning": "可以……嗎？（詢問許可）",
+    "nuance": "用來禮貌地詢問對方或店員是否允許自己做某件事，在店內詢問能否使用自備購物袋、以現金付款或先放物品時非常實用。",
+    "patternAudioPath": "data/audio/2026-12-21/grammar_g-temoii_pattern.mp3",
+    "demoJa": "すみません、ここで自分の袋を使ってもいいですか。",
+    "demoKana": "すみません、ここでじぶんのふくろをつかってもいいですか。",
+    "demoRuby": "すみません、ここで自《じ》分《ぶん》の袋《ふくろ》を使《つか》ってもいいですか。",
+    "demoZh": "不好意思，請問在這裡可以用自己的購物袋嗎？",
+    "demoAudioPath": "data/audio/2026-12-21/grammar_g-temoii_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E02",
+      "E04"
+    ],
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "この安いお弁当を夕飯に買ってもいいですか。",
+        "kana": "このやすいおべんとうをゆうはんにかってもいいですか。",
+        "ruby": "この安《やす》いお弁《べん》当《とう》を夕《ゆう》飯《はん》に買《か》ってもいいですか。",
+        "zh": "這個便宜的便當可以買來當晚餐嗎？",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-yuuhan",
+          "v-yasui"
+        ],
+        "grammarIds": [
+          "g-temoii"
+        ],
+        "audioPath": "data/audio/2026-12-21/example_E02.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "袋はいりませんが、ここで現金で払ってもいいですか。",
+        "kana": "ふくろはいりませんが、ここでげんきんではらってもいいですか。",
+        "ruby": "袋《ふくろ》はいりませんが、ここで現《げん》金《きん》で払《はら》ってもいいですか。",
+        "zh": "我不需要袋子，請問可以在這裡用現金付款嗎？",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-fukuro",
+          "v-harau"
+        ],
+        "grammarIds": [
+          "g-temoii"
+        ],
+        "audioPath": "data/audio/2026-12-21/example_E04.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-kata",
+    "pattern": "～方",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞ます形（去ます）＋方（かた）",
+    "meaning": "……的方法、……的方式",
+    "nuance": "將動詞轉為名詞「動作的方法」，可用來詢問或說明操作機器、掃描條碼或付款的方式；前方若接名詞，須用助詞「の」（如「レジの使い方」）。",
+    "patternAudioPath": "data/audio/2026-12-21/grammar_g-kata_pattern.mp3",
+    "demoJa": "セルフレジの使い方がわからないときは、店員さんに聞きます。",
+    "demoKana": "セルフレジのつかいかたがわからないときは、てんいんさんにききます。",
+    "demoRuby": "セルフレジの使《つか》い方《かた》がわからないときは、店《てん》員《いん》さんに聞《き》きます。",
+    "demoZh": "不知道自助結帳機的使用方法時，就會詢問店員。",
+    "demoAudioPath": "data/audio/2026-12-21/grammar_g-kata_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E03",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "店員さんにセルフレジの使い方を教えてもらいました。",
+        "kana": "てんいんさんにセルフレジのつかいかたをおしえてもらいました。",
+        "ruby": "店《てん》員《いん》さんにセルフレジの使《つか》い方《かた》を教《おし》えてもらいました。",
+        "zh": "我請店員教我自助結帳機的使用方法。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-oshieru"
+        ],
+        "grammarIds": [
+          "g-kata"
+        ],
+        "audioPath": "data/audio/2026-12-21/example_E03.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "割引のシールが貼ってあるときは、バーコードの読み取り方に気をつけます。",
+        "kana": "わりびきのシールがはってあるときは、バーコードのよみとりかたにきをつけます。",
+        "ruby": "割《わり》引《びき》のシールが貼《は》ってあるときは、バーコードの読《よ》み取《と》り方《かた》に気《き》をつけます。",
+        "zh": "商品上貼有折扣貼紙時，我會特別注意條碼的掃描方式。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-waribiki",
+          "v-haru"
+        ],
+        "grammarIds": [
+          "g-kata"
+        ],
+        "audioPath": "data/audio/2026-12-21/example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-yasui",
+    "pattern": "～やすい",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞ます形（去ます）＋やすい",
+    "meaning": "容易……、……起來很順手",
+    "nuance": "表示某個動作做起來輕鬆、容易或產品設計方便順手（如「使いやすい」「見やすい」）；接續後整體當作い形容詞變化。",
+    "patternAudioPath": "data/audio/2026-12-21/grammar_g-yasui_pattern.mp3",
+    "demoJa": "この画面はボタンが大きくて、とても押しやすいです。",
+    "demoKana": "このがめんはボタンがおおきくて、とてもおしやすいです。",
+    "demoRuby": "この画《が》面《めん》はボタンが大《おお》きくて、とても押《お》しやすいです。",
+    "demoZh": "這個畫面的按鈕很大，按起來非常順手。",
+    "demoAudioPath": "data/audio/2026-12-21/grammar_g-yasui_demo.mp3",
+    "contrast": {
+      "target": "～にくい",
+      "difference": "「～やすい」表示動作做起來「容易、順手」（如「見やすい」容易看）；相反地，「～にくい」同樣接在「動詞ます形（去ます）」後，表示動作「難以……、不好做」（如「読み取りにくい」不好感應），兩者接續方式相同但語意正好相反。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "このスーパーの袋は大きくて、とても持ちやすいです。",
+          "kana": "このスーパーのふくろはおおきくて、とてももちやすいです。",
+          "ruby": "このスーパーの袋《ふくろ》は大《おお》きくて、とても持《も》ちやすいです。",
+          "zh": "這間超市的袋子很大，非常容易提拿。",
+          "audioPath": "data/audio/2026-12-21/grammar_g-yasui_cmain1.mp3"
+        },
+        {
+          "ja": "セルフレジの画面は文字が大きくて見やすいです。",
+          "kana": "セルフレジのがめんはもじがおおきくてみやすいです。",
+          "ruby": "セルフレジの画《が》面《めん》は文《も》字《じ》が大《おお》きくて見《み》やすいです。",
+          "zh": "自助結帳機的螢幕字體很大，很容易看清楚。",
+          "audioPath": "data/audio/2026-12-21/grammar_g-yasui_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "シールが曲がっていると、バーコードが読み取りにくいです。",
+          "kana": "シールがまがっていると、バーコードがよみとりにくいです。",
+          "ruby": "シールが曲《ま》がっていると、バーコードが読《よ》み取《と》りにくいです。",
+          "zh": "貼紙貼歪的話，條碼就會很難感應讀取。",
+          "audioPath": "data/audio/2026-12-21/grammar_g-yasui_ctarget1.mp3"
+        },
+        {
+          "ja": "小さい袋は口が狭くて、お弁当を入れにくいです。",
+          "kana": "ちいさいふくろはくちがせまくて、おべんとうをいれにくいです。",
+          "ruby": "小《ちい》さい袋《ふくろ》は口《くち》が狭《せま》くて、お弁《べん》当《とう》を入《い》れにくいです。",
+          "zh": "小袋子開口很窄，很難把便當放進去。",
+          "audioPath": "data/audio/2026-12-21/grammar_g-yasui_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E07",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E07",
+        "ja": "この袋は口が広くて、大きなお弁当も入れやすいです。",
+        "kana": "このふくろはくちがひろくて、おおきなおべんとうもいれやすいです。",
+        "ruby": "この袋《ふくろ》は口《くち》が広《ひろ》くて、大《おお》きなお弁《べん》当《とう》も入《い》れやすいです。",
+        "zh": "這個袋子開口很寬，連大份的便當也很容易放進去。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-fukuro"
+        ],
+        "grammarIds": [
+          "g-yasui"
+        ],
+        "audioPath": "data/audio/2026-12-21/example_E07.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "このスーパーのセルフレジは画面が大きくて、割引や半額の値段が見やすいです。",
+        "kana": "このスーパーのセルフレジはがめんがおおきくて、わりびきやはんがくのねだんがみやすいです。",
+        "ruby": "このスーパーのセルフレジは画《が》面《めん》が大《おお》きくて、割《わり》引《びき》や半《はん》額《がく》の値《ね》段《だん》が見《み》やすいです。",
+        "zh": "這間超市的自助結帳機螢幕很大，折扣或半價後的價格很容易看清楚。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-waribiki",
+          "v-hangaku"
+        ],
+        "grammarIds": [
+          "g-yasui"
+        ],
+        "audioPath": "data/audio/2026-12-21/example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ni-yotte",
+    "pattern": "～によって",
+    "tier": "core",
+    "level": "N3",
+    "connection": "名詞＋によって／によっては／により",
+    "meaning": "透過……、因……而異、根據……不同",
+    "nuance": "在生活與新聞語境中主要有兩種常見用法：一是表示達成結果的手段或原因（「透過……的引進」）；二是表示條件或情況因對象而異（「依分店或時段不同而有差異」）。",
+    "patternAudioPath": "data/audio/2026-12-21/adv_grammar_g-ni-yotte_pattern.mp3",
+    "demoJa": "値引きが始まる時間は、スーパーの店舗によって異なります。",
+    "demoKana": "ねびきがはじまるじかんは、スーパーのてんぽによってことなります。",
+    "demoRuby": "値《ね》引《び》きが始《はじ》まる時《じ》間《かん》は、スーパーの店《てん》舗《ぽ》によって異《こと》なります。",
+    "demoZh": "開始降價的時間，依超市的分店而有所不同。",
+    "demoAudioPath": "data/audio/2026-12-21/adv_grammar_g-ni-yotte_demo.mp3",
+    "contrast": {
+      "target": "～によると",
+      "difference": "「～によると」用於引述消息、新聞或他人的說法（「根據……報導／所說」），句尾常搭配「～そうだ」「～とのことだ」；「～によって」則表示「因……不同而有所差異」或「透過……方式／原因」，兩者語意與用法完全不同。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "セルフレジの使い方は、お店や機種によって少しずつ違います。",
+          "kana": "セルフレジのつかいかたは、おみせやきしゅによってすこしずつちがいます。",
+          "ruby": "セルフレジの使《つか》い方《かた》は、お店《みせ》や機《き》種《しゅ》によって少《すこ》しずつ違《ちが》います。",
+          "zh": "自助結帳機的使用方式，因店家和機型而略有不同。",
+          "audioPath": "data/audio/2026-12-21/adv_grammar_g-ni-yotte_cmain1.mp3"
+        },
+        {
+          "ja": "早めの値引きによって、閉店前の売れ残りを大幅に減らせました。",
+          "kana": "はやめのねびきによって、へいてんまえのうれのこりをおおはばにへらせました。",
+          "ruby": "早《はや》めの値《ね》引《び》きによって、閉《へい》店《てん》前《まえ》の売《う》れ残《のこ》りを大《おお》幅《はば》に減《へ》らせました。",
+          "zh": "透過提早降價，成功大幅減少了打烊前的滯銷品。",
+          "audioPath": "data/audio/2026-12-21/adv_grammar_g-ni-yotte_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "最近のニュースによると、セルフレジを導入するスーパーが全国で増えているそうです。",
+          "kana": "さいきんのニュースによると、セルフレジをどうにゅうするスーパーがぜんこくでふえているそうです。",
+          "ruby": "最《さい》近《きん》のニュースによると、セルフレジを導《どう》入《にゅう》するスーパーが全《ぜん》国《こく》で増《ふ》えているそうです。",
+          "zh": "根據最近的新聞報導，全國引進自助結帳機的超市聽說正在增加。",
+          "audioPath": "data/audio/2026-12-21/adv_grammar_g-ni-yotte_ctarget1.mp3"
+        },
+        {
+          "ja": "店員さんの話によると、半額シールは夕方六時ごろから貼ることが多いそうです。",
+          "kana": "てんいんさんのはなしによると、はんがくシールはゆうがたろくじごろからはることがおおいそうです。",
+          "ruby": "店《てん》員《いん》さんの話《はなし》によると、半《はん》額《がく》シールは夕《ゆう》方《がた》六《ろく》時《じ》ごろから貼《は》ることが多《おお》いそうです。",
+          "zh": "根據店員的說法，半價貼紙聽說大多是從傍晚六點左右開始貼。",
+          "audioPath": "data/audio/2026-12-21/adv_grammar_g-ni-yotte_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E05",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "セルフレジの導入によって、混雑する時間帯でも自分のペースで会計できるようになりました。",
+        "kana": "セルフレジのどうにゅうによって、こんざつするじかんたいでもじぶんのペースでかいけいできるようになりました。",
+        "ruby": "セルフレジの導《どう》入《にゅう》によって、混《こん》雑《ざつ》する時《じ》間《かん》帯《たい》でも自《じ》分《ぶん》のペースで会《かい》計《けい》できるようになりました。",
+        "zh": "透過引進自助結帳機，即使在人潮擁擠的時段，也能照自己的步調結帳。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-dounyuu",
+          "v-kaikei"
+        ],
+        "grammarIds": [
+          "g-ni-yotte"
+        ],
+        "audioPath": "data/audio/2026-12-21/adv_example_E03.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "スーパーでは値段を下げるだけでなく、売り場や量の工夫によって食品ロスを防ごうとしています。",
+        "kana": "スーパーではねだんをさげるだけでなく、うりばやりょうのくふうによってしょくひんロスをふせごうとしています。",
+        "ruby": "スーパーでは値《ね》段《だん》を下《さ》げるだけでなく、売《う》り場《ば》や量《りょう》の工《く》夫《ふう》によって食《しょく》品《ひん》ロスを防《ふせ》ごうとしています。",
+        "zh": "超市不僅降低價格，也透過陳列與份量上的巧思來防止食物浪費。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-kufuu",
+          "v-shokuhin-rosu"
+        ],
+        "grammarIds": [
+          "g-dakedenaku",
+          "g-ni-yotte"
+        ],
+        "audioPath": "data/audio/2026-12-21/adv_example_E05.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "値引きが始まる時刻や割引率は、スーパーの店舗や曜日によって異なります。",
+        "kana": "ねびきがはじまるじこくやわりびきりつは、スーパーのてんぽやようびによってことなります。",
+        "ruby": "値《ね》引《び》きが始《はじ》まる時《じ》刻《こく》や割《わり》引《びき》率《りつ》は、スーパーの店《てん》舗《ぽ》や曜《よう》日《び》によって異《こと》なります。",
+        "zh": "開始降價的時刻與折扣比例，依超市的分店或星期幾而有所不同。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-nebiki"
+        ],
+        "grammarIds": [
+          "g-ni-yotte"
+        ],
+        "audioPath": "data/audio/2026-12-21/adv_example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ni-tsurete",
+    "pattern": "～につれて",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞辭書形／名詞＋につれて",
+    "meaning": "隨著……（漸漸發生相應的變化）",
+    "nuance": "用來描述甲方的單向變化發生時，乙方也隨之自然產生漸進式的改變；前後通常皆為表示變化的動詞（如「上がる」「近づく」「進む」「増える」）。",
+    "patternAudioPath": "data/audio/2026-12-21/adv_grammar_g-ni-tsurete_pattern.mp3",
+    "demoJa": "閉店時間が近づくにつれて、お弁当の値引きシールが増えていきます。",
+    "demoKana": "へいてんじかんがちかづくにつれて、おべんとうのねびきシールがふえていきます。",
+    "demoRuby": "閉《へい》店《てん》時《じ》間《かん》が近《ちか》づくにつれて、お弁《べん》当《とう》の値《ね》引《び》きシールが増《ふ》えていきます。",
+    "demoZh": "隨著打烊時間接近，便當上的折價貼紙也跟著變多。",
+    "demoAudioPath": "data/audio/2026-12-21/adv_grammar_g-ni-tsurete_demo.mp3",
+    "contrast": {
+      "target": "～とともに",
+      "difference": "「～につれて」專指單一方向自然推移的漸進變化（較少接個人意志動作）；「～とともに」除了表示伴隨變化外，也常用於「和某人／某事一起進行」或「某事件發生之同時」的場合。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "物価が高くなるにつれて、半額の惣菜を上手に活用する家庭が増えました。",
+          "kana": "ぶっかがたかくなるにつれて、はんがくのそうざいをじょうずにかつようするかていがふえました。",
+          "ruby": "物《ぶっ》価《か》が高《たか》くなるにつれて、半《はん》額《がく》の惣《そう》菜《ざい》を上《じょう》手《ず》に活《かつ》用《よう》する家《か》庭《てい》が増《ふ》えました。",
+          "zh": "隨著物價變高，妥善運用半價熟食的家庭也變多了。",
+          "audioPath": "data/audio/2026-12-21/adv_grammar_g-ni-tsurete_cmain1.mp3"
+        },
+        {
+          "ja": "操作に慣れるにつれて、セルフレジでの会計がどんどん速くなります。",
+          "kana": "そうさになれるにつれて、セルフレジでのかいけいがどんどんはやくなります。",
+          "ruby": "操《そう》作《さ》に慣《な》れるにつれて、セルフレジでの会《かい》計《けい》がどんどん速《はや》くなります。",
+          "zh": "隨著習慣操作，在自助結帳機結帳的速度也變得越來越快。",
+          "audioPath": "data/audio/2026-12-21/adv_grammar_g-ni-tsurete_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "新しいシステムの導入とともに、スタッフの作業負担も軽くなりました。",
+          "kana": "あたらしいシステムのどうにゅうとともに、スタッフのさぎょうふたんもかるくなりました。",
+          "ruby": "新《あたら》しいシステムの導《どう》入《にゅう》とともに、スタッフの作《さ》業《ぎょう》負《ふ》担《たん》も軽《かる》くなりました。",
+          "zh": "伴隨新系統的引進，工作人員的作業負擔也減輕了。",
+          "audioPath": "data/audio/2026-12-21/adv_grammar_g-ni-tsurete_ctarget1.mp3"
+        },
+        {
+          "ja": "食料品の節約を心がけるとともに、使い切れる量だけ買うようにしています。",
+          "kana": "しょくりょうひんのせつやくをこころがけるとともに、つかいきれるりょうだけかうようにしています。",
+          "ruby": "食《しょく》料《りょう》品《ひん》の節《せつ》約《やく》を心《こころ》がけるとともに、使《つか》い切《き》れる量《りょう》だけ買《か》うようにしています。",
+          "zh": "在留意節約食品開支的同時，我也盡量只買能用完的份量。",
+          "audioPath": "data/audio/2026-12-21/adv_grammar_g-ni-tsurete_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "物価が上がるにつれて、毎日の買い物で少しでも節約する人が増えてきました。",
+        "kana": "ぶっかがあがるにつれて、まいにちのかいものですこしでもせつやくするひとがふえてきました。",
+        "ruby": "物《ぶっ》価《か》が上《あ》がるにつれて、毎《まい》日《にち》の買《か》い物《もの》で少《すこ》しでも節《せつ》約《やく》する人《ひと》が増《ふ》えてきました。",
+        "zh": "隨著物價上漲，在每天採買時盡可能省錢的人越來越多了。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-bukka",
+          "v-setsuyaku"
+        ],
+        "grammarIds": [
+          "g-ni-tsurete"
+        ],
+        "audioPath": "data/audio/2026-12-21/adv_example_E02.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "セルフレジの導入が進むにつれて、エコバッグを自分で台に置いて会計する場面が当たり前になりました。",
+        "kana": "セルフレジのどうにゅうがすすむにつれて、エコバッグをじぶんでだいにおいてかいけいするばめんがあたりまえになりました。",
+        "ruby": "セルフレジの導《どう》入《にゅう》が進《すす》むにつれて、エコバッグを自《じ》分《ぶん》で台《だい》に置《お》いて会《かい》計《けい》する場《ば》面《めん》が当《あ》たり前《まえ》になりました。",
+        "zh": "隨著自助結帳機逐漸普及，自己把環保袋放在檯面上結帳的光景已經變得很尋常。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-dounyuu",
+          "v-kaikei"
+        ],
+        "grammarIds": [
+          "g-ni-tsurete"
+        ],
+        "audioPath": "data/audio/2026-12-21/adv_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-dakedenaku",
+    "pattern": "～だけでなく",
+    "tier": "support",
+    "level": "N3",
+    "connection": "名詞／動詞・形容詞普通形＋だけでなく（～も）",
+    "meaning": "不僅……而且……",
+    "nuance": "用來並列舉出兩個面向，指出「除了前面提到的項目之外，還包含後面的內容」，後面常搭配「～も」來強調雙重效果或多重優點。",
+    "patternAudioPath": "data/audio/2026-12-21/adv_grammar_g-dakedenaku_pattern.mp3",
+    "demoJa": "エコバッグは環境を守るだけでなく、レジ袋代の節約にもなります。",
+    "demoKana": "エコバッグはかんきょうをまもるだけでなく、レジぶくろだいのせつやくにもなります。",
+    "demoRuby": "エコバッグは環《かん》境《きょう》を守《まも》るだけでなく、レジ袋《ぶくろ》代《だい》の節《せつ》約《やく》にもなります。",
+    "demoZh": "環保袋不僅能保護環境，還能省下購物袋的費用。",
+    "demoAudioPath": "data/audio/2026-12-21/adv_grammar_g-dakedenaku_demo.mp3",
+    "contrast": {
+      "target": "～うえに",
+      "difference": "「～だけでなく」單純表示「除了 A 之外還有 B」，語氣較客觀平實；「～うえに」則帶有「在 A 的基礎上又疊加同方向的 B」之累加感，常強調「好上加好」或「雪上加霜」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "このアプリは割引情報が見られるだけでなく、店内の在庫も確認できます。",
+          "kana": "このアプリはわりびきじょうほうがみられるだけでなく、てんないのざいこもかくにんできます。",
+          "ruby": "このアプリは割《わり》引《びき》情《じょう》報《ほう》が見《み》られるだけでなく、店《てん》内《ない》の在《ざい》庫《こ》も確《かく》認《にん》できます。",
+          "zh": "這個應用程式不僅能查看折扣資訊，還能確認店內的庫存。",
+          "audioPath": "data/audio/2026-12-21/adv_grammar_g-dakedenaku_cmain1.mp3"
+        },
+        {
+          "ja": "夕方の割引は消費者だけでなく、食品ロスを減らしたいお店にとっても助かります。",
+          "kana": "ゆうがたのわりびきはしょうひしゃだけでなく、しょくひんロスをへらしたいおみせにとってもたすかります。",
+          "ruby": "夕《ゆう》方《がた》の割《わり》引《びき》は消《しょう》費《ひ》者《しゃ》だけでなく、食《しょく》品《ひん》ロスを減《へ》らしたいお店《みせ》にとっても助《たす》かります。",
+          "zh": "傍晚的折扣不僅對消費者有幫助，對想減少食物浪費的店家來說也很受用。",
+          "audioPath": "data/audio/2026-12-21/adv_grammar_g-dakedenaku_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "このスーパーは駅に近い上に、夜遅くまで営業していて便利です。",
+          "kana": "このスーパーはえきにちかいうえに、よるおそくまでえいぎょうしていてべんりです。",
+          "ruby": "このスーパーは駅《えき》に近《ちか》い上《うえ》に、夜《よる》遅《おそ》くまで営《えい》業《ぎょう》していて便《べん》利《り》です。",
+          "zh": "這家超市離車站很近，而且營業到深夜，非常方便。",
+          "audioPath": "data/audio/2026-12-21/adv_grammar_g-dakedenaku_ctarget1.mp3"
+        },
+        {
+          "ja": "雨が降り出した上に荷物も重くて、家まで歩くのが大変でした。",
+          "kana": "あめがふりだしたうえににもつもおもくて、いえまであるくのがたいへんでした。",
+          "ruby": "雨《あめ》が降《ふ》り出《だ》した上《うえ》に荷《に》物《もつ》も重《おも》くて、家《いえ》まで歩《ある》くのが大《たい》変《へん》でした。",
+          "zh": "外面下起雨來，加上行李又重，走路回家真是辛苦。",
+          "audioPath": "data/audio/2026-12-21/adv_grammar_g-dakedenaku_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "夕方の値引きシールは、安く買えるだけでなく食品ロスを減らすことにもつながります。",
+        "kana": "ゆうがたのねびきシールは、やすくかえるだけでなくしょくひんロスをへらすことにもつながります。",
+        "ruby": "夕《ゆう》方《がた》の値《ね》引《び》きシールは、安《やす》く買《か》えるだけでなく食《しょく》品《ひん》ロスを減《へ》らすことにもつながります。",
+        "zh": "傍晚的折價貼紙不僅能讓人買得便宜，也與減少食物浪費息息相關。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-nebiki",
+          "v-shokuhin-rosu"
+        ],
+        "grammarIds": [
+          "g-dakedenaku"
+        ],
+        "audioPath": "data/audio/2026-12-21/adv_example_E01.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "スーパーでは値段を下げるだけでなく、売り場や量の工夫によって食品ロスを防ごうとしています。",
+        "kana": "スーパーではねだんをさげるだけでなく、うりばやりょうのくふうによってしょくひんロスをふせごうとしています。",
+        "ruby": "スーパーでは値《ね》段《だん》を下《さ》げるだけでなく、売《う》り場《ば》や量《りょう》の工《く》夫《ふう》によって食《しょく》品《ひん》ロスを防《ふせ》ごうとしています。",
+        "zh": "超市不僅降低價格，也透過陳列與份量上的巧思來防止食物浪費。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-kufuu",
+          "v-shokuhin-rosu"
+        ],
+        "grammarIds": [
+          "g-dakedenaku",
+          "g-ni-yotte"
+        ],
+        "audioPath": "data/audio/2026-12-21/adv_example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-mashouka",
+    "pattern": "～ましょうか",
+    "tier": "core",
+    "level": "N5",
+    "connection": "動詞「ます」形去「ます」＋ましょうか",
+    "meaning": "要（我幫你）……嗎？",
+    "nuance": "用來主動提議由自己為對方做某件事，或親切詢問對方是否需要協助。在辦公室看到同事拿著許多資料或操作機器遇到問題時，是非常貼心的實用說法。",
+    "patternAudioPath": "data/audio/2026-12-22/beg_grammar_g-mashouka_pattern.mp3",
+    "demoJa": "重いですから、私が持ちましょうか。",
+    "demoKana": "おもいですから、わたしがもちましょうか。",
+    "demoRuby": "重《おも》いですから、私《わたし》が持《も》ちましょうか。",
+    "demoZh": "因為很重，要我來幫你拿嗎？",
+    "demoAudioPath": "data/audio/2026-12-22/beg_grammar_g-mashouka_demo.mp3",
+    "contrast": {
+      "target": "～ませんか",
+      "difference": "「～ましょうか」是由說話者主動提議「我來幫你做……」；「～ませんか」則是禮貌地邀請對方「要不要一起做……」，兩者的主詞與邀請方向不同。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "コピー機の使い方がわかりませんか。手伝いましょうか。",
+          "kana": "コピーきのつかいかたがわかりませんか。てつだいましょうか。",
+          "ruby": "コピー機《き》の使《つか》い方《かた》がわかりませんか。手《て》伝《つだ》いましょうか。",
+          "zh": "不曉得影印機怎麼用嗎？要我幫你嗎？",
+          "audioPath": "data/audio/2026-12-22/beg_grammar_g-mashouka_cmain1.mp3"
+        },
+        {
+          "ja": "少し暑いですね。窓を開けましょうか。",
+          "kana": "すこしあついですね。まどをあけましょうか。",
+          "ruby": "少《すこ》し暑《あつ》いですね。窓《まど》を開《あ》けましょうか。",
+          "zh": "有點熱呢。要我開窗嗎？",
+          "audioPath": "data/audio/2026-12-22/beg_grammar_g-mashouka_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "少し疲れましたね。ちょっと休みませんか。",
+          "kana": "すこしつかれましたね。ちょっとやすみませんか。",
+          "ruby": "少《すこ》し疲《つか》れましたね。ちょっと休《やす》みませんか。",
+          "zh": "有點累了呢。要不要稍微休息一下？",
+          "audioPath": "data/audio/2026-12-22/beg_grammar_g-mashouka_ctarget1.mp3"
+        },
+        {
+          "ja": "会議のあとで、コーヒーを飲みませんか。",
+          "kana": "かいぎのあとで、コーヒーをのみませんか。",
+          "ruby": "会《かい》議《ぎ》のあとで、コーヒーを飲《の》みませんか。",
+          "zh": "開完會之後，要不要去喝杯咖啡？",
+          "audioPath": "data/audio/2026-12-22/beg_grammar_g-mashouka_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "先輩、お忙しいですか。少し手伝いましょうか。",
+        "kana": "せんぱい、おいそがしいですか。すこしてつだいましょうか。",
+        "ruby": "先《せん》輩《ぱい》、お忙《いそが》しいですか。少《すこ》し手《て》伝《つだ》いましょうか。",
+        "zh": "前輩，您現在很忙嗎？要我稍微幫您一下嗎？",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-senpai",
+          "v-tetsudau"
+        ],
+        "grammarIds": [
+          "g-mashouka"
+        ],
+        "audioPath": "data/audio/2026-12-22/beg_example_E04.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "資料が多いですね。私も手伝いましょうか。",
+        "kana": "しりょうがおおいですね。わたしもてつだいましょうか。",
+        "ruby": "資《し》料《りょう》が多《おお》いですね。私《わたし》も手《て》伝《つだ》いましょうか。",
+        "zh": "資料好多呢。我也可以來幫忙嗎？",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-tetsudau"
+        ],
+        "grammarIds": [
+          "g-mashouka"
+        ],
+        "audioPath": "data/audio/2026-12-22/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-toki",
+    "pattern": "～とき",
+    "tier": "support",
+    "level": "N5",
+    "connection": "動詞普通形／い形容詞＋とき／な形容詞＋な＋とき／名詞＋の＋とき",
+    "meaning": "……的時候",
+    "nuance": "用來說明某個動作或狀態發生的時間點。要注意動詞「辭書形＋とき」常表示動作發生前或剛要進行時，而「た形＋とき」表示該動作完成之後。",
+    "patternAudioPath": "data/audio/2026-12-22/beg_grammar_g-toki_pattern.mp3",
+    "demoJa": "寝るとき、「おやすみなさい」と言います。",
+    "demoKana": "ねるとき、「おやすみなさい」といいます。",
+    "demoRuby": "寝《ね》るとき、「おやすみなさい」と言《い》います。",
+    "demoZh": "睡覺的時候，會說「晚安」。",
+    "demoAudioPath": "data/audio/2026-12-22/beg_grammar_g-toki_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E01",
+      "E05",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "朝、先輩に会ったとき、「おはようございます」と言います。",
+        "kana": "あさ、せんぱいにあったとき、「おはようございます」といいます。",
+        "ruby": "朝《あさ》、先《せん》輩《ぱい》に会《あ》ったとき、「おはようございます」と言《い》います。",
+        "zh": "早上遇到前輩的時候，會說「早安」。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-asa",
+          "v-senpai"
+        ],
+        "grammarIds": [
+          "g-toki"
+        ],
+        "audioPath": "data/audio/2026-12-22/beg_example_E01.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "会議のとき、みんなにお礼を言いました。",
+        "kana": "かいぎのとき、みんなにおれいをいいました。",
+        "ruby": "会《かい》議《ぎ》のとき、みんなにお礼《れい》を言《い》いました。",
+        "zh": "開會的時候，我向大家道謝了。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-kaigi",
+          "v-orei"
+        ],
+        "grammarIds": [
+          "g-toki"
+        ],
+        "audioPath": "data/audio/2026-12-22/beg_example_E05.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "仕事が終わったとき、先輩にお礼を言います。",
+        "kana": "しごとがおわったとき、せんぱいにおれいをいいます。",
+        "ruby": "仕《し》事《ごと》が終《お》わったとき、先《せん》輩《ぱい》にお礼《れい》を言《い》います。",
+        "zh": "工作結束的時候，向前輩道謝。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-shigoto",
+          "v-senpai",
+          "v-orei"
+        ],
+        "grammarIds": [
+          "g-toki"
+        ],
+        "audioPath": "data/audio/2026-12-22/beg_example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-temorau",
+    "pattern": "～てもらう",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞て形＋もらう（禮貌形：～てもらいます／謙讓形：～ていただく）",
+    "meaning": "請（某人）幫我……、承蒙（某人）……",
+    "nuance": "以「我（受惠方）」為視角，表示請求或獲得對方為自己做某件事；對象以助詞「に」標示。若對象是上司或客戶，禮貌程度須升級為「～ていただく」。",
+    "patternAudioPath": "data/audio/2026-12-22/grammar_g-temorau_pattern.mp3",
+    "demoJa": "先輩に企画書をチェックしてもらいました。",
+    "demoKana": "せんぱいにきかくしょをチェックしてもらいました。",
+    "demoRuby": "先《せん》輩《ぱい》に企《き》画《かく》書《しょ》をチェックしてもらいました。",
+    "demoZh": "我請前輩幫我檢查了企劃書。",
+    "demoAudioPath": "data/audio/2026-12-22/grammar_g-temorau_demo.mp3",
+    "contrast": {
+      "target": "～てくれる",
+      "difference": "「～てもらう」以「自己（受惠者）」為主詞，對象用「に／から」，強調請對方幫忙或獲得協助；「～てくれる」則以「對方（施惠者）」為主詞，主詞用「が／は」，強調對方主動為自己付出。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "部長に企画書を直してもらいました。",
+          "kana": "ぶちょうにきかくしょをなおしてもらいました。",
+          "ruby": "部《ぶ》長《ちょう》に企《き》画《かく》書《しょ》を直《なお》してもらいました。",
+          "zh": "我請部長幫我修改了企劃書。",
+          "audioPath": "data/audio/2026-12-22/grammar_g-temorau_cmain1.mp3"
+        },
+        {
+          "ja": "先輩に丁寧な言い方を教えてもらえますか。",
+          "kana": "せんぱいにていねいないいかたをおしえてもらえますか。",
+          "ruby": "先《せん》輩《ぱい》に丁《てい》寧《ねい》な言《い》い方《かた》を教《おし》えてもらえますか。",
+          "zh": "可以請前輩教我有禮貌的說法嗎？",
+          "audioPath": "data/audio/2026-12-22/grammar_g-temorau_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "先輩がやさしい言葉で教えてくれました。",
+          "kana": "せんぱいがやさしいことばでおしえてくれました。",
+          "ruby": "先《せん》輩《ぱい》がやさしい言《こと》葉《ば》で教《おし》えてくれました。",
+          "zh": "前輩用淺顯易懂的話語教了我。",
+          "audioPath": "data/audio/2026-12-22/grammar_g-temorau_ctarget1.mp3"
+        },
+        {
+          "ja": "部長は私の意見をしっかり聞いてくれます。",
+          "kana": "ぶちょうはわたしのいけんをしっかりきいてくれます。",
+          "ruby": "部《ぶ》長《ちょう》は私《わたし》の意《い》見《けん》をしっかり聞《き》いてくれます。",
+          "zh": "部長都會仔細傾聽我的意見。",
+          "audioPath": "data/audio/2026-12-22/grammar_g-temorau_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E04",
+      "E05"
+    ],
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "部長に企画書を見てもらって、丁寧なアドバイスをもらいました。",
+        "kana": "ぶちょうにきかくしょをみてもらって、ていねいなアドバイスをもらいました。",
+        "ruby": "部《ぶ》長《ちょう》に企《き》画《かく》書《しょ》を見《み》てもらって、丁《てい》寧《ねい》なアドバイスをもらいました。",
+        "zh": "我請部長看了企劃書，獲得了細心周到的建議。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-buchou",
+          "v-teinei"
+        ],
+        "grammarIds": [
+          "g-temorau"
+        ],
+        "audioPath": "data/audio/2026-12-22/example_E04.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "先輩に文章を直してもらってから、敬語の使い方にも気をつけています。",
+        "kana": "せんぱいにぶんしょうをなおしてもらってから、けいごのつかいかたにもきをつけています。",
+        "ruby": "先《せん》輩《ぱい》に文《ぶん》章《しょう》を直《なお》してもらってから、敬《けい》語《ご》の使《つか》い方《かた》にも気《き》をつけています。",
+        "zh": "請前輩幫我修改文章之後，我對敬語的用法也更加留意了。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-senpai",
+          "v-kiwotsukeru"
+        ],
+        "grammarIds": [
+          "g-temorau"
+        ],
+        "audioPath": "data/audio/2026-12-22/example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-tahougaii",
+    "pattern": "～たほうがいい",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞た形＋ほうがいい（否定勸告：動詞ない形＋ほうがいい）",
+    "meaning": "最好……、還是……比較好",
+    "nuance": "用來向對方提出建議或提醒較合適的做法；對上司或長輩直接說可能會顯得生硬，較常由前輩提醒後輩或在同事之間互相建議時使用。",
+    "patternAudioPath": "data/audio/2026-12-22/grammar_g-tahougaii_pattern.mp3",
+    "demoJa": "目上の人には「勉強になりました」と言ったほうがいいです。",
+    "demoKana": "めうえのひとには「べんきょうになりました」といったほうがいいです。",
+    "demoRuby": "目《め》上《うえ》の人《ひと》には「勉《べん》強《きょう》になりました」と言《い》ったほうがいいです。",
+    "demoZh": "對長輩還是說「學到很多」比較好。",
+    "demoAudioPath": "data/audio/2026-12-22/grammar_g-tahougaii_demo.mp3",
+    "contrast": {
+      "target": "～なければならない",
+      "difference": "「～たほうがいい」是柔性建議或勸告（「這樣做比較好」），保留對方選擇空間；「～なければならない」則是強制義務或規定（「必須……、非做不可」），語氣強烈得多。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "会議の前に、メモを用意しておいたほうがいいですよ。",
+          "kana": "かいぎのまえに、メモをよういしておいたほうがいいですよ。",
+          "ruby": "会《かい》議《ぎ》の前《まえ》に、メモを用《よう》意《い》しておいたほうがいいですよ。",
+          "zh": "開會之前，還是先準備好筆記比較好喔。",
+          "audioPath": "data/audio/2026-12-22/grammar_g-tahougaii_cmain1.mp3"
+        },
+        {
+          "ja": "相手が上司のときは、言葉に気をつけたほうがいいです。",
+          "kana": "あいてがじょうしのときは、ことばにきをつけたほうがいいです。",
+          "ruby": "相《あい》手《て》が上《じょう》司《し》のときは、言《こと》葉《ば》に気《き》をつけたほうがいいです。",
+          "zh": "對方是上司的時候，還是多留意一下措辭比較好。",
+          "audioPath": "data/audio/2026-12-22/grammar_g-tahougaii_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "今日の夕方までに、この企画書を出さなければなりません。",
+          "kana": "きょうのゆうがたまでに、このきかくしょをださなければなりません。",
+          "ruby": "今日《きょう》の夕《ゆう》方《がた》までに、この企《き》画《かく》書《しょ》を出《だ》さなければなりません。",
+          "zh": "今天傍晚之前必須繳交這份企劃書。",
+          "audioPath": "data/audio/2026-12-22/grammar_g-tahougaii_ctarget1.mp3"
+        },
+        {
+          "ja": "ミスを見つけたら、すぐ部長に報告しなければなりません。",
+          "kana": "ミスをみつけたら、すぐぶちょうにほうこくしなければなりません。",
+          "ruby": "ミスを見《み》つけたら、すぐ部《ぶ》長《ちょう》に報《ほう》告《こく》しなければなりません。",
+          "zh": "發現失誤的話，就必須立刻向部長報告。",
+          "audioPath": "data/audio/2026-12-22/grammar_g-tahougaii_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E06",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E06",
+        "ja": "部長からアドバイスをもらったら、「とても勉強になりました」と答えたほうがいいです。",
+        "kana": "ぶちょうからアドバイスをもらったら、「とてもべんきょうになりました」とこたえたほうがいいです。",
+        "ruby": "部《ぶ》長《ちょう》からアドバイスをもらったら、「とても勉《べん》強《きょう》になりました」と答《こた》えたほうがいいです。",
+        "zh": "從部長那裡收到建議的話，最好回答「真是學到很多」。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-buchou",
+          "v-benkyou-ninaru",
+          "v-kotaeru"
+        ],
+        "grammarIds": [
+          "g-tahougaii"
+        ],
+        "audioPath": "data/audio/2026-12-22/example_E06.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "先輩や上司から意見をもらったときは、もっと丁寧な言い方を使ったほうがいいですよ。",
+        "kana": "せんぱいやじょうしからいけんをもらったときは、もっとていねいないいかたをつかったほうがいいですよ。",
+        "ruby": "先《せん》輩《ぱい》や上《じょう》司《し》から意《い》見《けん》をもらったときは、もっと丁《てい》寧《ねい》な言《い》い方《かた》を使《つか》ったほうがいいですよ。",
+        "zh": "從前輩或上司那裡收到意見時，還是使用更有禮貌的說法比較好喔。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-iken",
+          "v-teinei"
+        ],
+        "grammarIds": [
+          "g-tahougaii"
+        ],
+        "audioPath": "data/audio/2026-12-22/example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-warini",
+    "pattern": "～わりに",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞・い形容詞普通形／な形容詞＋な／名詞＋の＋わりに（は）",
+    "meaning": "以……來說卻……、相較於……而言",
+    "nuance": "用來表示從前項條件或付出推測，後項的結果卻不成比例或出乎意料（好壞皆可），常用於評論工作付出與回報不相符。",
+    "patternAudioPath": "data/audio/2026-12-22/adv_grammar_g-warini_pattern.mp3",
+    "demoJa": "この仕事は責任が重いわりに、給料があまり高くありません。",
+    "demoKana": "このしごとはせきにんがおもいわりに、きゅうりょうがあまりたかくありません。",
+    "demoRuby": "この仕《し》事《ごと》は責《せき》任《にん》が重《おも》いわりに、給《きゅう》料《りょう》があまり高《たか》くありません。",
+    "demoZh": "這份工作相較於沉重的責任，薪資卻不算太高。",
+    "demoAudioPath": "data/audio/2026-12-22/adv_grammar_g-warini_demo.mp3",
+    "contrast": {
+      "target": "～にしては",
+      "difference": "「～わりに」強調「與程度、付出或成本不成比例」的反差，前項常接形容詞或動詞；「～にしては」則是以「身分、年資、次數」等特定基準來評價「以這個條件來說出乎意料」，前項多接名詞或普通形。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "毎日遅くまで残業しているわりに、仕事があまり進んでいません。",
+          "kana": "まいにちおそくまでざんぎょうしているわりに、しごとがあまりすすんでいません。",
+          "ruby": "毎《まい》日《にち》遅《おそ》くまで残《ざん》業《ぎょう》しているわりに、仕《し》事《ごと》があまり進《すす》んでいません。",
+          "zh": "相較於每天加班到很晚，工作進度卻沒有推進多少。",
+          "audioPath": "data/audio/2026-12-22/adv_grammar_g-warini_cmain1.mp3"
+        },
+        {
+          "ja": "駅の近くにあるわりに、このカフェは静かで落ち着けます。",
+          "kana": "えきのちかくにあるわりに、このカフェはしずかでおちつけます。",
+          "ruby": "駅《えき》の近《ちか》くにあるわりに、このカフェは静《しず》かで落《お》ち着《つ》けます。",
+          "zh": "以位在車站附近來說，這間咖啡廳相當安靜讓人放鬆。",
+          "audioPath": "data/audio/2026-12-22/adv_grammar_g-warini_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "入社一年目の新入社員にしては、会議での発表がとても堂々としています。",
+          "kana": "にゅうしゃいちねんめのしんにゅうしゃいんにしては、かいぎでのはっぴょうがとてもどうどうとしています。",
+          "ruby": "入《にゅう》社《しゃ》一《いち》年《ねん》目《め》の新《しん》入《にゅう》社《しゃ》員《いん》にしては、会《かい》議《ぎ》での発《はっ》表《ぴょう》がとても堂《どう》々《どう》としています。",
+          "zh": "以進公司第一年的新人來說，他在會議上的報告表現得非常穩健。",
+          "audioPath": "data/audio/2026-12-22/adv_grammar_g-warini_ctarget1.mp3"
+        },
+        {
+          "ja": "初めて作った企画書にしては、データが分かりやすくまとまっています。",
+          "kana": "はじめてつくったきかくしょにしては、データがわかりやすくまとまっています。",
+          "ruby": "初《はじ》めて作《つく》った企《き》画《かく》書《しょ》にしては、データが分《わ》かりやすくまとまっています。",
+          "zh": "以第一次撰寫的企劃書來說，資料整理得相當清楚易懂。",
+          "audioPath": "data/audio/2026-12-22/adv_grammar_g-warini_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E04",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "管理職は責任が重いわりに、給料があまり増えないと感じる人が多いようです。",
+        "kana": "かんりしょくはせきにんがおもいわりに、きゅうりょうがあまりふえないとかんじるひとがおおいようです。",
+        "ruby": "管《かん》理《り》職《しょく》は責《せき》任《にん》が重《おも》いわりに、給《きゅう》料《りょう》があまり増《ふ》えないと感《かん》じる人《ひと》が多《おお》いようです。",
+        "zh": "似乎有不少人覺得，管理職相較於沉重的責任，薪資卻沒什麼增加。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-kanrishoku",
+          "v-sekinin",
+          "v-kyuuryou"
+        ],
+        "grammarIds": [
+          "g-warini"
+        ],
+        "audioPath": "data/audio/2026-12-22/adv_example_E01.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "経験がまだ浅いわりに、彼は難しいプロジェクトの責任を立派に引き受けました。",
+        "kana": "けいけんがまだあさいわりに、かれはむずかしいプロジェクトのせきにんをりっぱにひきうけました。",
+        "ruby": "経《けい》験《けん》がまだ浅《あさ》いわりに、彼《かれ》は難《むずか》しいプロジェクトの責《せき》任《にん》を立《りっ》派《ぱ》に引《ひ》き受《う》けました。",
+        "zh": "相較於資歷尚淺，他卻出色地承擔起了高難度專案的責任。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-sekinin",
+          "v-hikiukeru"
+        ],
+        "grammarIds": [
+          "g-warini"
+        ],
+        "audioPath": "data/audio/2026-12-22/adv_example_E04.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "前の職場は毎日忙しいわりに、給料や評価がなかなか上がりませんでした。",
+        "kana": "まえのしょくばはまいにちいそがしいわりに、きゅうりょうやひょうかがなかなかあがりませんでした。",
+        "ruby": "前《まえ》の職《しょく》場《ば》は毎《まい》日《にち》忙《いそが》しいわりに、給《きゅう》料《りょう》や評《ひょう》価《か》がなかなか上《あ》がりませんでした。",
+        "zh": "前一個職場相較於每天都很忙碌，薪資與評價卻遲遲沒有調升。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-shokuba",
+          "v-kyuuryou"
+        ],
+        "grammarIds": [
+          "g-warini"
+        ],
+        "audioPath": "data/audio/2026-12-22/adv_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ni-taishite",
+    "pattern": "～に対して",
+    "tier": "core",
+    "level": "N3",
+    "connection": "名詞＋に対して／動詞・形容詞普通形＋のに対して",
+    "meaning": "對於……（對象或態度）；相對於……（對比）",
+    "nuance": "接在名詞後表示動作、態度或評價所針對的對象；前接「～の」時則常用來對比兩種截然不同的立場、世代或現象。",
+    "patternAudioPath": "data/audio/2026-12-22/adv_grammar_g-ni-taishite_pattern.mp3",
+    "demoJa": "管理職になることに対して、不安を感じる社員が増えています。",
+    "demoKana": "かんりしょくになることにたいして、ふあんをかんじるしゃいんがふえています。",
+    "demoRuby": "管《かん》理《り》職《しょく》になることに対《たい》して、不《ふ》安《あん》を感《かん》じる社《しゃ》員《いん》が増《ふ》えています。",
+    "demoZh": "對於成為管理職這件事，感到不安的員工正在增加。",
+    "demoAudioPath": "data/audio/2026-12-22/adv_grammar_g-ni-taishite_demo.mp3",
+    "contrast": {
+      "target": "～について",
+      "difference": "「～に対して」著重於對某對象採取態度、立場、回應或進行對比（「對……抱持看法／相對於……」）；「～について」則是單純指出思考、討論、調查或說明的主題內容（「關於……」）。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "新しい人事制度に対して、若手社員から疑問の声が上がりました。",
+          "kana": "あたらしいじんじせいどにたいして、わかてしゃいんからぎもんのこえがあがりました。",
+          "ruby": "新《あたら》しい人《じん》事《じ》制《せい》度《ど》に対《たい》して、若《わか》手《て》社《しゃ》員《いん》から疑《ぎ》問《もん》の声《こえ》が上《あ》がりました。",
+          "zh": "對於新的人事制度，年輕員工紛紛提出質疑的聲音。",
+          "audioPath": "data/audio/2026-12-22/adv_grammar_g-ni-taishite_cmain1.mp3"
+        },
+        {
+          "ja": "部長が積極的に発言するのに対して、課長は静かに話を聞いています。",
+          "kana": "ぶちょうがせっきょくてきにはつげんするのにたいして、かちょうはしずかにはなしをきいています。",
+          "ruby": "部《ぶ》長《ちょう》が積《せっ》極《きょく》的《てき》に発《はつ》言《げん》するのに対《たい》して、課《か》長《ちょう》は静《しず》かに話《はなし》を聞《き》いています。",
+          "zh": "相對於部長積極發言，課長則靜靜地傾聽大家的意見。",
+          "audioPath": "data/audio/2026-12-22/adv_grammar_g-ni-taishite_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "次の会議では、管理職の業務量を減らす方法について話し合います。",
+          "kana": "つぎのかいぎでは、かんりしょくのぎょうむりょうをへらすほうほうについてはなしあいます。",
+          "ruby": "次《つぎ》の会《かい》議《ぎ》では、管《かん》理《り》職《しょく》の業《ぎょう》務《む》量《りょう》を減《へ》らす方《ほう》法《ほう》について話《はな》し合《あ》います。",
+          "zh": "在下次會議中，我們將討論關於減少管理職業務量的方法。",
+          "audioPath": "data/audio/2026-12-22/adv_grammar_g-ni-taishite_ctarget1.mp3"
+        },
+        {
+          "ja": "今回の職場調査について、詳しい報告書が社内サイトに載っています。",
+          "kana": "こんかいのしょくばちょうさについて、くわしいほうこくしょがしゃないサイトにのっています。",
+          "ruby": "今《こん》回《かい》の職《しょく》場《ば》調《ちょう》査《さ》について、詳《くわ》しい報《ほう》告《こく》書《しょ》が社《しゃ》内《ない》サイトに載《の》っています。",
+          "zh": "關於這次的職場調查，詳細的報告書刊載在公司內部網站上。",
+          "audioPath": "data/audio/2026-12-22/adv_grammar_g-ni-taishite_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E05",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "部長への昇進に対して、業務の負担が増えるのではないかと不安に思う社員もいます。",
+        "kana": "ぶちょうへのしょうしんにたいして、ぎょうむのふたんがふえるのではないかとふあんにおもうしゃいんもいます。",
+        "ruby": "部《ぶ》長《ちょう》への昇《しょう》進《しん》に対《たい》して、業《ぎょう》務《む》の負《ふ》担《たん》が増《ふ》えるのではないかと不《ふ》安《あん》に思《おも》う社《しゃ》員《いん》もいます。",
+        "zh": "對於晉升為部長這件事，也有員工擔心業務負擔會隨之增加。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-shoushin",
+          "v-futan"
+        ],
+        "grammarIds": [
+          "g-ni-taishite"
+        ],
+        "audioPath": "data/audio/2026-12-22/adv_example_E02.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "かつては昇進を目指す人が多かったのに対して、今は管理職を避ける若者が増えています。",
+        "kana": "かつてはしょうしんをめざすひとがおおかったのにたいして、いまはかんりしょくをさけるわかものがふえています。",
+        "ruby": "かつては昇《しょう》進《しん》を目指《めざ》す人《ひと》が多《おお》かったのに対《たい》して、今《いま》は管《かん》理《り》職《しょく》を避《さ》ける若《わか》者《もの》が増《ふ》えています。",
+        "zh": "相較於過去追求升遷的人居多，現在避開管理職的年輕人正逐漸增加。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-shoushin",
+          "v-kanrishoku"
+        ],
+        "grammarIds": [
+          "g-ni-taishite"
+        ],
+        "audioPath": "data/audio/2026-12-22/adv_example_E05.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "管理職の環境を改善する取り組みに対して、現場の社員からは前向きな声が上がっています。",
+        "kana": "かんりしょくのかんきょうをかいぜんするとりくみにたいして、げんばのしゃいんからはまえむきなこえがあがっています。",
+        "ruby": "管《かん》理《り》職《しょく》の環《かん》境《きょう》を改《かい》善《ぜん》する取《と》り組《く》みに対《たい》して、現《げん》場《ば》の社《しゃ》員《いん》からは前《まえ》向《む》きな声《こえ》が上《あ》がっています。",
+        "zh": "對於改善管理職環境的相關措施，第一線的員工紛紛表達了正面的意見。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-kanrishoku",
+          "v-kaizen"
+        ],
+        "grammarIds": [
+          "g-ni-taishite"
+        ],
+        "audioPath": "data/audio/2026-12-22/adv_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-te-hoshii",
+    "pattern": "～てほしい",
+    "tier": "support",
+    "level": "N4",
+    "connection": "動詞て形＋ほしい（否定：～ないでほしい）",
+    "meaning": "希望（別人／公司）……",
+    "nuance": "用來表達說話者希望對方或第三方採取某個行動；在討論社會議題或公司制度時，常接在「会社には」「政府には」之後表達期盼。",
+    "patternAudioPath": "data/audio/2026-12-22/adv_grammar_g-te-hoshii_pattern.mp3",
+    "demoJa": "会社にはもっと柔軟な働き方を認めてほしいです。",
+    "demoKana": "かいしゃにはもっとじゅうなんなはたらきかたをみとめてほしいです。",
+    "demoRuby": "会《かい》社《しゃ》にはもっと柔《じゅう》軟《なん》な働《はたら》き方《かた》を認《みと》めてほしいです。",
+    "demoZh": "希望公司能認可更有彈性的工作方式。",
+    "demoAudioPath": "data/audio/2026-12-22/adv_grammar_g-te-hoshii_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E03",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "働きやすい職場にするために、会社にはまず残業を減らす仕組みを改善してほしいです。",
+        "kana": "はたらきやすいしょくばにするために、かいしゃにはまずざんぎょうをへらすしくみをかいぜんしてほしいです。",
+        "ruby": "働《はたら》きやすい職《しょく》場《ば》にするために、会《かい》社《しゃ》にはまず残《ざん》業《ぎょう》を減《へ》らす仕《し》組《く》みを改《かい》善《ぜん》してほしいです。",
+        "zh": "為了打造容易工作的職場，希望公司能先改善減少加班的制度。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-shokuba",
+          "v-kaizen"
+        ],
+        "grammarIds": [
+          "g-te-hoshii"
+        ],
+        "audioPath": "data/audio/2026-12-22/adv_example_E03.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "一人で大きな負担を抱え込まず、忙しいときは周りの人にも仕事を引き受けてほしいと思います。",
+        "kana": "ひとりでおおきなふたんをかかえこまず、いそがしいときはまわりのひとにもしごとをひきうけてほしいとおもいます。",
+        "ruby": "一人《ひとり》で大《おお》きな負《ふ》担《たん》を抱《かか》え込《こ》まず、忙《いそが》しいときは周《まわ》りの人《ひと》にも仕《し》事《ごと》を引《ひ》き受《う》けてほしいと思《おも》います。",
+        "zh": "希望不要一個人承擔過大的負荷，忙碌時周圍的人也能幫忙分擔接手工作。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-futan",
+          "v-hikiukeru"
+        ],
+        "grammarIds": [
+          "g-te-hoshii"
+        ],
+        "audioPath": "data/audio/2026-12-22/adv_example_E06.mp3"
       }
     ]
   }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-20T20:34:37+08:00",
+  "updatedAt": "2026-12-21T20:51:49+08:00",
   "entries": [
     {
       "date": "2026-12-15",
@@ -8,6 +8,15 @@
       "subTopic": null,
       "selectionMode": "rss",
       "titleZh": "從3COINS看日本新品停售公告",
+      "tierCatalogIds": {},
+      "catalogIds": []
+    },
+    {
+      "date": "2026-12-22",
+      "week": "2026-W52",
+      "subTopic": "work",
+      "selectionMode": "rss",
+      "titleZh": "職場禮儀：上司給建議時的得體回話",
       "tierCatalogIds": {},
       "catalogIds": []
     }

@@ -3944,5 +3944,1802 @@ window.JP_V3_VOCAB = [
       ],
       "audioPath": "data/audio/2026-12-20/adv_example_E07.mp3"
     }
+  },
+  {
+    "id": "v-yuugata",
+    "word": "夕方",
+    "reading": "ゆうがた",
+    "ruby": "夕《ゆう》方《がた》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "傍晚",
+    "nuance": "指太陽快下山到天黑之前的這段傍晚時分，日本超市通常會在這個時段開始替便當或熟食貼上降價貼紙。",
+    "exampleIds": [
+      "E01"
+    ],
+    "audioPath": "data/audio/2026-12-21/beg_vocab_v-yuugata.mp3",
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "夕方にお弁当が安くなります。",
+      "kana": "ゆうがたにおべんとうがやすくなります。",
+      "ruby": "夕《ゆう》方《がた》にお弁《べん》当《とう》が安《やす》くなります。",
+      "zh": "傍晚的時候，便當會變便宜。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-yuugata",
+        "v-obentou",
+        "v-yasui"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-21/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-obentou",
+    "word": "お弁当",
+    "reading": "おべんとう",
+    "ruby": "お弁《べん》当《とう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "便當、餐盒",
+    "nuance": "日常會話中常加上禮貌前綴「お」說成「お弁当」。超商和超市販售的現成餐盒也統稱為「お弁当」。",
+    "exampleIds": [
+      "E01",
+      "E02",
+      "E03"
+    ],
+    "audioPath": "data/audio/2026-12-21/beg_vocab_v-obentou.mp3",
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "夕方にお弁当が安くなります。",
+      "kana": "ゆうがたにおべんとうがやすくなります。",
+      "ruby": "夕《ゆう》方《がた》にお弁《べん》当《とう》が安《やす》くなります。",
+      "zh": "傍晚的時候，便當會變便宜。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-yuugata",
+        "v-obentou",
+        "v-yasui"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-21/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-hangaku",
+    "word": "半額",
+    "reading": "はんがく",
+    "ruby": "半《はん》額《がく》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "半價、五折",
+    "nuance": "指原價的一半，常看到超市貼紙寫著「半額」。常搭配「半額になる（變成半價）」或「半額のシール（半價貼紙）」使用。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-21/beg_vocab_v-hangaku.mp3",
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "このお弁当に半額のシールがありますよ。",
+      "kana": "このおべんとうにはんがくのシールがありますよ。",
+      "ruby": "このお弁《べん》当《とう》に半《はん》額《がく》のシールがありますよ。",
+      "zh": "這個便當上有半價的貼紙喔。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-obentou",
+        "v-hangaku"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-21/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-yasui",
+    "word": "安い",
+    "reading": "やすい",
+    "ruby": "安《やす》い",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "便宜的",
+    "nuance": "表示商品價格實惠、便宜。接動詞「なる」時要將字尾「い」改成「く」，變成「安くなる（變便宜）」。",
+    "exampleIds": [
+      "E01",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-21/beg_vocab_v-yasui.mp3",
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "夕方にお弁当が安くなります。",
+      "kana": "ゆうがたにおべんとうがやすくなります。",
+      "ruby": "夕《ゆう》方《がた》にお弁《べん》当《とう》が安《やす》くなります。",
+      "zh": "傍晚的時候，便當會變便宜。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-yuugata",
+        "v-obentou",
+        "v-yasui"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-21/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-fukuro",
+    "word": "袋",
+    "reading": "ふくろ",
+    "ruby": "袋《ふくろ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "袋子、購物袋",
+    "nuance": "指裝東西用的袋子；在結帳櫃檯也常聽到店員問要不要「レジ袋（塑膠購物袋）」，或是說「自分の袋（自己的環保袋）」。",
+    "exampleIds": [
+      "E03",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-21/beg_vocab_v-fukuro.mp3",
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "お弁当をこの袋に入れてください。",
+      "kana": "おべんとうをこのふくろにいれてください。",
+      "ruby": "お弁《べん》当《とう》をこの袋《ふくろ》に入《い》れてください。",
+      "zh": "請把便當放進這個袋子裡。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-obentou",
+        "v-fukuro",
+        "v-ireru"
+      ],
+      "grammarIds": [
+        "g-tekudasai"
+      ],
+      "audioPath": "data/audio/2026-12-21/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-ireru",
+    "word": "入れる",
+    "reading": "いれる",
+    "ruby": "入《い》れる",
+    "pos": "動詞（一段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "放入、裝入",
+    "nuance": "表示把物品放進某個空間或容器中，對象助詞常用「に」，例如「袋に入れる（放進袋子裡）」或「カードを入れる（插入卡片）」。",
+    "exampleIds": [
+      "E03",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-21/beg_vocab_v-ireru.mp3",
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "お弁当をこの袋に入れてください。",
+      "kana": "おべんとうをこのふくろにいれてください。",
+      "ruby": "お弁《べん》当《とう》をこの袋《ふくろ》に入《い》れてください。",
+      "zh": "請把便當放進這個袋子裡。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-obentou",
+        "v-fukuro",
+        "v-ireru"
+      ],
+      "grammarIds": [
+        "g-tekudasai"
+      ],
+      "audioPath": "data/audio/2026-12-21/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-harau",
+    "word": "払う",
+    "reading": "はらう",
+    "ruby": "払《はら》う",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "付款、支付",
+    "nuance": "表示付錢買東西。搭配支付方式時使用助詞「で」，例如「カードで払う（刷卡付款）」或「現金で払う（用現金付款）」。",
+    "exampleIds": [
+      "E05",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-21/beg_vocab_v-harau.mp3",
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "すみません、カードで払ってもいいですか。",
+      "kana": "すみません、カードではらってもいいですか。",
+      "ruby": "すみません、カードで払《はら》ってもいいですか。",
+      "zh": "不好意思，可以用卡片付款嗎？",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-harau"
+      ],
+      "grammarIds": [
+        "g-temo-ii-desuka"
+      ],
+      "audioPath": "data/audio/2026-12-21/beg_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-kiku",
+    "word": "聞く",
+    "reading": "きく",
+    "ruby": "聞《き》く",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "詢問、聽",
+    "nuance": "除了「聽聲音、聽音樂」之外，在商店不知道怎麼操作時，也非常常用來表示「向某人詢問」，詢問對象後面加助詞「に」。",
+    "exampleIds": [
+      "E06",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-21/beg_vocab_v-kiku.mp3",
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "わからない時は、店の人に聞いてください。",
+      "kana": "わからないときは、みせのひとにきいてください。",
+      "ruby": "わからない時《とき》は、店《みせ》の人《ひと》に聞《き》いてください。",
+      "zh": "不知道的時候，請詢問店員。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-kiku"
+      ],
+      "grammarIds": [
+        "g-tekudasai"
+      ],
+      "audioPath": "data/audio/2026-12-21/beg_example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-yuuhan",
+    "word": "夕飯",
+    "reading": "ゆうはん",
+    "ruby": "夕《ゆう》飯《はん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "晚餐",
+    "nuance": "指傍晚在家或日常吃的晚餐，比「夕食（ゆうしょく）」更口語親切，採買晚餐食材或便當時常說「今日の夕飯」。",
+    "exampleIds": [
+      "E01",
+      "E02"
+    ],
+    "audioPath": "data/audio/2026-12-21/vocab_v-yuuhan.mp3",
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "今日はスーパーで安い夕飯のお弁当を買いました。",
+      "kana": "きょうはスーパーでやすいゆうはんのおべんとうをかいました。",
+      "ruby": "今日《きょう》はスーパーで安《やす》い夕《ゆう》飯《はん》のお弁《べん》当《とう》を買《か》いました。",
+      "zh": "今天我在超市買了便宜的晚餐便當。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-yuuhan",
+        "v-yasui"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-21/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-oshieru",
+    "word": "教える",
+    "reading": "おしえる",
+    "ruby": "教《おし》える",
+    "pos": "一段動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "教、告訴（方式）",
+    "nuance": "除了教學之外，也常用於指路或告訴別人操作方法、地點；向店員請教如何操作時常搭配「～てもらえますか」。",
+    "exampleIds": [
+      "E03"
+    ],
+    "audioPath": "data/audio/2026-12-21/vocab_v-oshieru.mp3",
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "店員さんにセルフレジの使い方を教えてもらいました。",
+      "kana": "てんいんさんにセルフレジのつかいかたをおしえてもらいました。",
+      "ruby": "店《てん》員《いん》さんにセルフレジの使《つか》い方《かた》を教《おし》えてもらいました。",
+      "zh": "我請店員教我自助結帳機的使用方法。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-oshieru"
+      ],
+      "grammarIds": [
+        "g-kata"
+      ],
+      "audioPath": "data/audio/2026-12-21/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-waribiki",
+    "word": "割引",
+    "reading": "わりびき",
+    "ruby": "割《わり》引《びき》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "折扣、折價",
+    "nuance": "泛指價格減免或打折優惠，日本超市常用於「割引シール（折扣貼紙）」或「学生割引（學生優惠）」。",
+    "exampleIds": [
+      "E06",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-21/vocab_v-waribiki.mp3",
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "割引のシールが貼ってあるときは、バーコードの読み取り方に気をつけます。",
+      "kana": "わりびきのシールがはってあるときは、バーコードのよみとりかたにきをつけます。",
+      "ruby": "割《わり》引《びき》のシールが貼《は》ってあるときは、バーコードの読《よ》み取《と》り方《かた》に気《き》をつけます。",
+      "zh": "商品上貼有折扣貼紙時，我會特別注意條碼的掃描方式。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-waribiki",
+        "v-haru"
+      ],
+      "grammarIds": [
+        "g-kata"
+      ],
+      "audioPath": "data/audio/2026-12-21/example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-haru",
+    "word": "貼る",
+    "reading": "はる",
+    "ruby": "貼《は》る",
+    "pos": "五段動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "貼、黏貼",
+    "nuance": "指將貼紙、郵票或海報貼在物體表面；表示貼紙「正貼在上面」的狀態時，常使用「貼ってある」。",
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-21/vocab_v-haru.mp3",
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "店が閉まる前に、おにぎりやお弁当に半額のシールを貼ります。",
+      "kana": "みせがしまるまえに、おにぎりやおべんとうにはんがくのシールをはります。",
+      "ruby": "店《みせ》が閉《し》まる前《まえ》に、おにぎりやお弁《べん》当《とう》に半《はん》額《がく》のシールを貼《は》ります。",
+      "zh": "在商店打烊前，店員會在飯糰和便當上貼半價貼紙。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-hangaku",
+        "v-haru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-21/example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-nebiki",
+    "word": "値引き",
+    "reading": "ねびき",
+    "ruby": "値《ね》引《び》き",
+    "pos": "名詞・サ変動詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "降價、減價",
+    "nuance": "指從原本標價直接扣除一定金額或比例，日本超市傍晚貼出的「値引きシール（折價貼紙）」最常用此詞。",
+    "exampleIds": [
+      "E01",
+      "E04",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-21/adv_vocab_v-nebiki.mp3",
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "夕方の値引きシールは、安く買えるだけでなく食品ロスを減らすことにもつながります。",
+      "kana": "ゆうがたのねびきシールは、やすくかえるだけでなくしょくひんロスをへらすことにもつながります。",
+      "ruby": "夕《ゆう》方《がた》の値《ね》引《び》きシールは、安《やす》く買《か》えるだけでなく食《しょく》品《ひん》ロスを減《へ》らすことにもつながります。",
+      "zh": "傍晚的折價貼紙不僅能讓人買得便宜，也與減少食物浪費息息相關。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-nebiki",
+        "v-shokuhin-rosu"
+      ],
+      "grammarIds": [
+        "g-dakedenaku"
+      ],
+      "audioPath": "data/audio/2026-12-21/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-shokuhin-rosu",
+    "word": "食品ロス",
+    "reading": "しょくひんロス",
+    "ruby": "食《しょく》品《ひん》ロス",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "食物浪費",
+    "nuance": "指原本還可以食用卻被丟棄的食物，是日本討論超市惜食與減廢議題時的核心新聞詞彙。",
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-21/adv_vocab_v-shokuhin-rosu.mp3",
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "夕方の値引きシールは、安く買えるだけでなく食品ロスを減らすことにもつながります。",
+      "kana": "ゆうがたのねびきシールは、やすくかえるだけでなくしょくひんロスをへらすことにもつながります。",
+      "ruby": "夕《ゆう》方《がた》の値《ね》引《び》きシールは、安《やす》く買《か》えるだけでなく食《しょく》品《ひん》ロスを減《へ》らすことにもつながります。",
+      "zh": "傍晚的折價貼紙不僅能讓人買得便宜，也與減少食物浪費息息相關。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-nebiki",
+        "v-shokuhin-rosu"
+      ],
+      "grammarIds": [
+        "g-dakedenaku"
+      ],
+      "audioPath": "data/audio/2026-12-21/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-bukka",
+    "word": "物価",
+    "reading": "ぶっか",
+    "ruby": "物《ぶっ》価《か》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "物價",
+    "nuance": "指日常生活中各種商品與服務的整體價格水準，常用搭配為「物価が上がる（物價上漲）」。",
+    "exampleIds": [
+      "E02"
+    ],
+    "audioPath": "data/audio/2026-12-21/adv_vocab_v-bukka.mp3",
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "物価が上がるにつれて、毎日の買い物で少しでも節約する人が増えてきました。",
+      "kana": "ぶっかがあがるにつれて、まいにちのかいものですこしでもせつやくするひとがふえてきました。",
+      "ruby": "物《ぶっ》価《か》が上《あ》がるにつれて、毎《まい》日《にち》の買《か》い物《もの》で少《すこ》しでも節《せつ》約《やく》する人《ひと》が増《ふ》えてきました。",
+      "zh": "隨著物價上漲，在每天採買時盡可能省錢的人越來越多了。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-bukka",
+        "v-setsuyaku"
+      ],
+      "grammarIds": [
+        "g-ni-tsurete"
+      ],
+      "audioPath": "data/audio/2026-12-21/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-dounyuu",
+    "word": "導入する",
+    "reading": "どうにゅうする",
+    "ruby": "導《どう》入《にゅう》する",
+    "pos": "動詞（サ變）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "引進、導入（制度或設備）",
+    "nuance": "多用於企業、商店引進新系統、設備或制度，例如「セルフレジを導入する（引進自助結帳機）」。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-21/adv_vocab_v-dounyuu.mp3",
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "セルフレジの導入によって、混雑する時間帯でも自分のペースで会計できるようになりました。",
+      "kana": "セルフレジのどうにゅうによって、こんざつするじかんたいでもじぶんのペースでかいけいできるようになりました。",
+      "ruby": "セルフレジの導《どう》入《にゅう》によって、混《こん》雑《ざつ》する時《じ》間《かん》帯《たい》でも自《じ》分《ぶん》のペースで会《かい》計《けい》できるようになりました。",
+      "zh": "透過引進自助結帳機，即使在人潮擁擠的時段，也能照自己的步調結帳。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-dounyuu",
+        "v-kaikei"
+      ],
+      "grammarIds": [
+        "g-ni-yotte"
+      ],
+      "audioPath": "data/audio/2026-12-21/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-yomitoru",
+    "word": "読み取る",
+    "reading": "よみとる",
+    "ruby": "読《よ》み取《と》る",
+    "pos": "動詞（五段・他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "讀取、掃描感應；領會",
+    "nuance": "除了「讀取他人的表情或意圖」之外，在結帳語境中常用於條碼機或感應器「讀取條碼／IC 卡資料」。",
+    "exampleIds": [
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-21/adv_vocab_v-yomitoru.mp3",
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "機械が値引きシールのバーコードをうまく読み取れないときは、近くの係員に声をかけます。",
+      "kana": "きかいがねびきシールのバーコードをうまくよみとれないときは、ちかくのかかりいんにこえをかけます。",
+      "ruby": "機《き》械《かい》が値《ね》引《び》きシールのバーコードをうまく読《よ》み取《と》れないときは、近《ちか》くの係《かかり》員《いん》に声《こえ》をかけます。",
+      "zh": "當機器沒辦法順利感應折價貼紙的條碼時，就向附近的服務人員求助。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-yomitoru",
+        "v-nebiki"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-21/adv_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-setsuyaku",
+    "word": "節約する",
+    "reading": "せつやくする",
+    "ruby": "節《せつ》約《やく》する",
+    "pos": "動詞（サ變）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "節約、省錢",
+    "nuance": "指減少不必要的花費或資源消耗，常用於伙食費、水電費等生活開支管理。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-21/adv_vocab_v-setsuyaku.mp3",
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "物価が上がるにつれて、毎日の買い物で少しでも節約する人が増えてきました。",
+      "kana": "ぶっかがあがるにつれて、まいにちのかいものですこしでもせつやくするひとがふえてきました。",
+      "ruby": "物《ぶっ》価《か》が上《あ》がるにつれて、毎《まい》日《にち》の買《か》い物《もの》で少《すこ》しでも節《せつ》約《やく》する人《ひと》が増《ふ》えてきました。",
+      "zh": "隨著物價上漲，在每天採買時盡可能省錢的人越來越多了。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-bukka",
+        "v-setsuyaku"
+      ],
+      "grammarIds": [
+        "g-ni-tsurete"
+      ],
+      "audioPath": "data/audio/2026-12-21/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-kaikei",
+    "word": "会計",
+    "reading": "かいけい",
+    "ruby": "会《かい》計《けい》",
+    "pos": "名詞・サ変動詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "結帳、買單；會計",
+    "nuance": "在商店與餐廳日常互動中指結帳付款，常見說法為「会計を済ませる（完成結帳）」。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-21/adv_vocab_v-kaikei.mp3",
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "セルフレジの導入によって、混雑する時間帯でも自分のペースで会計できるようになりました。",
+      "kana": "セルフレジのどうにゅうによって、こんざつするじかんたいでもじぶんのペースでかいけいできるようになりました。",
+      "ruby": "セルフレジの導《どう》入《にゅう》によって、混《こん》雑《ざつ》する時《じ》間《かん》帯《たい》でも自《じ》分《ぶん》のペースで会《かい》計《けい》できるようになりました。",
+      "zh": "透過引進自助結帳機，即使在人潮擁擠的時段，也能照自己的步調結帳。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-dounyuu",
+        "v-kaikei"
+      ],
+      "grammarIds": [
+        "g-ni-yotte"
+      ],
+      "audioPath": "data/audio/2026-12-21/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-kufuu",
+    "word": "工夫する",
+    "reading": "くふうする",
+    "ruby": "工《く》夫《ふう》する",
+    "pos": "動詞（サ變）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "想辦法改善、下功夫",
+    "nuance": "指為了讓事情更順利或更有效率而動腦筋改良做法，語氣正面且實用。",
+    "exampleIds": [
+      "E05",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-21/adv_vocab_v-kufuu.mp3",
+    "dates": [
+      "2026-12-21"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "スーパーでは値段を下げるだけでなく、売り場や量の工夫によって食品ロスを防ごうとしています。",
+      "kana": "スーパーではねだんをさげるだけでなく、うりばやりょうのくふうによってしょくひんロスをふせごうとしています。",
+      "ruby": "スーパーでは値《ね》段《だん》を下《さ》げるだけでなく、売《う》り場《ば》や量《りょう》の工《く》夫《ふう》によって食《しょく》品《ひん》ロスを防《ふせ》ごうとしています。",
+      "zh": "超市不僅降低價格，也透過陳列與份量上的巧思來防止食物浪費。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-kufuu",
+        "v-shokuhin-rosu"
+      ],
+      "grammarIds": [
+        "g-dakedenaku",
+        "g-ni-yotte"
+      ],
+      "audioPath": "data/audio/2026-12-21/adv_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-asa",
+    "word": "朝",
+    "reading": "あさ",
+    "ruby": "朝《あさ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "早上、早晨",
+    "nuance": "指太陽升起到上午這段時間，早上進辦公室見到同事時會說「おはようございます」打招呼。",
+    "exampleIds": [
+      "E01",
+      "E02"
+    ],
+    "audioPath": "data/audio/2026-12-22/beg_vocab_v-asa.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "朝、先輩に会ったとき、「おはようございます」と言います。",
+      "kana": "あさ、せんぱいにあったとき、「おはようございます」といいます。",
+      "ruby": "朝《あさ》、先《せん》輩《ぱい》に会《あ》ったとき、「おはようございます」と言《い》います。",
+      "zh": "早上遇到前輩的時候，會說「早安」。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-asa",
+        "v-senpai"
+      ],
+      "grammarIds": [
+        "g-toki"
+      ],
+      "audioPath": "data/audio/2026-12-22/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-shigoto",
+    "word": "仕事",
+    "reading": "しごと",
+    "ruby": "仕《し》事《ごと》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "工作",
+    "nuance": "指上班族的職務或日常工作內容，常搭配「仕事をする（工作）」或「仕事のまえ（工作前）」使用。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-22/beg_vocab_v-shigoto.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "私は毎日、朝の八時半から仕事を始めます。",
+      "kana": "わたしはまいにち、あさのはちじはんからしごとをはじめます。",
+      "ruby": "私《わたし》は毎《まい》日《にち》、朝《あさ》の八《はち》時《じ》半《はん》から仕《し》事《ごと》を始《はじ》めます。",
+      "zh": "我每天從早上八點半開始工作。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-asa",
+        "v-shigoto"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-22/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-senpai",
+    "word": "先輩",
+    "reading": "せんぱい",
+    "ruby": "先《せん》輩《ぱい》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "前輩、資深同事",
+    "nuance": "在公司或學校中，指比自己早進入或經驗較豐富的人；在職場請教問題時常稱呼對方「〇〇先輩」。",
+    "exampleIds": [
+      "E01",
+      "E04",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-22/beg_vocab_v-senpai.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "朝、先輩に会ったとき、「おはようございます」と言います。",
+      "kana": "あさ、せんぱいにあったとき、「おはようございます」といいます。",
+      "ruby": "朝《あさ》、先《せん》輩《ぱい》に会《あ》ったとき、「おはようございます」と言《い》います。",
+      "zh": "早上遇到前輩的時候，會說「早安」。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-asa",
+        "v-senpai"
+      ],
+      "grammarIds": [
+        "g-toki"
+      ],
+      "audioPath": "data/audio/2026-12-22/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-kaigi",
+    "word": "会議",
+    "reading": "かいぎ",
+    "ruby": "会《かい》議《ぎ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "會議",
+    "nuance": "指多人聚在一起討論工作的會議，開會前常需要提前準備紙本或電子資料。",
+    "exampleIds": [
+      "E03",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-22/beg_vocab_v-kaigi.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "午後の会議のまえに、資料をコピーします。",
+      "kana": "ごごのかいぎのまえに、しりょうをコピーします。",
+      "ruby": "午《ご》後《ご》の会《かい》議《ぎ》のまえに、資《し》料《りょう》をコピーします。",
+      "zh": "在下午的會議之前，先影印資料。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-kaigi",
+        "v-kopii-suru"
+      ],
+      "grammarIds": [
+        "g-maeni"
+      ],
+      "audioPath": "data/audio/2026-12-22/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-orei",
+    "word": "お礼",
+    "reading": "おれい",
+    "ruby": "お礼《れい》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "道謝、謝意",
+    "nuance": "指對別人的幫助表達感謝之意，常搭配動詞說「お礼を言う（道謝）」，在職場人際互動中非常重視。",
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-22/beg_vocab_v-orei.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "会議のとき、みんなにお礼を言いました。",
+      "kana": "かいぎのとき、みんなにおれいをいいました。",
+      "ruby": "会《かい》議《ぎ》のとき、みんなにお礼《れい》を言《い》いました。",
+      "zh": "開會的時候，我向大家道謝了。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-kaigi",
+        "v-orei"
+      ],
+      "grammarIds": [
+        "g-toki"
+      ],
+      "audioPath": "data/audio/2026-12-22/beg_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-kopii-suru",
+    "word": "コピーする",
+    "reading": "コピーする",
+    "ruby": "コピーする",
+    "pos": "動詞（サ變）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "影印、複印",
+    "nuance": "將文件或資料複印成紙本，可以直接當名詞說「コピー」，也可以加上「する」當作動詞使用。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-22/beg_vocab_v-kopii-suru.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "午後の会議のまえに、資料をコピーします。",
+      "kana": "ごごのかいぎのまえに、しりょうをコピーします。",
+      "ruby": "午《ご》後《ご》の会《かい》議《ぎ》のまえに、資《し》料《りょう》をコピーします。",
+      "zh": "在下午的會議之前，先影印資料。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-kaigi",
+        "v-kopii-suru"
+      ],
+      "grammarIds": [
+        "g-maeni"
+      ],
+      "audioPath": "data/audio/2026-12-22/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-osu",
+    "word": "押す",
+    "reading": "おす",
+    "ruby": "押《お》す",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "按、推",
+    "nuance": "表示用手按壓按鈕或開關，例如「ボタンを押す（按按鈕）」，操作影印機或電梯時非常常用。",
+    "exampleIds": [
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-22/beg_vocab_v-osu.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E07",
+      "ja": "このボタンを押すまえに、コピーする紙を置きます。",
+      "kana": "このボタンをおすまえに、コピーするかみをおきます。",
+      "ruby": "このボタンを押《お》すまえに、コピーする紙《かみ》を置《お》きます。",
+      "zh": "按這個按鈕之前，先把要影印的紙放好。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-osu",
+        "v-kopii-suru"
+      ],
+      "grammarIds": [
+        "g-maeni"
+      ],
+      "audioPath": "data/audio/2026-12-22/beg_example_E07.mp3"
+    }
+  },
+  {
+    "id": "v-tetsudau",
+    "word": "手伝う",
+    "reading": "てつだう",
+    "ruby": "手《て》伝《つだ》う",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "幫忙、協助",
+    "nuance": "表示出手協助他人做某件事，當看到新人遇到困難時，前輩常會親切地問「手伝いましょうか（要我幫忙嗎）」。",
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-22/beg_vocab_v-tetsudau.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "先輩、お忙しいですか。少し手伝いましょうか。",
+      "kana": "せんぱい、おいそがしいですか。すこしてつだいましょうか。",
+      "ruby": "先《せん》輩《ぱい》、お忙《いそが》しいですか。少《すこ》し手《て》伝《つだ》いましょうか。",
+      "zh": "前輩，您現在很忙嗎？要我稍微幫您一下嗎？",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-senpai",
+        "v-tetsudau"
+      ],
+      "grammarIds": [
+        "g-mashouka"
+      ],
+      "audioPath": "data/audio/2026-12-22/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-kotoba",
+    "word": "言葉",
+    "reading": "ことば",
+    "ruby": "言《こと》葉《ば》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "詞語、話語、措辭",
+    "nuance": "泛指語言、單字或說話時的措辭；在職場中常搭配「丁寧な言葉（有禮貌的措辭）」或「言葉に気をつける（注意用詞）」。",
+    "exampleIds": [
+      "E01",
+      "E03"
+    ],
+    "audioPath": "data/audio/2026-12-22/vocab_v-kotoba.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "仕事で質問されたときは、わかりやすい言葉ではっきり答えます。",
+      "kana": "しごとでしつもんされたときは、わかりやすいことばではっきりこたえます。",
+      "ruby": "仕《し》事《ごと》で質《しつ》問《もん》されたときは、わかりやすい言《こと》葉《ば》ではっきり答《こた》えます。",
+      "zh": "在工作上被提問時，我會用容易理解的話語清楚回答。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-kotoba",
+        "v-kotaeru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-22/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-kotaeru",
+    "word": "答える",
+    "reading": "こたえる",
+    "ruby": "答《こた》える",
+    "pos": "一段動詞（自動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "回答、回應",
+    "nuance": "針對提問、建議或呼喚作出回答；回應他人提問時對象常以助詞「に」標示（例：「質問に答える」）。",
+    "exampleIds": [
+      "E01",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-22/vocab_v-kotaeru.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "仕事で質問されたときは、わかりやすい言葉ではっきり答えます。",
+      "kana": "しごとでしつもんされたときは、わかりやすいことばではっきりこたえます。",
+      "ruby": "仕《し》事《ごと》で質《しつ》問《もん》されたときは、わかりやすい言《こと》葉《ば》ではっきり答《こた》えます。",
+      "zh": "在工作上被提問時，我會用容易理解的話語清楚回答。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-kotoba",
+        "v-kotaeru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-22/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-buchou",
+    "word": "部長",
+    "reading": "ぶちょう",
+    "ruby": "部《ぶ》長《ちょう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "部長、部門主管",
+    "nuance": "日本公司職稱，通常管理整個部門，職位高於「課長」；稱呼主管時直接說「部長」或「姓氏＋部長」，不須再加「さん」。",
+    "exampleIds": [
+      "E04",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-22/vocab_v-buchou.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "部長に企画書を見てもらって、丁寧なアドバイスをもらいました。",
+      "kana": "ぶちょうにきかくしょをみてもらって、ていねいなアドバイスをもらいました。",
+      "ruby": "部《ぶ》長《ちょう》に企《き》画《かく》書《しょ》を見《み》てもらって、丁《てい》寧《ねい》なアドバイスをもらいました。",
+      "zh": "我請部長看了企劃書，獲得了細心周到的建議。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-buchou",
+        "v-teinei"
+      ],
+      "grammarIds": [
+        "g-temorau"
+      ],
+      "audioPath": "data/audio/2026-12-22/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-iken",
+    "word": "意見",
+    "reading": "いけん",
+    "ruby": "意《い》見《けん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "意見、看法",
+    "nuance": "指個人對事情的見解或主張；徵詢他人想法時常用「意見を聞く」或「意見をもらう」。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-22/vocab_v-iken.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "資料を出す前に、先輩の意見を聞きます。",
+      "kana": "しりょうをだすまえに、せんぱいのいけんをききます。",
+      "ruby": "資《し》料《りょう》を出《だ》す前《まえ》に、先《せん》輩《ぱい》の意《い》見《けん》を聞《き》きます。",
+      "zh": "在繳交資料之前，會先聽聽前輩的意見。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-senpai",
+        "v-iken"
+      ],
+      "grammarIds": [
+        "g-maeni"
+      ],
+      "audioPath": "data/audio/2026-12-22/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-teinei",
+    "word": "丁寧",
+    "reading": "ていねい",
+    "ruby": "丁《てい》寧《ねい》",
+    "pos": "な形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "有禮貌的、客氣周到的",
+    "nuance": "形容言行舉止恭敬有禮，也可用來形容做事細心周到（如「丁寧な言葉」「丁寧に答える」）。",
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-22/vocab_v-teinei.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "部長に企画書を見てもらって、丁寧なアドバイスをもらいました。",
+      "kana": "ぶちょうにきかくしょをみてもらって、ていねいなアドバイスをもらいました。",
+      "ruby": "部《ぶ》長《ちょう》に企《き》画《かく》書《しょ》を見《み》てもらって、丁《てい》寧《ねい》なアドバイスをもらいました。",
+      "zh": "我請部長看了企劃書，獲得了細心周到的建議。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-buchou",
+        "v-teinei"
+      ],
+      "grammarIds": [
+        "g-temorau"
+      ],
+      "audioPath": "data/audio/2026-12-22/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-benkyou-ninaru",
+    "word": "勉強になる",
+    "reading": "べんきょうになる",
+    "ruby": "勉《べん》強《きょう》になる",
+    "pos": "慣用搭配",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "獲益良多、學到很多",
+    "nuance": "聽完前輩或上司的指導後，表達「自己從中學到很多、非常受教」的謙遜說法，比「参考になる」更適合對長輩使用。",
+    "exampleIds": [
+      "E06",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-22/vocab_v-benkyou-ninaru.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "部長からアドバイスをもらったら、「とても勉強になりました」と答えたほうがいいです。",
+      "kana": "ぶちょうからアドバイスをもらったら、「とてもべんきょうになりました」とこたえたほうがいいです。",
+      "ruby": "部《ぶ》長《ちょう》からアドバイスをもらったら、「とても勉《べん》強《きょう》になりました」と答《こた》えたほうがいいです。",
+      "zh": "從部長那裡收到建議的話，最好回答「真是學到很多」。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-buchou",
+        "v-benkyou-ninaru",
+        "v-kotaeru"
+      ],
+      "grammarIds": [
+        "g-tahougaii"
+      ],
+      "audioPath": "data/audio/2026-12-22/example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-kiwotsukeru",
+    "word": "気をつける",
+    "reading": "きをつける",
+    "ruby": "気《き》をつける",
+    "pos": "慣用搭配",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "注意、多加留意",
+    "nuance": "提醒自己或他人留意細節、避免出錯或失禮；要注意的事項用助詞「に」標示（如「言葉遣いに気をつける」）。",
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-22/vocab_v-kiwotsukeru.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "先輩に文章を直してもらってから、敬語の使い方にも気をつけています。",
+      "kana": "せんぱいにぶんしょうをなおしてもらってから、けいごのつかいかたにもきをつけています。",
+      "ruby": "先《せん》輩《ぱい》に文《ぶん》章《しょう》を直《なお》してもらってから、敬《けい》語《ご》の使《つか》い方《かた》にも気《き》をつけています。",
+      "zh": "請前輩幫我修改文章之後，我對敬語的用法也更加留意了。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-senpai",
+        "v-kiwotsukeru"
+      ],
+      "grammarIds": [
+        "g-temorau"
+      ],
+      "audioPath": "data/audio/2026-12-22/example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-kanrishoku",
+    "word": "管理職",
+    "reading": "かんりしょく",
+    "ruby": "管《かん》理《り》職《しょく》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "管理職、主管職位",
+    "nuance": "指企業或組織中負責帶領團隊並承擔管理責任的職位，如課長、部長等。",
+    "exampleIds": [
+      "E01",
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-22/adv_vocab_v-kanrishoku.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "管理職は責任が重いわりに、給料があまり増えないと感じる人が多いようです。",
+      "kana": "かんりしょくはせきにんがおもいわりに、きゅうりょうがあまりふえないとかんじるひとがおおいようです。",
+      "ruby": "管《かん》理《り》職《しょく》は責《せき》任《にん》が重《おも》いわりに、給《きゅう》料《りょう》があまり増《ふ》えないと感《かん》じる人《ひと》が多《おお》いようです。",
+      "zh": "似乎有不少人覺得，管理職相較於沉重的責任，薪資卻沒什麼增加。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-kanrishoku",
+        "v-sekinin",
+        "v-kyuuryou"
+      ],
+      "grammarIds": [
+        "g-warini"
+      ],
+      "audioPath": "data/audio/2026-12-22/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-shoushin",
+    "word": "昇進する",
+    "reading": "しょうしんする",
+    "ruby": "昇《しょう》進《しん》する",
+    "pos": "動詞（サ變）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "升遷、晉升",
+    "nuance": "指在公司或組織內升到更高的職位或階級，常用搭配為「管理職に昇進する（晉升管理職）」。",
+    "exampleIds": [
+      "E02",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-22/adv_vocab_v-shoushin.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "部長への昇進に対して、業務の負担が増えるのではないかと不安に思う社員もいます。",
+      "kana": "ぶちょうへのしょうしんにたいして、ぎょうむのふたんがふえるのではないかとふあんにおもうしゃいんもいます。",
+      "ruby": "部《ぶ》長《ちょう》への昇《しょう》進《しん》に対《たい》して、業《ぎょう》務《む》の負《ふ》担《たん》が増《ふ》えるのではないかと不《ふ》安《あん》に思《おも》う社《しゃ》員《いん》もいます。",
+      "zh": "對於晉升為部長這件事，也有員工擔心業務負擔會隨之增加。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-shoushin",
+        "v-futan"
+      ],
+      "grammarIds": [
+        "g-ni-taishite"
+      ],
+      "audioPath": "data/audio/2026-12-22/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-sekinin",
+    "word": "責任",
+    "reading": "せきにん",
+    "ruby": "責《せき》任《にん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "責任、職責",
+    "nuance": "指必須承擔的任務與後果，職場上常搭配「責任が重い（責任重大）」「責任を取る（負起責任）」。",
+    "exampleIds": [
+      "E01",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-22/adv_vocab_v-sekinin.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "管理職は責任が重いわりに、給料があまり増えないと感じる人が多いようです。",
+      "kana": "かんりしょくはせきにんがおもいわりに、きゅうりょうがあまりふえないとかんじるひとがおおいようです。",
+      "ruby": "管《かん》理《り》職《しょく》は責《せき》任《にん》が重《おも》いわりに、給《きゅう》料《りょう》があまり増《ふ》えないと感《かん》じる人《ひと》が多《おお》いようです。",
+      "zh": "似乎有不少人覺得，管理職相較於沉重的責任，薪資卻沒什麼增加。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-kanrishoku",
+        "v-sekinin",
+        "v-kyuuryou"
+      ],
+      "grammarIds": [
+        "g-warini"
+      ],
+      "audioPath": "data/audio/2026-12-22/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-futan",
+    "word": "負担",
+    "reading": "ふたん",
+    "ruby": "負《ふ》担《たん》",
+    "pos": "名詞・サ変動詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "負擔、負荷",
+    "nuance": "指精神、體力、時間或金錢上的壓力與負荷，常見表達為「負担が重い（負擔沉重）」「負担を減らす（減輕負擔）」。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-22/adv_vocab_v-futan.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "部長への昇進に対して、業務の負担が増えるのではないかと不安に思う社員もいます。",
+      "kana": "ぶちょうへのしょうしんにたいして、ぎょうむのふたんがふえるのではないかとふあんにおもうしゃいんもいます。",
+      "ruby": "部《ぶ》長《ちょう》への昇《しょう》進《しん》に対《たい》して、業《ぎょう》務《む》の負《ふ》担《たん》が増《ふ》えるのではないかと不《ふ》安《あん》に思《おも》う社《しゃ》員《いん》もいます。",
+      "zh": "對於晉升為部長這件事，也有員工擔心業務負擔會隨之增加。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-shoushin",
+        "v-futan"
+      ],
+      "grammarIds": [
+        "g-ni-taishite"
+      ],
+      "audioPath": "data/audio/2026-12-22/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-hikiukeru",
+    "word": "引き受ける",
+    "reading": "ひきうける",
+    "ruby": "引《ひ》き受《う》ける",
+    "pos": "動詞（一段・他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "承擔、接下（工作或責任）",
+    "nuance": "指答應並扛起他人託付的工作、任務或責任，語氣帶有主動承接的承諾感。",
+    "exampleIds": [
+      "E04",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-22/adv_vocab_v-hikiukeru.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "経験がまだ浅いわりに、彼は難しいプロジェクトの責任を立派に引き受けました。",
+      "kana": "けいけんがまだあさいわりに、かれはむずかしいプロジェクトのせきにんをりっぱにひきうけました。",
+      "ruby": "経《けい》験《けん》がまだ浅《あさ》いわりに、彼《かれ》は難《むずか》しいプロジェクトの責《せき》任《にん》を立《りっ》派《ぱ》に引《ひ》き受《う》けました。",
+      "zh": "相較於資歷尚淺，他卻出色地承擔起了高難度專案的責任。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-sekinin",
+        "v-hikiukeru"
+      ],
+      "grammarIds": [
+        "g-warini"
+      ],
+      "audioPath": "data/audio/2026-12-22/adv_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-kaizen",
+    "word": "改善する",
+    "reading": "かいぜんする",
+    "ruby": "改《かい》善《ぜん》する",
+    "pos": "動詞（サ變）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "改善、改良",
+    "nuance": "指把原本不理想的情況、制度或環境往更好的方向修正，在職場與新聞中極為常見。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-22/adv_vocab_v-kaizen.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "働きやすい職場にするために、会社にはまず残業を減らす仕組みを改善してほしいです。",
+      "kana": "はたらきやすいしょくばにするために、かいしゃにはまずざんぎょうをへらすしくみをかいぜんしてほしいです。",
+      "ruby": "働《はたら》きやすい職《しょく》場《ば》にするために、会《かい》社《しゃ》にはまず残《ざん》業《ぎょう》を減《へ》らす仕《し》組《く》みを改《かい》善《ぜん》してほしいです。",
+      "zh": "為了打造容易工作的職場，希望公司能先改善減少加班的制度。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-shokuba",
+        "v-kaizen"
+      ],
+      "grammarIds": [
+        "g-te-hoshii"
+      ],
+      "audioPath": "data/audio/2026-12-22/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-kyuuryou",
+    "word": "給料",
+    "reading": "きゅうりょう",
+    "ruby": "給《きゅう》料《りょう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "薪水、薪資",
+    "nuance": "指上班族定期領取的勞動報酬，日常對話與一般職場討論中最常用；正式書面則常用「給与」。",
+    "exampleIds": [
+      "E01",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-22/adv_vocab_v-kyuuryou.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "管理職は責任が重いわりに、給料があまり増えないと感じる人が多いようです。",
+      "kana": "かんりしょくはせきにんがおもいわりに、きゅうりょうがあまりふえないとかんじるひとがおおいようです。",
+      "ruby": "管《かん》理《り》職《しょく》は責《せき》任《にん》が重《おも》いわりに、給《きゅう》料《りょう》があまり増《ふ》えないと感《かん》じる人《ひと》が多《おお》いようです。",
+      "zh": "似乎有不少人覺得，管理職相較於沉重的責任，薪資卻沒什麼增加。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-kanrishoku",
+        "v-sekinin",
+        "v-kyuuryou"
+      ],
+      "grammarIds": [
+        "g-warini"
+      ],
+      "audioPath": "data/audio/2026-12-22/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-shokuba",
+    "word": "職場",
+    "reading": "しょくば",
+    "ruby": "職《しょく》場《ば》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "職場、工作場所",
+    "nuance": "指每天實際工作的環境與場所，常用於討論工作氣氛或制度，如「職場環境（職場環境）」。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-22/adv_vocab_v-shokuba.mp3",
+    "dates": [
+      "2026-12-22"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "働きやすい職場にするために、会社にはまず残業を減らす仕組みを改善してほしいです。",
+      "kana": "はたらきやすいしょくばにするために、かいしゃにはまずざんぎょうをへらすしくみをかいぜんしてほしいです。",
+      "ruby": "働《はたら》きやすい職《しょく》場《ば》にするために、会《かい》社《しゃ》にはまず残《ざん》業《ぎょう》を減《へ》らす仕《し》組《く》みを改《かい》善《ぜん》してほしいです。",
+      "zh": "為了打造容易工作的職場，希望公司能先改善減少加班的制度。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-shokuba",
+        "v-kaizen"
+      ],
+      "grammarIds": [
+        "g-te-hoshii"
+      ],
+      "audioPath": "data/audio/2026-12-22/adv_example_E03.mp3"
+    }
   }
 ];
