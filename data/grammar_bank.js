@@ -5519,5 +5519,855 @@ window.JP_V3_GRAMMAR = [
         "audioPath": "data/audio/2026-12-22/adv_example_E06.mp3"
       }
     ]
+  },
+  {
+    "id": "g-de",
+    "pattern": "～で",
+    "tier": "core",
+    "level": "N5",
+    "connection": "名詞（工具・方法・媒介）＋で",
+    "meaning": "用……（工具／方法）",
+    "nuance": "表示動作所使用的工具、設備、媒介或方法。聊到閱讀習慣時，常用「スマホで（用手機）」或「ネットの記事で（透過網路文章）」來說明看漫畫與獲取資訊的方式。",
+    "patternAudioPath": "data/audio/2026-12-23/beg_grammar_g-de_pattern.mp3",
+    "demoJa": "いつもスマホでニュースを見ます。",
+    "demoKana": "いつもスマホでニュースをみます。",
+    "demoRuby": "いつもスマホでニュースを見《み》ます。",
+    "demoZh": "我平常都用手機看新聞。",
+    "demoAudioPath": "data/audio/2026-12-23/beg_grammar_g-de_demo.mp3",
+    "contrast": {
+      "target": "～に",
+      "difference": "「～で」接在動作動詞前，表示使用的工具、方法或動作發生的場所；「～に」搭配「置く」、「ある」等動詞時，則表示物品「放置或存在的地點」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "毎朝スマホで漫画を読みます。",
+          "kana": "まいあさスマホでまんがをよみます。",
+          "ruby": "毎《まい》朝《あさ》スマホで漫《まん》画《が》を読《よ》みます。",
+          "zh": "每天早上用手機看漫畫。",
+          "audioPath": "data/audio/2026-12-23/beg_grammar_g-de_cmain1.mp3"
+        },
+        {
+          "ja": "ネットで人気の雑誌を見ました。",
+          "kana": "ネットでにんきのざっしをみました。",
+          "ruby": "ネットで人《にん》気《き》の雑《ざっ》誌《し》を見《み》ました。",
+          "zh": "在網路上看到了熱門雜誌。",
+          "audioPath": "data/audio/2026-12-23/beg_grammar_g-de_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "本を机の上に置きます。",
+          "kana": "ほんをつくえのうえにおきます。",
+          "ruby": "本《ほん》を机《つくえ》の上《うえ》に置《お》きます。",
+          "zh": "把書放在桌子上。",
+          "audioPath": "data/audio/2026-12-23/beg_grammar_g-de_ctarget1.mp3"
+        },
+        {
+          "ja": "紙の雑誌は部屋にあります。",
+          "kana": "かみのざっしはへやにあります。",
+          "ruby": "紙《かみ》の雑《ざっ》誌《し》は部《へ》屋《や》にあります。",
+          "zh": "紙本雜誌在房間裡。",
+          "audioPath": "data/audio/2026-12-23/beg_grammar_g-de_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E04"
+    ],
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "電車の中でスマホで漫画を読みます。",
+        "kana": "でんしゃのなかでスマホでまんがをよみます。",
+        "ruby": "電《でん》車《しゃ》の中《なか》でスマホで漫《まん》画《が》を読《よ》みます。",
+        "zh": "我在電車裡用手機看漫畫。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-sumaho",
+          "v-manga",
+          "v-yomu"
+        ],
+        "grammarIds": [
+          "g-de"
+        ],
+        "audioPath": "data/audio/2026-12-23/beg_example_E02.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "友達はスマホで楽しい漫画を読みます。",
+        "kana": "ともだちはスマホでたのしいまんがをよみます。",
+        "ruby": "友《とも》達《だち》はスマホで楽《たの》しい漫《まん》画《が》を読《よ》みます。",
+        "zh": "朋友用手機看有趣的漫畫。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-sumaho",
+          "v-tanoshii",
+          "v-manga",
+          "v-yomu"
+        ],
+        "grammarIds": [
+          "g-de"
+        ],
+        "audioPath": "data/audio/2026-12-23/beg_example_E04.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-desu-ne",
+    "pattern": "～ですね",
+    "tier": "core",
+    "level": "N5",
+    "connection": "名詞／形容詞＋ですね（或動詞ます形＋ね）",
+    "meaning": "……呢、對啊……",
+    "nuance": "放在句尾，對對方的看法表達共鳴與附和，或在社群聊到共同話題時展現親切友善的語氣，是日語日常聊天最核心的回應表達。",
+    "patternAudioPath": "data/audio/2026-12-23/beg_grammar_g-desu-ne_pattern.mp3",
+    "demoJa": "この喫茶店のコーヒーはおいしいですね。",
+    "demoKana": "このきっさてんのコーヒーはおいしいですね。",
+    "demoRuby": "この喫《きっ》茶《さ》店《てん》のコーヒーはおいしいですね。",
+    "demoZh": "這家咖啡廳的咖啡真好喝呢。",
+    "demoAudioPath": "data/audio/2026-12-23/beg_grammar_g-desu-ne_demo.mp3",
+    "contrast": {
+      "target": "～ですよ",
+      "difference": "「～ですね」用於附和對方想法或尋求雙方共鳴（「對啊，真的呢」）；「～ですよ」則用於告訴對方原本不知道的資訊，或溫和補充自己的不同觀點（「其實……喔」）。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "紙の雑誌はとても楽しいですね。",
+          "kana": "かみのざっしはとてもたのしいですね。",
+          "ruby": "紙《かみ》の雑《ざっ》誌《し》はとても楽《たの》しいですね。",
+          "zh": "紙本雜誌真的很有趣呢。",
+          "audioPath": "data/audio/2026-12-23/beg_grammar_g-desu-ne_cmain1.mp3"
+        },
+        {
+          "ja": "この漫画はみんなに人気ですね。",
+          "kana": "このまんがはみんなににんきですね。",
+          "ruby": "この漫《まん》画《が》はみんなに人《にん》気《き》ですね。",
+          "zh": "這部漫畫很受大家歡迎呢。",
+          "audioPath": "data/audio/2026-12-23/beg_grammar_g-desu-ne_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "スマホの漫画も軽くていいですよ。",
+          "kana": "スマホのまんがもかるくていいですよ。",
+          "ruby": "スマホの漫《まん》画《が》も軽《かる》くていいですよ。",
+          "zh": "手機的漫畫也很輕便不錯喔。",
+          "audioPath": "data/audio/2026-12-23/beg_grammar_g-desu-ne_ctarget1.mp3"
+        },
+        {
+          "ja": "あの本屋にこの雑誌がありますよ。",
+          "kana": "あのほんやにこのざっしがありますよ。",
+          "ruby": "あの本《ほん》屋《や》にこの雑《ざっ》誌《し》がありますよ。",
+          "zh": "那家書店有這本雜誌喔。",
+          "audioPath": "data/audio/2026-12-23/beg_grammar_g-desu-ne_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E05"
+    ],
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "紙の本は本当に楽しいですね。",
+        "kana": "かみのほんはほんとうにたのしいですね。",
+        "ruby": "紙《かみ》の本《ほん》は本《ほん》当《とう》に楽《たの》しいですね。",
+        "zh": "紙本書真的很有趣呢。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-kami",
+          "v-tanoshii"
+        ],
+        "grammarIds": [
+          "g-desu-ne"
+        ],
+        "audioPath": "data/audio/2026-12-23/beg_example_E03.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "スマホより紙の雑誌のほうがいいですね。",
+        "kana": "スマホよりかみのざっしのほうがいいですね。",
+        "ruby": "スマホより紙《かみ》の雑《ざっ》誌《し》のほうがいいですね。",
+        "zh": "比起手機，紙本雜誌更好呢。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-sumaho",
+          "v-kami",
+          "v-zasshi"
+        ],
+        "grammarIds": [
+          "g-yori-houga",
+          "g-desu-ne"
+        ],
+        "audioPath": "data/audio/2026-12-23/beg_example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-yori-houga",
+    "pattern": "～より～のほうが",
+    "tier": "support",
+    "level": "N5",
+    "connection": "名詞A＋より＋名詞B＋のほうが＋形容詞／です",
+    "meaning": "比起 A，B 比較……",
+    "nuance": "用來比較兩個事物，明確表達自己的偏好或兩者差異。在討論「紙本雜誌」與「手機閱讀」各自的優缺點時非常實用。",
+    "patternAudioPath": "data/audio/2026-12-23/beg_grammar_g-yori-houga_pattern.mp3",
+    "demoJa": "バスより電車のほうが早いです。",
+    "demoKana": "バスよりでんしゃのほうがはやいです。",
+    "demoRuby": "バスより電《でん》車《しゃ》のほうが早《はや》いです。",
+    "demoZh": "比起公車，電車比較快。",
+    "demoAudioPath": "data/audio/2026-12-23/beg_grammar_g-yori-houga_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "スマホより紙の雑誌のほうがいいですね。",
+        "kana": "スマホよりかみのざっしのほうがいいですね。",
+        "ruby": "スマホより紙《かみ》の雑《ざっ》誌《し》のほうがいいですね。",
+        "zh": "比起手機，紙本雜誌更好呢。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-sumaho",
+          "v-kami",
+          "v-zasshi"
+        ],
+        "grammarIds": [
+          "g-yori-houga",
+          "g-desu-ne"
+        ],
+        "audioPath": "data/audio/2026-12-23/beg_example_E05.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "紙よりスマホのほうが軽いですよ。",
+        "kana": "かみよりスマホのほうがかるいですよ。",
+        "ruby": "紙《かみ》よりスマホのほうが軽《かる》いですよ。",
+        "zh": "比起紙本，手機比較輕喔。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-kami",
+          "v-sumaho"
+        ],
+        "grammarIds": [
+          "g-yori-houga"
+        ],
+        "audioPath": "data/audio/2026-12-23/beg_example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-tashikani-kedo",
+    "pattern": "確かに～けど",
+    "tier": "core",
+    "level": "N4",
+    "connection": "確かに＋普通形／丁寧形＋けど（が）、～",
+    "meaning": "確實……不過……",
+    "nuance": "在社群討論或朋友聊天時，先用「確かに」認同對方的說法或某個優點，再用「けど」委婉引出自己的考量或不同看法，能讓語氣顯得友善且理性。",
+    "patternAudioPath": "data/audio/2026-12-23/grammar_g-tashikani-kedo_pattern.mp3",
+    "demoJa": "確かに紙の本は重いけど、読むのが楽しいです。",
+    "demoKana": "たしかにかみのほんはおもいけど、よむのがたのしいです。",
+    "demoRuby": "確《たし》かに紙《かみ》の本《ほん》は重《おも》いけど、読《よ》むのが楽《たの》しいです。",
+    "demoZh": "確實紙本書比較重，不過讀起來很開心。",
+    "demoAudioPath": "data/audio/2026-12-23/grammar_g-tashikani-kedo_demo.mp3",
+    "contrast": {
+      "target": "～のに",
+      "difference": "「確かに～けど」是先理性肯定事實再委婉補充其他想法；「～のに」則表示「明明……卻……」，常帶有驚訝、失望或埋怨的語氣。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "確かに電子版は便利だけど、私は紙の雑誌も好きです。",
+          "kana": "たしかにでんしばんはべんりだけど、わたしはかみのざっしもすきです。",
+          "ruby": "確《たし》かに電《でん》子《し》版《ばん》は便《べん》利《り》だけど、私《わたし》は紙《かみ》の雑《ざっ》誌《し》も好《す》きです。",
+          "zh": "確實電子版很方便，不過我也喜歡紙本雜誌。",
+          "audioPath": "data/audio/2026-12-23/grammar_g-tashikani-kedo_cmain1.mp3"
+        },
+        {
+          "ja": "確かに部屋はせまいけど、好きな漫画だけは置きたいです。",
+          "kana": "たしかにへやはせまいけど、すきなまんがだけはおきたいです。",
+          "ruby": "確《たし》かに部《へ》屋《や》はせまいけど、好《す》きな漫《まん》画《が》だけは置《お》きたいです。",
+          "zh": "確實房間不大，不過只有喜歡的漫畫我還是想擺放。",
+          "audioPath": "data/audio/2026-12-23/grammar_g-tashikani-kedo_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "スマホは便利なのに、今日はアプリがうまく開きません。",
+          "kana": "スマホはべんりなのに、きょうはアプリがうまくひらきません。",
+          "ruby": "スマホは便《べん》利《り》なのに、今日《きょう》はアプリがうまく開《ひら》きません。",
+          "zh": "手機明明很方便，今天應用程式卻打不開。",
+          "audioPath": "data/audio/2026-12-23/grammar_g-tashikani-kedo_ctarget1.mp3"
+        },
+        {
+          "ja": "せっかく新しい雑誌をもらったのに、読む時間がありません。",
+          "kana": "せっかくあたらしいざっしをもらったのに、よむじかんがありません。",
+          "ruby": "せっかく新《あたら》しい雑《ざっ》誌《し》をもらったのに、読《よ》む時《じ》間《かん》がありません。",
+          "zh": "好不容易拿到新雜誌，卻沒有時間看。",
+          "audioPath": "data/audio/2026-12-23/grammar_g-tashikani-kedo_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E04",
+      "E05"
+    ],
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "確かに紙の雑誌は素敵だけど、部屋にたくさん置く場所がありません。",
+        "kana": "たしかにかみのざっしはすてきだけど、へやにたくさんおくばしょがありません。",
+        "ruby": "確《たし》かに紙《かみ》の雑《ざっ》誌《し》は素《す》敵《てき》だけど、部《へ》屋《や》にたくさん置《お》く場《ば》所《しょ》がありません。",
+        "zh": "確實紙本雜誌很棒，不過房間裡沒有地方放很多本。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-zasshi",
+          "v-oku"
+        ],
+        "grammarIds": [
+          "g-tashikani-kedo"
+        ],
+        "audioPath": "data/audio/2026-12-23/example_E04.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "スマホと比べると、確かに紙のほうが重いけど、目が疲れません。",
+        "kana": "スマホとくらべると、たしかにかみのほうがおもいけど、めがつかれません。",
+        "ruby": "スマホと比《くら》べると、確《たし》かに紙《かみ》のほうが重《おも》いけど、目《め》が疲《つか》れません。",
+        "zh": "跟手機比起來，確實紙本比較重，不過眼睛不會累。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-kuraberu",
+          "v-kami"
+        ],
+        "grammarIds": [
+          "g-tashikani-kedo"
+        ],
+        "audioPath": "data/audio/2026-12-23/example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-souda",
+    "pattern": "～そうだ（傳聞）",
+    "tier": "core",
+    "level": "N4",
+    "connection": "普通形（動詞・い形容詞・な形容詞だ・名詞だ）＋そうだ／そうです",
+    "meaning": "聽說……、據說……",
+    "nuance": "用來轉述從新聞、社群留言或他人聽來的消息與評價；接在名詞與な形容詞後面時，必須加上「だ」（如「人気だそうです」）。",
+    "patternAudioPath": "data/audio/2026-12-23/grammar_g-souda_pattern.mp3",
+    "demoJa": "ネットの感想では、この新しい雑誌はとても人気だそうです。",
+    "demoKana": "ネットのかんそうでは、このあたらしいざっしはとてもにんきだそうです。",
+    "demoRuby": "ネットの感《かん》想《そう》では、この新《あたら》しい雑《ざっ》誌《し》はとても人《にん》気《き》だそうです。",
+    "demoZh": "看網路上的感想，聽說這本新雜誌非常受歡迎。",
+    "demoAudioPath": "data/audio/2026-12-23/grammar_g-souda_demo.mp3",
+    "contrast": {
+      "target": "～そうだ（樣態）",
+      "difference": "傳聞的「～そうだ」接在普通形後面，表示「聽說……」；樣態的「～そうだ」則接在動詞「ます」形去掉「ます」、形容詞語幹後面，表示親眼看到後的直覺「看起來好像……」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "友達の話では、この漫画は大人にもとても人気があるそうです。",
+          "kana": "ともだちのはなしでは、このまんがはおとなにもとてもにんきがあるそうです。",
+          "ruby": "友《とも》達《だち》の話《はなし》では、この漫《まん》画《が》は大人《おとな》にもとても人《にん》気《き》があるそうです。",
+          "zh": "聽朋友說，這部漫畫在大人之間也非常受歡迎。",
+          "audioPath": "data/audio/2026-12-23/grammar_g-souda_cmain1.mp3"
+        },
+        {
+          "ja": "SNSでは、来月も面白い号が出るそうですよ。",
+          "kana": "SNSでは、らいげつもおもしろいごうがでるそうですよ。",
+          "ruby": "SNSでは、来《らい》月《げつ》も面《おも》白《しろ》い号《ごう》が出《で》るそうですよ。",
+          "zh": "社群上說，聽說下個月也會推出精彩的一期喔。",
+          "audioPath": "data/audio/2026-12-23/grammar_g-souda_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "この新しい漫画は、表紙を見るだけでとても面白そうですね。",
+          "kana": "このあたらしいまんがは、ひょうしをみるだけでとてもおもしろそうですね。",
+          "ruby": "この新《あたら》しい漫《まん》画《が》は、表《ひょう》紙《し》を見《み》るだけでとても面《おも》白《しろ》そうですね。",
+          "zh": "這部新漫畫光看封面，就覺得看起來很有趣呢。",
+          "audioPath": "data/audio/2026-12-23/grammar_g-souda_ctarget1.mp3"
+        },
+        {
+          "ja": "本棚に雑誌をたくさん置いたら、すぐいっぱいになりそうです。",
+          "kana": "ほんだなにざっしをたくさんおいたら、すぐいっぱいになりそうです。",
+          "ruby": "本《ほん》棚《だな》に雑《ざっ》誌《し》をたくさん置《お》いたら、すぐいっぱいになりそうです。",
+          "zh": "如果在書架上放很多雜誌的話，看起來很快就會塞滿了。",
+          "audioPath": "data/audio/2026-12-23/grammar_g-souda_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "SNSの感想を見ると、新しい漫画雑誌はとても人気だそうです。",
+        "kana": "SNSのかんそうをみると、あたらしいまんがざっしはとてもにんきだそうです。",
+        "ruby": "SNSの感《かん》想《そう》を見《み》ると、新《あたら》しい漫《まん》画《が》雑《ざっ》誌《し》はとても人《にん》気《き》だそうです。",
+        "zh": "看 SNS 的感想，聽說新的漫畫雜誌非常受歡迎。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-kansou",
+          "v-manga"
+        ],
+        "grammarIds": [
+          "g-souda"
+        ],
+        "audioPath": "data/audio/2026-12-23/example_E02.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "読者の感想では、偶然いい漫画に出会えた人が多いそうです。",
+        "kana": "どくしゃのかんそうでは、ぐうぜんいいまんがにであえたひとがおおいそうです。",
+        "ruby": "読《どく》者《しゃ》の感《かん》想《そう》では、偶《ぐう》然《ぜん》いい漫《まん》画《が》に出《で》会《あ》えた人《ひと》が多《おお》いそうです。",
+        "zh": "在讀者的感想中，聽說有很多人偶然遇見了很棒的漫畫。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-kansou",
+          "v-deau"
+        ],
+        "grammarIds": [
+          "g-souda"
+        ],
+        "audioPath": "data/audio/2026-12-23/example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-yone",
+    "pattern": "～よね",
+    "tier": "support",
+    "level": "N5",
+    "connection": "普通形／丁寧形＋よね",
+    "meaning": "……對吧、……呢",
+    "nuance": "在句尾加上「よね」，用來向對方尋求共感、附和，或確認雙方對某件事都有相同的感受，在日常聊天與社群互動中十分常用。",
+    "patternAudioPath": "data/audio/2026-12-23/grammar_g-yone_pattern.mp3",
+    "demoJa": "紙の本をめくる時間って、なんだか楽しいですよね。",
+    "demoKana": "かみのほんをめくるじかんって、なんだかたのしいですよね。",
+    "demoRuby": "紙《かみ》の本《ほん》をめくる時《じ》間《かん》って、なんだか楽《たの》しいですよね。",
+    "demoZh": "翻閱紙本書的時間，總覺得很開心對吧。",
+    "demoAudioPath": "data/audio/2026-12-23/grammar_g-yone_demo.mp3",
+    "contrast": {
+      "target": "～よ",
+      "difference": "「～よね」預設對方也有同感、邀請附和（……對吧）；「～よ」則是單向把對方不知道的資訊明確告知對方（……喔）。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "スマホで漫画を読む人も、最近は本当に増えましたよね。",
+          "kana": "スマホでまんがをよむひとも、さいきんはほんとうにふえましたよね。",
+          "ruby": "スマホで漫《まん》画《が》を読《よ》む人《ひと》も、最《さい》近《きん》は本《ほん》当《とう》に増《ふ》えましたよね。",
+          "zh": "用手機看漫畫的人，最近也真的變多了呢，對吧。",
+          "audioPath": "data/audio/2026-12-23/grammar_g-yone_cmain1.mp3"
+        },
+        {
+          "ja": "紙の雑誌には、電子にはない良さがありますよね。",
+          "kana": "かみのざっしには、でんしにはないよさがありますよね。",
+          "ruby": "紙《かみ》の雑《ざっ》誌《し》には、電《でん》子《し》にはない良《よ》さがありますよね。",
+          "zh": "紙本雜誌有著電子版沒有的優點對吧。",
+          "audioPath": "data/audio/2026-12-23/grammar_g-yone_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "駅前の本屋に、新しい漫画雑誌が置いてありましたよ。",
+          "kana": "えきまえのほんやに、あたらしいまんがざっしがおいてありましたよ。",
+          "ruby": "駅《えき》前《まえ》の本《ほん》屋《や》に、新《あたら》しい漫《まん》画《が》雑《ざっ》誌《し》が置《お》いてありましたよ。",
+          "zh": "車站前的書店裡，有放著新的漫畫雜誌喔。",
+          "audioPath": "data/audio/2026-12-23/grammar_g-yone_ctarget1.mp3"
+        },
+        {
+          "ja": "私の感想もSNSに書きましたから、あとで見てくださいね。",
+          "kana": "わたしのかんそうもSNSにかきましたから、あとでみてくださいね。",
+          "ruby": "私《わたし》の感《かん》想《そう》もSNSに書《か》きましたから、あとで見《み》てくださいね。",
+          "zh": "我的感想也寫在 SNS 上了，等一下要看喔。",
+          "audioPath": "data/audio/2026-12-23/grammar_g-yone_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "スマホも便利ですが、紙の雑誌もやっぱりいいですよね。",
+        "kana": "スマホもべんりですが、かみのざっしもやっぱりいいですよね。",
+        "ruby": "スマホも便《べん》利《り》ですが、紙《かみ》の雑《ざっ》誌《し》もやっぱりいいですよね。",
+        "zh": "手機雖然方便，但紙本雜誌果然也很棒對吧。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-kami",
+          "v-zasshi"
+        ],
+        "grammarIds": [
+          "g-yone"
+        ],
+        "audioPath": "data/audio/2026-12-23/example_E01.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "好きな漫画は、一冊だけでも部屋に置きたいですよね。",
+        "kana": "すきなまんがは、いっさつだけでもへやにおきたいですよね。",
+        "ruby": "好《す》きな漫《まん》画《が》は、一《いっ》冊《さつ》だけでも部《へ》屋《や》に置《お》きたいですよね。",
+        "zh": "喜歡的漫畫，就算只有一冊也想擺在房間裡對吧。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-manga",
+          "v-oku"
+        ],
+        "grammarIds": [
+          "g-yone"
+        ],
+        "audioPath": "data/audio/2026-12-23/example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-to-no-koto-da",
+    "pattern": "～とのことだ",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞・形容詞普通形／名詞・な形容詞語幹（＋だ）＋とのことだ",
+    "meaning": "聽說……、據悉……（轉述消息）",
+    "nuance": "較客觀且有禮貌地轉述新聞公告、他人通知或網路上的消息來源；對話中常以「～とのことだね／～とのことですよ」緩和語氣。",
+    "patternAudioPath": "data/audio/2026-12-23/adv_grammar_g-to-no-koto-da_pattern.mp3",
+    "demoJa": "発表によると、来春から新しい漫画雑誌が創刊されるとのことです。",
+    "demoKana": "はっぴょうによると、らいしゅんからあたらしいまんがざっしがそうかんされるとのことです。",
+    "demoRuby": "発《はっ》表《ぴょう》によると、来《らい》春《しゅん》から新《あたら》しい漫《まん》画《が》雑《ざっ》誌《し》が創《そう》刊《かん》されるとのことです。",
+    "demoZh": "根據官方發表，據悉從明年春天起將創刊新的漫畫雜誌。",
+    "demoAudioPath": "data/audio/2026-12-23/adv_grammar_g-to-no-koto-da_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E01",
+      "E02"
+    ],
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "大手出版社が百貨店と手を組み、豪華な作家陣による紙の漫画雑誌を創刊するとのことです。",
+        "kana": "おおてしゅっぱんしゃがひゃっかてんとてをくみ、ごうかなさっかじんによるかみのまんがざっしをそうかんするとのことです。",
+        "ruby": "大《おお》手《て》出《しゅっ》版《ぱん》社《しゃ》が百《ひゃっ》貨《か》店《てん》と手《て》を組《く》み、豪《ごう》華《か》な作《さっ》家《か》陣《じん》による紙《かみ》の漫《まん》画《が》雑《ざっ》誌《し》を創《そう》刊《かん》するとのことです。",
+        "zh": "據悉大型出版社將與百貨公司攜手合作，集結豪華作家陣容創刊紙本漫畫雜誌。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-shuppansha",
+          "v-soukan-suru"
+        ],
+        "grammarIds": [
+          "g-to-no-koto-da"
+        ],
+        "audioPath": "data/audio/2026-12-23/adv_example_E01.mp3"
+      },
+      {
+        "id": "E02",
+        "ja": "SNSの感想によると、期待の連載作品が読める点に多くのファンが共感しているとのことだ。",
+        "kana": "SNSのかんそうによると、きたいのれんさいさくひんがよめるてんにおおくのファンがきょうかんしているとのことだ。",
+        "ruby": "SNSの感《かん》想《そう》によると、期《き》待《たい》の連《れん》載《さい》作《さく》品《ひん》が読《よ》める点《てん》に多《おお》くのファンが共《きょう》感《かん》しているとのことだ。",
+        "zh": "從社群上的感想來看，據說許多粉絲都對能讀到期待已久的連載作品感到非常有共鳴。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-rensai",
+          "v-kyoukan-suru"
+        ],
+        "grammarIds": [
+          "g-to-no-koto-da"
+        ],
+        "audioPath": "data/audio/2026-12-23/adv_example_E02.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-monono",
+    "pattern": "～ものの",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞・い形容詞普通形／な形容詞＋な（である）／名詞＋である＋ものの",
+    "meaning": "雖然……但是……（先肯定後委婉保留）",
+    "nuance": "先認同前項事實或優點，接著委婉帶出後項的限制、猶豫或現實考量，語氣沉穩不尖銳，非常適合在社群討論或對談中禮貌提出不同看法。",
+    "patternAudioPath": "data/audio/2026-12-23/adv_grammar_g-monono_pattern.mp3",
+    "demoJa": "電子書籍は持ち運びに便利なものの、紙をめくる感覚は味わえません。",
+    "demoKana": "でんししょせきはもちはこびにべんりなものの、かみをめくるかんかくはあじわえません。",
+    "demoRuby": "電《でん》子《し》書《しょ》籍《せき》は持《も》ち運《はこ》びに便《べん》利《り》なものの、紙《かみ》をめくる感《かん》覚《かく》は味《あじ》わえません。",
+    "demoZh": "雖然電子書攜帶方便，但卻體會不到翻動紙張的感覺。",
+    "demoAudioPath": "data/audio/2026-12-23/adv_grammar_g-monono_demo.mp3",
+    "contrast": {
+      "target": "～のに",
+      "difference": "「～ものの」先承認前項事實或優點，再冷靜且委婉地帶出後項的限制、保留或不如預期的現實，語氣客觀沉穩；而「～のに」則常帶有說話者強烈的「明明……卻……」的驚訝、遺憾或不滿情緒。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "電子書籍は検索しやすいものの、紙の本のようにページをめくる感覚はありません。",
+          "kana": "でんししょせきはけんさくしやすいものの、かみのほんのようにページをめくるかんかくはありません。",
+          "ruby": "電《でん》子《し》書《しょ》籍《せき》は検《けん》索《さく》しやすいものの、紙《かみ》の本《ほん》のようにページをめくる感《かん》覚《かく》はありません。",
+          "zh": "電子書雖然容易搜尋，但沒有像紙本書那樣翻頁的感覺。",
+          "audioPath": "data/audio/2026-12-23/adv_grammar_g-monono_cmain1.mp3"
+        },
+        {
+          "ja": "新しい雑誌が気になるものの、部屋に置く場所がなくて買うのを迷っています。",
+          "kana": "あたらしいざっしがきになるものの、へやにおくばしょがなくてかうのをまよっています。",
+          "ruby": "新《あたら》しい雑《ざっ》誌《し》が気《き》になるものの、部《へ》屋《や》に置《お》く場《ば》所《しょ》がなくて買《か》うのを迷《まよ》っています。",
+          "zh": "雖然很在意新雜誌，但因為房間沒地方放，還在猶豫要不要買。",
+          "audioPath": "data/audio/2026-12-23/adv_grammar_g-monono_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "せっかく発売日にお店まで行ったのに、その雑誌はもう売り切れていました。",
+          "kana": "せっかくはつばいびにおみせまでいったのに、そのざっしはもううりきれていました。",
+          "ruby": "せっかく発《はつ》売《ばい》日《び》にお店《みせ》まで行《い》ったのに、その雑《ざっ》誌《し》はもう売《う》り切《き》れていました。",
+          "zh": "好不容易在發售日特地跑到店裡，那本雜誌卻已經賣完了。",
+          "audioPath": "data/audio/2026-12-23/adv_grammar_g-monono_ctarget1.mp3"
+        },
+        {
+          "ja": "この部屋はこんなに広いのに、本棚が一つも置かれていません。",
+          "kana": "このへやはこんなにひろいのに、ほんだながひとつもおかれていません。",
+          "ruby": "この部《へ》屋《や》はこんなに広《ひろ》いのに、本《ほん》棚《だな》が一《ひと》つも置《お》かれていません。",
+          "zh": "這間房間明明這麼寬敞，卻連一個書櫃都沒有放。",
+          "audioPath": "data/audio/2026-12-23/adv_grammar_g-monono_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E04",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "電子書籍は場所を取らずに何百冊もの漫画を収納できるものの、紙の質感に惹かれる人も少なくありません。",
+        "kana": "でんししょせきはばしょをとらずになんびゃくさつものまんがをしゅうのうできるものの、かみのしつかんにひかれるひともすくなくありません。",
+        "ruby": "電《でん》子《し》書《しょ》籍《せき》は場《ば》所《しょ》を取《と》らずに何《なん》百《びゃく》冊《さつ》もの漫《まん》画《が》を収《しゅう》納《のう》できるものの、紙《かみ》の質《しつ》感《かん》に惹《ひ》かれる人《ひと》も少《すく》なくありません。",
+        "zh": "雖然電子書不占空間就能收納數百本漫畫，但依然有不少人受到紙張質感的吸引。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-denshi-shoseki",
+          "v-shuunou-suru"
+        ],
+        "grammarIds": [
+          "g-monono"
+        ],
+        "audioPath": "data/audio/2026-12-23/adv_example_E03.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "デジタル画面は片手で手軽に読めるものの、やはり紙の手触りを感じながらページをめくる体験には敵いません。",
+        "kana": "デジタルがめんはかたてでてがるによめるものの、やはりかみのてざわりをかんじながらページをめくるたいけんにはかないません。",
+        "ruby": "デジタル画《が》面《めん》は片《かた》手《て》で手《て》軽《がる》に読《よ》めるものの、やはり紙《かみ》の手《て》触《ざわ》りを感《かん》じながらページをめくる体《たい》験《けん》には敵《かな》いません。",
+        "zh": "雖然數位螢幕單手就能輕鬆閱讀，但還是比不上邊感受紙張觸感邊翻頁的體驗。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-tezawari",
+          "v-mekuru"
+        ],
+        "grammarIds": [
+          "g-monono"
+        ],
+        "audioPath": "data/audio/2026-12-23/adv_example_E04.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "出版社から毎月魅力的な本が発行されるものの、狭い部屋にすべてを収納するのは簡単ではありません。",
+        "kana": "しゅっぱんしゃからまいつきみりょくてきなほんがはっこうされるものの、せまいへやにすべてをしゅうのうするのはかんたんではありません。",
+        "ruby": "出《しゅっ》版《ぱん》社《しゃ》から毎《まい》月《つき》魅《み》力《りょく》的《てき》な本《ほん》が発《はっ》行《こう》されるものの、狭《せま》い部《へ》屋《や》にすべてを収《しゅう》納《のう》するのは簡《かん》単《たん》ではありません。",
+        "zh": "雖然出版社每個月都會發行極具魅力的書籍，但要在狹小的房間裡全數收納並不容易。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-shuppansha",
+          "v-shuunou-suru"
+        ],
+        "grammarIds": [
+          "g-monono"
+        ],
+        "audioPath": "data/audio/2026-12-23/adv_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-kara-koso",
+    "pattern": "～からこそ",
+    "tier": "support",
+    "level": "N3",
+    "connection": "動詞・い形容詞普通形／な形容詞＋だ・である／名詞＋だ・である＋からこそ",
+    "meaning": "正因為……才更……",
+    "nuance": "用來強調前項正是促成後項價值或結果的關鍵理由，帶有「正因如此，反而更顯可貴」的強調語氣，常見於評論與心得分享。",
+    "patternAudioPath": "data/audio/2026-12-23/adv_grammar_g-kara-koso_pattern.mp3",
+    "demoJa": "デジタルで読める時代だからこそ、紙の本が持つ特別感が際立ちます。",
+    "demoKana": "デジタルでよめるじだいだからこそ、かみのほんがもつとくべつかんがきわだちます。",
+    "demoRuby": "デジタルで読《よ》める時《じ》代《だい》だからこそ、紙《かみ》の本《ほん》が持《も》つ特《とく》別《べつ》感《かん》が際《きわ》立《だ》ちます。",
+    "demoZh": "正因為是能在數位裝置上閱讀的時代，紙本書擁有的獨特魅力才更加鮮明。",
+    "demoAudioPath": "data/audio/2026-12-23/adv_grammar_g-kara-koso_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E05",
+      "E06",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "電子書籍が普及している今だからこそ、あえて紙のページをめくる時間が贅沢に感じられます。",
+        "kana": "でんししょせきがふきゅうしているいまだからこそ、あえてかみのページをめくるじかんがぜいたくにかんじられます。",
+        "ruby": "電《でん》子《し》書《しょ》籍《せき》が普《ふ》及《きゅう》している今《いま》だからこそ、あえて紙《かみ》のページをめくる時《じ》間《かん》が贅《ぜい》沢《たく》に感《かん》じられます。",
+        "zh": "正因為是在電子書普及的今天，刻意翻動紙本頁面的時光反而讓人覺得十分奢華享受。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-denshi-shoseki",
+          "v-mekuru"
+        ],
+        "grammarIds": [
+          "g-kara-koso"
+        ],
+        "audioPath": "data/audio/2026-12-23/adv_example_E05.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "紙の雑誌で偶然見つけた連載だからこそ、読み終えたあとに同じ趣味の友人と熱く共感し合えるのだと思います。",
+        "kana": "かみのざっしでぐうぜんみつけたれんさいだからこそ、よみおえたあとにおなじしゅみのゆうじんとあつくきょうかんしあえるのだとおもいます。",
+        "ruby": "紙《かみ》の雑《ざっ》誌《し》で偶《ぐう》然《ぜん》見《み》つけた連《れん》載《さい》だからこそ、読《よ》み終《お》えたあとに同《おな》じ趣《しゅ》味《み》の友《ゆう》人《じん》と熱《あつ》く共《きょう》感《かん》し合《あ》えるのだと思《おも》います。",
+        "zh": "正因為是在紙本雜誌上偶然發現的連載，讀完後才能跟同好朋友熱烈地互相產生共鳴吧。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-rensai",
+          "v-kyoukan-suru"
+        ],
+        "grammarIds": [
+          "g-kara-koso"
+        ],
+        "audioPath": "data/audio/2026-12-23/adv_example_E06.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "紙の手触りを大切にする読者がいるからこそ、令和の今でも新しい紙の雑誌が創刊されるのでしょう。",
+        "kana": "かみのてざわりをたいせつにするどくしゃがいるからこそ、れいわのいまでもあたらしいかみのざっしがそうかんされるのでしょう。",
+        "ruby": "紙《かみ》の手《て》触《ざわ》りを大《たい》切《せつ》にする読《どく》者《しゃ》がいるからこそ、令《れい》和《わ》の今《いま》でも新《あたら》しい紙《かみ》の雑《ざっ》誌《し》が創《そう》刊《かん》されるのでしょう。",
+        "zh": "正因為有珍惜紙張觸感的讀者存在，即使到了令和時代的今天，仍會有新的紙本雜誌創刊吧。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-tezawari",
+          "v-soukan-suru"
+        ],
+        "grammarIds": [
+          "g-kara-koso"
+        ],
+        "audioPath": "data/audio/2026-12-23/adv_example_E08.mp3"
+      }
+    ]
   }
 ];

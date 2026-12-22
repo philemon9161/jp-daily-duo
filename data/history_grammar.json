@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-22T10:04:59+08:00",
+  "updatedAt": "2026-12-22T12:46:24+08:00",
   "entries": [
     {
       "pattern": "～ことになった",
@@ -495,6 +495,87 @@
       "lastDate": "2026-12-22",
       "dates": [
         "2026-12-22"
+      ]
+    },
+    {
+      "pattern": "～で",
+      "patternKey": "で",
+      "firstDate": "2026-12-23",
+      "lastDate": "2026-12-23",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "pattern": "～ですね",
+      "patternKey": "ですね",
+      "firstDate": "2026-12-23",
+      "lastDate": "2026-12-23",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "pattern": "～より～のほうが",
+      "patternKey": "よりのほうが",
+      "firstDate": "2026-12-23",
+      "lastDate": "2026-12-23",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "pattern": "確かに～けど",
+      "patternKey": "確かにけど",
+      "firstDate": "2026-12-23",
+      "lastDate": "2026-12-23",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "pattern": "～そうだ（傳聞）",
+      "patternKey": "そうだ傳聞",
+      "firstDate": "2026-12-23",
+      "lastDate": "2026-12-23",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "pattern": "～よね",
+      "patternKey": "よね",
+      "firstDate": "2026-12-23",
+      "lastDate": "2026-12-23",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "pattern": "～とのことだ",
+      "patternKey": "とのことだ",
+      "firstDate": "2026-12-23",
+      "lastDate": "2026-12-23",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "pattern": "～ものの",
+      "patternKey": "ものの",
+      "firstDate": "2026-12-23",
+      "lastDate": "2026-12-23",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "pattern": "～からこそ",
+      "patternKey": "からこそ",
+      "firstDate": "2026-12-23",
+      "lastDate": "2026-12-23",
+      "dates": [
+        "2026-12-23"
       ]
     }
   ]

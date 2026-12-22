@@ -5741,5 +5741,805 @@ window.JP_V3_VOCAB = [
       ],
       "audioPath": "data/audio/2026-12-22/adv_example_E03.mp3"
     }
+  },
+  {
+    "id": "v-zasshi",
+    "word": "雑誌",
+    "reading": "ざっし",
+    "ruby": "雑《ざっ》誌《し》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "雜誌",
+    "nuance": "指定期出版的漫畫誌、時尚誌或生活資訊刊物，常搭配「雑誌を読む（看雜誌）」或「紙の雑誌（紙本雜誌）」使用。",
+    "exampleIds": [
+      "E01",
+      "E05",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-23/beg_vocab_v-zasshi.mp3",
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "よく漫画の雑誌を読みます。",
+      "kana": "よくまんがのざっしをよみます。",
+      "ruby": "よく漫《まん》画《が》の雑《ざっ》誌《し》を読《よ》みます。",
+      "zh": "我常看漫畫雜誌。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-manga",
+        "v-zasshi",
+        "v-yomu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-23/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-manga",
+    "word": "漫画",
+    "reading": "まんが",
+    "ruby": "漫《まん》画《が》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "漫畫",
+    "nuance": "指漫畫書或漫畫作品，在社群與日常對話中很常說「漫画を読む（看漫畫）」或「人気の漫画（熱門漫畫）」。",
+    "exampleIds": [
+      "E01",
+      "E02",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-23/beg_vocab_v-manga.mp3",
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "よく漫画の雑誌を読みます。",
+      "kana": "よくまんがのざっしをよみます。",
+      "ruby": "よく漫《まん》画《が》の雑《ざっ》誌《し》を読《よ》みます。",
+      "zh": "我常看漫畫雜誌。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-manga",
+        "v-zasshi",
+        "v-yomu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-23/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-kami",
+    "word": "紙",
+    "reading": "かみ",
+    "ruby": "紙《かみ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "紙、紙本",
+    "nuance": "除了指一般的紙張外，與電子書相對時也常說「紙の本（紙本書）」或「紙の雑誌（紙本雜誌）」。",
+    "exampleIds": [
+      "E03",
+      "E05",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-23/beg_vocab_v-kami.mp3",
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "紙の本は本当に楽しいですね。",
+      "kana": "かみのほんはほんとうにたのしいですね。",
+      "ruby": "紙《かみ》の本《ほん》は本《ほん》当《とう》に楽《たの》しいですね。",
+      "zh": "紙本書真的很有趣呢。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-kami",
+        "v-tanoshii"
+      ],
+      "grammarIds": [
+        "g-desu-ne"
+      ],
+      "audioPath": "data/audio/2026-12-23/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-sumaho",
+    "word": "スマホ",
+    "reading": "すまほ",
+    "ruby": "スマホ",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "智慧型手機",
+    "nuance": "「スマートフォン」的簡稱，是日本人日常最常使用的說法，可用於「スマホで読む（用手機閱讀）」。",
+    "exampleIds": [
+      "E02",
+      "E05",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-23/beg_vocab_v-sumaho.mp3",
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "電車の中でスマホで漫画を読みます。",
+      "kana": "でんしゃのなかでスマホでまんがをよみます。",
+      "ruby": "電《でん》車《しゃ》の中《なか》でスマホで漫《まん》画《が》を読《よ》みます。",
+      "zh": "我在電車裡用手機看漫畫。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-sumaho",
+        "v-manga",
+        "v-yomu"
+      ],
+      "grammarIds": [
+        "g-de"
+      ],
+      "audioPath": "data/audio/2026-12-23/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-yomu",
+    "word": "読む",
+    "reading": "よむ",
+    "ruby": "読《よ》む",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "閱讀、看（書報雜誌）",
+    "nuance": "用於閱讀文字、書籍、雜誌或漫畫，敬體為「読みます」，常搭配工具助詞「で」表示用什麼載具閱讀。",
+    "exampleIds": [
+      "E01",
+      "E02",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-23/beg_vocab_v-yomu.mp3",
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "よく漫画の雑誌を読みます。",
+      "kana": "よくまんがのざっしをよみます。",
+      "ruby": "よく漫《まん》画《が》の雑《ざっ》誌《し》を読《よ》みます。",
+      "zh": "我常看漫畫雜誌。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-manga",
+        "v-zasshi",
+        "v-yomu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-23/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-oku",
+    "word": "置く",
+    "reading": "おく",
+    "ruby": "置《お》く",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "放置、擺放",
+    "nuance": "表示把物品放到某個位置，放置地點通常用助詞「に」標示，例如「部屋に置く（放在房間裡）」。",
+    "exampleIds": [
+      "E07",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-23/beg_vocab_v-oku.mp3",
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E07",
+      "ja": "この雑誌を私の部屋に置きます。",
+      "kana": "このざっしをわたしのへやにおきます。",
+      "ruby": "この雑《ざっ》誌《し》を私《わたし》の部《へ》屋《や》に置《お》きます。",
+      "zh": "我把這本雜誌放在我的房間裡。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-zasshi",
+        "v-heya",
+        "v-oku"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-23/beg_example_E07.mp3"
+    }
+  },
+  {
+    "id": "v-heya",
+    "word": "部屋",
+    "reading": "へや",
+    "ruby": "部《へ》屋《や》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "房間",
+    "nuance": "指家裡或公寓的房間。討論買太多紙本漫畫雜誌時，常會說「部屋がせまい（房間很小）」或「部屋に置く（放在房間）」。",
+    "exampleIds": [
+      "E07",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-23/beg_vocab_v-heya.mp3",
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E07",
+      "ja": "この雑誌を私の部屋に置きます。",
+      "kana": "このざっしをわたしのへやにおきます。",
+      "ruby": "この雑《ざっ》誌《し》を私《わたし》の部《へ》屋《や》に置《お》きます。",
+      "zh": "我把這本雜誌放在我的房間裡。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-zasshi",
+        "v-heya",
+        "v-oku"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-23/beg_example_E07.mp3"
+    }
+  },
+  {
+    "id": "v-tanoshii",
+    "word": "楽しい",
+    "reading": "たのしい",
+    "ruby": "楽《たの》しい",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "愉快的、開心的、有趣的",
+    "nuance": "形容讓人感到心情愉快或有樂趣的事物，例如翻閱紙本雜誌時常在社群上稱讚「楽しいですね（真有趣呢）」。",
+    "exampleIds": [
+      "E03",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-23/beg_vocab_v-tanoshii.mp3",
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "紙の本は本当に楽しいですね。",
+      "kana": "かみのほんはほんとうにたのしいですね。",
+      "ruby": "紙《かみ》の本《ほん》は本《ほん》当《とう》に楽《たの》しいですね。",
+      "zh": "紙本書真的很有趣呢。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-kami",
+        "v-tanoshii"
+      ],
+      "grammarIds": [
+        "g-desu-ne"
+      ],
+      "audioPath": "data/audio/2026-12-23/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-kansou",
+    "word": "感想",
+    "reading": "かんそう",
+    "ruby": "感《かん》想《そう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "感想、心得",
+    "nuance": "指看完作品、讀完雜誌或體驗活動後內心的感受與評價，在社群貼文或留言區十分常見。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-23/vocab_v-kansou.mp3",
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "SNSの感想を見ると、新しい漫画雑誌はとても人気だそうです。",
+      "kana": "SNSのかんそうをみると、あたらしいまんがざっしはとてもにんきだそうです。",
+      "ruby": "SNSの感《かん》想《そう》を見《み》ると、新《あたら》しい漫《まん》画《が》雑《ざっ》誌《し》はとても人《にん》気《き》だそうです。",
+      "zh": "看 SNS 的感想，聽說新的漫畫雜誌非常受歡迎。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-kansou",
+        "v-manga"
+      ],
+      "grammarIds": [
+        "g-souda"
+      ],
+      "audioPath": "data/audio/2026-12-23/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-kuraberu",
+    "word": "比べる",
+    "reading": "くらべる",
+    "ruby": "比《くら》べる",
+    "pos": "一段動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "比較、對比",
+    "nuance": "表示把兩項事物放在一起比較優缺點，常搭配助詞「と」構成「Aと比べると（與 A 相比的話）」。",
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-23/vocab_v-kuraberu.mp3",
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "スマホと比べると、確かに紙のほうが重いけど、目が疲れません。",
+      "kana": "スマホとくらべると、たしかにかみのほうがおもいけど、めがつかれません。",
+      "ruby": "スマホと比《くら》べると、確《たし》かに紙《かみ》のほうが重《おも》いけど、目《め》が疲《つか》れません。",
+      "zh": "跟手機比起來，確實紙本比較重，不過眼睛不會累。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-kuraberu",
+        "v-kami"
+      ],
+      "grammarIds": [
+        "g-tashikani-kedo"
+      ],
+      "audioPath": "data/audio/2026-12-23/example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-deau",
+    "word": "出会う",
+    "reading": "であう",
+    "ruby": "出《で》会《あ》う",
+    "pos": "五段動詞（自動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "遇見、邂逅",
+    "nuance": "比起單純見面的「会う」，「出会う」更帶有偶然相逢、遇見難得的人或好作品的語感，對象用助詞「に」標示。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-23/vocab_v-deau.mp3",
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "ページをゆっくりめくると、知らなかった面白い漫画に出会えます。",
+      "kana": "ページをゆっくりめくると、しらなかったおもしろいまんがにであえます。",
+      "ruby": "ページをゆっくりめくると、知《し》らなかった面《おも》白《しろ》い漫《まん》画《が》に出《で》会《あ》えます。",
+      "zh": "慢慢翻頁的話，就能遇見原本不知道的有趣漫畫。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-mekuru",
+        "v-deau"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-23/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-mekuru",
+    "word": "めくる",
+    "reading": "めくる",
+    "ruby": "めくる",
+    "pos": "五段動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "翻開、翻頁",
+    "nuance": "指用手指把紙張、書頁或日曆一頁一頁掀開翻閱，常用搭配為「ページをめくる（翻頁）」。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-23/vocab_v-mekuru.mp3",
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "ページをゆっくりめくると、知らなかった面白い漫画に出会えます。",
+      "kana": "ページをゆっくりめくると、しらなかったおもしろいまんがにであえます。",
+      "ruby": "ページをゆっくりめくると、知《し》らなかった面《おも》白《しろ》い漫《まん》画《が》に出《で》会《あ》えます。",
+      "zh": "慢慢翻頁的話，就能遇見原本不知道的有趣漫畫。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-mekuru",
+        "v-deau"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-23/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-shuppansha",
+    "word": "出版社",
+    "reading": "しゅっぱんしゃ",
+    "ruby": "出《しゅっ》版《ぱん》社《しゃ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "出版社",
+    "nuance": "指編輯並發行書籍、漫畫或雜誌等出版品的企業，新聞報導中常見「大手出版社（大型出版社）」。",
+    "exampleIds": [
+      "E01",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-23/adv_vocab_v-shuppansha.mp3",
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "大手出版社が百貨店と手を組み、豪華な作家陣による紙の漫画雑誌を創刊するとのことです。",
+      "kana": "おおてしゅっぱんしゃがひゃっかてんとてをくみ、ごうかなさっかじんによるかみのまんがざっしをそうかんするとのことです。",
+      "ruby": "大《おお》手《て》出《しゅっ》版《ぱん》社《しゃ》が百《ひゃっ》貨《か》店《てん》と手《て》を組《く》み、豪《ごう》華《か》な作《さっ》家《か》陣《じん》による紙《かみ》の漫《まん》画《が》雑《ざっ》誌《し》を創《そう》刊《かん》するとのことです。",
+      "zh": "據悉大型出版社將與百貨公司攜手合作，集結豪華作家陣容創刊紙本漫畫雜誌。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-shuppansha",
+        "v-soukan-suru"
+      ],
+      "grammarIds": [
+        "g-to-no-koto-da"
+      ],
+      "audioPath": "data/audio/2026-12-23/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-soukan-suru",
+    "word": "創刊する",
+    "reading": "そうかんする",
+    "ruby": "創《そう》刊《かん》する",
+    "pos": "動詞（サ變）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "創刊、發行創刊號",
+    "nuance": "指全新雜誌、報紙或期刊首次正式發行，常用「新雑誌を創刊する（創刊新雜誌）」。",
+    "exampleIds": [
+      "E01",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-23/adv_vocab_v-soukan-suru.mp3",
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "大手出版社が百貨店と手を組み、豪華な作家陣による紙の漫画雑誌を創刊するとのことです。",
+      "kana": "おおてしゅっぱんしゃがひゃっかてんとてをくみ、ごうかなさっかじんによるかみのまんがざっしをそうかんするとのことです。",
+      "ruby": "大《おお》手《て》出《しゅっ》版《ぱん》社《しゃ》が百《ひゃっ》貨《か》店《てん》と手《て》を組《く》み、豪《ごう》華《か》な作《さっ》家《か》陣《じん》による紙《かみ》の漫《まん》画《が》雑《ざっ》誌《し》を創《そう》刊《かん》するとのことです。",
+      "zh": "據悉大型出版社將與百貨公司攜手合作，集結豪華作家陣容創刊紙本漫畫雜誌。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-shuppansha",
+        "v-soukan-suru"
+      ],
+      "grammarIds": [
+        "g-to-no-koto-da"
+      ],
+      "audioPath": "data/audio/2026-12-23/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-denshi-shoseki",
+    "word": "電子書籍",
+    "reading": "でんししょせき",
+    "ruby": "電《でん》子《し》書《しょ》籍《せき》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "電子書",
+    "nuance": "指透過手機、平板或專用閱讀器閱讀的數位化書籍與漫畫，常與「紙の本（紙本書）」相對比。",
+    "exampleIds": [
+      "E03",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-23/adv_vocab_v-denshi-shoseki.mp3",
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "電子書籍は場所を取らずに何百冊もの漫画を収納できるものの、紙の質感に惹かれる人も少なくありません。",
+      "kana": "でんししょせきはばしょをとらずになんびゃくさつものまんがをしゅうのうできるものの、かみのしつかんにひかれるひともすくなくありません。",
+      "ruby": "電《でん》子《し》書《しょ》籍《せき》は場《ば》所《しょ》を取《と》らずに何《なん》百《びゃく》冊《さつ》もの漫《まん》画《が》を収《しゅう》納《のう》できるものの、紙《かみ》の質《しつ》感《かん》に惹《ひ》かれる人《ひと》も少《すく》なくありません。",
+      "zh": "雖然電子書不占空間就能收納數百本漫畫，但依然有不少人受到紙張質感的吸引。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-denshi-shoseki",
+        "v-shuunou-suru"
+      ],
+      "grammarIds": [
+        "g-monono"
+      ],
+      "audioPath": "data/audio/2026-12-23/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-tezawari",
+    "word": "手触り",
+    "reading": "てざわり",
+    "ruby": "手《て》触《ざわ》り",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "觸感、手感",
+    "nuance": "指雙手直接觸摸紙張、布料或物品表面時感受到的質地，如「紙の手触り（紙張觸感）」。",
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-23/adv_vocab_v-tezawari.mp3",
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "デジタル画面は片手で手軽に読めるものの、やはり紙の手触りを感じながらページをめくる体験には敵いません。",
+      "kana": "デジタルがめんはかたてでてがるによめるものの、やはりかみのてざわりをかんじながらページをめくるたいけんにはかないません。",
+      "ruby": "デジタル画《が》面《めん》は片《かた》手《て》で手《て》軽《がる》に読《よ》めるものの、やはり紙《かみ》の手《て》触《ざわ》りを感《かん》じながらページをめくる体《たい》験《けん》には敵《かな》いません。",
+      "zh": "雖然數位螢幕單手就能輕鬆閱讀，但還是比不上邊感受紙張觸感邊翻頁的體驗。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-tezawari",
+        "v-mekuru"
+      ],
+      "grammarIds": [
+        "g-monono"
+      ],
+      "audioPath": "data/audio/2026-12-23/adv_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-shuunou-suru",
+    "word": "収納する",
+    "reading": "しゅうのうする",
+    "ruby": "収《しゅう》納《のう》する",
+    "pos": "動詞（サ變）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "收納、存放",
+    "nuance": "指將物品整理並收進書櫃、抽屜或空間裡，也常以名詞「収納スペース（收納空間）」形式討論居家整理。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-23/adv_vocab_v-shuunou-suru.mp3",
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "電子書籍は場所を取らずに何百冊もの漫画を収納できるものの、紙の質感に惹かれる人も少なくありません。",
+      "kana": "でんししょせきはばしょをとらずになんびゃくさつものまんがをしゅうのうできるものの、かみのしつかんにひかれるひともすくなくありません。",
+      "ruby": "電《でん》子《し》書《しょ》籍《せき》は場《ば》所《しょ》を取《と》らずに何《なん》百《びゃく》冊《さつ》もの漫《まん》画《が》を収《しゅう》納《のう》できるものの、紙《かみ》の質《しつ》感《かん》に惹《ひ》かれる人《ひと》も少《すく》なくありません。",
+      "zh": "雖然電子書不占空間就能收納數百本漫畫，但依然有不少人受到紙張質感的吸引。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-denshi-shoseki",
+        "v-shuunou-suru"
+      ],
+      "grammarIds": [
+        "g-monono"
+      ],
+      "audioPath": "data/audio/2026-12-23/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-kyoukan-suru",
+    "word": "共感する",
+    "reading": "きょうかんする",
+    "ruby": "共《きょう》感《かん》する",
+    "pos": "動詞（サ變）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "產生共鳴、感同身受",
+    "nuance": "在社群討論中極常用，表示認同並體會他人的想法或感受；對象通常接助詞「に」，如「意見に共感する」。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-23/adv_vocab_v-kyoukan-suru.mp3",
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "SNSの感想によると、期待の連載作品が読める点に多くのファンが共感しているとのことだ。",
+      "kana": "SNSのかんそうによると、きたいのれんさいさくひんがよめるてんにおおくのファンがきょうかんしているとのことだ。",
+      "ruby": "SNSの感《かん》想《そう》によると、期《き》待《たい》の連《れん》載《さい》作《さく》品《ひん》が読《よ》める点《てん》に多《おお》くのファンが共《きょう》感《かん》しているとのことだ。",
+      "zh": "從社群上的感想來看，據說許多粉絲都對能讀到期待已久的連載作品感到非常有共鳴。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-rensai",
+        "v-kyoukan-suru"
+      ],
+      "grammarIds": [
+        "g-to-no-koto-da"
+      ],
+      "audioPath": "data/audio/2026-12-23/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-rensai",
+    "word": "連載",
+    "reading": "れんさい",
+    "ruby": "連《れん》載《さい》",
+    "pos": "名詞・サ変動詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "連載（作品）",
+    "nuance": "指漫畫、小說或專欄在雜誌或網路平台上按期持續刊登，常用「連載が始まる（開始連載）」。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-23/adv_vocab_v-rensai.mp3",
+    "dates": [
+      "2026-12-23"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "SNSの感想によると、期待の連載作品が読める点に多くのファンが共感しているとのことだ。",
+      "kana": "SNSのかんそうによると、きたいのれんさいさくひんがよめるてんにおおくのファンがきょうかんしているとのことだ。",
+      "ruby": "SNSの感《かん》想《そう》によると、期《き》待《たい》の連《れん》載《さい》作《さく》品《ひん》が読《よ》める点《てん》に多《おお》くのファンが共《きょう》感《かん》しているとのことだ。",
+      "zh": "從社群上的感想來看，據說許多粉絲都對能讀到期待已久的連載作品感到非常有共鳴。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-rensai",
+        "v-kyoukan-suru"
+      ],
+      "grammarIds": [
+        "g-to-no-koto-da"
+      ],
+      "audioPath": "data/audio/2026-12-23/adv_example_E02.mp3"
+    }
   }
 ];
