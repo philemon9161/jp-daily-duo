@@ -10,6 +10,7 @@ Pipeline stages:
 4. Assemble unified v3.2 DailyLesson (root synced with `intermediate` + `tiers` containing all 3 tiers) & run final full-lesson validation
 5. Local Python: tts_builder.py (edge-tts Nanami/Keita MP3 for all 3 tiers, including dialogue_reply context turns)
 6. Local Python: build_site_data.py (compile static v3.2 JS bundles + update 365d/60d histories + index.html version)
+7. Local Git: auto stage (`data/`, `index.html`), commit, and push to GitHub (enabled by default; pass `auto_push: false` to disable)
 """
 
 import json
@@ -24,6 +25,7 @@ multi_tier = bool(args.get("multi_tier", True))
 single_difficulty = args.get("difficulty", "intermediate")
 offline_mock = bool(args.get("offline_mock", False))
 max_revise_rounds = int(args.get("max_revise_rounds", 2))
+auto_push = bool(args.get("auto_push", True))
 
 DIFFICULTY_GUIDE = {
     "beginner": "初級（僅限 N5：基礎日常生字、簡明丁寧體短句與生活對話，全部項目 level 一律為 \"N5\"）",
@@ -47,6 +49,18 @@ revise_sys = (prompts_dir / "revise.md").read_text(encoding="utf-8")
 def run_uv(cmd_args):
     proc = subprocess.run(
         ["uv", "run", "python", *cmd_args],
+        cwd=str(workspace),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    return proc.returncode, proc.stdout, proc.stderr
+
+
+def run_git(cmd_args):
+    proc = subprocess.run(
+        ["git", *cmd_args],
         cwd=str(workspace),
         capture_output=True,
         text=True,
@@ -415,11 +429,44 @@ if used_inbox_id:
         except Exception as exc:
             log(f"WARN: failed updating social_inbox.json: {exc}")
 
+# ---------------------------------------------------------------------------
+# Phase 7: Auto Commit & Push to GitHub (default enabled)
+# ---------------------------------------------------------------------------
+git_push_result = {"enabled": auto_push, "pushed": False, "commit": None}
+if auto_push:
+    phase("7. Auto Commit & Push to GitHub")
+    rc, out, err = run_git(["add", "data/", "index.html"])
+    if rc != 0:
+        raise RuntimeError(f"git add failed: {err or out}")
+
+    rc_diff, _, _ = run_git(["diff", "--cached", "--quiet"])
+    if rc_diff == 0:
+        log("No staged lesson changes to commit.")
+    else:
+        tier_tag = "3-tier" if multi_tier else single_difficulty
+        commit_msg = f"feat(lessons): add {lesson_date} ({category_code}) {tier_tag} lesson"
+        rc, out, err = run_git(["commit", "-m", commit_msg])
+        log(out.strip() or err.strip())
+        if rc != 0:
+            raise RuntimeError(f"git commit failed: {err or out}")
+
+        rc_sha, sha_out, _ = run_git(["rev-parse", "--short", "HEAD"])
+        commit_sha = sha_out.strip() if rc_sha == 0 else None
+
+        rc, out, err = run_git(["push"])
+        log((out.strip() + "\n" + err.strip()).strip())
+        if rc != 0:
+            raise RuntimeError(f"git push failed: {err or out}")
+
+        git_push_result = {"enabled": True, "pushed": True, "commit": commit_sha, "message": commit_msg}
+        log(f"Pushed commit {commit_sha} to GitHub.")
+
 return {
     "date": lesson_date,
     "categoryCode": category_code,
     "titleZh": base_lesson.get("titleZh"),
     "multiTier": multi_tier,
+    "gitPush": git_push_result,
     "tiersSummary": {
         dk: {
             "vocab": len(by_diff[dk]["lesson"].get("vocab", [])),

@@ -34,7 +34,7 @@ uv run python -m unittest discover -s tests -v
 ```
 
 ### 3. 每日自動化產課（兩段式 Gemini 4 Helium 工作流）
-執行 [`pipeline/workflow_daily.py`](pipeline/workflow_daily.py)（或單步 CLI）：
+執行 [`pipeline/workflow_daily.py`](pipeline/workflow_daily.py)（完成建置後預設自動 `git add data/ index.html`、`git commit` 並 `git push` 上推 GitHub；若需暫停自動推送可傳入 `auto_push: false`），或手動執行單步 CLI：
 ```powershell
 uv run python pipeline/fetch_candidates.py --date 2026-12-15
 uv run python pipeline/validator.py --input data/lessons/raw/2026-12-15.json
