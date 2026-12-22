@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-22T12:46:24+08:00",
+  "updatedAt": "2026-12-22T13:01:16+08:00",
   "entries": [
     {
       "pattern": "～ことになった",
@@ -576,6 +576,87 @@
       "lastDate": "2026-12-23",
       "dates": [
         "2026-12-23"
+      ]
+    },
+    {
+      "pattern": "～から～まで",
+      "patternKey": "からまで",
+      "firstDate": "2026-12-24",
+      "lastDate": "2026-12-24",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "pattern": "～に行きます",
+      "patternKey": "に行きます",
+      "firstDate": "2026-12-24",
+      "lastDate": "2026-12-24",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "pattern": "～や～など",
+      "patternKey": "やなど",
+      "firstDate": "2026-12-24",
+      "lastDate": "2026-12-24",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "pattern": "～なら",
+      "patternKey": "なら",
+      "firstDate": "2026-12-24",
+      "lastDate": "2026-12-24",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "pattern": "～なければなりません",
+      "patternKey": "なければなりません",
+      "firstDate": "2026-12-24",
+      "lastDate": "2026-12-24",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "pattern": "～あとで",
+      "patternKey": "あとで",
+      "firstDate": "2026-12-24",
+      "lastDate": "2026-12-24",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "pattern": "～うちに",
+      "patternKey": "うちに",
+      "firstDate": "2026-12-24",
+      "lastDate": "2026-12-24",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "pattern": "～をはじめ（として）",
+      "patternKey": "をはじめとして",
+      "firstDate": "2026-12-24",
+      "lastDate": "2026-12-24",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "pattern": "～際に／～際は",
+      "patternKey": "際に／際は",
+      "firstDate": "2026-12-24",
+      "lastDate": "2026-12-24",
+      "dates": [
+        "2026-12-24"
       ]
     }
   ]

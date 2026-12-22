@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-22T12:46:24+08:00",
+  "updatedAt": "2026-12-22T13:01:16+08:00",
   "entries": [
     {
       "date": "2026-12-15",
@@ -123,6 +123,20 @@
       "titleKey": "スマホ全盛の今紙の雑誌をめくる楽しみ",
       "urls": [
         "https://otakuma.net/archives/2026122202.html"
+      ],
+      "subTopic": null,
+      "selectionMode": "rss",
+      "catalogIds": []
+    },
+    {
+      "date": "2026-12-24",
+      "week": "2026-W52",
+      "categoryCode": "culture",
+      "titleZh": "把握展期尾聲！日本歲末新春看展趣",
+      "subtitleJa": "年末年始に楽しみたい冬の展覧会めぐり",
+      "titleKey": "年末年始に楽しみたい冬の展覧会めぐり",
+      "urls": [
+        "https://intojapanwaraku.com/art/328031/"
       ],
       "subTopic": null,
       "selectionMode": "rss",

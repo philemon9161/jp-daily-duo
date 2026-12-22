@@ -6541,5 +6541,923 @@ window.JP_V3_VOCAB = [
       ],
       "audioPath": "data/audio/2026-12-23/adv_example_E02.mp3"
     }
+  },
+  {
+    "id": "v-fuyu",
+    "word": "冬",
+    "reading": "ふゆ",
+    "ruby": "冬《ふゆ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "冬天、冬季",
+    "nuance": "指一年之中最冷的季節，歲末年終舉辦的藝術展覽與活動常稱為「冬の展覧会」或「冬のイベント」。",
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-24/beg_vocab_v-fuyu.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "冬休みに、友達と美術館へ絵を見に行きます。",
+      "kana": "ふゆやすみに、ともだちとびじゅつかんへえをみにいきます。",
+      "ruby": "冬《ふゆ》休《やす》みに、友《とも》達《だち》と美《び》術《じゅつ》館《かん》へ絵《え》を見《み》に行《い》きます。",
+      "zh": "寒假的時候，我要和朋友去美術館看畫展。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-fuyu",
+        "v-yasumi"
+      ],
+      "grammarIds": [
+        "g-ni-ikimasu"
+      ],
+      "audioPath": "data/audio/2026-12-24/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-yasumi",
+    "word": "休み",
+    "reading": "やすみ",
+    "ruby": "休《やす》み",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "休息、休假、休館日",
+    "nuance": "除了指個人放假或「冬休み（寒假）」之外，也常用來表示店鋪或美術館的公休日、休館日（「休みの日」）。",
+    "exampleIds": [
+      "E01",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-24/beg_vocab_v-yasumi.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "冬休みに、友達と美術館へ絵を見に行きます。",
+      "kana": "ふゆやすみに、ともだちとびじゅつかんへえをみにいきます。",
+      "ruby": "冬《ふゆ》休《やす》みに、友《とも》達《だち》と美《び》術《じゅつ》館《かん》へ絵《え》を見《み》に行《い》きます。",
+      "zh": "寒假的時候，我要和朋友去美術館看畫展。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-fuyu",
+        "v-yasumi"
+      ],
+      "grammarIds": [
+        "g-ni-ikimasu"
+      ],
+      "audioPath": "data/audio/2026-12-24/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-raigetsu",
+    "word": "来月",
+    "reading": "らいげつ",
+    "ruby": "来《らい》月《げつ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "下個月",
+    "nuance": "表示現在這個月的下一個月，討論即將結束展期或下個月要參加的活動時十分常用。",
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-24/beg_vocab_v-raigetsu.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "来月まで、この美術館の時間は九時から五時までです。",
+      "kana": "らいげつまで、このびじゅつかんのじかんはくじからごじまでです。",
+      "ruby": "来《らい》月《げつ》まで、この美《び》術《じゅつ》館《かん》の時《じ》間《かん》は九《く》時《じ》から五《ご》時《じ》までです。",
+      "zh": "直到下個月為止，這間美術館的開放時間是九點到五點。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-raigetsu",
+        "v-jikan"
+      ],
+      "grammarIds": [
+        "g-kara-made"
+      ],
+      "audioPath": "data/audio/2026-12-24/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-jikan",
+    "word": "時間",
+    "reading": "じかん",
+    "ruby": "時《じ》間《かん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "時間、時段",
+    "nuance": "可指時刻長短或特定時段，詢問美術館開放或參觀時間時常搭配「何時から何時まで」。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-24/beg_vocab_v-jikan.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "来月まで、この美術館の時間は九時から五時までです。",
+      "kana": "らいげつまで、このびじゅつかんのじかんはくじからごじまでです。",
+      "ruby": "来《らい》月《げつ》まで、この美《び》術《じゅつ》館《かん》の時《じ》間《かん》は九《く》時《じ》から五《ご》時《じ》までです。",
+      "zh": "直到下個月為止，這間美術館的開放時間是九點到五點。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-raigetsu",
+        "v-jikan"
+      ],
+      "grammarIds": [
+        "g-kara-made"
+      ],
+      "audioPath": "data/audio/2026-12-24/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-iriguchi",
+    "word": "入り口",
+    "reading": "いりぐち",
+    "ruby": "入《い》り口《ぐち》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "入口",
+    "nuance": "指建築物、車站或展場供人進出的大門處，與「出口（でぐち）」相對；在展館入口常需出示票券或預約畫面。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-24/beg_vocab_v-iriguchi.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "大きな入り口から、ゆっくり中に入ります。",
+      "kana": "おおきないりぐちから、ゆっくりなかにはいります。",
+      "ruby": "大《おお》きな入《い》り口《ぐち》から、ゆっくり中《なか》に入《はい》ります。",
+      "zh": "從大大的入口慢慢走進去裡面。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-iriguchi",
+        "v-hairu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-24/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-shizuka",
+    "word": "静か",
+    "reading": "しずか",
+    "ruby": "静《しず》か",
+    "pos": "な形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "安靜的、寧靜的",
+    "nuance": "為常用的な形容詞，修飾名詞時須加「な」（如「静かな部屋」），適合用來形容美術館、咖啡廳或早晨的安靜氛圍。",
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-24/beg_vocab_v-shizuka.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "静かな部屋に入ります。きれいな絵や写真などがあります。",
+      "kana": "しずかなへやにはいります。きれいなえやしゃしんなどがあります。",
+      "ruby": "静《しず》かな部《へ》屋《や》に入《はい》ります。きれいな絵《え》や写《しゃ》真《しん》などがあります。",
+      "zh": "走進安靜的房間。裡面有漂亮的畫作和照片等等。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-shizuka",
+        "v-hairu"
+      ],
+      "grammarIds": [
+        "g-ya-nado"
+      ],
+      "audioPath": "data/audio/2026-12-24/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-hairu",
+    "word": "入る",
+    "reading": "はいる",
+    "ruby": "入《はい》る",
+    "pos": "五段動詞（自動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "進入、入場",
+    "nuance": "表示人或物進入某個空間（如走進美術館或房間），進入的場所要用助詞「に」標示（如「美術館に入る」）。",
+    "exampleIds": [
+      "E03",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-24/beg_vocab_v-hairu.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "大きな入り口から、ゆっくり中に入ります。",
+      "kana": "おおきないりぐちから、ゆっくりなかにはいります。",
+      "ruby": "大《おお》きな入《い》り口《ぐち》から、ゆっくり中《なか》に入《はい》ります。",
+      "zh": "從大大的入口慢慢走進去裡面。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-iriguchi",
+        "v-hairu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-24/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-aruku",
+    "word": "歩く",
+    "reading": "あるく",
+    "ruby": "歩《ある》く",
+    "pos": "五段動詞（自動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "走路、步行、散步",
+    "nuance": "指用雙腳步行移動，經過公園、街道等移動路線時通常搭配助詞「を」（如「公園の近くを歩く」）。",
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-24/beg_vocab_v-aruku.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "冬の午後、駅から美術館まで歩いて絵を見に行きます。",
+      "kana": "ふゆのごご、えきからびじゅつかんまであるいてえをみにいきます。",
+      "ruby": "冬《ふゆ》の午《ご》後《ご》、駅《え》から美《び》術《じゅつ》館《かん》まで歩《ある》いて絵《え》を見《み》に行《い》きます。",
+      "zh": "冬天的下午，從車站走路去美術館看畫展。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-fuyu",
+        "v-aruku"
+      ],
+      "grammarIds": [
+        "g-ni-ikimasu"
+      ],
+      "audioPath": "data/audio/2026-12-24/beg_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-tenrankai",
+    "word": "展覧会",
+    "reading": "てんらんかい",
+    "ruby": "展《てん》覧《らん》会《かい》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "展覽會、美術展",
+    "nuance": "指美術館、博物館或藝廊舉辦的各類主題展示活動，相較於規模較小的「展示（てんじ）」，更常用於正式且具主題性的大型特展。",
+    "exampleIds": [
+      "E01",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-24/vocab_v-tenrankai.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "一月が終わるまでに行けるなら、冬の展覧会にまだ間に合いますよ。",
+      "kana": "いちがつがおわるまでにいけるなら、ふゆのてんらんかいにまだまにあいますよ。",
+      "ruby": "一《いち》月《がつ》が終《お》わるまでに行《い》けるなら、冬《ふゆ》の展《てん》覧《らん》会《かい》にまだ間《ま》に合《あ》いますよ。",
+      "zh": "如果在一月結束前能去的話，還來得及看冬季的展覽會喔。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-tenrankai",
+        "v-maniau"
+      ],
+      "grammarIds": [
+        "g-nara"
+      ],
+      "audioPath": "data/audio/2026-12-24/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-nenmatsu-nenshi",
+    "word": "年末年始",
+    "reading": "ねんまつねんし",
+    "ruby": "年《ねん》末《まつ》年《ねん》始《し》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "年底年初、歲末新春",
+    "nuance": "指每年十二月底至隔年一月初的跨年期間。日本許多店家與美術館在此期間會有特別的營業時間或連續休館日。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-24/vocab_v-nenmatsu-nenshi.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "年末年始に出かける前に、美術館の休館日を調べなければなりません。",
+      "kana": "ねんまつねんしにでかけるまえに、びじゅつかんのきゅうかんびをしらべなければなりません。",
+      "ruby": "年《ねん》末《まつ》年《ねん》始《し》に出《で》かける前《まえ》に、美《び》術《じゅつ》館《かん》の休《きゅう》館《かん》日《び》を調《しら》べなければなりません。",
+      "zh": "在歲末新春出門前，必須先查詢美術館的休館日。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-nenmatsu-nenshi",
+        "v-kyukanbi",
+        "v-shiraberu"
+      ],
+      "grammarIds": [
+        "g-nakereba-narimasen"
+      ],
+      "audioPath": "data/audio/2026-12-24/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-kyukanbi",
+    "word": "休館日",
+    "reading": "きゅうかんび",
+    "ruby": "休《きゅう》館《かん》日《び》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "休館日、閉館休息日",
+    "nuance": "指美術館、博物館或圖書館等文化設施停止開放的日子。日本場館除了週一固定休館外，年末年始也常有連續休館。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-24/vocab_v-kyukanbi.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "年末年始に出かける前に、美術館の休館日を調べなければなりません。",
+      "kana": "ねんまつねんしにでかけるまえに、びじゅつかんのきゅうかんびをしらべなければなりません。",
+      "ruby": "年《ねん》末《まつ》年《ねん》始《し》に出《で》かける前《まえ》に、美《び》術《じゅつ》館《かん》の休《きゅう》館《かん》日《び》を調《しら》べなければなりません。",
+      "zh": "在歲末新春出門前，必須先查詢美術館的休館日。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-nenmatsu-nenshi",
+        "v-kyukanbi",
+        "v-shiraberu"
+      ],
+      "grammarIds": [
+        "g-nakereba-narimasen"
+      ],
+      "audioPath": "data/audio/2026-12-24/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-yoyaku-suru",
+    "word": "予約する",
+    "reading": "よやくする",
+    "ruby": "予《よ》約《やく》する",
+    "pos": "サ変動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "預約、預訂",
+    "nuance": "事先預訂門票、入館時段或餐廳座位。近年日本熱門特展常採指定日期與時段的事前預約制。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-24/vocab_v-yoyaku-suru.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "人気の特別展なので、ネットでチケットを予約しなければなりません。",
+      "kana": "にんきのとくべつてんなので、ネットでチケットをよやくしなければなりません。",
+      "ruby": "人《にん》気《き》の特《とく》別《べつ》展《てん》なので、ネットでチケットを予《よ》約《やく》しなければなりません。",
+      "zh": "因為是熱門的特展，所以必須在網路上預約門票。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-yoyaku-suru"
+      ],
+      "grammarIds": [
+        "g-nakereba-narimasen"
+      ],
+      "audioPath": "data/audio/2026-12-24/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-shiraberu",
+    "word": "調べる",
+    "reading": "しらべる",
+    "ruby": "調《しら》べる",
+    "pos": "一段動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "查詢、調查",
+    "nuance": "指透過網路、地圖或書籍等工具去查明未知的資訊（如開放時間、交通方式或單字意思），是生活旅遊必備動詞。",
+    "exampleIds": [
+      "E02",
+      "E06",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-24/vocab_v-shiraberu.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "年末年始に出かける前に、美術館の休館日を調べなければなりません。",
+      "kana": "ねんまつねんしにでかけるまえに、びじゅつかんのきゅうかんびをしらべなければなりません。",
+      "ruby": "年《ねん》末《まつ》年《ねん》始《し》に出《で》かける前《まえ》に、美《び》術《じゅつ》館《かん》の休《きゅう》館《かん》日《び》を調《しら》べなければなりません。",
+      "zh": "在歲末新春出門前，必須先查詢美術館的休館日。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-nenmatsu-nenshi",
+        "v-kyukanbi",
+        "v-shiraberu"
+      ],
+      "grammarIds": [
+        "g-nakereba-narimasen"
+      ],
+      "audioPath": "data/audio/2026-12-24/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-maniau",
+    "word": "間に合う",
+    "reading": "まにあう",
+    "ruby": "間《ま》に合《あ》う",
+    "pos": "五段動詞（自動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "來得及、趕得上",
+    "nuance": "表示趕在期限、約定時間或展期結束前完成或抵達。否定形「間に合わない」則表示「來不及、趕不上」。",
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-24/vocab_v-maniau.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "一月が終わるまでに行けるなら、冬の展覧会にまだ間に合いますよ。",
+      "kana": "いちがつがおわるまでにいけるなら、ふゆのてんらんかいにまだまにあいますよ。",
+      "ruby": "一《いち》月《がつ》が終《お》わるまでに行《い》けるなら、冬《ふゆ》の展《てん》覧《らん》会《かい》にまだ間《ま》に合《あ》いますよ。",
+      "zh": "如果在一月結束前能去的話，還來得及看冬季的展覽會喔。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-tenrankai",
+        "v-maniau"
+      ],
+      "grammarIds": [
+        "g-nara"
+      ],
+      "audioPath": "data/audio/2026-12-24/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-shimaru",
+    "word": "閉まる",
+    "reading": "しまる",
+    "ruby": "閉《し》まる",
+    "pos": "五段動詞（自動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "關閉、關門、閉館",
+    "nuance": "自動詞，指門窗、商店或展覽場館在營業時間結束後關門；他動詞對應詞為「閉める（しめる）」。",
+    "exampleIds": [
+      "E05",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-24/vocab_v-shimaru.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "今日は五時に閉まりますから、急がないと間に合いません。",
+      "kana": "きょうはごじにしまりますから、いそがないとまにあいません。",
+      "ruby": "今日《きょう》は五《ご》時《じ》に閉《し》まりますから、急《いそ》がないと間《ま》に合《あ》いません。",
+      "zh": "今天五點就閉館了，不快一點的話會來不及。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-shimaru",
+        "v-maniau"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-24/example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-sanpo-suru",
+    "word": "散歩する",
+    "reading": "さんぽする",
+    "ruby": "散《さん》歩《ぽ》する",
+    "pos": "サ変動詞（自動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "散步、漫步",
+    "nuance": "指輕鬆悠閒地步行，常搭配「公園を（在公園）」「美術館の近くを（在美術館附近）」使用助詞「を」表示移動經過的空間。",
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-24/vocab_v-sanpo-suru.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "展覧会を見たあとで、近くの公園をゆっくり散歩しましょう。",
+      "kana": "てんらんかいをみたあとで、ちかくのこうえんをゆっくりさんぽしましょう。",
+      "ruby": "展《てん》覧《らん》会《かい》を見《み》たあとで、近《ちか》くの公《こう》園《えん》をゆっくり散《さん》歩《ぽ》しましょう。",
+      "zh": "看完展覽會之後，一起在附近的公園悠閒地散步吧。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-tenrankai",
+        "v-sanpo-suru"
+      ],
+      "grammarIds": [
+        "g-ato-de"
+      ],
+      "audioPath": "data/audio/2026-12-24/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-nenmatsunenshi",
+    "word": "年末年始",
+    "reading": "ねんまつねんし",
+    "ruby": "年末年始《ねんまつねんし》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "年底年初；歲末新春",
+    "nuance": "通常指 12 月底至 1 月初的日本跨年假期前後，許多公共設施與店家的營業時間都會有所調整。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-24/adv_vocab_v-nenmatsunenshi.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "年末年始に出かける際は、各施設の休館日を事前に調べておくと安心です。",
+      "kana": "ねんまつねんしにでかけるさいは、かくしせつのきゅうかんびをじぜんにしらべておくとあんしんです。",
+      "ruby": "年末年始《ねんまつねんし》に出《で》かける際《さい》は、各施設《かくしせつ》の休館日《きゅうかんび》を事前《じぜん》に調《しら》べておくと安心《あんしん》です。",
+      "zh": "在歲末新春出門之際，事先查好各場館的休館日會比較安心。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-nenmatsunenshi",
+        "v-kyukanbi"
+      ],
+      "grammarIds": [
+        "g-sai-ni"
+      ],
+      "audioPath": "data/audio/2026-12-24/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-kaisai-suru",
+    "word": "開催する",
+    "reading": "かいさいする",
+    "ruby": "開催《かいさい》する",
+    "pos": "動詞（Ⅲ類）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "舉辦、舉行",
+    "nuance": "較正式的書面與新聞常用詞，用於展覽、活動、會議或奧運等大型聚會，常見被動形式「開催《かいさい》されている」。",
+    "exampleIds": [
+      "E01"
+    ],
+    "audioPath": "data/audio/2026-12-24/adv_vocab_v-kaisai-suru.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "関東をはじめ、日本各地の美術館で冬限定の展覧会が開催されています。",
+      "kana": "かんとうをはじめ、にほんかくちのびじゅつかんでふゆげんていのてんらんかいがかいさいされています。",
+      "ruby": "関東《かんとう》をはじめ、日本各地《にほんかくち》の美術館《びじゅつかん》で冬限定《ふゆげんてい》の展覧会《てんらんかい》が開催《かいさい》されています。",
+      "zh": "以關東為首，日本各地的美術館都正在舉辦冬季限定的展覽會。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-tenrankai",
+        "v-kaisai-suru"
+      ],
+      "grammarIds": [
+        "g-o-hajime"
+      ],
+      "audioPath": "data/audio/2026-12-24/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-kansho-suru",
+    "word": "鑑賞する",
+    "reading": "かんしょうする",
+    "ruby": "鑑賞《かんしょう》する",
+    "pos": "動詞（Ⅲ類）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "欣賞、鑑賞",
+    "nuance": "專門用於欣賞藝術作品、名畫、音樂會、電影或戲劇，語氣比單純的「見《み》る」更有細細品味之感。",
+    "exampleIds": [
+      "E05",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-24/adv_vocab_v-kansho-suru.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "歴史ある空間で名画をじっくり鑑賞できる点が、この美術館の大きな見どころです。",
+      "kana": "れきしあるくうかんでめいがをじっくりかんしょうできるてんが、このびじゅつかんのおおきなみどころです。",
+      "ruby": "歴史《れきし》ある空間《くうかん》で名画《めいが》をじっくり鑑賞《かんしょう》できる点《てん》が、この美術館《びじゅつかん》の大《おお》きな見《み》どころです。",
+      "zh": "能在充滿歷史感的空間裡細細欣賞名畫，正是這座美術館的一大看點。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-kansho-suru",
+        "v-midokoro"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-24/adv_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-meguru",
+    "word": "巡る",
+    "reading": "めぐる",
+    "ruby": "巡《めぐ》る",
+    "pos": "動詞（Ⅰ類）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "走訪、巡遊（多處）",
+    "nuance": "常用於依序造訪多個美術館、神社、寺廟或咖啡廳等，如「美術館《びじゅつかん》を巡《めぐ》る」。",
+    "exampleIds": [
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-24/adv_vocab_v-meguru.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "年末年始の休暇が明けないうちに、都内の小さなギャラリーもいくつか巡ってみるつもりです。",
+      "kana": "ねんまつねんしのきゅうかがあけないうちに、とないのちいさなぎゃらりーもいくつかめぐってみるつもりです。",
+      "ruby": "年末年始《ねんまつねんし》の休暇《きゅうか》が明《あ》けないうちに、都内《とない》の小《ちい》さなギャラリーもいくつか巡《めぐ》ってみるつもりです。",
+      "zh": "我打算趁著歲末新春假期還沒結束，也順道走訪幾間東京市區內的小型藝廊。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-nenmatsunenshi",
+        "v-meguru"
+      ],
+      "grammarIds": [
+        "g-uchi-ni"
+      ],
+      "audioPath": "data/audio/2026-12-24/adv_example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-midokoro",
+    "word": "見どころ",
+    "reading": "みどころ",
+    "ruby": "見《み》どころ",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "看點、精彩之處",
+    "nuance": "指展覽、電影、旅遊景點或比賽中最值得關注的精華與亮點。",
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-24/adv_vocab_v-midokoro.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "歴史ある空間で名画をじっくり鑑賞できる点が、この美術館の大きな見どころです。",
+      "kana": "れきしあるくうかんでめいがをじっくりかんしょうできるてんが、このびじゅつかんのおおきなみどころです。",
+      "ruby": "歴史《れきし》ある空間《くうかん》で名画《めいが》をじっくり鑑賞《かんしょう》できる点《てん》が、この美術館《びじゅつかん》の大《おお》きな見《み》どころです。",
+      "zh": "能在充滿歷史感的空間裡細細欣賞名畫，正是這座美術館的一大看點。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-kansho-suru",
+        "v-midokoro"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-24/adv_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-ashi-o-hakobu",
+    "word": "足を運ぶ",
+    "reading": "あしをはこぶ",
+    "ruby": "足《あし》を運《はこ》ぶ",
+    "pos": "慣用句",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "親自前往、特地走一趟",
+    "nuance": "比單純的「行《い》く」更柔和且帶有禮貌與期待感，常於邀請他人或新聞報導中描述人們特地造訪某地。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-24/adv_vocab_v-ashi-o-hakobu.mp3",
+    "dates": [
+      "2026-12-24"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "一月で終了する展覧会も多いので、会期が終わらないうちに足を運びたいと思います。",
+      "kana": "いちがつでしゅうりょうするてんらんかいもおおいので、かいきがおわらないうちにあしをはこびたいとおもいます。",
+      "ruby": "一月《いちがつ》で終了《しゅうりょう》する展覧会《てんらんかい》も多《おお》いので、会期《かいき》が終《お》わらないうちに足《あし》を運《はこ》びたいと思《おも》います。",
+      "zh": "也有許多在一月結束的展覽，所以我想趁展期還沒結束前親自前往參觀。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-tenrankai",
+        "v-ashi-o-hakobu"
+      ],
+      "grammarIds": [
+        "g-uchi-ni"
+      ],
+      "audioPath": "data/audio/2026-12-24/adv_example_E03.mp3"
+    }
   }
 ];
