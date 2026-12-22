@@ -8,7 +8,7 @@ window.JP_V3_LESSONS["2026-12-19"] = {
   "weekday": 5,
   "categoryCode": "drama_anime",
   "categoryName": "日劇動漫",
-  "titleZh": "重啟人生：家庭餐廳的懷舊與假設閒聊",
+  "titleZh": "重啟人生：家庭餐廳的懷舊夜聊",
   "subtitleJa": "ファミレスで昔を思い出しながら語り合う夜",
   "subtitleAudioPath": "data/audio/2026-12-19/subtitle.mp3",
   "subTopic": null,
@@ -2239,7 +2239,7 @@ window.JP_V3_LESSONS["2026-12-19"] = {
     },
     "intermediate": {
       "difficulty": "intermediate",
-      "titleZh": "重啟人生：家庭餐廳的懷舊與假設閒聊",
+      "titleZh": "重啟人生：家庭餐廳的懷舊夜聊",
       "subtitleJa": "ファミレスで昔を思い出しながら語り合う夜",
       "subtitleAudioPath": "data/audio/2026-12-19/subtitle.mp3",
       "backgroundZh": "日劇《重啟人生》以寫實細膩的好友日常著稱，主角們常在下班後相約家庭餐廳，一邊享用甜點一邊回憶過往流行與人生選擇。這類貼近真實的聊天充滿比較與假設語氣，能幫助中級學習者掌握自然附和與延續話題的技巧。",

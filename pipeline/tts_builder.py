@@ -149,6 +149,32 @@ def prepare_tts_text(ja: str, ruby: str | None = None) -> str:
     return result.strip() or cleaned_ja
 
 
+_GRAMMAR_PATTERN_TTS_OVERRIDES: dict[str, str] = {
+    "方": "かた",
+}
+
+_KANA_PAREN_RE = r"[（(]([ぁ-ゖァ-ヺー]+)[）)]"
+
+
+def prepare_grammar_pattern_tts(pattern: str, connection: str = "") -> str:
+    """Resolve unambiguous TTS speech text for a grammar pattern.
+
+    Uses explicit kana annotations in `connection` (e.g., ``方（かた）``) or
+    `_GRAMMAR_PATTERN_TTS_OVERRIDES` to prevent polyphonic single-kanji
+    grammar suffixes like ``～方`` from being misread (e.g., as ``ほう``).
+    """
+    cleaned = clean_grammar_pattern_for_tts(pattern)
+    if not cleaned:
+        return cleaned
+    if connection:
+        match = re.search(re.escape(cleaned) + _KANA_PAREN_RE, connection)
+        if match:
+            return match.group(1)
+    if cleaned in _GRAMMAR_PATTERN_TTS_OVERRIDES:
+        return _GRAMMAR_PATTERN_TTS_OVERRIDES[cleaned]
+    return cleaned
+
+
 @dataclass(frozen=True)
 class AudioTask:
     audio_id: str
@@ -208,7 +234,7 @@ def _collect_block_audio_tasks(
         _add(f"vocab_{v.id}", vocab_speech, "female")
 
     for idx, g in enumerate(block.grammar, start=1):
-        pattern_speech = clean_grammar_pattern_for_tts(g.pattern)
+        pattern_speech = prepare_grammar_pattern_tts(g.pattern, g.connection)
         _add(f"grammar_{g.id}_pattern", pattern_speech, "female")
         _add(
             f"grammar_{g.id}_demo",

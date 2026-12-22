@@ -1,7 +1,7 @@
 [project]
 name = "jp-daily-duo"
 version = "1.0.0"
-description = "每日日本時事 N5-N3 混合難度 Duolingo 風格日語學習網站與全本機 + Gemini 4 Hydrogen Subagent 產出管線"
+description = "每日日本時事 N5-N3 混合難度 Duolingo 風格日語學習網站與全本機 + Gemini 4 Helium Subagent 產出管線"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

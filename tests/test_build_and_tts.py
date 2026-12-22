@@ -9,7 +9,7 @@ from pathlib import Path
 
 from pipeline.build_site_data import build_site_data
 from pipeline.schemas import DailyLesson
-from pipeline.tts_builder import build_lesson_audio, collect_audio_tasks, prepare_tts_text
+from pipeline.tts_builder import build_lesson_audio, collect_audio_tasks, prepare_grammar_pattern_tts, prepare_tts_text
 from tests.test_schemas_and_validator import make_valid_v3_lesson
 
 
@@ -28,6 +28,15 @@ class TestV3BuildAndTts(unittest.TestCase):
         aligned_kabe = prepare_tts_text(ja_kabe, ruby_kabe)
         self.assertIn("かべに", aligned_kabe)
         self.assertIn("えがきました", aligned_kabe)
+
+    def test_prepare_grammar_pattern_tts_resolves_polyphonic_kata(self) -> None:
+        self.assertEqual(
+            prepare_grammar_pattern_tts("～方", "動詞ます形（去ます）＋方（かた）"),
+            "かた",
+        )
+        self.assertEqual(prepare_grammar_pattern_tts("～方"), "かた")
+        self.assertEqual(prepare_grammar_pattern_tts("～中", "名詞＋中（ちゅう）"), "ちゅう")
+        self.assertEqual(prepare_grammar_pattern_tts("～やすい"), "やすい")
 
     def test_tts_collect_and_mock_build_populates_all_v3_audio_paths(self) -> None:
         lesson_dict = make_valid_v3_lesson()

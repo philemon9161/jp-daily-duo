@@ -1,6 +1,6 @@
 # jp_daily_duo（日々日本語）專案交接與待辦清單
 
-> 最後更新：2026-12-17（v3.4）  
+> 最後更新：2026-12-22（v3.4.1）  
 > 線上網址：https://philemon9161.github.io/jp-daily-duo/  
 > 最新版本：v3.4（六日分流選題與產課引擎全面升級：30 部日劇動漫片單庫、30 個職場旅遊實戰情境庫、週一四面向＋店內實戰備援池、週三 SNS 媒體＋Google Trends JP＋口袋靈感箱、週四 80/20 季節風物、週五健康↔科技單雙週輪替，以及共用分級獨立主題前後端底座）
 
@@ -52,6 +52,12 @@
 ---
 
 ## 三、已完成事項
+
+### v3.4.1（2026-12-22）
+- [x] **1. 修正 `2026-12-19` 中級主題中文翻譯**：將 `重啟人生：家庭餐廳的懷舊與假設閒聊` 修正為更自然貼近副標題 `ファミレスで昔を思い出しながら語り合う夜` 的 `重啟人生：家庭餐廳的懷舊夜聊`，並重建 `data/index.js`、`data/lessons/2026-12-19.js`、`data/history_topics.json` 與 `data/history_drama_anime.json`。
+- [x] **2. 修正 `2026-12-21` 文法 2「`～方`」句型發音問題**：`pipeline/tts_builder.py` 新增 `prepare_grammar_pattern_tts(pattern, connection)`（優先擷取 `connection` 內 `漢字（かな）` 標註並內建多音文法覆寫表，將 `～方` 轉為 `かた` 避免被誤讀為 `ほう`），同步更新 `js/app.js` Web Speech 回退邏輯、重新合成 `data/audio/2026-12-21/grammar_g-kata_pattern.mp3`，並補齊單元測試。
+- [x] **3. 短文生字快查樣式與提示改為「紅色字」**：`css/style.css` 將 `.vocab-lookup-btn`（含 `ruby rt`）由藍色點狀虛線底線改為朱紅色字體（`var(--vermilion)`），`js/app.js` 提示文字改為「提示：點紅色字詞可快查生字；…」，並同步更新 `README.md`。
+- [x] **4. 同步更新模型名稱為 Gemini Helium**：將 `pyproject.toml`、`README.md` 與 `pipeline/prompts/author.md` 中的 `Gemini 4 Hydrogen` 全面更新為 `Gemini 4 Helium`。
 
 ### v3.4（2026-12-17）
 - [x] **1. 升級週六「日劇動漫（`drama_anime`）」產課機制（30 部片單庫 × 熱門時事雙軌制 × 三級各自 1 部作品）**：

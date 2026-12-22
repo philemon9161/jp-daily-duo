@@ -75,11 +75,18 @@
   function renderRuby(s) { return global.JP_QUIZ.renderRuby(s); }
   function speakSvg() { return global.JP_QUIZ.SPEAK_SVG; }
 
-  function cleanGrammarPattern(pattern) {
-    return String(pattern || "")
+  function cleanGrammarPattern(pattern, connection) {
+    var cleaned = String(pattern || "")
       .replace(/[～〜~・／/（）()\[\]［］＿_]+/g, " ")
       .replace(/\s+/g, " ")
       .trim() || String(pattern || "");
+    if (connection && cleaned) {
+      var escaped = cleaned.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      var m = String(connection).match(new RegExp(escaped + "[（(]([ぁ-ゖァ-ヺー]+)[）)]"));
+      if (m && m[1]) return m[1];
+    }
+    if (cleaned === "方") return "かた";
+    return cleaned;
   }
 
   function safeHttpUrl(url) {
@@ -998,7 +1005,7 @@
           grammarIdx: idx,
           subKey: null,
           audioPath: g.patternAudioPath || "",
-          text: cleanGrammarPattern(g.pattern)
+          text: cleanGrammarPattern(g.pattern, g.connection)
         });
         seq.push({
           id: "g_" + g.id + "_demo",
@@ -1048,7 +1055,7 @@
           global.JP_AUDIO.play({
             id: "grammar_" + g.id + "_pattern",
             audioPath: g.patternAudioPath || "",
-            text: cleanGrammarPattern(g.pattern)
+            text: cleanGrammarPattern(g.pattern, g.connection)
           });
         }
       });
@@ -1270,7 +1277,7 @@
 
       html.push('<h2 class="reading-title-ja jp-text">' + renderRuby(r.titleRuby) + '</h2>');
       if (showZh) html.push('<p class="section-sub">' + esc(r.titleZh) + '</p>');
-      html.push('<p class="article-tip">提示：點虛線詞可快查生字；每句下方的喇叭與麥克風圖示可單句發音或錄音練習。</p>');
+      html.push('<p class="article-tip">提示：點紅色字詞可快查生字；每句下方的喇叭與麥克風圖示可單句發音或錄音練習。</p>');
 
       // Full-width sentence blocks with dedicated icon bar underneath
       html.push('<div class="reading-flow">');
@@ -2018,7 +2025,7 @@
         var found = filtered.find(function (x) { return x.id === b.getAttribute("data-id"); });
         if (!found) return;
         if (kind === "vocab") global.JP_AUDIO.play({ id: "vocab_" + found.id, audioPath: found.audioPath, text: found.reading || found.word });
-        else global.JP_AUDIO.play({ id: "grammar_" + found.id + "_pattern", audioPath: found.patternAudioPath || "", text: cleanGrammarPattern(found.pattern) });
+        else global.JP_AUDIO.play({ id: "grammar_" + found.id + "_pattern", audioPath: found.patternAudioPath || "", text: cleanGrammarPattern(found.pattern, found.connection) });
       });
     });
     main.querySelectorAll(".js-nb-demo").forEach(function (b) {
@@ -2063,7 +2070,7 @@
       openModal(title, body, function (box) {
         box.querySelector(".js-fc-speak").addEventListener("click", function () {
           if (kind === "vocab") global.JP_AUDIO.play({ audioPath: item.audioPath, text: item.reading || item.word });
-          else global.JP_AUDIO.play({ audioPath: item.patternAudioPath || "", text: cleanGrammarPattern(item.pattern) });
+          else global.JP_AUDIO.play({ audioPath: item.patternAudioPath || "", text: cleanGrammarPattern(item.pattern, item.connection) });
         });
         var rev = box.querySelector(".js-fc-reveal");
         if (rev) rev.addEventListener("click", function () { revealed = true; showCard(); });
@@ -2102,7 +2109,7 @@
           promptHtml: kind === "vocab" ? renderRuby(target.ruby) : esc(target.pattern),
           audioOpts: kind === "vocab"
             ? { audioPath: target.audioPath, text: target.reading || target.word }
-            : { audioPath: target.patternAudioPath || "", text: cleanGrammarPattern(target.pattern) },
+            : { audioPath: target.patternAudioPath || "", text: cleanGrammarPattern(target.pattern, target.connection) },
           options: opts,
           answer: target.meaning,
           explanation: target.nuance,
