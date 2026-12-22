@@ -1,0 +1,85 @@
+{
+  "version": "1.0",
+  "stages": [
+    {
+      "id": "stage_1",
+      "order": 1,
+      "badge": "第一關",
+      "titleZh": "新手挑戰",
+      "subtitleZh": "採買食材與調味",
+      "subtitleJa": "食材・調味料の買い物",
+      "subcategories": [
+        { "id": "s1_01", "num": 1, "nameZh": "水果", "nameJa": "果物・くだもの" },
+        { "id": "s1_02", "num": 2, "nameZh": "蔬菜", "nameJa": "野菜・やさい" },
+        { "id": "s1_03", "num": 3, "nameZh": "肉類與蛋奶", "nameJa": "肉類・卵・乳製品" },
+        { "id": "s1_04", "num": 4, "nameZh": "魚介與水產", "nameJa": "魚介類・シーフード" },
+        { "id": "s1_05", "num": 5, "nameZh": "穀物與豆類", "nameJa": "穀物・豆類" },
+        { "id": "s1_06", "num": 6, "nameZh": "基本調味料", "nameJa": "調味料・ちょうみりょう" },
+        { "id": "s1_07", "num": 7, "nameZh": "高湯、醬汁與沙拉醬", "nameJa": "だし・たれ・ドレッシング" },
+        { "id": "s1_08", "num": 8, "nameZh": "香辛料與油品", "nameJa": "スパイス・油" },
+        { "id": "s1_09", "num": 9, "nameZh": "乾貨與海藻類", "nameJa": "乾物・海藻" }
+      ]
+    },
+    {
+      "id": "stage_2",
+      "order": 2,
+      "badge": "第二關",
+      "titleZh": "美食獵人",
+      "subtitleZh": "日本餐廳與咖啡廳點餐",
+      "subtitleJa": "外食・カフェ注文",
+      "subcategories": [
+        { "id": "s2_01", "num": 10, "nameZh": "居酒屋菜單", "nameJa": "居酒屋メニュー" },
+        { "id": "s2_02", "num": 11, "nameZh": "壽司店菜單", "nameJa": "寿司屋メニュー" },
+        { "id": "s2_03", "num": 12, "nameZh": "拉麵店菜單", "nameJa": "ラーメン屋メニュー" },
+        { "id": "s2_04", "num": 13, "nameZh": "燒肉與串燒菜單", "nameJa": "焼肉・焼き鳥メニュー" },
+        { "id": "s2_05", "num": 14, "nameZh": "關東煮菜單", "nameJa": "おでん屋メニュー" },
+        { "id": "s2_06", "num": 15, "nameZh": "清酒與燒酒", "nameJa": "日本酒・焼酎" },
+        { "id": "s2_07", "num": 16, "nameZh": "居酒屋酒類與飲法", "nameJa": "お酒・飲み方" },
+        { "id": "s2_08", "num": 17, "nameZh": "咖啡與義式飲品", "nameJa": "コーヒー・エスプレッソ" },
+        { "id": "s2_09", "num": 18, "nameZh": "咖啡廳茶飲與特調", "nameJa": "紅茶・ドリンク" },
+        { "id": "s2_10", "num": 19, "nameZh": "西式甜點與蛋糕", "nameJa": "洋菓子・ケーキ" },
+        { "id": "s2_11", "num": 20, "nameZh": "日式傳統甜點", "nameJa": "和菓子" },
+        { "id": "s2_12", "num": 21, "nameZh": "咖啡廳輕食", "nameJa": "軽食・モーニング" },
+        { "id": "s2_13", "num": 22, "nameZh": "點餐與客製化用語", "nameJa": "注文・カスタマイズ" }
+      ]
+    },
+    {
+      "id": "stage_3",
+      "order": 3,
+      "badge": "第三關",
+      "titleZh": "日常生存",
+      "subtitleZh": "超商美食與藥妝日用品",
+      "subtitleJa": "コンビニ・日用品",
+      "subcategories": [
+        { "id": "s3_01", "num": 23, "nameZh": "超商與超市麵包", "nameJa": "パン・ベーカリー" },
+        { "id": "s3_02", "num": 24, "nameZh": "飯糰與常見口味", "nameJa": "おにぎり・おむすび" },
+        { "id": "s3_03", "num": 25, "nameZh": "櫃檯熱食與炸物", "nameJa": "ホットスナック・揚げ物" },
+        { "id": "s3_04", "num": 26, "nameZh": "零食與點心", "nameJa": "お菓子・スナック" },
+        { "id": "s3_05", "num": 27, "nameZh": "超商與超市結帳用語", "nameJa": "レジ・買い物" },
+        { "id": "s3_06", "num": 28, "nameZh": "洗髮、沐浴與口腔清潔", "nameJa": "バス・トイレタリー" },
+        { "id": "s3_07", "num": 29, "nameZh": "臉部保養與皮膚護理", "nameJa": "スキンケア" },
+        { "id": "s3_08", "num": 30, "nameZh": "居家與衣物清潔", "nameJa": "洗濯・掃除用品" },
+        { "id": "s3_09", "num": 31, "nameZh": "紙品與衛生用品", "nameJa": "紙製品・衛生用品" },
+        { "id": "s3_10", "num": 32, "nameZh": "常見日用品與小物", "nameJa": "日用品・雑貨" }
+      ]
+    },
+    {
+      "id": "stage_4",
+      "order": 4,
+      "badge": "第四關",
+      "titleZh": "終極挑戰",
+      "subtitleZh": "成藥保健與就醫救急",
+      "subtitleJa": "市販薬・病院受診",
+      "subcategories": [
+        { "id": "s4_01", "num": 33, "nameZh": "常見成藥與症狀分類", "nameJa": "市販薬・症状" },
+        { "id": "s4_02", "num": 34, "nameZh": "維他命與保健食品", "nameJa": "ビタミン・サプリメント" },
+        { "id": "s4_03", "num": 35, "nameZh": "藥品包裝用語與劑型", "nameJa": "用法・用量・剤形" },
+        { "id": "s4_04", "num": 36, "nameZh": "身體部位", "nameJa": "体の部位" },
+        { "id": "s4_05", "num": 37, "nameZh": "醫院與診所常見科別", "nameJa": "診療科" },
+        { "id": "s4_06", "num": 38, "nameZh": "掛號、看診與領藥流程", "nameJa": "受付・診察・会計" },
+        { "id": "s4_07", "num": 39, "nameZh": "常見症狀與身體不適", "nameJa": "症状・痛み" },
+        { "id": "s4_08", "num": 40, "nameZh": "檢查與治療相關", "nameJa": "検査・処置" }
+      ]
+    }
+  ]
+}

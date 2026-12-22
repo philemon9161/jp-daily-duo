@@ -36,6 +36,7 @@
       notes: {},          // { "vocab:v-xxx": "...", "grammar:g-xxx": "..." }
       errorCounts: {},    // { "vocab:v-xxx": 2, ... }
       mistakes: {},       // { "YYYY-MM-DD::section::itemId": { key, lessonDate, section, itemId, promptPreview, linkedIds, stage, lapses, nextDueDate, lastReviewedAt, mastered } }
+      vocabChallenge: {}, // { "vc_s1_01_001": { status, stage, nextDue, wrongCount, starred, lastSeen } }
       skillStats: {
         reading: { ok: 0, total: 0 },
         listening: { ok: 0, total: 0 },
@@ -67,6 +68,7 @@
       notes: raw.notes && typeof raw.notes === "object" ? raw.notes : {},
       errorCounts: raw.errorCounts && typeof raw.errorCounts === "object" ? raw.errorCounts : {},
       mistakes: raw.mistakes && typeof raw.mistakes === "object" ? raw.mistakes : {},
+      vocabChallenge: raw.vocabChallenge && typeof raw.vocabChallenge === "object" ? raw.vocabChallenge : {},
       skillStats: {
         reading: Object.assign({ ok: 0, total: 0 }, (raw.skillStats && raw.skillStats.reading) || {}),
         listening: Object.assign({ ok: 0, total: 0 }, (raw.skillStats && raw.skillStats.listening) || {}),
@@ -426,6 +428,153 @@
   }
 
   // -------------------------------------------------------------------------
+  // Vocab Challenge (4 Stages x 40 Subcategories Life Flashcards + Light SRS)
+  // -------------------------------------------------------------------------
+  var CHALLENGE_STAGE_DAYS = [1, 3, 7, 14, 30];
+
+  function getChallengeMap() {
+    var state = load();
+    return state.vocabChallenge || {};
+  }
+
+  function getChallengeRecord(wordId) {
+    var map = getChallengeMap();
+    return map[wordId] || null;
+  }
+
+  function recordChallengeReview(wordId, rating) {
+    if (!wordId) return null;
+    var state = load();
+    if (!state.vocabChallenge) state.vocabChallenge = {};
+    var today = todayLocalIso();
+    var prev = state.vocabChallenge[wordId] || {
+      status: "learning",
+      stage: 0,
+      nextDue: today,
+      wrongCount: 0,
+      starred: false,
+      lastSeen: today
+    };
+    var next = Object.assign({}, prev, { lastSeen: today });
+    if (rating === "again") {
+      next.status = "learning";
+      next.stage = 0;
+      next.wrongCount = (prev.wrongCount || 0) + 1;
+      next.nextDue = today;
+    } else if (rating === "hard") {
+      next.status = "familiar";
+      var hardStage = prev.stage >= 1 ? 1 : 0;
+      next.stage = hardStage;
+      next.nextDue = shiftDateIso(today, CHALLENGE_STAGE_DAYS[hardStage]);
+    } else {
+      next.status = "mastered";
+      var mStage = Math.min(CHALLENGE_STAGE_DAYS.length - 1, Math.max(2, (prev.stage || 0) + 1));
+      next.stage = mStage;
+      next.nextDue = shiftDateIso(today, CHALLENGE_STAGE_DAYS[mStage]);
+    }
+    state.vocabChallenge[wordId] = next;
+    touchActiveToday(state);
+    save(state);
+    return next;
+  }
+
+  function toggleChallengeStar(wordId) {
+    if (!wordId) return false;
+    var state = load();
+    if (!state.vocabChallenge) state.vocabChallenge = {};
+    var today = todayLocalIso();
+    var prev = state.vocabChallenge[wordId] || {
+      status: "unseen",
+      stage: 0,
+      nextDue: null,
+      wrongCount: 0,
+      starred: false,
+      lastSeen: null
+    };
+    prev.starred = !prev.starred;
+    if (!prev.lastSeen && prev.starred) prev.lastSeen = today;
+    state.vocabChallenge[wordId] = prev;
+    save(state);
+    return prev.starred;
+  }
+
+  function getChallengeStats(wordIds) {
+    var ids = Array.isArray(wordIds) ? wordIds : [];
+    var map = getChallengeMap();
+    var today = todayLocalIso();
+    var stats = {
+      total: ids.length,
+      mastered: 0,
+      familiar: 0,
+      learning: 0,
+      unseen: 0,
+      due: 0,
+      starred: 0
+    };
+    for (var i = 0; i < ids.length; i++) {
+      var rec = map[ids[i]];
+      if (!rec || rec.status === "unseen") {
+        stats.unseen++;
+        if (rec && rec.starred) stats.starred++;
+        continue;
+      }
+      if (rec.status === "mastered") stats.mastered++;
+      else if (rec.status === "familiar") stats.familiar++;
+      else stats.learning++;
+      if (rec.nextDue && rec.nextDue <= today) stats.due++;
+      if (rec.starred) stats.starred++;
+    }
+    return stats;
+  }
+
+  function buildChallengeQueue(words, opts) {
+    var list = Array.isArray(words) ? words.slice() : [];
+    var cfg = opts || {};
+    var mode = cfg.mode || "all";
+    var limit = cfg.limit || 15;
+    var map = getChallengeMap();
+    var today = todayLocalIso();
+
+    if (mode === "due") {
+      list = list.filter(function (w) {
+        var r = map[w.id];
+        return r && r.nextDue && r.nextDue <= today;
+      });
+    } else if (mode === "weak") {
+      list = list.filter(function (w) {
+        var r = map[w.id];
+        return r && (r.status === "learning" || r.status === "familiar" || (r.wrongCount || 0) > 0 || r.starred);
+      });
+    } else if (mode === "starred") {
+      list = list.filter(function (w) {
+        var r = map[w.id];
+        return r && r.starred;
+      });
+    }
+
+    function priority(w) {
+      var r = map[w.id];
+      if (!r || r.status === "unseen") return 2;
+      if (r.status === "learning" || (r.nextDue && r.nextDue <= today)) return 0;
+      if (r.status === "familiar") return 1;
+      return 3;
+    }
+
+    var keyed = list.map(function (w) {
+      return { w: w, p: priority(w), rand: Math.random() };
+    });
+    keyed.sort(function (a, b) {
+      if (a.p !== b.p) return a.p - b.p;
+      return a.rand - b.rand;
+    });
+    var ordered = keyed.map(function (x) { return x.w; });
+    if (mode === "session" && limit > 0 && ordered.length > limit) {
+      return ordered.slice(0, limit);
+    }
+    return ordered;
+  }
+
+  // -------------------------------------------------------------------------
   // Prefs & Backup Export/Import
   // -------------------------------------------------------------------------
   function getPrefs() {
@@ -515,6 +664,11 @@
     getFrequentMistakes: getFrequentMistakes,
     getMasteredMistakes: getMasteredMistakes,
     getStageLabel: getStageLabel,
+    getChallengeRecord: getChallengeRecord,
+    recordChallengeReview: recordChallengeReview,
+    toggleChallengeStar: toggleChallengeStar,
+    getChallengeStats: getChallengeStats,
+    buildChallengeQueue: buildChallengeQueue,
     getPrefs: getPrefs,
     setPref: setPref,
     getDashboardStats: getDashboardStats,
