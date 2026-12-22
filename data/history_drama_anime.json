@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-22T13:24:01+08:00",
+  "updatedAt": "2026-12-22T13:35:41+08:00",
   "entries": [
     {
       "date": "2026-12-19",
@@ -16,6 +16,22 @@
         "da-int-04",
         "da-beg-03",
         "da-adv-03"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "week": "2026-W52",
+      "selectionMode": "catalog",
+      "titleZh": "搖曳露營△：冬日火鍋與泡湯之旅",
+      "tierCatalogIds": {
+        "beginner": "da-beg-09",
+        "intermediate": "da-int-01",
+        "advanced": "da-adv-01"
+      },
+      "catalogIds": [
+        "da-int-01",
+        "da-beg-09",
+        "da-adv-01"
       ]
     }
   ]

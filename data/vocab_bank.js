@@ -8338,5 +8338,1000 @@ window.JP_V3_VOCAB = [
       ],
       "audioPath": "data/audio/2026-12-25/adv_example_E02.mp3"
     }
+  },
+  {
+    "id": "v-ame",
+    "word": "雨",
+    "reading": "あめ",
+    "ruby": "雨《あめ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "雨、雨水",
+    "nuance": "指自然降下的雨水，常搭配動詞「降る」使用（如「雨が降る」表示下雨），是天氣對話最基礎的詞彙。",
+    "exampleIds": [
+      "E01",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-26/beg_vocab_v-ame.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "今日は朝から強い雨が降ります。",
+      "kana": "きょうはあさからつよいあめがふります。",
+      "ruby": "今日《きょう》は朝《あさ》から強《つよ》い雨《あめ》が降《ふ》ります。",
+      "zh": "今天從早上開始就會下大雨。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-ame",
+        "v-furu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-26/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-furu",
+    "word": "降る",
+    "reading": "ふる",
+    "ruby": "降《ふ》る",
+    "pos": "五段動詞（自動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "下（雨、雪）",
+    "nuance": "表示雨或雪從空中落下。主語「雨」或「雪」後面必須接助詞「が」（如「雨が降ります」）。",
+    "exampleIds": [
+      "E01",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-26/beg_vocab_v-furu.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "今日は朝から強い雨が降ります。",
+      "kana": "きょうはあさからつよいあめがふります。",
+      "ruby": "今日《きょう》は朝《あさ》から強《つよ》い雨《あめ》が降《ふ》ります。",
+      "zh": "今天從早上開始就會下大雨。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-ame",
+        "v-furu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-26/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-kasa",
+    "word": "傘",
+    "reading": "かさ",
+    "ruby": "傘《かさ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "雨傘、陽傘",
+    "nuance": "量詞為「本」（如「一本」讀作「いっぽん」）；「撐傘」在日文中常用「傘をさす」表示。",
+    "exampleIds": [
+      "E04",
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-26/beg_vocab_v-kasa.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "私は昨日、隣の人に傘を借りました。",
+      "kana": "わたしはきのう、となりのひとにかさをかりました。",
+      "ruby": "私《わたし》は昨日《きのう》、隣《となり》の人《ひと》に傘《かさ》を借《か》りました。",
+      "zh": "我昨天向鄰居借了雨傘。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-tonari",
+        "v-kasa",
+        "v-kariru"
+      ],
+      "grammarIds": [
+        "g-ni-karimasu"
+      ],
+      "audioPath": "data/audio/2026-12-26/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-kariru",
+    "word": "借りる",
+    "reading": "かりる",
+    "ruby": "借《か》りる",
+    "pos": "一段動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "借入、向別人借",
+    "nuance": "指自己從他人那裡借來物品或金錢；出借的對象後方接「に」或「から」，與「貸す」（借出給別人）方向相反。",
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-26/beg_vocab_v-kariru.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "私は昨日、隣の人に傘を借りました。",
+      "kana": "わたしはきのう、となりのひとにかさをかりました。",
+      "ruby": "私《わたし》は昨日《きのう》、隣《となり》の人《ひと》に傘《かさ》を借《か》りました。",
+      "zh": "我昨天向鄰居借了雨傘。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-tonari",
+        "v-kasa",
+        "v-kariru"
+      ],
+      "grammarIds": [
+        "g-ni-karimasu"
+      ],
+      "audioPath": "data/audio/2026-12-26/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-basutei",
+    "word": "バス停",
+    "reading": "バスてい",
+    "ruby": "バス停《てい》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "公車站牌、公車站",
+    "nuance": "「バス停留所」的簡稱，是日常生活中最常用的說法；在車站牌旁等車可用「バス停で待つ」。",
+    "exampleIds": [
+      "E02",
+      "E03"
+    ],
+    "audioPath": "data/audio/2026-12-26/beg_vocab_v-basutei.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "家の近くに小さいバス停があります。",
+      "kana": "いえのちかくにちいさいバスていがあります。",
+      "ruby": "家《いえ》の近《ちか》くに小《ちい》さいバス停《てい》があります。",
+      "zh": "家附近有一個小小的公車站。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-basutei"
+      ],
+      "grammarIds": [
+        "g-ga-arimasu"
+      ],
+      "audioPath": "data/audio/2026-12-26/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-matsu",
+    "word": "待つ",
+    "reading": "まつ",
+    "ruby": "待《ま》つ",
+    "pos": "五段動詞（他動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "等待、等候",
+    "nuance": "等待的人或交通工具後方接助詞「を」（如「バスを待つ」），等待的地點則使用助詞「で」。",
+    "exampleIds": [
+      "E03"
+    ],
+    "audioPath": "data/audio/2026-12-26/beg_vocab_v-matsu.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "駅前のバス停で十五分ぐらいバスを待ちます。",
+      "kana": "えきまえのバスていでじゅうごふんぐらいバスをまちます。",
+      "ruby": "駅《えき》前《まえ》のバス停《てい》で十《じゅう》五《ご》分《ふん》ぐらいバスを待《ま》ちます。",
+      "zh": "在車站前的公車站等大約十五分鐘的公車。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-basutei",
+        "v-matsu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-26/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-tonari",
+    "word": "隣",
+    "reading": "となり",
+    "ruby": "隣《となり》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "隔壁、旁邊、鄰居",
+    "nuance": "通常指同類事物緊鄰的旁邊，例如隔壁的房子（「隣の家」）或鄰居（「隣の人」）。",
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-26/beg_vocab_v-tonari.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "私は昨日、隣の人に傘を借りました。",
+      "kana": "わたしはきのう、となりのひとにかさをかりました。",
+      "ruby": "私《わたし》は昨日《きのう》、隣《となり》の人《ひと》に傘《かさ》を借《か》りました。",
+      "zh": "我昨天向鄰居借了雨傘。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-tonari",
+        "v-kasa",
+        "v-kariru"
+      ],
+      "grammarIds": [
+        "g-ni-karimasu"
+      ],
+      "audioPath": "data/audio/2026-12-26/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-yasai",
+    "word": "野菜",
+    "reading": "やさい",
+    "ruby": "野《や》菜《さい》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "蔬菜",
+    "nuance": "總稱各種青菜與農作物蔬菜，常見搭配有「おいしい野菜」（好吃的蔬菜）、「野菜を作る」（種菜）。",
+    "exampleIds": [
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-26/beg_vocab_v-yasai.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E07",
+      "ja": "隣の家の庭においしい野菜がたくさんあります。",
+      "kana": "となりのいえのにわにおいしいやさいがたくさんあります。",
+      "ruby": "隣《となり》の家《いえ》の庭《にわ》においしい野《や》菜《さい》がたくさんあります。",
+      "zh": "鄰居家的院子裡有很多好吃的蔬菜。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-tonari",
+        "v-yasai"
+      ],
+      "grammarIds": [
+        "g-ga-arimasu"
+      ],
+      "audioPath": "data/audio/2026-12-26/beg_example_E07.mp3"
+    }
+  },
+  {
+    "id": "v-densha",
+    "word": "電車",
+    "reading": "でんしゃ",
+    "ruby": "電車《でんしゃ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "電車、鐵路列車",
+    "nuance": "日本旅遊與日常通勤最主要的鐵道交通工具，去郊外露營時常搭配時刻表確認末班或回程班次。",
+    "exampleIds": [
+      "E01",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-26/vocab_v-densha.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "明日の朝、電車で山の温泉へ行きます。",
+      "kana": "あしたのあさ、でんしゃでやまのおんせんへいきます。",
+      "ruby": "明日《あした》の朝《あさ》、電車《でんしゃ》で山《やま》の温泉《おんせん》へ行《い》きます。",
+      "zh": "明天早上我要搭電車去山裡的溫泉。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-densha",
+        "v-onsen"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-26/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-atatakai",
+    "word": "温かい",
+    "reading": "あたたかい",
+    "ruby": "温《あたた》かい",
+    "pos": "イ形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "溫熱的、暖呼呼的（料理、飲料、手感等）",
+    "nuance": "寫作「温かい」時多用於形容湯品、火鍋、熱茶或人心等具體觸感或食物溫度；形容氣溫或天氣溫暖時則寫作「暖かい」。",
+    "exampleIds": [
+      "E02",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-26/vocab_v-atatakai.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "この温かい鍋は、とてもおいしそうですね。",
+      "kana": "このあたたかいなべは、とてもおいしそうですね。",
+      "ruby": "この温《あたた》かい鍋《なべ》は、とてもおいしそうですね。",
+      "zh": "這鍋熱騰騰的火鍋看起來真好吃呢。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-atatakai",
+        "v-nabe"
+      ],
+      "grammarIds": [
+        "g-souda-youtai"
+      ],
+      "audioPath": "data/audio/2026-12-26/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-tenkiyohou",
+    "word": "天気予報",
+    "reading": "てんきよほう",
+    "ruby": "天気予報《てんきよほう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "天氣預報",
+    "nuance": "戶外活動或露營前必看的氣象資訊，常搭配動詞「見る」或助詞「では」來轉述氣溫與降雨預測。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-26/vocab_v-tenkiyohou.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "天気予報では、今夜はかなり冷えそうです。",
+      "kana": "てんきよほうでは、こんやはかなりひえそうです。",
+      "ruby": "天気予報《てんきよほう》では、今夜《こんや》はかなり冷《ひ》えそうです。",
+      "zh": "天氣預報說，今晚似乎會變得很冷。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-tenkiyohou",
+        "v-hieru"
+      ],
+      "grammarIds": [
+        "g-souda-youtai"
+      ],
+      "audioPath": "data/audio/2026-12-26/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-junbi-suru",
+    "word": "準備する",
+    "reading": "じゅんびする",
+    "ruby": "準備《じゅんび》する",
+    "pos": "名詞・スル動詞",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "準備、預備",
+    "nuance": "指在出發前把裝備、食材或衣物備齊，常接在「～の前に」後面使用，也可說成「準備をしておく」。",
+    "exampleIds": [
+      "E04",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-26/vocab_v-junbi-suru.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "キャンプの前に、温かい服をたくさん準備するつもりです。",
+      "kana": "キャンプのまえに、あたたかいふくをたくさんじゅんびするつもりです。",
+      "ruby": "キャンプの前《まえ》に、温《あたた》かい服《ふく》をたくさん準備《じゅんび》するつもりです。",
+      "zh": "去露營之前，我打算多準備一些保暖的衣物。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-junbi-suru",
+        "v-atatakai"
+      ],
+      "grammarIds": [
+        "g-tsumori-da"
+      ],
+      "audioPath": "data/audio/2026-12-26/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-hieru",
+    "word": "冷える",
+    "reading": "ひえる",
+    "ruby": "冷《ひ》える",
+    "pos": "自動詞・一段",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "變冷、降溫、發涼",
+    "nuance": "常用於形容傍晚後山區氣溫下降，或手腳、身體感到發涼，與強調氣溫本身寒冷的「寒い」相比，更側重「從原本溫度往下變冷」的過程。",
+    "exampleIds": [
+      "E03",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-26/vocab_v-hieru.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "天気予報では、今夜はかなり冷えそうです。",
+      "kana": "てんきよほうでは、こんやはかなりひえそうです。",
+      "ruby": "天気予報《てんきよほう》では、今夜《こんや》はかなり冷《ひ》えそうです。",
+      "zh": "天氣預報說，今晚似乎會變得很冷。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-tenkiyohou",
+        "v-hieru"
+      ],
+      "grammarIds": [
+        "g-souda-youtai"
+      ],
+      "audioPath": "data/audio/2026-12-26/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-nabe",
+    "word": "鍋",
+    "reading": "なべ",
+    "ruby": "鍋《なべ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "火鍋、鍋子",
+    "nuance": "既指煮料理用的鍋具，也常直接指「火鍋料理」（如「豆乳鍋」），是日本寒冷季節露營自炊最受歡迎的料理。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-26/vocab_v-nabe.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "この温かい鍋は、とてもおいしそうですね。",
+      "kana": "このあたたかいなべは、とてもおいしそうですね。",
+      "ruby": "この温《あたた》かい鍋《なべ》は、とてもおいしそうですね。",
+      "zh": "這鍋熱騰騰的火鍋看起來真好吃呢。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-atatakai",
+        "v-nabe"
+      ],
+      "grammarIds": [
+        "g-souda-youtai"
+      ],
+      "audioPath": "data/audio/2026-12-26/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-onsen",
+    "word": "温泉",
+    "reading": "おんせん",
+    "ruby": "温泉《おんせん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "溫泉",
+    "nuance": "日本郊外露營場周邊常設有日歸溫泉設施，露營隔天早晨去泡湯暖身是經典行程。",
+    "exampleIds": [
+      "E01",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-26/vocab_v-onsen.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "明日の朝、電車で山の温泉へ行きます。",
+      "kana": "あしたのあさ、でんしゃでやまのおんせんへいきます。",
+      "ruby": "明日《あした》の朝《あさ》、電車《でんしゃ》で山《やま》の温泉《おんせん》へ行《い》きます。",
+      "zh": "明天早上我要搭電車去山裡的溫泉。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-densha",
+        "v-onsen"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-26/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-sasou",
+    "word": "誘う",
+    "reading": "さそう",
+    "ruby": "誘《さそ》う",
+    "pos": "他動詞・五段",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "邀請、邀約",
+    "nuance": "用於約朋友或熟人一起出遊、吃飯或露營，句型為「人を（活動に）誘う」。",
+    "exampleIds": [
+      "E07",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-26/vocab_v-sasou.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E07",
+      "ja": "明日は友達を誘って、近くの温泉へ行くつもりです。",
+      "kana": "あしたはともだちをさそって、ちかくのおんせんへいくつもりです。",
+      "ruby": "明日《あした》は友達《ともだち》を誘《さそ》って、近《ちか》くの温泉《おんせん》へ行《い》くつもりです。",
+      "zh": "明天我打算約朋友一起去附近的溫泉。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-sasou",
+        "v-onsen"
+      ],
+      "grammarIds": [
+        "g-tsumori-da"
+      ],
+      "audioPath": "data/audio/2026-12-26/example_E07.mp3"
+    }
+  },
+  {
+    "id": "v-joukyou-suru",
+    "word": "上京する",
+    "reading": "じょうきょうする",
+    "ruby": "上京《じょうきょう》する",
+    "pos": "名詞・自サ",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "前往東京（求學或工作）",
+    "nuance": "特指從日本地方城市前往東京生活或發展，帶有展開新階段的語感；回老家則常說「帰省する」。",
+    "exampleIds": [
+      "E01",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-26/adv_vocab_v-joukyou-suru.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "春に上京してから、ようやく東京の速い生活のペースに慣れてきた。",
+      "kana": "はるにじょうきょうしてから、ようやくとうきょうのはやいせいかつのぺーすになれてきた。",
+      "ruby": "春《はる》に上京《じょうきょう》してから、ようやく東京《とうきょう》の速《はや》い生活《せいかつ》のペースに慣《な》れてきた。",
+      "zh": "春天來到東京之後，終於逐漸習慣了這裡快節奏的生活步調。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-joukyou-suru",
+        "v-nareru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-26/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-nareru",
+    "word": "慣れる",
+    "reading": "なれる",
+    "ruby": "慣《な》れる",
+    "pos": "一段動詞",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "習慣、適應",
+    "nuance": "常搭配助詞「に」表示「習慣某個環境或步調」（例：「生活に慣れる」），也常用過去式「慣れた」表示已經熟悉。",
+    "exampleIds": [
+      "E01",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-26/adv_vocab_v-nareru.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "春に上京してから、ようやく東京の速い生活のペースに慣れてきた。",
+      "kana": "はるにじょうきょうしてから、ようやくとうきょうのはやいせいかつのぺーすになれてきた。",
+      "ruby": "春《はる》に上京《じょうきょう》してから、ようやく東京《とうきょう》の速《はや》い生活《せいかつ》のペースに慣《な》れてきた。",
+      "zh": "春天來到東京之後，終於逐漸習慣了這裡快節奏的生活步調。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-joukyou-suru",
+        "v-nareru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-26/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-ningen-kankei",
+    "word": "人間関係",
+    "reading": "にんげんかんけい",
+    "ruby": "人間関係《にんげんかんけい》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "人際關係",
+    "nuance": "泛指學校、職場或日常生活中的人際往來與相處狀況，常與「築く」（建立）或「悩む」（煩惱）搭配。",
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-26/adv_vocab_v-ningen-kankei.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "すぐ仲良くなれる人が、良い人間関係や心地よい距離感を保てるとは限らない。",
+      "kana": "すぐなかよくなれるひとが、よいにんげんかんけいやここちよいきょりかんをたもてるとはかぎらない。",
+      "ruby": "すぐ仲良《なかよ》くなれる人《ひと》が、良《よ》い人間関係《にんげんかんけい》や心地《ここち》よい距離感《きょりかん》を保《たも》てるとは限《かぎ》らない。",
+      "zh": "能很快和人打成一片的人，未必就能維持良好的人際關係與舒適的距離感。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-ningen-kankei",
+        "v-kyorikan"
+      ],
+      "grammarIds": [
+        "g-to-wa-kagiranai"
+      ],
+      "audioPath": "data/audio/2026-12-26/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-kinchou-suru",
+    "word": "緊張する",
+    "reading": "きんちょうする",
+    "ruby": "緊張《きんちょう》する",
+    "pos": "名詞・自サ",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "緊張、精神緊繃",
+    "nuance": "用於重要場合、面對陌生人或擔心出錯時的心情；若要表達長時間都處於緊張狀態，可用「緊張している」。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-26/adv_vocab_v-kinchou-suru.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "周りに気を遣ってばかりいると、いつも緊張して自分らしくいられなくなる。",
+      "kana": "まわりにきをつかってばかりいると、いつもきんちょうしてじぶんらしくいられなくなる。",
+      "ruby": "周《まわ》りに気《き》を遣《つか》ってばかりいると、いつも緊張《きんちょう》して自分《じぶん》らしくいられなくなる。",
+      "zh": "如果老是顧慮周圍的人，就會一直感到緊張，變得無法做自己。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-kinchou-suru",
+        "v-ki-wo-tsukau"
+      ],
+      "grammarIds": [
+        "g-te-bakari-iru"
+      ],
+      "audioPath": "data/audio/2026-12-26/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-ki-wo-tsukau",
+    "word": "気を遣う",
+    "reading": "きをつかう",
+    "ruby": "気《き》を遣《つか》う",
+    "pos": "慣用搭配",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "費心顧慮、察言觀色、體貼周到",
+    "nuance": "指顧慮他人感受而小心應對，有時帶有精神疲憊的含意；不同於單純提醒注意安全的「気をつける」。",
+    "exampleIds": [
+      "E03",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-26/adv_vocab_v-ki-wo-tsukau.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "周りに気を遣ってばかりいると、いつも緊張して自分らしくいられなくなる。",
+      "kana": "まわりにきをつかってばかりいると、いつもきんちょうしてじぶんらしくいられなくなる。",
+      "ruby": "周《まわ》りに気《き》を遣《つか》ってばかりいると、いつも緊張《きんちょう》して自分《じぶん》らしくいられなくなる。",
+      "zh": "如果老是顧慮周圍的人，就會一直感到緊張，變得無法做自己。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-kinchou-suru",
+        "v-ki-wo-tsukau"
+      ],
+      "grammarIds": [
+        "g-te-bakari-iru"
+      ],
+      "audioPath": "data/audio/2026-12-26/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-enryo-suru",
+    "word": "遠慮する",
+    "reading": "えんりょする",
+    "ruby": "遠慮《えんりょ》する",
+    "pos": "名詞・他サ",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "客氣、拘謹、有所顧慮",
+    "nuance": "日本社交場合常見詞彙，對親友說「遠慮しないで」是「別客氣」；委婉拒絕或請人別做某事時也會說「ご遠慮ください」。",
+    "exampleIds": [
+      "E04",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-26/adv_vocab_v-enryo-suru.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "遠慮して何も言わないことが、本音を隠していることになるとは限らない。",
+      "kana": "えんりょしてなにもいわないことが、ほんねをかくしていることになるとはかぎらない。",
+      "ruby": "遠慮《えんりょ》して何《なに》も言《い》わないことが、本音《ほんね》を隠《かく》していることになるとは限《かぎ》らない。",
+      "zh": "客氣而什麼都不說，未必就等於在隱瞞真心話。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-enryo-suru",
+        "v-honne"
+      ],
+      "grammarIds": [
+        "g-to-wa-kagiranai"
+      ],
+      "audioPath": "data/audio/2026-12-26/adv_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-honne",
+    "word": "本音",
+    "reading": "ほんね",
+    "ruby": "本音《ほんね》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "真心話、內心真實想法",
+    "nuance": "常與「建前」（場面話、表面應酬）相對，指不加修飾的真實心聲，常見搭配為「本音を言う／話す」。",
+    "exampleIds": [
+      "E04",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-26/adv_vocab_v-honne.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "遠慮して何も言わないことが、本音を隠していることになるとは限らない。",
+      "kana": "えんりょしてなにもいわないことが、ほんねをかくしていることになるとはかぎらない。",
+      "ruby": "遠慮《えんりょ》して何《なに》も言《い》わないことが、本音《ほんね》を隠《かく》していることになるとは限《かぎ》らない。",
+      "zh": "客氣而什麼都不說，未必就等於在隱瞞真心話。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-enryo-suru",
+        "v-honne"
+      ],
+      "grammarIds": [
+        "g-to-wa-kagiranai"
+      ],
+      "audioPath": "data/audio/2026-12-26/adv_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-kyorikan",
+    "word": "距離感",
+    "reading": "きょりかん",
+    "ruby": "距離感《きょりかん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "距離感、相處分寸",
+    "nuance": "常用於形容人與人之間的心理距離或互動分寸，常搭配「ほどよい」（適度的）或「つかむ」（掌握）。",
+    "exampleIds": [
+      "E02",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-26/adv_vocab_v-kyorikan.mp3",
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "すぐ仲良くなれる人が、良い人間関係や心地よい距離感を保てるとは限らない。",
+      "kana": "すぐなかよくなれるひとが、よいにんげんかんけいやここちよいきょりかんをたもてるとはかぎらない。",
+      "ruby": "すぐ仲良《なかよ》くなれる人《ひと》が、良《よ》い人間関係《にんげんかんけい》や心地《ここち》よい距離感《きょりかん》を保《たも》てるとは限《かぎ》らない。",
+      "zh": "能很快和人打成一片的人，未必就能維持良好的人際關係與舒適的距離感。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-ningen-kankei",
+        "v-kyorikan"
+      ],
+      "grammarIds": [
+        "g-to-wa-kagiranai"
+      ],
+      "audioPath": "data/audio/2026-12-26/adv_example_E02.mp3"
+    }
   }
 ];

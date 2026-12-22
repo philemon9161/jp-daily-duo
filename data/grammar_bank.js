@@ -8204,5 +8204,830 @@ window.JP_V3_GRAMMAR = [
         "audioPath": "data/audio/2026-12-25/adv_example_E07.mp3"
       }
     ]
+  },
+  {
+    "id": "g-ga-arimasu",
+    "pattern": "～があります",
+    "tier": "core",
+    "level": "N5",
+    "connection": "名詞＋があります",
+    "meaning": "有～；存在～（無生命的事物）",
+    "nuance": "用來表示物品、建築物或植物等無生命的東西存在於某處。存在的事物用助詞「が」標示，存在的場所則用「に」標示。",
+    "patternAudioPath": "data/audio/2026-12-26/beg_grammar_g-ga-arimasu_pattern.mp3",
+    "demoJa": "バス停の前に大きい木があります。",
+    "demoKana": "バスていのまえにおおきいきがあります。",
+    "demoRuby": "バス停《てい》の前《まえ》に大《おお》きい木《き》があります。",
+    "demoZh": "公車站前面有一棵大樹。",
+    "demoAudioPath": "data/audio/2026-12-26/beg_grammar_g-ga-arimasu_demo.mp3",
+    "contrast": {
+      "target": "～がいます",
+      "difference": "「～があります」用於無生命的物品、場所或植物；「～がいます」則用於人、動物等有生命且能自行移動的對象。兩者皆使用助詞「が」標示存在的主體。",
+      "wrongExample": "バス停に隣の人がありません。",
+      "rightExample": "バス停に隣の人がいます。",
+      "mainExamples": [
+        {
+          "ja": "玄関に新しい傘が二本あります。",
+          "kana": "げんかんにあたらしいかさがにほんあります。",
+          "ruby": "玄《げん》関《かん》に新《あたら》しい傘《かさ》が二《に》本《ほん》あります。",
+          "zh": "玄關有兩把新雨傘。",
+          "audioPath": "data/audio/2026-12-26/beg_grammar_g-ga-arimasu_cmain1.mp3"
+        },
+        {
+          "ja": "駅の近くに大きいスーパーがあります。",
+          "kana": "えきのちかくにおおきいスーパーがあります。",
+          "ruby": "駅《えき》の近《ちか》くに大《おお》きいスーパーがあります。",
+          "zh": "車站附近有一家大超市。",
+          "audioPath": "data/audio/2026-12-26/beg_grammar_g-ga-arimasu_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "バス停に小さい子どもがいます。",
+          "kana": "バスていにちいさいこどもがいます。",
+          "ruby": "バス停《てい》に小《ちい》さい子《こ》どもがいます。",
+          "zh": "公車站有位小朋友。",
+          "audioPath": "data/audio/2026-12-26/beg_grammar_g-ga-arimasu_ctarget1.mp3"
+        },
+        {
+          "ja": "庭にかわいい白い猫がいます。",
+          "kana": "にわにかわいいしろいねこがいます。",
+          "ruby": "庭《にわ》にかわいい白《しろ》い猫《ねこ》がいます。",
+          "zh": "院子裡有一隻可愛的白貓。",
+          "audioPath": "data/audio/2026-12-26/beg_grammar_g-ga-arimasu_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E05",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "家の近くに小さいバス停があります。",
+        "kana": "いえのちかくにちいさいバスていがあります。",
+        "ruby": "家《いえ》の近《ちか》くに小《ちい》さいバス停《てい》があります。",
+        "zh": "家附近有一個小小的公車站。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-basutei"
+        ],
+        "grammarIds": [
+          "g-ga-arimasu"
+        ],
+        "audioPath": "data/audio/2026-12-26/beg_example_E02.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "かばんの中に青い傘があります。",
+        "kana": "かばんのなかにあおいかさがあります。",
+        "ruby": "かばんの中《なか》に青《あお》い傘《かさ》があります。",
+        "zh": "包包裡有一把藍色的雨傘。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-kasa"
+        ],
+        "grammarIds": [
+          "g-ga-arimasu"
+        ],
+        "audioPath": "data/audio/2026-12-26/beg_example_E05.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "隣の家の庭においしい野菜がたくさんあります。",
+        "kana": "となりのいえのにわにおいしいやさいがたくさんあります。",
+        "ruby": "隣《となり》の家《いえ》の庭《にわ》においしい野《や》菜《さい》がたくさんあります。",
+        "zh": "鄰居家的院子裡有很多好吃的蔬菜。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-tonari",
+          "v-yasai"
+        ],
+        "grammarIds": [
+          "g-ga-arimasu"
+        ],
+        "audioPath": "data/audio/2026-12-26/beg_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ni-karimasu",
+    "pattern": "～に～を借ります",
+    "tier": "core",
+    "level": "N5",
+    "connection": "人（名詞）＋に＋物（名詞）＋を借ります",
+    "meaning": "向（某人）借（某物）",
+    "nuance": "表示從別人那裡借入物品，出借的人後方接助詞「に」（也可用「から」），借來的物品接「を」。注意動詞「借ります」表示借進來，與表示借出去的「貸します」方向相反。",
+    "patternAudioPath": "data/audio/2026-12-26/beg_grammar_g-ni-karimasu_pattern.mp3",
+    "demoJa": "私は隣の人に傘を借ります。",
+    "demoKana": "わたしはとなりのひとにかさをかります。",
+    "demoRuby": "私《わたし》は隣《となり》の人《ひと》に傘《かさ》を借《か》ります。",
+    "demoZh": "我向鄰居借雨傘。",
+    "demoAudioPath": "data/audio/2026-12-26/beg_grammar_g-ni-karimasu_demo.mp3",
+    "contrast": {
+      "target": "～に～を貸します",
+      "difference": "「～に～を借ります」是指自己向某人借入物品；「～に～を貸します」則是指自己把物品借給某人。雖然兩者都可搭配助詞「に」，但動作方向完全相反。此外，向某人借入時「に」標示對象，物品則用「を」。",
+      "wrongExample": "私は友達を傘に借りました。",
+      "rightExample": "私は友達に傘を借りました。",
+      "mainExamples": [
+        {
+          "ja": "図書館で先生に辞書を借りました。",
+          "kana": "としょかんでせんせいにじしょをかりました。",
+          "ruby": "図《と》書《しょ》館《かん》で先《せん》生《せい》に辞《じ》書《しょ》を借《か》りました。",
+          "zh": "我在圖書館向老師借了字典。",
+          "audioPath": "data/audio/2026-12-26/beg_grammar_g-ni-karimasu_cmain1.mp3"
+        },
+        {
+          "ja": "姉にきれいなコートを借ります。",
+          "kana": "あねにきれいなコートをかります。",
+          "ruby": "姉《あね》にきれいなコートを借《か》ります。",
+          "zh": "我向姊姊借漂亮的大衣。",
+          "audioPath": "data/audio/2026-12-26/beg_grammar_g-ni-karimasu_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "私は隣の人に傘を貸しました。",
+          "kana": "わたしはとなりのひとにかさをかしました。",
+          "ruby": "私《わたし》は隣《となり》の人《ひと》に傘《かさ》を貸《か》しました。",
+          "zh": "我把雨傘借給了鄰居。",
+          "audioPath": "data/audio/2026-12-26/beg_grammar_g-ni-karimasu_ctarget1.mp3"
+        },
+        {
+          "ja": "友達に青いペンを貸します。",
+          "kana": "ともだちにあおいペンをかします。",
+          "ruby": "友《とも》達《だち》に青《あお》いペンを貸《か》します。",
+          "zh": "我把藍色的筆借給朋友。",
+          "audioPath": "data/audio/2026-12-26/beg_grammar_g-ni-karimasu_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "私は昨日、隣の人に傘を借りました。",
+        "kana": "わたしはきのう、となりのひとにかさをかりました。",
+        "ruby": "私《わたし》は昨日《きのう》、隣《となり》の人《ひと》に傘《かさ》を借《か》りました。",
+        "zh": "我昨天向鄰居借了雨傘。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-tonari",
+          "v-kasa",
+          "v-kariru"
+        ],
+        "grammarIds": [
+          "g-ni-karimasu"
+        ],
+        "audioPath": "data/audio/2026-12-26/beg_example_E04.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "妹も友達にきれいな傘を借りました。",
+        "kana": "いもうともともだちにきれいなかさをかりました。",
+        "ruby": "妹《いもうと》も友《とも》達《だち》にきれいな傘《かさ》を借《か》りました。",
+        "zh": "妹妹也向朋友借了一把漂亮的傘。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-kasa",
+          "v-kariru"
+        ],
+        "grammarIds": [
+          "g-mo",
+          "g-ni-karimasu"
+        ],
+        "audioPath": "data/audio/2026-12-26/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-mo",
+    "pattern": "～も",
+    "tier": "support",
+    "level": "N5",
+    "connection": "名詞（＋助詞）＋も",
+    "meaning": "～也…",
+    "nuance": "用來表示同樣的事情也適用於另一個對象，相當於中文的「也」。當取代主題「は」或受詞「を」時，須直接換成「も」，不可寫成「はも」或「をも」。",
+    "patternAudioPath": "data/audio/2026-12-26/beg_grammar_g-mo_pattern.mp3",
+    "demoJa": "明日も朝から雨が降ります。",
+    "demoKana": "あしたもあさからあめがふります。",
+    "demoRuby": "明日《あした》も朝《あさ》から雨《あめ》が降《ふ》ります。",
+    "demoZh": "明天早上也會下雨。",
+    "demoAudioPath": "data/audio/2026-12-26/beg_grammar_g-mo_demo.mp3",
+    "contrast": {
+      "target": "～は",
+      "difference": "「～は」用來提示句子的主題或做出對比（「～的話」）；「～も」則用來接續前文，表示「～也一樣」。注意「も」會直接取代「は」和「が」，不能並用成「はも」。",
+      "wrongExample": "私はも傘がありません。",
+      "rightExample": "私も傘がありません。",
+      "mainExamples": [
+        {
+          "ja": "健太さんもバス停にいます。",
+          "kana": "けんたさんもバスていにいます。",
+          "ruby": "健《けん》太《た》さんもバス停《てい》にいます。",
+          "zh": "健太也在公車站。",
+          "audioPath": "data/audio/2026-12-26/beg_grammar_g-mo_cmain1.mp3"
+        },
+        {
+          "ja": "この町の野菜も安くておいしいです。",
+          "kana": "このまちのやさいもやすくておいしいです。",
+          "ruby": "この町《まち》の野《や》菜《さい》も安《やす》くておいしいです。",
+          "zh": "這個小鎮的蔬菜也又便宜又好吃。",
+          "audioPath": "data/audio/2026-12-26/beg_grammar_g-mo_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "美咲さんは今バス停にいます。",
+          "kana": "みさきさんはいまバスていにいます。",
+          "ruby": "美《み》咲《さき》さんは今《いま》バス停《てい》にいます。",
+          "zh": "美咲現在在公車站。",
+          "audioPath": "data/audio/2026-12-26/beg_grammar_g-mo_ctarget1.mp3"
+        },
+        {
+          "ja": "この店の野菜はおいしいですが、少し高いです。",
+          "kana": "このみせのやさいはおいしいですが、すこしたかいです。",
+          "ruby": "この店《みせ》の野《や》菜《さい》はおいしいですが、少《すこ》し高《たか》いです。",
+          "zh": "這家店的蔬菜很好吃，但有點貴。",
+          "audioPath": "data/audio/2026-12-26/beg_grammar_g-mo_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E06",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E06",
+        "ja": "明日も午後から冷たい雨が降ります。",
+        "kana": "あしたもごごからつめたいあめがふります。",
+        "ruby": "明日《あした》も午《ご》後《ご》から冷《つめ》たい雨《あめ》が降《ふ》ります。",
+        "zh": "明天下午也會下冷雨。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-ame",
+          "v-furu"
+        ],
+        "grammarIds": [
+          "g-mo"
+        ],
+        "audioPath": "data/audio/2026-12-26/beg_example_E06.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "妹も友達にきれいな傘を借りました。",
+        "kana": "いもうともともだちにきれいなかさをかりました。",
+        "ruby": "妹《いもうと》も友《とも》達《だち》にきれいな傘《かさ》を借《か》りました。",
+        "zh": "妹妹也向朋友借了一把漂亮的傘。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-kasa",
+          "v-kariru"
+        ],
+        "grammarIds": [
+          "g-mo",
+          "g-ni-karimasu"
+        ],
+        "audioPath": "data/audio/2026-12-26/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-tsumori-da",
+    "pattern": "～つもりだ",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞辭書形・ない形 ＋ つもりだ／つもりです",
+    "meaning": "打算～、計畫～",
+    "nuance": "表達說話人自己內心的打算或具體計畫，語氣帶有個人意志。若要詢問對方計畫，可說「～つもりですか」，但不適合直接用於長輩或上級。",
+    "patternAudioPath": "data/audio/2026-12-26/grammar_g-tsumori-da_pattern.mp3",
+    "demoJa": "来週の土曜日は、友達と山でキャンプをするつもりです。",
+    "demoKana": "らいしゅうのどようびは、ともだちとやまでキャンプをするつもりです。",
+    "demoRuby": "来週《らいしゅう》の土曜日《どようび》は、友達《ともだち》と山《やま》でキャンプをするつもりです。",
+    "demoZh": "下週六我打算和朋友去山上露營。",
+    "demoAudioPath": "data/audio/2026-12-26/grammar_g-tsumori-da_demo.mp3",
+    "contrast": {
+      "target": "～予定だ",
+      "difference": "「～つもりだ」表達說話人主觀的個人打算與意志，較不適合用來直接詢問長輩或上司的計畫；「～予定だ」則客觀陳述已排定的行程、班表或旅行預定，可用於自己、他人或公開活動。",
+      "wrongExample": "社長は明日の会議に出るつもりですか。（詢問上司個人意志較失禮，宜改用「～予定ですか」）",
+      "rightExample": "明日の朝の電車に乗る予定なので、今夜は早めに寝ます。",
+      "mainExamples": [
+        {
+          "ja": "冬休みに、友達を誘って山のキャンプ場へ行くつもりです。",
+          "kana": "ふゆやすみに、ともだちをさそってやまのキャンプじょうへいくつもりです。",
+          "ruby": "冬休《ふゆやす》みに、友達《ともだち》を誘《さそ》って山《やま》のキャンプ場《じょう》へ行《い》くつもりです。",
+          "zh": "寒假的時候，我打算約朋友去山上的露營場。",
+          "audioPath": "data/audio/2026-12-26/grammar_g-tsumori-da_cmain1.mp3"
+        },
+        {
+          "ja": "今夜はかなり冷えそうなので、厚い毛布を準備するつもりです。",
+          "kana": "こんやはかなりひえそうなので、あついもうふをじゅんびするつもりです。",
+          "ruby": "今夜《こんや》はかなり冷《ひ》えそうなので、厚《あつ》い毛布《もうふ》を準備《じゅんび》するつもりです。",
+          "zh": "因為今晚氣溫似乎會降得很低，我打算準備厚毛毯。",
+          "audioPath": "data/audio/2026-12-26/grammar_g-tsumori-da_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "明日は午後三時の電車で東京へ帰る予定です。",
+          "kana": "あしたはごごさんじのでんしゃでとうきょうへかえるよていです。",
+          "ruby": "明日《あした》は午後三時《ごごさんじ》の電車《でんしゃ》で東京《とうきょう》へ帰《かえ》る予定《よてい》です。",
+          "zh": "明天預定搭乘下午三點的電車回東京。",
+          "audioPath": "data/audio/2026-12-26/grammar_g-tsumori-da_ctarget1.mp3"
+        },
+        {
+          "ja": "来週の土曜日、新しい温泉がオープンする予定です。",
+          "kana": "らいしゅうのどようび、あたらしいおんせんがオープンするよていです。",
+          "ruby": "来週《らいしゅう》の土曜日《どようび》、新《あたら》しい温泉《おんせん》がオープンする予定《よてい》です。",
+          "zh": "下週六預定會有新的溫泉開幕。",
+          "audioPath": "data/audio/2026-12-26/grammar_g-tsumori-da_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "キャンプの前に、温かい服をたくさん準備するつもりです。",
+        "kana": "キャンプのまえに、あたたかいふくをたくさんじゅんびするつもりです。",
+        "ruby": "キャンプの前《まえ》に、温《あたた》かい服《ふく》をたくさん準備《じゅんび》するつもりです。",
+        "zh": "去露營之前，我打算多準備一些保暖的衣物。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-junbi-suru",
+          "v-atatakai"
+        ],
+        "grammarIds": [
+          "g-tsumori-da"
+        ],
+        "audioPath": "data/audio/2026-12-26/example_E04.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "明日は友達を誘って、近くの温泉へ行くつもりです。",
+        "kana": "あしたはともだちをさそって、ちかくのおんせんへいくつもりです。",
+        "ruby": "明日《あした》は友達《ともだち》を誘《さそ》って、近《ちか》くの温泉《おんせん》へ行《い》くつもりです。",
+        "zh": "明天我打算約朋友一起去附近的溫泉。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-sasou",
+          "v-onsen"
+        ],
+        "grammarIds": [
+          "g-tsumori-da"
+        ],
+        "audioPath": "data/audio/2026-12-26/example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-te-kuru",
+    "pattern": "～てくる",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞て形 ＋ くる／きます",
+    "meaning": "漸漸～起來；去做了（某事）再回來",
+    "nuance": "在露營與日常對話中兼具兩種常見意義：一是指氣候或狀態從過去到現在「漸漸產生變化」（如「冷えてきました」）；二是表示「先去別處做某事再回到原地」（如「準備してくる」）。",
+    "patternAudioPath": "data/audio/2026-12-26/grammar_g-te-kuru_pattern.mp3",
+    "demoJa": "日が暮れて、山の上の空気がだんだん冷えてきました。",
+    "demoKana": "ひがくれて、やまのうえのくうきがだんだんひえてきました。",
+    "demoRuby": "日《ひ》が暮《く》れて、山《やま》の上《うえ》の空気《くうき》がだんだん冷《ひ》えてきました。",
+    "demoZh": "太陽下山後，山上的空氣漸漸變冷起來了。",
+    "demoAudioPath": "data/audio/2026-12-26/grammar_g-te-kuru_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "夕方になって、キャンプ場が急に冷えてきました。",
+        "kana": "ゆうがたになって、キャンプじょうがきゅうにひえてきました。",
+        "ruby": "夕方《ゆうがた》になって、キャンプ場《じょう》が急《きゅう》に冷《ひ》えてきました。",
+        "zh": "到了傍晚，露營場突然變冷起來了。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-hieru"
+        ],
+        "grammarIds": [
+          "g-te-kuru"
+        ],
+        "audioPath": "data/audio/2026-12-26/example_E05.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "今から鍋の材料を買って、夕食を準備してきます。",
+        "kana": "いまからなべのざいりょうをかって、ゆうしょくをじゅんびしてきます。",
+        "ruby": "今《いま》から鍋《なべ》の材料《ざいりょう》を買《か》って、夕食《ゆうしょく》を準備《じゅんび》してきます。",
+        "zh": "我現在去買火鍋食材，再回來準備晚餐。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-nabe",
+          "v-junbi-suru"
+        ],
+        "grammarIds": [
+          "g-te-kuru"
+        ],
+        "audioPath": "data/audio/2026-12-26/example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-souda-youtai",
+    "pattern": "～そうだ（様態）",
+    "tier": "support",
+    "level": "N4",
+    "connection": "動詞ます形（去ます）／い形容詞（去い）／な形容詞詞幹 ＋ そうだ（です）",
+    "meaning": "看起來很～、感覺快要～",
+    "nuance": "根據眼前看到的樣貌或天氣預兆，直覺判斷「看起來好像～」。接形容詞「いい」時須改為「よさそうだ」，「ない」須改為「なさそうだ」；品嚐美食前讚嘆「おいしそう！」是最自然的口語用法。",
+    "patternAudioPath": "data/audio/2026-12-26/grammar_g-souda-youtai_pattern.mp3",
+    "demoJa": "熱い湯気が立っていて、豆乳鍋がとてもおいしそうです。",
+    "demoKana": "あついゆげがたっていて、とうにゅうなべがとてもおいしそうです。",
+    "demoRuby": "熱《あつ》い湯気《ゆげ》が立《た》っていて、豆乳鍋《とうにゅうなべ》がとてもおいしそうです。",
+    "demoZh": "冒著熱騰騰的蒸氣，豆乳鍋看起來非常美味。",
+    "demoAudioPath": "data/audio/2026-12-26/grammar_g-souda-youtai_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E02",
+      "E03"
+    ],
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "この温かい鍋は、とてもおいしそうですね。",
+        "kana": "このあたたかいなべは、とてもおいしそうですね。",
+        "ruby": "この温《あたた》かい鍋《なべ》は、とてもおいしそうですね。",
+        "zh": "這鍋熱騰騰的火鍋看起來真好吃呢。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-atatakai",
+          "v-nabe"
+        ],
+        "grammarIds": [
+          "g-souda-youtai"
+        ],
+        "audioPath": "data/audio/2026-12-26/example_E02.mp3"
+      },
+      {
+        "id": "E03",
+        "ja": "天気予報では、今夜はかなり冷えそうです。",
+        "kana": "てんきよほうでは、こんやはかなりひえそうです。",
+        "ruby": "天気予報《てんきよほう》では、今夜《こんや》はかなり冷《ひ》えそうです。",
+        "zh": "天氣預報說，今晚似乎會變得很冷。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-tenkiyohou",
+          "v-hieru"
+        ],
+        "grammarIds": [
+          "g-souda-youtai"
+        ],
+        "audioPath": "data/audio/2026-12-26/example_E03.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-te-bakari-iru",
+    "pattern": "～てばかりいる",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞「て」形 ＋ ばかりいる",
+    "meaning": "老是……、總是只做……",
+    "nuance": "表示反覆或持續做同一件事，多帶有說話者覺得「太過頭了」的反省、無奈或批評語氣。",
+    "patternAudioPath": "data/audio/2026-12-26/adv_grammar_g-te-bakari-iru_pattern.mp3",
+    "demoJa": "最初は周りの人に気を遣ってばかりいて、毎日とても疲れていた。",
+    "demoKana": "さいしょはまわりのひとにきをつかってばかりいて、まいにちとてもつかれていた。",
+    "demoRuby": "最初《さいしょ》は周《まわ》りの人《ひと》に気《き》を遣《つか》ってばかりいて、毎日《まいにち》とても疲《つか》れていた。",
+    "demoZh": "一開始我老是對周圍的人過度顧慮，每天都覺得非常疲憊。",
+    "demoAudioPath": "data/audio/2026-12-26/adv_grammar_g-te-bakari-iru_demo.mp3",
+    "contrast": {
+      "target": "いつも～ている",
+      "difference": "「いつも～ている」單純客觀描述經常發生的習慣或狀態；「～てばかりいる」則強調「淨是做某件事、忽略了其他事」，常帶有自省、抱怨或不滿的負面語感。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "人からの評価を気にしてばかりいると、自分らしく話せなくなる。",
+          "kana": "ひとからのひょうかをきにしてばかりいると、じぶんらしくはなせなくなる。",
+          "ruby": "人《ひと》からの評価《ひょうか》を気《き》にしてばかりいると、自分《じぶん》らしく話《はな》せなくなる。",
+          "zh": "如果老是在意別人的評價，就會變得無法自在地說話。",
+          "audioPath": "data/audio/2026-12-26/adv_grammar_g-te-bakari-iru_cmain1.mp3"
+        },
+        {
+          "ja": "大学に入ってから、ずっと緊張してばかりいた。",
+          "kana": "だいがくにはいってから、ずっときんちょうしてばかりいた。",
+          "ruby": "大学《だいがく》に入《はい》ってから、ずっと緊張《きんちょう》してばかりいた。",
+          "zh": "進了大學之後，我一直都只是緊繃神經、處於緊張狀態。",
+          "audioPath": "data/audio/2026-12-26/adv_grammar_g-te-bakari-iru_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "彼は誰に対してもいつも丁寧に接している。",
+          "kana": "かれはだれにたいしてもいつもていねいにせっしている。",
+          "ruby": "彼《かれ》は誰《だれ》に対《たい》してもいつも丁寧《ていねい》に接《せっ》している。",
+          "zh": "他無論對誰總是以禮相待。",
+          "audioPath": "data/audio/2026-12-26/adv_grammar_g-te-bakari-iru_ctarget1.mp3"
+        },
+        {
+          "ja": "母はいつも私の体調を気にかけて連絡をくれる。",
+          "kana": "はははいつもわたしのたいちょうをきにかけてれんらくをくれる。",
+          "ruby": "母《はは》はいつも私《わたし》の体調《たいちょう》を気《き》にかけて連絡《れんらく》をくれる。",
+          "zh": "媽媽總是關心我的身體狀況而聯絡我。",
+          "audioPath": "data/audio/2026-12-26/adv_grammar_g-te-bakari-iru_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "周りに気を遣ってばかりいると、いつも緊張して自分らしくいられなくなる。",
+        "kana": "まわりにきをつかってばかりいると、いつもきんちょうしてじぶんらしくいられなくなる。",
+        "ruby": "周《まわ》りに気《き》を遣《つか》ってばかりいると、いつも緊張《きんちょう》して自分《じぶん》らしくいられなくなる。",
+        "zh": "如果老是顧慮周圍的人，就會一直感到緊張，變得無法做自己。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-kinchou-suru",
+          "v-ki-wo-tsukau"
+        ],
+        "grammarIds": [
+          "g-te-bakari-iru"
+        ],
+        "audioPath": "data/audio/2026-12-26/adv_example_E03.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "新しい環境に慣れるまでは、些細なことでも緊張してばかりいた。",
+        "kana": "あたらしいかんきょうになれるまでは、ささいなことでもきんちょうしてばかりいた。",
+        "ruby": "新《あたら》しい環境《かんきょう》に慣《な》れるまでは、些細《ささい》なことでも緊張《きんちょう》してばかりいた。",
+        "zh": "在適應新環境之前，哪怕是微不足道的小事，我也總是緊張不已。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-nareru",
+          "v-kinchou-suru"
+        ],
+        "grammarIds": [
+          "g-te-bakari-iru"
+        ],
+        "audioPath": "data/audio/2026-12-26/adv_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-to-wa-kagiranai",
+    "pattern": "～とは限らない",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞・い形容詞普通形／な形容詞・名詞（だ）＋ とは限らない",
+    "meaning": "未必……、不一定……",
+    "nuance": "用來委婉否定「全部都如此」的絕對說法，常與「いつも」「みんな」「必ずしも」搭配，在評論文化與人際現象時非常實用。",
+    "patternAudioPath": "data/audio/2026-12-26/adv_grammar_g-to-wa-kagiranai_pattern.mp3",
+    "demoJa": "相手が何も言わないからといって、不満がないとは限らない。",
+    "demoKana": "あいてがなにもいわないからといって、ふまんがないとはかぎらない。",
+    "demoRuby": "相手《あいて》が何《なに》も言《い》わないからといって、不満《ふまん》がないとは限《かぎ》らない。",
+    "demoZh": "對方什麼都不說，未必就代表沒有不滿。",
+    "demoAudioPath": "data/audio/2026-12-26/adv_grammar_g-to-wa-kagiranai_demo.mp3",
+    "contrast": {
+      "target": "～ないこともある",
+      "difference": "「～ないこともある」單純指出「偶爾也有不……的情況」；「～とは限らない」則更著重於打破刻板印象或一般認知，強調「不能一概而論、未必總是如此」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "よく話す人ほど、本音を言っているとは限らない。",
+          "kana": "よくはなすひとほど、ほんねをいっているとはかぎらない。",
+          "ruby": "よく話《はな》す人《ひと》ほど、本音《ほんね》を言《い》っているとは限《かぎ》らない。",
+          "zh": "越愛說話的人，未必就越會說出真心話。",
+          "audioPath": "data/audio/2026-12-26/adv_grammar_g-to-wa-kagiranai_cmain1.mp3"
+        },
+        {
+          "ja": "都会の人が冷たいとは限らないと、上京してから気づいた。",
+          "kana": "とかいのひとがつめたいとはかぎらないと、じょうきょうしてからきづいた。",
+          "ruby": "都会《とかい》の人《ひと》が冷《つめ》たいとは限《かぎ》らないと、上京《じょうきょう》してから気《き》づいた。",
+          "zh": "來到東京後我才發現，都市人未必像想像中那麼冷漠。",
+          "audioPath": "data/audio/2026-12-26/adv_grammar_g-to-wa-kagiranai_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "忙しい日は、友達からの連絡にすぐ返せないこともある。",
+          "kana": "いそがしいひは、ともだちからのれんらくにすぐかえせないこともある。",
+          "ruby": "忙《いそが》しい日《ひ》は、友達《ともだち》からの連絡《れんらく》にすぐ返《かえ》せないこともある。",
+          "zh": "忙碌的日子裡，有時也無法立刻回覆朋友的聯絡。",
+          "audioPath": "data/audio/2026-12-26/adv_grammar_g-to-wa-kagiranai_ctarget1.mp3"
+        },
+        {
+          "ja": "初対面のときは、緊張してうまく話せないこともある。",
+          "kana": "しょたいめんのときは、きんちょうしてうまくはなせないこともある。",
+          "ruby": "初対面《しょたいめん》のときは、緊張《きんちょう》してうまく話《はな》せないこともある。",
+          "zh": "初次見面的時候，有時也會因為緊張而沒辦法好好說話。",
+          "audioPath": "data/audio/2026-12-26/adv_grammar_g-to-wa-kagiranai_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E04"
+    ],
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "すぐ仲良くなれる人が、良い人間関係や心地よい距離感を保てるとは限らない。",
+        "kana": "すぐなかよくなれるひとが、よいにんげんかんけいやここちよいきょりかんをたもてるとはかぎらない。",
+        "ruby": "すぐ仲良《なかよ》くなれる人《ひと》が、良《よ》い人間関係《にんげんかんけい》や心地《ここち》よい距離感《きょりかん》を保《たも》てるとは限《かぎ》らない。",
+        "zh": "能很快和人打成一片的人，未必就能維持良好的人際關係與舒適的距離感。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-ningen-kankei",
+          "v-kyorikan"
+        ],
+        "grammarIds": [
+          "g-to-wa-kagiranai"
+        ],
+        "audioPath": "data/audio/2026-12-26/adv_example_E02.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "遠慮して何も言わないことが、本音を隠していることになるとは限らない。",
+        "kana": "えんりょしてなにもいわないことが、ほんねをかくしていることになるとはかぎらない。",
+        "ruby": "遠慮《えんりょ》して何《なに》も言《い》わないことが、本音《ほんね》を隠《かく》していることになるとは限《かぎ》らない。",
+        "zh": "客氣而什麼都不說，未必就等於在隱瞞真心話。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-enryo-suru",
+          "v-honne"
+        ],
+        "grammarIds": [
+          "g-to-wa-kagiranai"
+        ],
+        "audioPath": "data/audio/2026-12-26/adv_example_E04.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-koto-ni-shite-iru",
+    "pattern": "～ことにしている",
+    "tier": "support",
+    "level": "N4",
+    "connection": "動詞辭書形・ない形 ＋ ことにしている",
+    "meaning": "決定讓自己……、平時養成……的原則",
+    "nuance": "表示說話者出於個人意志為自己訂立的習慣或相處原則，並持續實踐；若用於過去一次性決定，則用「～ことにした」。",
+    "patternAudioPath": "data/audio/2026-12-26/adv_grammar_g-koto-ni-shite-iru_pattern.mp3",
+    "demoJa": "疲れた日は無理をせず、早めに自分の時間を作ることにしている。",
+    "demoKana": "つかれたひはむりをせず、はやめにじぶんのじかんをつくることにしている。",
+    "demoRuby": "疲《つか》れた日《ひ》は無理《むり》をせず、早《はや》めに自分《じぶん》の時間《じかん》を作《つく》ることにしている。",
+    "demoZh": "感到疲憊的日子，我規定自己不要勉強，早點留出屬於自己的時間。",
+    "demoAudioPath": "data/audio/2026-12-26/adv_grammar_g-koto-ni-shite-iru_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-26"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "相手に気を遣わせすぎないよう、ほどよい距離感を大切にすることにしている。",
+        "kana": "あいてにきをつかわせすぎないよう、ほどよいきょりかんをたいせつにすることにしている。",
+        "ruby": "相手《あいて》に気《き》を遣《つか》わせすぎないよう、ほどよい距離感《きょりかん》を大切《たいせつ》にすることにしている。",
+        "zh": "為了不讓對方過度費心顧慮，我平常都會刻意珍惜適度的距離感。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-ki-wo-tsukau",
+          "v-kyorikan"
+        ],
+        "grammarIds": [
+          "g-koto-ni-shite-iru"
+        ],
+        "audioPath": "data/audio/2026-12-26/adv_example_E05.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "本当に信頼できる友人の前では、あまり遠慮せずに本音を話すことにしている。",
+        "kana": "ほんとうにしんらいできるゆうじんのまえでは、あまりえんりょせずにほんねをはなすことにしている。",
+        "ruby": "本当《ほんとう》に信頼《しんらい》できる友人《ゆうじん》の前《まえ》では、あまり遠慮《えんりょ》せずに本音《ほんね》を話《はな》すことにしている。",
+        "zh": "在真正值得信賴的朋友面前，我會盡量不客氣地說出真心話。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-enryo-suru",
+          "v-honne"
+        ],
+        "grammarIds": [
+          "g-koto-ni-shite-iru"
+        ],
+        "audioPath": "data/audio/2026-12-26/adv_example_E06.mp3"
+      }
+    ]
   }
 ];

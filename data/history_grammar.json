@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-22T13:24:01+08:00",
+  "updatedAt": "2026-12-22T13:35:41+08:00",
   "entries": [
     {
       "pattern": "～ことになった",
@@ -738,6 +738,87 @@
       "lastDate": "2026-12-25",
       "dates": [
         "2026-12-25"
+      ]
+    },
+    {
+      "pattern": "～があります",
+      "patternKey": "があります",
+      "firstDate": "2026-12-26",
+      "lastDate": "2026-12-26",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "pattern": "～に～を借ります",
+      "patternKey": "にを借ります",
+      "firstDate": "2026-12-26",
+      "lastDate": "2026-12-26",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "pattern": "～も",
+      "patternKey": "も",
+      "firstDate": "2026-12-26",
+      "lastDate": "2026-12-26",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "pattern": "～つもりだ",
+      "patternKey": "つもりだ",
+      "firstDate": "2026-12-26",
+      "lastDate": "2026-12-26",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "pattern": "～てくる",
+      "patternKey": "てくる",
+      "firstDate": "2026-12-26",
+      "lastDate": "2026-12-26",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "pattern": "～そうだ（様態）",
+      "patternKey": "そうだ様態",
+      "firstDate": "2026-12-26",
+      "lastDate": "2026-12-26",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "pattern": "～てばかりいる",
+      "patternKey": "てばかりいる",
+      "firstDate": "2026-12-26",
+      "lastDate": "2026-12-26",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "pattern": "～とは限らない",
+      "patternKey": "とは限らない",
+      "firstDate": "2026-12-26",
+      "lastDate": "2026-12-26",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "pattern": "～ことにしている",
+      "patternKey": "ことにしている",
+      "firstDate": "2026-12-26",
+      "lastDate": "2026-12-26",
+      "dates": [
+        "2026-12-26"
       ]
     }
   ]
