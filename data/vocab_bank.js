@@ -7459,5 +7459,884 @@ window.JP_V3_VOCAB = [
       ],
       "audioPath": "data/audio/2026-12-24/adv_example_E03.mp3"
     }
+  },
+  {
+    "id": "v-tokei",
+    "word": "時計",
+    "reading": "とけい",
+    "ruby": "時計《とけい》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "鐘錶、手錶",
+    "nuance": "可搭配「つける」表示「戴手錶」。",
+    "exampleIds": [
+      "E01",
+      "E04",
+      "E05",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-25/beg_vocab_v-tokei.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "前は時計でメッセージを見るだけでした。",
+      "kana": "まえはとけいでメッセージをみるだけでした。",
+      "ruby": "前《まえ》は時計《とけい》でメッセージを見《み》るだけでした。",
+      "zh": "以前在手錶上只是看訊息而已。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-tokei",
+        "v-messeeji"
+      ],
+      "grammarIds": [
+        "g-dake"
+      ],
+      "audioPath": "data/audio/2026-12-25/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-sumatouotchi",
+    "word": "スマートウォッチ",
+    "reading": "スマートウォッチ",
+    "ruby": "スマートウォッチ",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "智慧手錶",
+    "nuance": "外來語，常用於運動記錄與接收手機通知。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-25/beg_vocab_v-sumatouotchi.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "毎日つける、軽いスマートウォッチがほしいです。",
+      "kana": "まいにちつける、かるいスマートウォッチがほしいです。",
+      "ruby": "毎日《まいにち》つける、軽《かる》いスマートウォッチがほしいです。",
+      "zh": "我想要每天配戴、輕巧的智慧手錶。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-karui",
+        "v-sumatouotchi"
+      ],
+      "grammarIds": [
+        "g-ga-hoshii"
+      ],
+      "audioPath": "data/audio/2026-12-25/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-messeeji",
+    "word": "メッセージ",
+    "reading": "メッセージ",
+    "ruby": "メッセージ",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "訊息、留言",
+    "nuance": "常與「見る」、「送る」搭配使用。",
+    "exampleIds": [
+      "E01",
+      "E02",
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-25/beg_vocab_v-messeeji.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "前は時計でメッセージを見るだけでした。",
+      "kana": "まえはとけいでメッセージをみるだけでした。",
+      "ruby": "前《まえ》は時計《とけい》でメッセージを見《み》るだけでした。",
+      "zh": "以前在手錶上只是看訊息而已。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-tokei",
+        "v-messeeji"
+      ],
+      "grammarIds": [
+        "g-dake"
+      ],
+      "audioPath": "data/audio/2026-12-25/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-karui",
+    "word": "軽い",
+    "reading": "かるい",
+    "ruby": "軽《かる》い",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "輕的、輕巧的",
+    "nuance": "い形容詞，連用形為「軽くて」。",
+    "exampleIds": [
+      "E03",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-25/beg_vocab_v-karui.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "毎日つける、軽いスマートウォッチがほしいです。",
+      "kana": "まいにちつける、かるいスマートウォッチがほしいです。",
+      "ruby": "毎日《まいにち》つける、軽《かる》いスマートウォッチがほしいです。",
+      "zh": "我想要每天配戴、輕巧的智慧手錶。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-karui",
+        "v-sumatouotchi"
+      ],
+      "grammarIds": [
+        "g-ga-hoshii"
+      ],
+      "audioPath": "data/audio/2026-12-25/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-henji-o-suru",
+    "word": "返事をする",
+    "reading": "へんじをする",
+    "ruby": "返事《へんじ》をする",
+    "pos": "常用搭配",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "回覆、回答",
+    "nuance": "常用搭配「返事をする」表示回覆訊息或呼喚。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-25/beg_vocab_v-henji-o-suru.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "短いメッセージだけで友達に返事をします。",
+      "kana": "みじかいメッセージだけでともだちにへんじをします。",
+      "ruby": "短《みじか》いメッセージだけで友達《ともだち》に返事《へんじ》をします。",
+      "zh": "只用簡短的訊息回覆朋友。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-messeeji",
+        "v-henji-o-suru"
+      ],
+      "grammarIds": [
+        "g-dake"
+      ],
+      "audioPath": "data/audio/2026-12-25/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-okuru",
+    "word": "送る",
+    "reading": "おくる",
+    "ruby": "送《おく》る",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "傳送、寄送",
+    "nuance": "五段動詞，對象常用助詞「に」標示。",
+    "exampleIds": [
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-25/beg_vocab_v-okuru.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E08",
+      "ja": "朝、電車の中で家族にメッセージを送ります。",
+      "kana": "あさ、でんしゃのなかでかぞくにメッセージをおくります。",
+      "ruby": "朝《あさ》、電車《でんしゃ》の中《なか》で家族《かぞく》にメッセージを送《おく》ります。",
+      "zh": "早上在電車裡傳訊息給家人。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-messeeji",
+        "v-okuru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-25/beg_example_E08.mp3"
+    }
+  },
+  {
+    "id": "v-dasu",
+    "word": "出す",
+    "reading": "だす",
+    "ruby": "出《だ》す",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "拿出、取出",
+    "nuance": "五段動詞，常用於「かばんからスマートフォンを出す」。",
+    "exampleIds": [
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-25/beg_vocab_v-dasu.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "いつもはかばんからスマートフォンを出しますが、忙しい時は時計を見ます。",
+      "kana": "いつもはかばんからスマートフォンをだしますが、いそがしいときはとけいをみます。",
+      "ruby": "いつもはかばんからスマートフォンを出《だ》しますが、忙《いそが》しい時《とき》は時計《とけい》を見《み》ます。",
+      "zh": "平常會從包包裡拿出手機，但忙碌的時候會看手錶。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-dasu",
+        "v-tokei"
+      ],
+      "grammarIds": [
+        "g-ga-gyakusetsu"
+      ],
+      "audioPath": "data/audio/2026-12-25/beg_example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-motsu",
+    "word": "持つ",
+    "reading": "もつ",
+    "ruby": "持《も》つ",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "拿著、持有、攜帶",
+    "nuance": "五段動詞，常表示手裡提著或拿著東西。",
+    "exampleIds": [
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-25/beg_vocab_v-motsu.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "荷物を持っていますが、時計でメッセージを見ます。",
+      "kana": "にもつをもっていますが、とけいでメッセージをみます。",
+      "ruby": "荷物《にもつ》を持《も》っていますが、時計《とけい》でメッセージを見《み》ます。",
+      "zh": "雖然手裡拿著東西，但能用手錶看訊息。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-motsu",
+        "v-tokei",
+        "v-messeeji"
+      ],
+      "grammarIds": [
+        "g-ga-gyakusetsu"
+      ],
+      "audioPath": "data/audio/2026-12-25/beg_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-tsuuchi",
+    "word": "通知",
+    "reading": "つうち",
+    "ruby": "通知《つうち》",
+    "pos": "名詞・スル動詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "通知、訊息提醒",
+    "nuance": "在手機或智慧手錶語境中，專指螢幕跳出的新訊息或來電提醒，常與動詞「届く」或「見る」搭配。",
+    "exampleIds": [
+      "E02",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-25/vocab_v-tsuuchi.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "前の時計では、通知が届いたことしか分かりませんでした。",
+      "kana": "まえのとけいでは、つうちがとどいたことしかわかりませんでした。",
+      "ruby": "前《まえ》の時計《とけい》では、通知《つうち》が届《とど》いたことしか分《わ》かりませんでした。",
+      "zh": "以前的手錶只能知道有通知送達而已。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-tsuuchi",
+        "v-todoku"
+      ],
+      "grammarIds": [
+        "g-shika-nai"
+      ],
+      "audioPath": "data/audio/2026-12-25/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-todoku",
+    "word": "届く",
+    "reading": "とどく",
+    "ruby": "届《とど》く",
+    "pos": "自動詞・五段",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "送達、收到（訊息或通知）",
+    "nuance": "以訊息、通知或包裹為主詞，表示「傳送到自己這裡」，語氣客觀自然，主詞常搭配助詞「が」。",
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-25/vocab_v-todoku.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "前の時計では、通知が届いたことしか分かりませんでした。",
+      "kana": "まえのとけいでは、つうちがとどいたことしかわかりませんでした。",
+      "ruby": "前《まえ》の時計《とけい》では、通知《つうち》が届《とど》いたことしか分《わ》かりませんでした。",
+      "zh": "以前的手錶只能知道有通知送達而已。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-tsuuchi",
+        "v-todoku"
+      ],
+      "grammarIds": [
+        "g-shika-nai"
+      ],
+      "audioPath": "data/audio/2026-12-25/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-henji-suru",
+    "word": "返事をする",
+    "reading": "へんじをする",
+    "ruby": "返事《へんじ》をする",
+    "pos": "連語（名詞＋スル動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "回覆、回答",
+    "nuance": "可用於口頭回答或回覆訊息，比商務常用的「返信する」更貼近日常生活口語。",
+    "exampleIds": [
+      "E03",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-25/vocab_v-henji-suru.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "これからは時計で自由に返事をすることができます。",
+      "kana": "これからはとけいでじゆうにへんじをすることができます。",
+      "ruby": "これからは時計《とけい》で自由《じゆう》に返事《へんじ》をすることができます。",
+      "zh": "今後可以自由地用手錶回覆訊息了。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-henji-suru",
+        "v-jiyuu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-25/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-denchi",
+    "word": "電池",
+    "reading": "でんち",
+    "ruby": "電池《でんち》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "電池、電量",
+    "nuance": "除了實體乾電池，也常用於形容手機或穿戴裝置的電量續航，如「電池が持つ」（電池耐用）。",
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-25/vocab_v-denchi.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "この時計は電池も長く持つし、通知もすぐ読めます。",
+      "kana": "このとけいはでんちもながくもつし、つうちもすぐよめます。",
+      "ruby": "この時計《とけい》は電池《でんち》も長《なが》く持《も》つし、通知《つうち》もすぐ読《よ》めます。",
+      "zh": "這支手錶電池很耐用，而且也能馬上閱讀通知。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-denchi",
+        "v-tsuuchi"
+      ],
+      "grammarIds": [
+        "g-shi"
+      ],
+      "audioPath": "data/audio/2026-12-25/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-undou-suru",
+    "word": "運動する",
+    "reading": "うんどうする",
+    "ruby": "運動《うんどう》する",
+    "pos": "自動詞・スル動詞",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "運動、鍛鍊身體",
+    "nuance": "泛指跑步、散步或健身等身體活動，穿戴智慧手錶時常用來追蹤步數與運動量。",
+    "exampleIds": [
+      "E05",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-25/vocab_v-undou-suru.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "外でよく運動するし、軽い時計が欲しかったです。",
+      "kana": "そとでよくうんどうするし、かるいとけいがほしかったです。",
+      "ruby": "外《そと》でよく運動《うんどう》するし、軽《かる》い時計《とけい》が欲《ほ》しかったです。",
+      "zh": "我常在戶外運動，而且也想要一支輕便的手錶。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-undou-suru",
+        "v-tokei"
+      ],
+      "grammarIds": [
+        "g-shi"
+      ],
+      "audioPath": "data/audio/2026-12-25/example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-jiyuu",
+    "word": "自由",
+    "reading": "じゆう",
+    "ruby": "自由《じゆう》",
+    "pos": "ナ形容詞・名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "自由、不受限制",
+    "nuance": "常作副詞「自由に」（自由地）使用，表達在挑選品牌或安排生活上不受限制的狀態。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-25/vocab_v-jiyuu.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "これからは時計で自由に返事をすることができます。",
+      "kana": "これからはとけいでじゆうにへんじをすることができます。",
+      "ruby": "これからは時計《とけい》で自由《じゆう》に返事《へんじ》をすることができます。",
+      "zh": "今後可以自由地用手錶回覆訊息了。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-henji-suru",
+        "v-jiyuu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-25/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-tsuchi",
+    "word": "通知",
+    "reading": "つうち",
+    "ruby": "通《つう》知《ち》",
+    "pos": "名詞・動詞（Ⅲ類）",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "通知；訊息提示",
+    "nuance": "指系統、機關或裝置發送的通知訊息。用於智慧型手機或智慧手錶時，即指螢幕彈出的即時提示，日常與新聞報導皆常使用。",
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-25/adv_vocab_v-tsuchi.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "会議が長引くと、届いた通知にすぐ返信するのを忘れがちだ。",
+      "kana": "かいぎがながびくと、とどいたつうちにすぐへんしんするのをわすれがちだ。",
+      "ruby": "会《かい》議《ぎ》が長《なが》引《び》くと、届《とど》いた通《つう》知《ち》にすぐ返《へん》信《しん》するのを忘《わす》れがちだ。",
+      "zh": "會議一拖長，就容易忘記立刻回覆收到的通知。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-tsuchi",
+        "v-henshin-suru"
+      ],
+      "grammarIds": [
+        "g-gachi"
+      ],
+      "audioPath": "data/audio/2026-12-25/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-henshin-suru",
+    "word": "返信する",
+    "reading": "へんしんする",
+    "ruby": "返《へん》信《しん》する",
+    "pos": "動詞（Ⅲ類）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "回覆訊息；回信",
+    "nuance": "用於回覆電子郵件、簡訊或通訊軟體訊息。在對話中常搭配「メッセージに返信する」或「すぐに返信する」，語氣自然且正式程度適中。",
+    "exampleIds": [
+      "E01",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-25/adv_vocab_v-henshin-suru.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "会議が長引くと、届いた通知にすぐ返信するのを忘れがちだ。",
+      "kana": "かいぎがながびくと、とどいたつうちにすぐへんしんするのをわすれがちだ。",
+      "ruby": "会《かい》議《ぎ》が長《なが》引《び》くと、届《とど》いた通《つう》知《ち》にすぐ返《へん》信《しん》するのを忘《わす》れがちだ。",
+      "zh": "會議一拖長，就容易忘記立刻回覆收到的通知。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-tsuchi",
+        "v-henshin-suru"
+      ],
+      "grammarIds": [
+        "g-gachi"
+      ],
+      "audioPath": "data/audio/2026-12-25/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-chokusetsu",
+    "word": "直接",
+    "reading": "ちょくせつ",
+    "ruby": "直《ちょく》接《せつ》",
+    "pos": "副詞・名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "直接地；不經由中介",
+    "nuance": "表示不經過中間步驟或第三方而直接進行某個動作，例如從手錶「直接」回覆訊息，或「直接」與對方見面溝通。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-25/adv_vocab_v-chokusetsu.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "スマートフォンをバッグから取り出さないまま、腕時計で直接返事ができると助かる。",
+      "kana": "すまーとふぉんをばっぐからとりださないまま、うでどけいでちょくせつへんじができるとたすかる。",
+      "ruby": "スマートフォンをバッグから取《と》り出《だ》さないまま、腕《うで》時《ど》計《けい》で直《ちょく》接《せつ》返《へん》事《じ》ができると助《たす》かる。",
+      "zh": "如果能不把智慧型手機從包包裡拿出來，直接用智慧手錶回覆，真的會幫大忙。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-toridasu",
+        "v-chokusetsu"
+      ],
+      "grammarIds": [
+        "g-mama"
+      ],
+      "audioPath": "data/audio/2026-12-25/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-seigen",
+    "word": "制限",
+    "reading": "せいげん",
+    "ruby": "制《せい》限《げん》",
+    "pos": "名詞・動詞（Ⅲ類）",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "限制；規範",
+    "nuance": "指對功能、使用範圍、時間或數量所設定的上限或約束，常搭配「制限がある」、「制限をなくす」或「制限を受ける」等表現。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-25/adv_vocab_v-seigen.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "企業間の公正な競争が進み、利用上の制限が減ることは消費者にとって大きな利点だ。",
+      "kana": "きぎょうかんのこうせいなきょうそうがすすみ、りようじょうのせいげんがへることはしょうひしゃにとっておおきなりてんだ。",
+      "ruby": "企《き》業《ぎ》間《かん》の公《こう》正《せい》な競《きょう》争《そう》が進《すす》み、利《り》用《よう》上《じょう》の制《せい》限《げん》が減《へ》ることは消《しょう》費《ひ》者《しゃ》にとって大《おお》きな利《り》点《てん》だ。",
+      "zh": "企業間的公平競爭有所進展、使用上的限制減少，對消費者而言是一大優點。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-seigen",
+        "v-kyoso"
+      ],
+      "grammarIds": [
+        "g-ni-totte"
+      ],
+      "audioPath": "data/audio/2026-12-25/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-kyoso",
+    "word": "競争",
+    "reading": "きょうそう",
+    "ruby": "競《きょう》争《そう》",
+    "pos": "名詞・動詞（Ⅲ類）",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "競爭",
+    "nuance": "常用於商業市場、運動比賽或升學求職等場合。在科技新聞中，「公正な競争」或「競争を促す」指促進多家廠商公平競爭。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-25/adv_vocab_v-kyoso.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "企業間の公正な競争が進み、利用上の制限が減ることは消費者にとって大きな利点だ。",
+      "kana": "きぎょうかんのこうせいなきょうそうがすすみ、りようじょうのせいげんがへることはしょうひしゃにとっておおきなりてんだ。",
+      "ruby": "企《き》業《ぎ》間《かん》の公《こう》正《せい》な競《きょう》争《そう》が進《すす》み、利《り》用《よう》上《じょう》の制《せい》限《げん》が減《へ》ることは消《しょう》費《ひ》者《しゃ》にとって大《おお》きな利《り》点《てん》だ。",
+      "zh": "企業間的公平競爭有所進展、使用上的限制減少，對消費者而言是一大優點。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-seigen",
+        "v-kyoso"
+      ],
+      "grammarIds": [
+        "g-ni-totte"
+      ],
+      "audioPath": "data/audio/2026-12-25/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-mi-ni-tsukeru",
+    "word": "身につける",
+    "reading": "みにつける",
+    "ruby": "身《み》につける",
+    "pos": "動詞（Ⅱ類）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "配戴；穿戴；學會並掌握",
+    "nuance": "主要有兩種用法：一是將手錶、飾品或衣物「配戴在身上」，二是透過學習「掌握」知識或技能。語境為穿戴裝置時即指配戴使用。",
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-25/adv_vocab_v-mi-ni-tsukeru.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "毎日身につける機器は、電池が一週間以上持つと充電の手間が省けて安心だ。",
+      "kana": "まいにちみにつけるききは、でんちがいっしゅうかんいじょうもつとじゅうでんのてまがはぶけてあんしんだ。",
+      "ruby": "毎《まい》日《にち》身《み》につける機《き》器《き》は、電《でん》池《ち》が一《いっ》週《しゅう》間《かん》以《い》上《じょう》持《も》つと充《じゅう》電《でん》の手《て》間《ま》が省《はぶ》けて安《あん》心《しん》だ。",
+      "zh": "每天配戴的裝置只要電池能撐一週以上，就能省去充電的麻煩，讓人更安心。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-mi-ni-tsukeru",
+        "v-denchi"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-25/adv_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-toridasu",
+    "word": "取り出す",
+    "reading": "とりだす",
+    "ruby": "取《と》り出《だ》す",
+    "pos": "動詞（Ⅰ類）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "取出；拿出",
+    "nuance": "複合動詞，表示從包包、口袋或箱子等容器內部把東西拿出來。通勤時從包包「取り出す」手機就是很典型的生活情境。",
+    "exampleIds": [
+      "E02",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-25/adv_vocab_v-toridasu.mp3",
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "スマートフォンをバッグから取り出さないまま、腕時計で直接返事ができると助かる。",
+      "kana": "すまーとふぉんをばっぐからとりださないまま、うでどけいでちょくせつへんじができるとたすかる。",
+      "ruby": "スマートフォンをバッグから取《と》り出《だ》さないまま、腕《うで》時《ど》計《けい》で直《ちょく》接《せつ》返《へん》事《じ》ができると助《たす》かる。",
+      "zh": "如果能不把智慧型手機從包包裡拿出來，直接用智慧手錶回覆，真的會幫大忙。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-toridasu",
+        "v-chokusetsu"
+      ],
+      "grammarIds": [
+        "g-mama"
+      ],
+      "audioPath": "data/audio/2026-12-25/adv_example_E02.mp3"
+    }
   }
 ];

@@ -7305,5 +7305,904 @@ window.JP_V3_GRAMMAR = [
         "audioPath": "data/audio/2026-12-24/adv_example_E04.mp3"
       }
     ]
+  },
+  {
+    "id": "g-dake",
+    "pattern": "～だけ",
+    "tier": "core",
+    "level": "N5",
+    "connection": "名詞・動詞辭書形＋だけ",
+    "meaning": "只、僅僅",
+    "nuance": "接在名詞或動詞辭書形後面，表示限定「只有……、僅僅……」，後面通常搭配肯定句。若要表達「只有……（沒有其他）」並搭配否定句時，則使用「～しか～ません」。",
+    "patternAudioPath": "data/audio/2026-12-25/beg_grammar_g-dake_pattern.mp3",
+    "demoJa": "今は時計を見るだけです。",
+    "demoKana": "いまはとけいをみるだけです。",
+    "demoRuby": "今《いま》は時計《とけい》を見《み》るだけです。",
+    "demoZh": "現在只是看手錶而已。",
+    "demoAudioPath": "data/audio/2026-12-25/beg_grammar_g-dake_demo.mp3",
+    "contrast": {
+      "target": "～しか～ません",
+      "difference": "「～だけ」本身帶有肯定語氣（只是、僅僅），後面常接肯定動詞；「～しか」後面必須接否定動詞（如「～ません」、「～ない」），語氣上更強調「除此之外沒有別的、僅此而已（比想像中少）」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "この時計は時間を見るだけです。",
+          "kana": "このとけいはじかんをみるだけです。",
+          "ruby": "この時計《とけい》は時間《じかん》を見《み》るだけです。",
+          "zh": "這支手錶只是看時間而已。",
+          "audioPath": "data/audio/2026-12-25/beg_grammar_g-dake_cmain1.mp3"
+        },
+        {
+          "ja": "スマートウォッチだけでメッセージを送ります。",
+          "kana": "スマートウォッチだけでメッセージをおくります。",
+          "ruby": "スマートウォッチだけでメッセージを送《おく》ります。",
+          "zh": "只用智慧手錶傳送訊息。",
+          "audioPath": "data/audio/2026-12-25/beg_grammar_g-dake_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "この時計は時間しか見ません。",
+          "kana": "このとけいはじかんしかみません。",
+          "ruby": "この時計《とけい》は時間《じかん》しか見《み》ません。",
+          "zh": "這支手錶只看時間（不做其他事）。",
+          "audioPath": "data/audio/2026-12-25/beg_grammar_g-dake_ctarget1.mp3"
+        },
+        {
+          "ja": "短いメッセージしか送りません。",
+          "kana": "みじかいメッセージしかおくりません。",
+          "ruby": "短《みじか》いメッセージしか送《おく》りません。",
+          "zh": "只傳送簡短的訊息。",
+          "audioPath": "data/audio/2026-12-25/beg_grammar_g-dake_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E02"
+    ],
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "前は時計でメッセージを見るだけでした。",
+        "kana": "まえはとけいでメッセージをみるだけでした。",
+        "ruby": "前《まえ》は時計《とけい》でメッセージを見《み》るだけでした。",
+        "zh": "以前在手錶上只是看訊息而已。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-tokei",
+          "v-messeeji"
+        ],
+        "grammarIds": [
+          "g-dake"
+        ],
+        "audioPath": "data/audio/2026-12-25/beg_example_E01.mp3"
+      },
+      {
+        "id": "E02",
+        "ja": "短いメッセージだけで友達に返事をします。",
+        "kana": "みじかいメッセージだけでともだちにへんじをします。",
+        "ruby": "短《みじか》いメッセージだけで友達《ともだち》に返事《へんじ》をします。",
+        "zh": "只用簡短的訊息回覆朋友。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-messeeji",
+          "v-henji-o-suru"
+        ],
+        "grammarIds": [
+          "g-dake"
+        ],
+        "audioPath": "data/audio/2026-12-25/beg_example_E02.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ga-hoshii",
+    "pattern": "～がほしいです",
+    "tier": "core",
+    "level": "N5",
+    "connection": "名詞＋がほしいです",
+    "meaning": "想要（某物）",
+    "nuance": "接在名詞後面，表示說話者（第一人稱）想要某個物品。詢問對方「想要嗎？」時使用「～がほしいですか」。",
+    "patternAudioPath": "data/audio/2026-12-25/beg_grammar_g-ga-hoshii_pattern.mp3",
+    "demoJa": "軽くて小さいスマートウォッチがほしいです。",
+    "demoKana": "かるくてちいさいスマートウォッチがほしいです。",
+    "demoRuby": "軽《かる》くて小《ちい》さいスマートウォッチがほしいです。",
+    "demoZh": "我想要輕巧又小的智慧手錶。",
+    "demoAudioPath": "data/audio/2026-12-25/beg_grammar_g-ga-hoshii_demo.mp3",
+    "contrast": {
+      "target": "～たいです",
+      "difference": "「名詞＋がほしいです」用來表示「想要某個東西（物品）」；而「動詞ます形＋たいです」則用來表示「想要做某個動作（行為）」。兩者對象分別是「事物」與「動作」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "赤くて軽い時計がほしいです。",
+          "kana": "あかくてかるいとけいがほしいです。",
+          "ruby": "赤《あか》くて軽《かる》い時計《とけい》がほしいです。",
+          "zh": "我想要紅色又輕的手錶。",
+          "audioPath": "data/audio/2026-12-25/beg_grammar_g-ga-hoshii_cmain1.mp3"
+        },
+        {
+          "ja": "もっと軽いスマートウォッチがほしいです。",
+          "kana": "もっとかるいスマートウォッチがほしいです。",
+          "ruby": "もっと軽《かる》いスマートウォッチがほしいです。",
+          "zh": "我想要更輕的智慧手錶。",
+          "audioPath": "data/audio/2026-12-25/beg_grammar_g-ga-hoshii_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "スマートウォッチで返事をしたいです。",
+          "kana": "スマートウォッチでへんじをしたいです。",
+          "ruby": "スマートウォッチで返事《へんじ》をしたいです。",
+          "zh": "我想用智慧手錶回覆訊息。",
+          "audioPath": "data/audio/2026-12-25/beg_grammar_g-ga-hoshii_ctarget1.mp3"
+        },
+        {
+          "ja": "毎朝、時計をつけて走りたいです。",
+          "kana": "まいあさ、とけいをつけてはしりたいです。",
+          "ruby": "毎朝《まいあさ》、時計《とけい》をつけて走《はし》りたいです。",
+          "zh": "每天早上我都想戴著手錶跑步。",
+          "audioPath": "data/audio/2026-12-25/beg_grammar_g-ga-hoshii_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E04"
+    ],
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "毎日つける、軽いスマートウォッチがほしいです。",
+        "kana": "まいにちつける、かるいスマートウォッチがほしいです。",
+        "ruby": "毎日《まいにち》つける、軽《かる》いスマートウォッチがほしいです。",
+        "zh": "我想要每天配戴、輕巧的智慧手錶。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-karui",
+          "v-sumatouotchi"
+        ],
+        "grammarIds": [
+          "g-ga-hoshii"
+        ],
+        "audioPath": "data/audio/2026-12-25/beg_example_E03.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "今、私は軽い時計がほしいです。",
+        "kana": "いま、わたしはかるいとけいがほしいです。",
+        "ruby": "今《いま》、私《わたし》は軽《かる》い時計《とけい》がほしいです。",
+        "zh": "現在，我想要輕巧的手錶。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-karui",
+          "v-tokei"
+        ],
+        "grammarIds": [
+          "g-ga-hoshii"
+        ],
+        "audioPath": "data/audio/2026-12-25/beg_example_E04.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ga-gyakusetsu",
+    "pattern": "～が、～",
+    "tier": "support",
+    "level": "N5",
+    "connection": "句子（～ます／～です）＋が、＋句子",
+    "meaning": "雖然……，但是……（轉折連接）",
+    "nuance": "接在「～ます」或「～です」後面，連接前後兩個句子，表示「雖然……，但是……」的轉折或對比，是日語丁寧體對話與文章中非常常用的表現。",
+    "patternAudioPath": "data/audio/2026-12-25/beg_grammar_g-ga-gyakusetsu_pattern.mp3",
+    "demoJa": "この時計は少し高いですが、とても軽いです。",
+    "demoKana": "このとけいはすこしたかいですが、とてもかるいです。",
+    "demoRuby": "この時計《とけい》は少《すこ》し高《たか》いですが、とても軽《かる》いです。",
+    "demoZh": "這支手錶有點貴，但是非常輕。",
+    "demoAudioPath": "data/audio/2026-12-25/beg_grammar_g-ga-gyakusetsu_demo.mp3",
+    "contrast": {
+      "target": "でも、～",
+      "difference": "「～が、～」接在第一句句尾（如「～ですが、」「～ますが、」），把兩句連成一句；「でも、～」則放在第二句句首（先以句號「。」結束第一句，再用「でも、」開頭），語氣較口語。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "前はメッセージを見るだけでしたが、これからは返事もします。",
+          "kana": "まえはメッセージをみるだけでしたが、これからはへんじもします。",
+          "ruby": "前《まえ》はメッセージを見《み》るだけでしたが、これからは返事《へんじ》もします。",
+          "zh": "以前只是看訊息，但今後也能回覆。",
+          "audioPath": "data/audio/2026-12-25/beg_grammar_g-ga-gyakusetsu_cmain1.mp3"
+        },
+        {
+          "ja": "荷物を持っていますが、時計ですぐ見ます。",
+          "kana": "にもつをもっていますが、とけいですぐみます。",
+          "ruby": "荷物《にもつ》を持《も》っていますが、時計《とけい》ですぐ見《み》ます。",
+          "zh": "雖然手裡拿著行李，但能用手錶馬上查看。",
+          "audioPath": "data/audio/2026-12-25/beg_grammar_g-ga-gyakusetsu_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "この時計は少し高いです。でも、とても軽いです。",
+          "kana": "このとけいはすこしたかいです。でも、とてもかるいです。",
+          "ruby": "この時計《とけい》は少《すこ》し高《たか》いです。でも、とても軽《かる》いです。",
+          "zh": "這支手錶有點貴。不過，非常輕。",
+          "audioPath": "data/audio/2026-12-25/beg_grammar_g-ga-gyakusetsu_ctarget1.mp3"
+        },
+        {
+          "ja": "今はスマートフォンを出します。でも、これからは時計だけでいいです。",
+          "kana": "いまはスマートフォンをだします。でも、これからはとけいだけでいいです。",
+          "ruby": "今《いま》はスマートフォンを出《だ》します。でも、これからは時計《とけい》だけでいいです。",
+          "zh": "現在會拿出手機。不過，今後只要用手錶就可以了。",
+          "audioPath": "data/audio/2026-12-25/beg_grammar_g-ga-gyakusetsu_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E05",
+      "E06",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "荷物を持っていますが、時計でメッセージを見ます。",
+        "kana": "にもつをもっていますが、とけいでメッセージをみます。",
+        "ruby": "荷物《にもつ》を持《も》っていますが、時計《とけい》でメッセージを見《み》ます。",
+        "zh": "雖然手裡拿著東西，但能用手錶看訊息。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-motsu",
+          "v-tokei",
+          "v-messeeji"
+        ],
+        "grammarIds": [
+          "g-ga-gyakusetsu"
+        ],
+        "audioPath": "data/audio/2026-12-25/beg_example_E05.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "いつもはかばんからスマートフォンを出しますが、忙しい時は時計を見ます。",
+        "kana": "いつもはかばんからスマートフォンをだしますが、いそがしいときはとけいをみます。",
+        "ruby": "いつもはかばんからスマートフォンを出《だ》しますが、忙《いそが》しい時《とき》は時計《とけい》を見《み》ます。",
+        "zh": "平常會從包包裡拿出手機，但忙碌的時候會看手錶。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-dasu",
+          "v-tokei"
+        ],
+        "grammarIds": [
+          "g-ga-gyakusetsu"
+        ],
+        "audioPath": "data/audio/2026-12-25/beg_example_E06.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "電車の中は人が多いですが、スマートウォッチですぐ返事をします。",
+        "kana": "でんしゃのなかはひとがおおいですが、スマートウォッチですぐへんじをします。",
+        "ruby": "電車《でんしゃ》の中《なか》は人《ひと》が多《おお》いですが、スマートウォッチですぐ返事《へんじ》をします。",
+        "zh": "雖然電車裡面人很多，但能用智慧手錶馬上回覆。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-sumatouotchi",
+          "v-henji-o-suru"
+        ],
+        "grammarIds": [
+          "g-ga-gyakusetsu"
+        ],
+        "audioPath": "data/audio/2026-12-25/beg_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-naide",
+    "pattern": "～ないで",
+    "tier": "core",
+    "level": "N5",
+    "connection": "動詞ない形 ＋ で",
+    "meaning": "不做前項動作，而直接進行後項動作",
+    "nuance": "表示在未做某件事的狀態下進行另一個動作，或是捨棄原本的做法、改採另一種方式，在生活中描述省時或方便的習慣時非常實用。",
+    "patternAudioPath": "data/audio/2026-12-25/grammar_g-naide_pattern.mp3",
+    "demoJa": "かばんからスマホを出さないで、時計でメッセージを読みます。",
+    "demoKana": "かばんからすまほをださないで、とけいでめっせーじをよみます。",
+    "demoRuby": "かばんからスマホを出《だ》さないで、時計《とけい》でメッセージを読《よ》みます。",
+    "demoZh": "不從包包拿出手機，直接用手錶看訊息。",
+    "demoAudioPath": "data/audio/2026-12-25/grammar_g-naide_demo.mp3",
+    "contrast": {
+      "target": "～なくて",
+      "difference": "「～ないで」強調「不做A而選擇做B」的伴隨狀態或替代做法，前後主詞通常一致；「～なくて」則主要表示「因為沒有A，所以導致B」的因果關係，後句常接結果或心情（如困擾、安心等）。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "電車の中でスマホを出さないで、時計で時間を確かめます。",
+          "kana": "でんしゃのなかですまほをださないで、とけいでじかんをたしかめます。",
+          "ruby": "電車《でんしゃ》の中《なか》でスマホを出《だ》さないで、時計《とけい》で時間《じかん》を確《たし》かめます。",
+          "zh": "在電車裡不拿出手機，而是用手錶確認時間。",
+          "audioPath": "data/audio/2026-12-25/grammar_g-naide_cmain1.mp3"
+        },
+        {
+          "ja": "急いでいるときは、立ち止まらないで時計を見ます。",
+          "kana": "いそいでいるときは、たちどまらないでとけいをみます。",
+          "ruby": "急《いそ》いでいるときは、立《た》ち止《ど》まらないで時計《とけい》を見《み》ます。",
+          "zh": "趕時間的時候，會不停下腳步直接看手錶。",
+          "audioPath": "data/audio/2026-12-25/grammar_g-naide_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "時計の電池がなくて、時間が分かりませんでした。",
+          "kana": "とけいのでんちがなくて、じかんがわかりませんでした。",
+          "ruby": "時計《とけい》の電池《でんち》がなくて、時間《じかん》が分《わ》かりませんでした。",
+          "zh": "因為手錶沒電了，所以不知道時間。",
+          "audioPath": "data/audio/2026-12-25/grammar_g-naide_ctarget1.mp3"
+        },
+        {
+          "ja": "返事が来なくて、少し心配しています。",
+          "kana": "へんじがこなくて、すこししんぱいしています。",
+          "ruby": "返事《へんじ》が来《こ》なくて、少《すこ》し心配《しんぱい》しています。",
+          "zh": "因為一直沒收到回覆，所以有點擔心。",
+          "audioPath": "data/audio/2026-12-25/grammar_g-naide_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "スマホを出さないで、時計で時間を見ます。",
+        "kana": "すまほをださないで、とけいでじかんをみます。",
+        "ruby": "スマホを出《だ》さないで、時計《とけい》で時間《じかん》を見《み》ます。",
+        "zh": "不拿出手機，而是用手錶看時間。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-tokei",
+          "v-dasu"
+        ],
+        "grammarIds": [
+          "g-naide"
+        ],
+        "audioPath": "data/audio/2026-12-25/example_E01.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "電車の中でスマホを出さないで、時計で返事をします。",
+        "kana": "でんしゃのなかですまほをださないで、とけいでへんじをします。",
+        "ruby": "電車《でんしゃ》の中《なか》でスマホを出《だ》さないで、時計《とけい》で返事《へんじ》をします。",
+        "zh": "在電車裡不拿出手機，直接用手錶回覆。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-dasu",
+          "v-henji-suru"
+        ],
+        "grammarIds": [
+          "g-naide"
+        ],
+        "audioPath": "data/audio/2026-12-25/example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-shika-nai",
+    "pattern": "～しか～ない",
+    "tier": "core",
+    "level": "N4",
+    "connection": "名詞／動詞辭書形＋こと ＋ しか ＋ 否定形",
+    "meaning": "只～、僅能～（帶有受限或不足的語氣）",
+    "nuance": "後面必須搭配否定形（「～ません」「～ない」「～できなかった」等），用來表達範圍僅限於此，常帶有「只有這樣而已、沒辦法做到更多」的遺憾或受限感。",
+    "patternAudioPath": "data/audio/2026-12-25/grammar_g-shika-nai_pattern.mp3",
+    "demoJa": "これまでの時計は、通知を見ることしかできませんでした。",
+    "demoKana": "これまでのとけいは、つうちをみることしかできませんでした。",
+    "demoRuby": "これまでの時計《とけい》は、通知《つうち》を見《み》ることしかできませんでした。",
+    "demoZh": "至今為止的手錶，只能用來查看通知而已。",
+    "demoAudioPath": "data/audio/2026-12-25/grammar_g-shika-nai_demo.mp3",
+    "contrast": {
+      "target": "～だけ",
+      "difference": "「～だけ」客觀陳述「僅僅、只有」，後面多接肯定句，沒有特別的負面或受限情緒；「～しか～ない」則強制搭配否定形，強調「除此之外都不行」，帶有比期望少或功能受限的語氣。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "この時計では、短い返事しか送れません。",
+          "kana": "このとけいでは、みじかいへんじしかおくれません。",
+          "ruby": "この時計《とけい》では、短《みじか》い返事《へんじ》しか送《おく》れません。",
+          "zh": "這支手錶只能傳送簡短的回覆而已。",
+          "audioPath": "data/audio/2026-12-25/grammar_g-shika-nai_cmain1.mp3"
+        },
+        {
+          "ja": "この古い時計では、時間を見ることしかできません。",
+          "kana": "このふるいとけいでは、じかんをみることしかできません。",
+          "ruby": "この古《ふる》い時計《とけい》では、時間《じかん》を見《み》ることしかできません。",
+          "zh": "這支舊手錶只能用來看時間而已。",
+          "audioPath": "data/audio/2026-12-25/grammar_g-shika-nai_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "今は通知を見るだけで、返事はスマホでします。",
+          "kana": "いまはつうちをみるだけで、へんじはすまほでします。",
+          "ruby": "今《いま》は通知《つうち》を見《み》るだけで、返事《へんじ》はスマホでします。",
+          "zh": "現在只是看看通知，回覆還是用手機。",
+          "audioPath": "data/audio/2026-12-25/grammar_g-shika-nai_ctarget1.mp3"
+        },
+        {
+          "ja": "大切な通知だけ時計でチェックします。",
+          "kana": "たいせつなつうちだけとけいでちぇっくします。",
+          "ruby": "大切《たいせつ》な通知《つうち》だけ時計《とけい》でチェックします。",
+          "zh": "我只用手錶查看重要的通知。",
+          "audioPath": "data/audio/2026-12-25/grammar_g-shika-nai_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "前の時計では、通知が届いたことしか分かりませんでした。",
+        "kana": "まえのとけいでは、つうちがとどいたことしかわかりませんでした。",
+        "ruby": "前《まえ》の時計《とけい》では、通知《つうち》が届《とど》いたことしか分《わ》かりませんでした。",
+        "zh": "以前的手錶只能知道有通知送達而已。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-tsuuchi",
+          "v-todoku"
+        ],
+        "grammarIds": [
+          "g-shika-nai"
+        ],
+        "audioPath": "data/audio/2026-12-25/example_E02.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "今までは届くメッセージを見ることしかできませんでしたが、これからは時計を自由に変えられます。",
+        "kana": "いままではとどくめっせーじをみることしかできませんでしたが、これからはとけいをじゆうにかえられます。",
+        "ruby": "今《いま》までは届《とど》くメッセージを見《み》ることしかできませんでしたが、これからは時計《とけい》を自由《じゆう》に変《か》えられます。",
+        "zh": "到現在為止都只能看送達的訊息而已，但今後可以自由更換手錶了。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-todoku",
+          "v-jiyuu"
+        ],
+        "grammarIds": [
+          "g-shika-nai"
+        ],
+        "audioPath": "data/audio/2026-12-25/example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-shi",
+    "pattern": "～し",
+    "tier": "support",
+    "level": "N4",
+    "connection": "動詞・イ形容詞普通形 ／ ナ形容詞・名詞＋だ ＋ し",
+    "meaning": "而且～、又～（列舉多個理由或優點）",
+    "nuance": "用來並排兩個以上的原因、條件或優點，常搭配助詞「も」使用。比起單純講一個理由，語氣更柔和自然，適合用來說明為何選擇某款產品或服務。",
+    "patternAudioPath": "data/audio/2026-12-25/grammar_g-shi_pattern.mp3",
+    "demoJa": "この時計は電池も長く持つし、運動するときも軽くて楽です。",
+    "demoKana": "このとけいはでんちもながくもつし、うんどうするときもかるくてらくです。",
+    "demoRuby": "この時計《とけい》は電池《でんち》も長《なが》く持《も》つし、運動《うんどう》するときも軽《かる》くて楽《らく》です。",
+    "demoZh": "這支手錶電池很耐用，而且運動的時候也很輕便好戴。",
+    "demoAudioPath": "data/audio/2026-12-25/grammar_g-shi_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E04",
+      "E05",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "この時計は電池も長く持つし、通知もすぐ読めます。",
+        "kana": "このとけいはでんちもながくもつし、つうちもすぐよめます。",
+        "ruby": "この時計《とけい》は電池《でんち》も長《なが》く持《も》つし、通知《つうち》もすぐ読《よ》めます。",
+        "zh": "這支手錶電池很耐用，而且也能馬上閱讀通知。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-denchi",
+          "v-tsuuchi"
+        ],
+        "grammarIds": [
+          "g-shi"
+        ],
+        "audioPath": "data/audio/2026-12-25/example_E04.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "外でよく運動するし、軽い時計が欲しかったです。",
+        "kana": "そとでよくうんどうするし、かるいとけいがほしかったです。",
+        "ruby": "外《そと》でよく運動《うんどう》するし、軽《かる》い時計《とけい》が欲《ほ》しかったです。",
+        "zh": "我常在戶外運動，而且也想要一支輕便的手錶。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-undou-suru",
+          "v-tokei"
+        ],
+        "grammarIds": [
+          "g-shi"
+        ],
+        "audioPath": "data/audio/2026-12-25/example_E05.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "運動する人にもいいし、電池も一週間くらい持ちます。",
+        "kana": "うんどうするひとにもいいし、でんちもいっしゅうかんくらいもちます。",
+        "ruby": "運動《うんどう》する人《ひと》にもいいし、電池《でんち》も一週間《いっしゅうかん》くらい持《も》ちます。",
+        "zh": "對有在運動的人來說很適合，而且電池也能撐大約一週。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-undou-suru",
+          "v-denchi"
+        ],
+        "grammarIds": [
+          "g-shi"
+        ],
+        "audioPath": "data/audio/2026-12-25/example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ni-totte",
+    "pattern": "～にとって",
+    "tier": "core",
+    "level": "N3",
+    "connection": "名詞＋にとって（は／も）",
+    "meaning": "對⋯⋯而言；從⋯⋯的立場來看",
+    "nuance": "用來表示以某個人、團體或身份為基準來做價值判斷，後方常接評價性詞彙（如便利、重要、困難等）。在討論科技法規與消費者權益時非常實用。",
+    "patternAudioPath": "data/audio/2026-12-25/adv_grammar_g-ni-totte_pattern.mp3",
+    "demoJa": "毎日のように走る人にとって、電池が長持ちする腕時計は欠かせない存在だ。",
+    "demoKana": "まいにちのようにはしるひとにとって、でんちがながもちするうでどけいはかかせないそんざいだ。",
+    "demoRuby": "毎《まい》日《にち》のように走《はし》る人《ひと》にとって、電《でん》池《ち》が長《なが》持《も》ちする腕《うで》時《ど》計《けい》は欠《か》かせない存《そん》在《ざい》だ。",
+    "demoZh": "對幾乎每天跑步的人而言，電池續航力強的手錶是不可或缺的存在。",
+    "demoAudioPath": "data/audio/2026-12-25/adv_grammar_g-ni-totte_demo.mp3",
+    "contrast": {
+      "target": "～について",
+      "difference": "「～にとって」強調「從某人或某立場來看待的感受與評價」（例如對消費者而言很有利）；「～について」則表示「關於某個主題進行說明、調查或討論」，兩者表達的焦點不同，不可混淆。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "この仕組みの変更は、利用者にとって大きな前進だ。",
+          "kana": "このしくみのへんこうは、りようしゃにとっておおきなぜんしんだ。",
+          "ruby": "この仕《し》組《く》みの変《へん》更《こう》は、利《り》用《よう》者《しゃ》にとって大《おお》きな前《ぜん》進《しん》だ。",
+          "zh": "這項機制的改變，對使用者而言是一大進步。",
+          "audioPath": "data/audio/2026-12-25/adv_grammar_g-ni-totte_cmain1.mp3"
+        },
+        {
+          "ja": "出張が多い社員にとって、通知をすぐ見られる時計はとても便利だ。",
+          "kana": "しゅっちょうがおおいしゃいんにとって、つうちをすぐみられるとけいはとてもべんりだ。",
+          "ruby": "出《しゅっ》張《ちょう》が多《おお》い社《しゃ》員《いん》にとって、通《つう》知《ち》をすぐ見《み》られる時《と》計《けい》はとても便《べん》利《り》だ。",
+          "zh": "對經常出差的員工而言，能立刻看到通知的手錶非常方便。",
+          "audioPath": "data/audio/2026-12-25/adv_grammar_g-ni-totte_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "新しい法律の内容について、専門家が詳しく解説した。",
+          "kana": "あたらしいほうりつのないようについて、せんもんかがくわしくかいせつした。",
+          "ruby": "新《あたら》しい法《ほう》律《りつ》の内《ない》容《よう》について、専《せん》門《もん》家《か》が詳《くわ》しく解《かい》説《せつ》した。",
+          "zh": "關於新法律的內容，專家進行了詳細解說。",
+          "audioPath": "data/audio/2026-12-25/adv_grammar_g-ni-totte_ctarget1.mp3"
+        },
+        {
+          "ja": "今度の会議では、スマートウォッチの安全性について話し合う。",
+          "kana": "こんどのかいぎでは、すまーとうぉっちのあんぜんせいについてはなしあう。",
+          "ruby": "今《こん》度《ど》の会《かい》議《ぎ》では、スマートウォッチの安《あん》全《ぜん》性《せい》について話《はな》し合《あ》う。",
+          "zh": "下次的會議將針對智慧手錶的安全性進行討論。",
+          "audioPath": "data/audio/2026-12-25/adv_grammar_g-ni-totte_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "企業間の公正な競争が進み、利用上の制限が減ることは消費者にとって大きな利点だ。",
+        "kana": "きぎょうかんのこうせいなきょうそうがすすみ、りようじょうのせいげんがへることはしょうひしゃにとっておおきなりてんだ。",
+        "ruby": "企《き》業《ぎ》間《かん》の公《こう》正《せい》な競《きょう》争《そう》が進《すす》み、利《り》用《よう》上《じょう》の制《せい》限《げん》が減《へ》ることは消《しょう》費《ひ》者《しゃ》にとって大《おお》きな利《り》点《てん》だ。",
+        "zh": "企業間的公平競爭有所進展、使用上的限制減少，對消費者而言是一大優點。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-seigen",
+          "v-kyoso"
+        ],
+        "grammarIds": [
+          "g-ni-totte"
+        ],
+        "audioPath": "data/audio/2026-12-25/adv_example_E03.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "電池性能やデザインを重視する利用者にとって、メーカー同士の競争が活発になるのは喜ばしい。",
+        "kana": "でんちせいのうやでざいんをじゅうしするりようしゃにとって、めーかーどうしのきょうそうがかっぱつになるのはよろこばしい。",
+        "ruby": "電《でん》池《ち》性《せい》能《のう》やデザインを重《じゅう》視《し》する利《り》用《よう》者《しゃ》にとって、メーカー同《どう》士《し》の競《きょう》争《そう》が活《かっ》発《ぱつ》になるのは喜《よろこ》ばしい。",
+        "zh": "對重視電池效能與外型設計的使用者而言，各家廠商之間的競爭變得更加活躍是一件值得高興的事。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-denchi",
+          "v-kyoso"
+        ],
+        "grammarIds": [
+          "g-ni-totte"
+        ],
+        "audioPath": "data/audio/2026-12-25/adv_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-gachi",
+    "pattern": "～がちだ",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞ます形去ます／名詞＋がちだ・がちな＋名詞",
+    "meaning": "往往會⋯⋯；容易⋯⋯",
+    "nuance": "表示經常出現某種傾向或狀態，多帶有消極、不理想或無意識間重複發生的語氣（如容易忘記、常生病、容易拖延），適合描述日常數位生活習慣。",
+    "patternAudioPath": "data/audio/2026-12-25/adv_grammar_g-gachi_pattern.mp3",
+    "demoJa": "移動中は周囲に気を取られて、大切な通知に気づくのが遅れがちだ。",
+    "demoKana": "いどうちゅうはしゅういにきをとられて、たいせつなつうちにきづくのがおくれがちだ。",
+    "demoRuby": "移《い》動《どう》中《ちゅう》は周《しゅう》囲《い》に気《き》を取《と》られて、大《たい》切《せつ》な通《つう》知《ち》に気《き》づくのが遅《おく》れがちだ。",
+    "demoZh": "通勤移動時注意力容易被周遭分散，往往會太晚才發現重要通知。",
+    "demoAudioPath": "data/audio/2026-12-25/adv_grammar_g-gachi_demo.mp3",
+    "contrast": {
+      "target": "～ことがある",
+      "difference": "「～がちだ」強調「頻繁、很容易傾向於發生某件不太好的事」；「～ことがある」僅客觀陳述「有時會發生某事」，頻率較低，也不帶固定好壞傾向。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "予定が詰まると、家族への返信を後回しにしがちだ。",
+          "kana": "よていがつまると、かぞくへのへんしんをあとまわしにしがちだ。",
+          "ruby": "予《よ》定《てい》が詰《つ》まると、家《か》族《ぞく》への返《へん》信《しん》を後《あと》回《まわ》しにしがちだ。",
+          "zh": "行程一排滿，就很容易把回覆家人的訊息往後拖。",
+          "audioPath": "data/audio/2026-12-25/adv_grammar_g-gachi_cmain1.mp3"
+        },
+        {
+          "ja": "画面ばかり見ていると、運動不足になりがちなので注意が必要だ。",
+          "kana": "がめんばかりみていると、うんどうぶそくになりがちなのでちゅういがひつようだ。",
+          "ruby": "画《が》面《めん》ばかり見《み》ていると、運《うん》動《どう》不《ぶ》足《そく》になりがちなので注《ちゅう》意《い》が必《ひつ》要《よう》だ。",
+          "zh": "一直盯著螢幕看容易導致運動不足，因此需要多加留意。",
+          "audioPath": "data/audio/2026-12-25/adv_grammar_g-gachi_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "休日の朝は、腕時計を外してゆっくり過ごすことがある。",
+          "kana": "きゅうじつのあさは、うでどけいをはずしてゆっくりすごすことがある。",
+          "ruby": "休《きゅう》日《じつ》の朝《あさ》は、腕《うで》時《ど》計《けい》を外《はず》してゆっくり過《す》ごすことがある。",
+          "zh": "假日的早上，有時候會摘下手錶悠閒地度過。",
+          "audioPath": "data/audio/2026-12-25/adv_grammar_g-gachi_ctarget1.mp3"
+        },
+        {
+          "ja": "電波が弱い場所では、メッセージの到着が少し遅れることがある。",
+          "kana": "でんぱがよわいばしょでは、めっせーじのとうちゃくがすこしおくれることがある。",
+          "ruby": "電《でん》波《ぱ》が弱《よわ》い場《ば》所《しょ》では、メッセージの到《とう》着《ちゃく》が少《すこ》し遅《おく》れることがある。",
+          "zh": "在訊號較弱的地方，訊息偶爾會稍微晚一點收到。",
+          "audioPath": "data/audio/2026-12-25/adv_grammar_g-gachi_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "会議が長引くと、届いた通知にすぐ返信するのを忘れがちだ。",
+        "kana": "かいぎがながびくと、とどいたつうちにすぐへんしんするのをわすれがちだ。",
+        "ruby": "会《かい》議《ぎ》が長《なが》引《び》くと、届《とど》いた通《つう》知《ち》にすぐ返《へん》信《しん》するのを忘《わす》れがちだ。",
+        "zh": "會議一拖長，就容易忘記立刻回覆收到的通知。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-tsuchi",
+          "v-henshin-suru"
+        ],
+        "grammarIds": [
+          "g-gachi"
+        ],
+        "audioPath": "data/audio/2026-12-25/adv_example_E01.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "電車内でスマートフォンを取り出しにくいと、緊急の通知を見逃しがちになる。",
+        "kana": "でんしゃないですまーとふぉんをとりだしにくいと、きんきゅうのつうちをみのがしがちになる。",
+        "ruby": "電《でん》車《しゃ》内《ない》でスマートフォンを取《と》り出《だ》しにくいと、緊《きん》急《きゅう》の通《つう》知《ち》を見《み》逃《のが》しがちになる。",
+        "zh": "在電車內若不方便拿出智慧型手機，往往容易錯過緊急通知。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-tsuchi",
+          "v-toridasu"
+        ],
+        "grammarIds": [
+          "g-gachi"
+        ],
+        "audioPath": "data/audio/2026-12-25/adv_example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-mama",
+    "pattern": "～まま",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞た形／ない形＋まま、名詞＋のまま",
+    "meaning": "保持⋯⋯狀態；就這樣直接⋯⋯",
+    "nuance": "表示維持前一個動作完成後的狀態，或是維持原本未變的狀態，直接進行下一個動作。本課副標題「そのまま」即為其常用副詞形式。",
+    "patternAudioPath": "data/audio/2026-12-25/adv_grammar_g-mama_pattern.mp3",
+    "demoJa": "スマートフォンをポケットに入れたまま、手元の時計で天気を見られる。",
+    "demoKana": "すまーとふぉんをぽけっとにいれたまま、てもとのとけいでてんきをみられる。",
+    "demoRuby": "スマートフォンをポケットに入《い》れたまま、手《て》元《もと》の時《と》計《けい》で天《てん》気《き》を見《み》られる。",
+    "demoZh": "不用把智慧型手機從口袋拿出來，維持放著的狀態就能用手腕上的手錶看天氣。",
+    "demoAudioPath": "data/audio/2026-12-25/adv_grammar_g-mama_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E02",
+      "E06",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-25"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "スマートフォンをバッグから取り出さないまま、腕時計で直接返事ができると助かる。",
+        "kana": "すまーとふぉんをばっぐからとりださないまま、うでどけいでちょくせつへんじができるとたすかる。",
+        "ruby": "スマートフォンをバッグから取《と》り出《だ》さないまま、腕《うで》時《ど》計《けい》で直《ちょく》接《せつ》返《へん》事《じ》ができると助《たす》かる。",
+        "zh": "如果能不把智慧型手機從包包裡拿出來，直接用智慧手錶回覆，真的會幫大忙。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-toridasu",
+          "v-chokusetsu"
+        ],
+        "grammarIds": [
+          "g-mama"
+        ],
+        "audioPath": "data/audio/2026-12-25/adv_example_E02.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "料理で手が離せない時は、時計をつけたまま音声で直接返信するととても効率がいい。",
+        "kana": "りょうりでてがはなせないときは、とけいをつけたままおんせいでちょくせつへんしんするととてもこうりつがいい。",
+        "ruby": "料《り》理《り》で手《て》が離《はな》せない時《とき》は、時《と》計《けい》をつけたまま音《おん》声《せい》で直《ちょく》接《せつ》返《へん》信《しん》するととても効《こう》率《りつ》がいい。",
+        "zh": "做菜手邊走不開時，就這樣戴著手錶直接用語音回覆，效率非常高。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-chokusetsu",
+          "v-henshin-suru"
+        ],
+        "grammarIds": [
+          "g-mama"
+        ],
+        "audioPath": "data/audio/2026-12-25/adv_example_E06.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "他社の製品を身につけたまま、制限を気にせず使える日が待ち遠しい。",
+        "kana": "たしゃのせいひんをみにつけたまま、せいげんをきにせずつかえるひがまちどおしい。",
+        "ruby": "他《た》社《しゃ》の製《せい》品《ひん》を身《み》につけたまま、制《せい》限《げん》を気《き》にせず使《つか》える日《ひ》が待《ま》ち遠《どお》しい。",
+        "zh": "令人期待不用在意限制、就這樣配戴著其他品牌的產品就能使用的那一天。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-mi-ni-tsukeru",
+          "v-seigen"
+        ],
+        "grammarIds": [
+          "g-mama"
+        ],
+        "audioPath": "data/audio/2026-12-25/adv_example_E07.mp3"
+      }
+    ]
   }
 ];
