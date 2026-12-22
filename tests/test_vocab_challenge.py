@@ -53,9 +53,22 @@ class TestVocabChallenge(unittest.TestCase):
             "renderVocabChallengeView",
             "openChallengeSubcategoryModal",
             "openChallengeFlashcards",
+            "openChallengeMatchModal",
             "loadChallengeStage",
+            "loadStageChallengeWords",
+            "js-vc-back-overview",
+            "js-vc-stage-match",
+            "js-vc-start-match",
+            "js-vc-boss-basic",
+            "js-vc-boss-timed",
+            "timeLimitSec: 60",
+            "requeueOnError: true",
         ):
             self.assertIn(sym, app_js)
+
+        quiz_js = (PROJECT_ROOT / "js" / "quiz_engine.js").read_text(encoding="utf-8")
+        for sym in ("requeueOnError", "timeLimitSec", "vc-requeue-banner", "onComplete"):
+            self.assertIn(sym, quiz_js)
 
         prog_js = (PROJECT_ROOT / "js" / "progress.js").read_text(encoding="utf-8")
         for sym in (
@@ -63,6 +76,8 @@ class TestVocabChallenge(unittest.TestCase):
             "toggleChallengeStar",
             "getChallengeStats",
             "buildChallengeQueue",
+            "getChallengeBossStats",
+            "recordChallengeBossClear",
         ):
             self.assertIn(sym, prog_js)
 

@@ -54,6 +54,7 @@
   var CHART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="6"/><rect x="11" y="7" width="3" height="10"/><rect x="16" y="4" width="3" height="13"/></svg>';
   var HISTORY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
   var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9L12 3z"/></svg>';
+  var MATCH_GAME_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="13" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="7" height="7" rx="1.5"/><path d="M10 7.5h4M10 16.5h4"/></svg>';
   var CHEVRON_SVG = '<svg class="compact-entry-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
   var appState = {
@@ -69,10 +70,11 @@
     nbFilter: "all",       // "all" | "bookmarked" | "frequent"
     nbLevel: "ALL",
     nbQuery: "",
-    nbChallengeStage: "stage_1",
+    nbChallengeStage: null, // null (overview) | "stage_1".."stage_4" | "stage_5" (boss)
     nbChallengeMode: "ja2zh",  // "ja2zh" | "zh2ja" | "audio"
     nbChallengeAutoPlay: true,
     challengeStageCache: {},
+    activeModalCleanup: null,
     activePagerCtl: null
   };
 
@@ -199,6 +201,17 @@
       };
       script.onerror = function () { reject(new Error("無法載入單字挑戰檔案：" + stageId)); };
       document.head.appendChild(script);
+    });
+  }
+
+  function loadStageChallengeWords(stageId) {
+    return loadChallengeStage(stageId).then(function (bundle) {
+      var subs = (bundle && bundle.subcategories) || {};
+      var all = [];
+      Object.keys(subs).forEach(function (sid) {
+        all = all.concat(subs[sid] || []);
+      });
+      return all;
     });
   }
 
@@ -335,9 +348,17 @@
   // -------------------------------------------------------------------------
   // Modal Helpers
   // -------------------------------------------------------------------------
+  function runModalCleanup() {
+    if (typeof appState.activeModalCleanup === "function") {
+      try { appState.activeModalCleanup(); } catch (_e) {}
+    }
+    appState.activeModalCleanup = null;
+  }
+
   function openModal(title, bodyHtml, onBind) {
     var root = document.getElementById("modal-root");
     if (!root) return;
+    runModalCleanup();
     root.innerHTML =
       '<div class="modal-card">' +
       '<div class="modal-head">' +
@@ -349,12 +370,16 @@
     root.classList.remove("is-hidden");
     root.querySelector(".js-modal-close").addEventListener("click", closeModal);
     root.onclick = function (ev) { if (ev.target === root) closeModal(); };
-    if (typeof onBind === "function") onBind(root.querySelector(".js-modal-body"));
+    if (typeof onBind === "function") {
+      var cleanup = onBind(root.querySelector(".js-modal-body"));
+      if (typeof cleanup === "function") appState.activeModalCleanup = cleanup;
+    }
   }
 
   function closeModal() {
     var root = document.getElementById("modal-root");
     if (!root) return;
+    runModalCleanup();
     if (global.JP_AUDIO) global.JP_AUDIO.stop();
     root.classList.add("is-hidden");
     root.innerHTML = "";
@@ -2067,7 +2092,12 @@
     main.innerHTML = html.join("");
 
     main.querySelectorAll(".js-nb-kind").forEach(function (b) {
-      b.addEventListener("click", function () { appState.nbKind = b.getAttribute("data-kind"); renderNotebookTab(main); });
+      b.addEventListener("click", function () {
+        var nextKind = b.getAttribute("data-kind");
+        appState.nbKind = nextKind;
+        if (nextKind === "challenge") appState.nbChallengeStage = null;
+        renderNotebookTab(main);
+      });
     });
     main.querySelectorAll(".js-nb-filter").forEach(function (b) {
       b.addEventListener("click", function () { appState.nbFilter = b.getAttribute("data-f"); renderNotebookTab(main); });
@@ -2184,12 +2214,82 @@
   }
 
   // -------------------------------------------------------------------------
-  // Vocab Challenge (4 Stages x 40 Subcategories Life Flashcards)
+  // Vocab Challenge (5 Stages: 4 Content Stages x 40 Subcategories + Boss Stage)
   // -------------------------------------------------------------------------
+  function buildChallengeMatchData(words) {
+    var pool = [];
+    var audioMapByWord = {};
+    (words || []).forEach(function (w) {
+      if (!w || !w.word || !w.meaning) return;
+      var ja = String(w.word).trim();
+      var zh = String(w.meaning).trim();
+      if (!ja || !zh) return;
+      if (w.audioPath && !audioMapByWord[ja]) {
+        audioMapByWord[ja] = w.audioPath;
+      }
+      pool.push({
+        ja: ja,
+        reading: w.reading || "",
+        zh: zh,
+        audioPath: w.audioPath || "",
+        preferred: true
+      });
+    });
+    return { pool: pool, audioMapByWord: audioMapByWord };
+  }
+
+  function openChallengeMatchModal(opts) {
+    var data = buildChallengeMatchData(opts.words || []);
+    if (data.pool.length < 2) {
+      toast("可配對的單字數量不足。");
+      return;
+    }
+    var count = Math.min(opts.targetCount || 20, data.pool.length);
+    var body = '<div id="vc-match-slot"></div>';
+    if (typeof opts.onBack === "function") {
+      body += '<div style="margin-top:12px;"><button type="button" class="btn btn-sm js-vcm-back" style="width:100%;">' + esc(opts.backLabel || "返回") + '</button></div>';
+    }
+
+    openModal(opts.title || "閃卡配對遊戲", body, function (box) {
+      var slot = box.querySelector("#vc-match-slot");
+      var hideReading = global.JP_PROGRESS.getPrefs().showRuby === false;
+      var ctl = global.JP_QUIZ.mountMatchPairsCard(slot, {
+        badgeLabel: opts.badgeLabel || "閃卡配對",
+        hideReviewBadge: true,
+        promptZh: opts.promptZh || ("隨機抽選 " + count + " 組單字，點選對應日文與中文卡片快速配對消除（左右皆可先點）"),
+        pairs: [],
+        reviewPool: data.pool,
+        targetCount: count,
+        audioMapByWord: data.audioMapByWord,
+        hideReading: hideReading,
+        requeueOnError: Boolean(opts.requeueOnError),
+        timeLimitSec: opts.timeLimitSec || 0,
+        explanation: opts.explanation || "",
+        onComplete: opts.onComplete
+      });
+      var backBtn = box.querySelector(".js-vcm-back");
+      if (backBtn && typeof opts.onBack === "function") {
+        backBtn.addEventListener("click", function () {
+          if (ctl && typeof ctl.destroy === "function") ctl.destroy();
+          opts.onBack();
+        });
+      }
+      return function () {
+        if (ctl && typeof ctl.destroy === "function") ctl.destroy();
+      };
+    });
+  }
+
   function renderVocabChallengeView(main, challengeIdx) {
     var stages = challengeIdx.stages || [];
-    var activeStage = stages.find(function (s) { return s.id === appState.nbChallengeStage; }) || stages[0];
-    if (activeStage) appState.nbChallengeStage = activeStage.id;
+    var activeStageId = appState.nbChallengeStage;
+    var activeStage = activeStageId && activeStageId !== "stage_5"
+      ? stages.find(function (s) { return s.id === activeStageId; }) || null
+      : null;
+    if (activeStageId && activeStageId !== "stage_5" && !activeStage) {
+      activeStageId = null;
+      appState.nbChallengeStage = null;
+    }
 
     var allWordIds = [];
     stages.forEach(function (st) {
@@ -2199,75 +2299,144 @@
     });
     var overall = global.JP_PROGRESS.getChallengeStats(allWordIds);
     var weakCount = overall.learning + overall.familiar;
+    var bossStats = global.JP_PROGRESS.getChallengeBossStats();
 
     var html = [];
     html.push('<section class="paper-sheet">');
     html.push('<div class="cal-header" style="flex-wrap:wrap;">');
-    html.push('<div><h2 class="section-heading" style="margin:0;">生活單字挑戰・4 大關 40 小類</h2><p class="section-sub" style="margin:2px 0 0;">從採買食材、餐廳點餐到超商藥妝與就醫救急，搭配短句與間隔重複閃卡記憶。</p></div>');
+    html.push('<div><h2 class="section-heading" style="margin:0;">生活單字挑戰・5 大關</h2><p class="section-sub" style="margin:2px 0 0;">從採買食材、餐廳點餐到超商藥妝、就醫救急與魔王終極配對，點選關卡進入細項。</p></div>');
     html.push('<div class="seg-control">');
     html.push('<button type="button" class="seg-btn js-nb-kind" data-kind="vocab">單字庫（' + getVocabBank().length + '）</button>');
     html.push('<button type="button" class="seg-btn js-nb-kind" data-kind="grammar">文法庫（' + getGrammarBank().length + '）</button>');
     html.push('<button type="button" class="seg-btn js-nb-kind is-active" data-kind="challenge">單字挑戰（' + (challengeIdx.totalSubcategories || 40) + '）</button>');
     html.push('</div></div>');
 
-    html.push('<div class="vc-stat-strip">');
-    html.push('<div class="vc-stat-tile"><div class="vc-stat-val is-matcha">' + overall.mastered + '<span class="vc-stat-den">/' + overall.total + '</span></div><div class="vc-stat-lbl">已熟記單字</div></div>');
-    html.push('<div class="vc-stat-tile"><div class="vc-stat-val is-indigo">' + overall.due + '</div><div class="vc-stat-lbl">今日待複習</div></div>');
-    html.push('<div class="vc-stat-tile"><div class="vc-stat-val is-vermilion">' + overall.starred + '</div><div class="vc-stat-lbl">星號重點字</div></div>');
-    html.push('<div class="vc-stat-tile"><div class="vc-stat-val">' + (challengeIdx.readySubcategories || 0) + '<span class="vc-stat-den">/' + (challengeIdx.totalSubcategories || 40) + '</span></div><div class="vc-stat-lbl">已開放小類</div></div>');
-    html.push('</div>');
+    if (!activeStageId) {
+      // ---- Level 1: Stage Overview (5 Stages) ----
+      html.push('<div class="vc-stat-strip">');
+      html.push('<div class="vc-stat-tile"><div class="vc-stat-val is-matcha">' + overall.mastered + '<span class="vc-stat-den">/' + overall.total + '</span></div><div class="vc-stat-lbl">已熟記單字</div></div>');
+      html.push('<div class="vc-stat-tile"><div class="vc-stat-val is-indigo">' + overall.due + '</div><div class="vc-stat-lbl">今日待複習</div></div>');
+      html.push('<div class="vc-stat-tile"><div class="vc-stat-val is-vermilion">' + overall.starred + '</div><div class="vc-stat-lbl">星號重點字</div></div>');
+      html.push('<div class="vc-stat-tile"><div class="vc-stat-val">' + (challengeIdx.readySubcategories || 0) + '<span class="vc-stat-den">/' + (challengeIdx.totalSubcategories || 40) + '</span></div><div class="vc-stat-lbl">已開放小類</div></div>');
+      html.push('</div>');
 
-    html.push('<div class="nb-action-grid">');
-    html.push(
-      '<button type="button" class="nb-action-card is-indigo js-vc-due"' + (!overall.due ? " disabled" : "") + '>' +
-      '<span class="nb-action-icon">' + FLASHCARD_SVG + '</span>' +
-      '<span class="nb-action-text">' +
-      '<span class="nb-action-title">今日到期複習</span>' +
-      '<span class="nb-action-sub">' + (overall.due ? ('依間隔排程回流複習（共 ' + overall.due + ' 字）') : '目前沒有到期單字，可點下方小類開刷') + '</span>' +
-      '</span>' +
-      '<span class="nb-action-count">' + overall.due + '</span>' +
-      '</button>'
-    );
-    html.push(
-      '<button type="button" class="nb-action-card is-vermilion js-vc-weak"' + (!(weakCount || overall.starred) ? " disabled" : "") + '>' +
-      '<span class="nb-action-icon">' + STAR_SVG + '</span>' +
-      '<span class="nb-action-text">' +
-      '<span class="nb-action-title">不熟與星號加強</span>' +
-      '<span class="nb-action-sub">' + ((weakCount || overall.starred) ? '集中複習不熟、有點印象或星號標記詞' : '翻卡標記不熟或星號後即可集中複習') + '</span>' +
-      '</span>' +
-      '<span class="nb-action-count">' + (weakCount + overall.starred) + '</span>' +
-      '</button>'
-    );
-    html.push('</div>');
-
-    // 4 Stage Selector Grid
-    html.push('<div class="vc-stage-grid" role="tablist" aria-label="四大關卡">');
-    stages.forEach(function (st) {
-      var stWordIds = [];
-      (st.subcategories || []).forEach(function (sub) {
-        if (Array.isArray(sub.wordIds)) stWordIds = stWordIds.concat(sub.wordIds);
-      });
-      var stStats = global.JP_PROGRESS.getChallengeStats(stWordIds);
-      var pct = stStats.total ? Math.round((stStats.mastered / stStats.total) * 100) : 0;
-      var isAct = activeStage && st.id === activeStage.id;
+      html.push('<div class="nb-action-grid">');
       html.push(
-        '<button type="button" class="vc-stage-card js-vc-stage' + (isAct ? " is-active" : "") + '" data-stage="' + esc(st.id) + '" role="tab" aria-selected="' + (isAct ? "true" : "false") + '">' +
-        '<div class="vc-stage-top"><span class="vc-stage-badge">' + esc(st.badge) + '</span><span class="vc-stage-ready">' + st.readySubcategories + '/' + st.totalSubcategories + ' 類</span></div>' +
-        '<div class="vc-stage-title">' + esc(st.titleZh) + '</div>' +
-        '<div class="vc-stage-sub">' + esc(st.subtitleZh) + '</div>' +
-        '<div class="vc-bar-track"><div class="vc-bar-fill" style="width:' + pct + '%;"></div></div>' +
-        '<div class="vc-stage-foot">' + (stStats.total ? ('熟記 ' + stStats.mastered + ' / ' + stStats.total + ' 字') : '詞庫建置中') + '</div>' +
+        '<button type="button" class="nb-action-card is-indigo js-vc-due"' + (!overall.due ? " disabled" : "") + '>' +
+        '<span class="nb-action-icon">' + FLASHCARD_SVG + '</span>' +
+        '<span class="nb-action-text">' +
+        '<span class="nb-action-title">今日到期複習</span>' +
+        '<span class="nb-action-sub">' + (overall.due ? ('依間隔排程回流複習（共 ' + overall.due + ' 字）') : '目前沒有到期單字，可點下方關卡開刷') + '</span>' +
+        '</span>' +
+        '<span class="nb-action-count">' + overall.due + '</span>' +
         '</button>'
       );
-    });
-    html.push('</div>');
+      html.push(
+        '<button type="button" class="nb-action-card is-vermilion js-vc-weak"' + (!(weakCount || overall.starred) ? " disabled" : "") + '>' +
+        '<span class="nb-action-icon">' + STAR_SVG + '</span>' +
+        '<span class="nb-action-text">' +
+        '<span class="nb-action-title">不熟與星號加強</span>' +
+        '<span class="nb-action-sub">' + ((weakCount || overall.starred) ? '集中複習不熟、有點印象或星號標記詞' : '翻卡標記不熟或星號後即可集中複習') + '</span>' +
+        '</span>' +
+        '<span class="nb-action-count">' + (weakCount + overall.starred) + '</span>' +
+        '</button>'
+      );
+      html.push('</div>');
 
-    // Active Stage Subcategories
-    if (activeStage) {
+      html.push('<div class="vc-stage-grid" aria-label="五大關卡">');
+      stages.forEach(function (st) {
+        var stWordIds = [];
+        (st.subcategories || []).forEach(function (sub) {
+          if (Array.isArray(sub.wordIds)) stWordIds = stWordIds.concat(sub.wordIds);
+        });
+        var stStats = global.JP_PROGRESS.getChallengeStats(stWordIds);
+        var pct = stStats.total ? Math.round((stStats.mastered / stStats.total) * 100) : 0;
+        html.push(
+          '<button type="button" class="vc-stage-card js-vc-stage" data-stage="' + esc(st.id) + '">' +
+          '<div class="vc-stage-top"><span class="vc-stage-badge">' + esc(st.badge) + '</span><span class="vc-stage-ready">' + st.readySubcategories + '/' + st.totalSubcategories + ' 類</span></div>' +
+          '<div class="vc-stage-title">' + esc(st.titleZh) + '</div>' +
+          '<div class="vc-stage-sub">' + esc(st.subtitleZh) + '</div>' +
+          '<div class="vc-bar-track"><div class="vc-bar-fill" style="width:' + pct + '%;"></div></div>' +
+          '<div class="vc-stage-foot">' + (stStats.total ? ('熟記 ' + stStats.mastered + ' / ' + stStats.total + ' 字・點此進入 →') : '詞庫建置中・點此查看 →') + '</div>' +
+          '</button>'
+        );
+      });
+
+      // Stage 5: Boss Challenge
+      var totalBossClears = (bossStats.basic.clears || 0) + (bossStats.timed.clears || 0);
+      html.push(
+        '<button type="button" class="vc-stage-card is-boss js-vc-stage" data-stage="stage_5">' +
+        '<div class="vc-stage-top"><span class="vc-stage-badge is-boss">第五關</span><span class="vc-stage-ready">2 種試煉</span></div>' +
+        '<div class="vc-stage-title">魔王挑戰</div>' +
+        '<div class="vc-stage-sub">全分類隨機 20 牌終極配對</div>' +
+        '<div class="vc-stage-foot">' + (totalBossClears > 0 ? ('初級 ' + bossStats.basic.clears + ' 勝・限時 ' + bossStats.timed.clears + ' 勝 →') : ('全分類共 ' + (challengeIdx.totalWords || 0) + ' 字・點此挑戰 →')) + '</div>' +
+        '</button>'
+      );
+      html.push('</div>');
+    } else if (activeStageId === "stage_5") {
+      // ---- Level 2: Stage 5 Boss Challenge ----
+      html.push('<div class="vc-drill-bar">');
+      html.push('<button type="button" class="btn btn-sm js-vc-back-overview">← 返回關卡總覽</button>');
+      html.push('<span class="tag-pill tier-core">全分類題庫：共 ' + (challengeIdx.totalWords || 0) + ' 字</span>');
+      html.push('</div>');
+
+      html.push('<div class="vc-sub-header">');
+      html.push('<div><h3 class="vc-sub-heading">第五關・魔王挑戰（全分類終極配對）</h3>');
+      html.push('<div class="vc-sub-ja jp-text">全カテゴリー総当たり・ボスマッチ</div></div>');
+      html.push('</div>');
+
+      var hasBossPool = (challengeIdx.totalWords || 0) >= 2;
+      html.push('<div class="vc-boss-grid">');
+
+      // (1) 初級配對
+      html.push('<article class="vc-boss-card">');
+      html.push('<div class="vc-boss-head"><span class="vc-boss-num">試煉 01</span><span class="tag-pill">無時限・20 張清空</span></div>');
+      html.push('<h4 class="vc-boss-title">初級配對</h4>');
+      html.push('<p class="vc-boss-desc">每次從全部分類中隨機抽 20 張牌配對，答錯就放回牌堆底層，直到 20 張全部清空才算過關。</p>');
+      html.push('<div class="vc-boss-record">' + (bossStats.basic.clears > 0 ? ('已過關 <strong>' + bossStats.basic.clears + '</strong> 次' + (bossStats.basic.bestSec !== null ? (' ・ 最佳 <strong>' + bossStats.basic.bestSec.toFixed(1) + ' 秒</strong>') : '')) : '尚未過關，準備好迎接全分類試煉！') + '</div>');
+      html.push('<button type="button" class="btn btn-primary js-vc-boss-basic" style="width:100%;"' + (!hasBossPool ? " disabled" : "") + '>開始初級配對（抽 20 張）</button>');
+      html.push('</article>');
+
+      // (2) 限時速配對
+      html.push('<article class="vc-boss-card is-timed">');
+      html.push('<div class="vc-boss-head"><span class="vc-boss-num is-vermilion">試煉 02</span><span class="tag-pill tier-core">限時 60 秒・20 張清空</span></div>');
+      html.push('<h4 class="vc-boss-title">限時速配對</h4>');
+      html.push('<p class="vc-boss-desc">每次從全部分類中隨機抽 20 張牌，限時 60 秒配對完成，答錯就放回牌堆底層，直到 20 張全部清空才算過關。</p>');
+      html.push('<div class="vc-boss-record">' + (bossStats.timed.clears > 0 ? ('已過關 <strong>' + bossStats.timed.clears + '</strong> 次' + (bossStats.timed.bestSec !== null ? (' ・ 最快 <strong>' + bossStats.timed.bestSec.toFixed(1) + ' 秒</strong>') : '')) : '尚未過關，挑戰 60 秒極限清空！') + '</div>');
+      html.push('<button type="button" class="btn btn-vermilion js-vc-boss-timed" style="width:100%;"' + (!hasBossPool ? " disabled" : "") + '>開始 60 秒限時速配（抽 20 張）</button>');
+      html.push('</article>');
+
+      html.push('</div>');
+    } else if (activeStage) {
+      // ---- Level 2: Stage 1-4 Subcategories Drill-Down ----
+      var curStageWordIds = [];
+      (activeStage.subcategories || []).forEach(function (sub) {
+        if (Array.isArray(sub.wordIds)) curStageWordIds = curStageWordIds.concat(sub.wordIds);
+      });
+      var curStageStats = global.JP_PROGRESS.getChallengeStats(curStageWordIds);
+
+      html.push('<div class="vc-drill-bar">');
+      html.push('<button type="button" class="btn btn-sm js-vc-back-overview">← 返回關卡總覽</button>');
+      html.push('<span class="tag-pill">' + (curStageStats.total ? ('本關熟記 ' + curStageStats.mastered + ' / ' + curStageStats.total + ' 字') : '詞庫建置中') + '</span>');
+      html.push('</div>');
+
       html.push('<div class="vc-sub-header">');
       html.push('<div><h3 class="vc-sub-heading">' + esc(activeStage.badge) + '・' + esc(activeStage.titleZh) + '（' + esc(activeStage.subtitleZh) + '）</h3>');
       html.push('<div class="vc-sub-ja jp-text">' + esc(activeStage.subtitleJa) + '</div></div>');
       html.push('</div>');
+
+      // Stage-wide Flashcard Matching Game Banner (Requirement 3)
+      var stageReadyWords = activeStage.totalWords || 0;
+      html.push(
+        '<button type="button" class="nb-action-card is-indigo vc-stage-match-btn js-vc-stage-match" data-stage="' + esc(activeStage.id) + '"' + (stageReadyWords < 2 ? " disabled" : "") + '>' +
+        '<span class="nb-action-icon">' + MATCH_GAME_SVG + '</span>' +
+        '<span class="nb-action-text">' +
+        '<span class="nb-action-title">' + esc(activeStage.badge) + '全單字・閃卡配對遊戲</span>' +
+        '<span class="nb-action-sub">' + (stageReadyWords >= 2 ? ('從本關所有細項分類（共 ' + stageReadyWords + ' 字）隨機抽 ' + Math.min(20, stageReadyWords) + ' 組配對挑戰') : '本關細項詞庫建置中，開放後即可挑戰') + '</span>' +
+        '</span>' +
+        '<span class="nb-action-count">' + (stageReadyWords >= 2 ? (Math.min(20, stageReadyWords) + '組') : '—') + '</span>' +
+        '</button>'
+      );
 
       html.push('<div class="vc-sub-grid">');
       (activeStage.subcategories || []).forEach(function (sub) {
@@ -2301,7 +2470,9 @@
 
     main.querySelectorAll(".js-nb-kind").forEach(function (b) {
       b.addEventListener("click", function () {
-        appState.nbKind = b.getAttribute("data-kind");
+        var nextKind = b.getAttribute("data-kind");
+        appState.nbKind = nextKind;
+        if (nextKind === "challenge") appState.nbChallengeStage = null;
         renderNotebookTab(main);
       });
     });
@@ -2310,8 +2481,83 @@
       b.addEventListener("click", function () {
         appState.nbChallengeStage = b.getAttribute("data-stage");
         renderNotebookTab(main);
+        window.scrollTo({ top: 0, behavior: "instant" });
       });
     });
+
+    var backOverviewBtn = main.querySelector(".js-vc-back-overview");
+    if (backOverviewBtn) {
+      backOverviewBtn.addEventListener("click", function () {
+        appState.nbChallengeStage = null;
+        renderNotebookTab(main);
+        window.scrollTo({ top: 0, behavior: "instant" });
+      });
+    }
+
+    var stageMatchBtn = main.querySelector(".js-vc-stage-match");
+    if (stageMatchBtn && activeStage) {
+      stageMatchBtn.addEventListener("click", function () {
+        loadStageChallengeWords(activeStage.id).then(function (words) {
+          if (words.length < 2) { toast("本關尚無足夠單字可供配對。"); return; }
+          openChallengeMatchModal({
+            title: activeStage.badge + "・" + activeStage.titleZh + "（全單字閃卡配對）",
+            words: words,
+            targetCount: Math.min(20, words.length),
+            badgeLabel: activeStage.badge + "全配對"
+          });
+        }).catch(function (err) { toast(err.message || "載入關卡單字失敗"); });
+      });
+    }
+
+    var bossBasicBtn = main.querySelector(".js-vc-boss-basic");
+    if (bossBasicBtn) {
+      bossBasicBtn.addEventListener("click", function () {
+        loadAllReadyChallengeWords().then(function (allWords) {
+          if (allWords.length < 2) { toast("目前題庫字數不足。"); return; }
+          openChallengeMatchModal({
+            title: "魔王挑戰（1）初級配對",
+            words: allWords,
+            targetCount: Math.min(20, allWords.length),
+            badgeLabel: "魔王・初級配對",
+            promptZh: "全分類隨機抽 20 張牌配對，答錯就放回牌堆底層，直到 20 張全部清空才算過關！",
+            requeueOnError: true,
+            timeLimitSec: 0,
+            onComplete: function (res) {
+              if (res && res.passed) {
+                global.JP_PROGRESS.recordChallengeBossClear("basic", res.elapsedSec);
+                toast("恭喜通過魔王挑戰・初級配對！");
+                renderNotebookTab(main);
+              }
+            }
+          });
+        }).catch(function (err) { toast(err.message || "載入題庫失敗"); });
+      });
+    }
+
+    var bossTimedBtn = main.querySelector(".js-vc-boss-timed");
+    if (bossTimedBtn) {
+      bossTimedBtn.addEventListener("click", function () {
+        loadAllReadyChallengeWords().then(function (allWords) {
+          if (allWords.length < 2) { toast("目前題庫字數不足。"); return; }
+          openChallengeMatchModal({
+            title: "魔王挑戰（2）限時速配對",
+            words: allWords,
+            targetCount: Math.min(20, allWords.length),
+            badgeLabel: "魔王・限時 60 秒",
+            promptZh: "全分類隨機抽 20 張牌，限時 60 秒完成！答錯放回牌堆底層，20 張全清空即過關！",
+            requeueOnError: true,
+            timeLimitSec: 60,
+            onComplete: function (res) {
+              if (res && res.passed) {
+                global.JP_PROGRESS.recordChallengeBossClear("timed", res.elapsedSec);
+                toast("恭喜通過魔王挑戰・60 秒限時速配！");
+                renderNotebookTab(main);
+              }
+            }
+          });
+        }).catch(function (err) { toast(err.message || "載入題庫失敗"); });
+      });
+    }
 
     var dueBtn = main.querySelector(".js-vc-due");
     if (dueBtn) {
@@ -2395,6 +2641,9 @@
       if (weakQ.length > 0) {
         body.push('<button type="button" class="btn js-vc-start-weak" style="width:100%;">只練不熟與星號（' + weakQ.length + ' 張）</button>');
       }
+      if (words.length >= 2) {
+        body.push('<button type="button" class="btn btn-vermilion js-vc-start-match" style="width:100%;">閃卡配對遊戲（隨機抽 ' + Math.min(20, words.length) + ' 組）</button>');
+      }
       body.push('<button type="button" class="btn btn-sm js-vc-browse" style="width:100%;">檢視本類全部單字表（' + words.length + ' 字）</button>');
       body.push('</div>');
 
@@ -2420,6 +2669,19 @@
         if (bw) {
           bw.addEventListener("click", function () {
             openChallengeFlashcards(sub.nameZh + "・重點加強", weakQ.slice(), onRefresh, function () { openChallengeSubcategoryModal(sub, words, onRefresh); });
+          });
+        }
+        var bm = box.querySelector(".js-vc-start-match");
+        if (bm) {
+          bm.addEventListener("click", function () {
+            openChallengeMatchModal({
+              title: sub.nameZh + "・閃卡配對遊戲",
+              words: words,
+              targetCount: Math.min(20, words.length),
+              badgeLabel: sub.nameZh + "配對",
+              backLabel: "返回「" + sub.nameZh + "」挑戰設定",
+              onBack: function () { openChallengeSubcategoryModal(sub, words, onRefresh); }
+            });
           });
         }
         box.querySelector(".js-vc-browse").addEventListener("click", function () {

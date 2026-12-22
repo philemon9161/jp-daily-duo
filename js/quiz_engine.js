@@ -555,12 +555,17 @@
   // - Timer & Replay challenge
   // -------------------------------------------------------------------------
   function mountMatchPairsCard(container, config) {
-    // config: { level, promptZh, pairs, reviewPool?, targetCount?, audioMapByWord?, hideReading?, explanation, onResult }
+    // config: { level?, badgeLabel?, hideReviewBadge?, promptZh?, pairs, reviewPool?, targetCount?,
+    //           audioMapByWord?, hideReading?, requeueOnError?, timeLimitSec?, explanation?, onResult?, onComplete? }
     var basePairsRaw = Array.isArray(config.pairs) ? config.pairs : [];
     var reviewPoolRaw = Array.isArray(config.reviewPool) ? config.reviewPool : [];
     var targetCount = typeof config.targetCount === "number" && config.targetCount > 0
       ? config.targetCount
       : Math.max(basePairsRaw.length, reviewPoolRaw.length > 0 ? 20 : basePairsRaw.length);
+    var requeueOnError = Boolean(config.requeueOnError);
+    var timeLimitSec = typeof config.timeLimitSec === "number" && config.timeLimitSec > 0 ? config.timeLimitSec : 0;
+    var badgeLabel = config.badgeLabel || "節奏配對";
+    var hideReviewBadge = Boolean(config.hideReviewBadge);
 
     var audioMap = Object.assign({}, config.audioMapByWord || {});
     reviewPoolRaw.forEach(function (item) {
@@ -582,9 +587,12 @@
     var selectedRightSlot = null;
     var matchedCount = 0;
     var mistakes = 0;
+    var requeuedCount = 0;
+    var requeueNotice = "";
     var combo = 0;
     var maxCombo = 0;
     var finished = false;
+    var timedOut = false;
     var reportedOnce = false;
     var startedAt = null;
     var elapsedSec = 0;
@@ -680,10 +688,42 @@
       if (startedAt !== null || finished) return;
       startedAt = Date.now();
       timerHandle = setInterval(function () {
-        if (finished) { stopTimer(); return; }
+        if (finished || !container.isConnected) { stopTimer(); return; }
         elapsedSec = (Date.now() - startedAt) / 1000;
         var el = container.querySelector(".js-match-timer");
-        if (el) el.textContent = elapsedSec.toFixed(1) + " 秒";
+        if (timeLimitSec > 0) {
+          var leftSec = Math.max(0, timeLimitSec - elapsedSec);
+          if (el) {
+            el.textContent = "剩餘 " + leftSec.toFixed(1) + " 秒";
+            el.classList.toggle("is-urgent", leftSec <= 10);
+          }
+          if (leftSec <= 0) {
+            finished = true;
+            timedOut = true;
+            lockInput = false;
+            stopTimer();
+            playSfx("error", 0);
+            if (!reportedOnce && typeof config.onResult === "function") {
+              reportedOnce = true;
+              config.onResult(false);
+            }
+            if (typeof config.onComplete === "function") {
+              config.onComplete({
+                passed: false,
+                timedOut: true,
+                matchedCount: matchedCount,
+                total: activePairs.length,
+                mistakes: mistakes,
+                requeuedCount: requeuedCount,
+                elapsedSec: timeLimitSec,
+                maxCombo: maxCombo
+              });
+            }
+            render();
+          }
+        } else if (el) {
+          el.textContent = elapsedSec.toFixed(1) + " 秒";
+        }
       }, 100);
     }
 
@@ -700,9 +740,12 @@
       selectedRightSlot = null;
       matchedCount = 0;
       mistakes = 0;
+      requeuedCount = 0;
+      requeueNotice = "";
       combo = 0;
       maxCombo = 0;
       finished = false;
+      timedOut = false;
       startedAt = null;
       elapsedSec = 0;
       lockInput = false;
@@ -730,11 +773,13 @@
         combo++;
         if (combo > maxCombo) maxCombo = combo;
         matchedCount++;
+        requeueNotice = "";
         playSfx("match", combo);
         fxState = { okL: lSlotIdx, okR: rSlotIdx, errL: null, errR: null, refillL: null, refillR: null };
         render();
 
         setTimeout(function () {
+          if (finished || !container.isConnected) return;
           if (queue.length > 0) {
             var nextPair = queue.shift();
             leftSlots[lSlotIdx] = { pair: nextPair, cleared: false };
@@ -761,12 +806,25 @@
 
           if (matchedCount >= activePairs.length) {
             finished = true;
+            timedOut = false;
             stopTimer();
             elapsedSec = startedAt ? (Date.now() - startedAt) / 1000 : 0;
             playSfx("clear", combo);
             if (!reportedOnce && typeof config.onResult === "function") {
               reportedOnce = true;
-              config.onResult(mistakes === 0);
+              config.onResult(requeueOnError ? true : mistakes === 0);
+            }
+            if (typeof config.onComplete === "function") {
+              config.onComplete({
+                passed: true,
+                timedOut: false,
+                matchedCount: matchedCount,
+                total: activePairs.length,
+                mistakes: mistakes,
+                requeuedCount: requeuedCount,
+                elapsedSec: elapsedSec,
+                maxCombo: maxCombo
+              });
             }
           }
           lockInput = false;
@@ -775,11 +833,63 @@
       } else {
         mistakes++;
         combo = 0;
+        if (requeueOnError) {
+          requeueNotice = "答錯！「" + lItem.pair.ja + "」已放回牌堆底層";
+        }
         playSfx("error", 0);
         fxState = { okL: null, okR: null, errL: lSlotIdx, errR: rSlotIdx, refillL: null, refillR: null };
         render();
         setTimeout(function () {
-          fxState = { okL: null, okR: null, errL: null, errR: null, refillL: null, refillR: null };
+          if (finished || !container.isConnected) return;
+          if (requeueOnError) {
+            var matchRIdx = -1;
+            for (var ri = 0; ri < rightSlots.length; ri++) {
+              if (!rightSlots[ri].cleared && rightSlots[ri].pair.id === lItem.pair.id) {
+                matchRIdx = ri;
+                break;
+              }
+            }
+            if (queue.length > 0 && matchRIdx !== -1) {
+              var wrongPair = lItem.pair;
+              queue.push(wrongPair);
+              requeuedCount++;
+              var replacement = queue.shift();
+              leftSlots[lSlotIdx] = { pair: replacement, cleared: false };
+              rightSlots[matchRIdx] = { pair: replacement, cleared: false };
+              var activeRightIdx = [];
+              rightSlots.forEach(function (s, idx) {
+                if (!s.cleared && idx !== matchRIdx) activeRightIdx.push(idx);
+              });
+              var placedR2 = matchRIdx;
+              if (activeRightIdx.length > 0) {
+                var swapIdx2 = activeRightIdx[Math.floor(Math.random() * activeRightIdx.length)];
+                var tmpR = rightSlots[matchRIdx];
+                rightSlots[matchRIdx] = rightSlots[swapIdx2];
+                rightSlots[swapIdx2] = tmpR;
+                placedR2 = swapIdx2;
+              }
+              fxState = { okL: null, okR: null, errL: null, errR: null, refillL: lSlotIdx, refillR: placedR2 };
+            } else {
+              requeuedCount++;
+              var activeIdx = [];
+              var activePairsOnRight = [];
+              rightSlots.forEach(function (s, idx) {
+                if (!s.cleared) {
+                  activeIdx.push(idx);
+                  activePairsOnRight.push(s.pair);
+                }
+              });
+              if (activeIdx.length > 1) {
+                var reshuffled = shuffle(activePairsOnRight);
+                activeIdx.forEach(function (slotIdx, k) {
+                  rightSlots[slotIdx] = { pair: reshuffled[k], cleared: false };
+                });
+              }
+              fxState = { okL: null, okR: null, errL: null, errR: null, refillL: null, refillR: null };
+            }
+          } else {
+            fxState = { okL: null, okR: null, errL: null, errR: null, refillL: null, refillR: null };
+          }
           lockInput = false;
           render();
         }, 420);
@@ -791,16 +901,25 @@
       var pct = activePairs.length ? Math.round((matchedCount / activePairs.length) * 100) : 100;
       var hideReading = Boolean(config.hideReading);
 
+      var cardStateCls = "";
+      if (finished) {
+        if (timedOut) cardStateCls = " is-wrong";
+        else if (requeueOnError || mistakes === 0) cardStateCls = " is-correct";
+        else cardStateCls = " is-wrong";
+      }
+
       var html = [];
-      html.push('<div class="quiz-card match-arcade' + (finished ? (mistakes === 0 ? " is-correct" : " is-wrong") : "") + '">');
+      html.push('<div class="quiz-card match-arcade' + cardStateCls + '">');
 
       // Arcade HUD bar
       html.push('<div class="match-hud">');
       html.push('<div class="card-meta-row" style="margin:0;">');
-      html.push('<span class="tag-pill tier-core">節奏配對</span>');
-      html.push('<span class="tag-pill level-' + esc(config.level) + '">' + esc(config.level) + '</span>');
+      html.push('<span class="tag-pill tier-core">' + esc(badgeLabel) + '</span>');
+      if (config.level) {
+        html.push('<span class="tag-pill level-' + esc(config.level) + '">' + esc(config.level) + '</span>');
+      }
       html.push('<span class="tag-pill">剩餘 ' + remaining + ' / ' + activePairs.length + ' 組</span>');
-      if (roundReviewCount > 0) {
+      if (roundReviewCount > 0 && !hideReviewBadge) {
         html.push('<span class="tag-pill">含過往複習 ' + roundReviewCount + ' 詞</span>');
       }
       html.push('</div>');
@@ -808,12 +927,21 @@
       if (combo >= 2) {
         html.push('<span class="combo-badge">Combo ×' + combo + '</span>');
       }
-      html.push('<span class="match-timer js-match-timer">' + elapsedSec.toFixed(1) + ' 秒</span>');
+      if (timeLimitSec > 0) {
+        var leftSecNow = Math.max(0, timeLimitSec - elapsedSec);
+        html.push('<span class="match-timer js-match-timer' + (leftSecNow <= 10 ? " is-urgent" : "") + '">剩餘 ' + leftSecNow.toFixed(1) + ' 秒</span>');
+      } else {
+        html.push('<span class="match-timer js-match-timer">' + elapsedSec.toFixed(1) + ' 秒</span>');
+      }
       html.push('</div>');
       html.push('</div>');
 
       // Progress bar
       html.push('<div class="match-progress-track"><div class="match-progress-fill" style="width:' + pct + '%;"></div></div>');
+
+      if (requeueOnError && requeueNotice && !finished) {
+        html.push('<div class="vc-requeue-banner">' + esc(requeueNotice) + '（牌堆尚有 ' + queue.length + ' 張）</div>');
+      }
 
       html.push('<div class="quiz-prompt" style="margin:10px 0 12px;">' + esc(config.promptZh || "點選對應的日文與中文卡片快速配對消除（左右皆可先點）") + '</div>');
 
@@ -855,10 +983,24 @@
       html.push('</div>');
 
       if (finished) {
-        html.push('<div class="feedback-box ' + (mistakes === 0 ? "is-ok" : "is-err") + '">');
+        var isPass = !timedOut && (requeueOnError || mistakes === 0);
+        var summaryTitle = "";
+        var summaryDetail = "";
+        if (timedOut) {
+          summaryTitle = "時間到！挑戰失敗（已清空 " + matchedCount + " / " + activePairs.length + " 組）";
+          summaryDetail = "誤配 <strong>" + mistakes + " 次</strong> ・ 最高連擊 <strong>Combo ×" + maxCombo + "</strong>";
+        } else if (requeueOnError) {
+          summaryTitle = mistakes === 0 ? "完美零失誤過關！全部 " + activePairs.length + " 張已清空！" : "過關！全部 " + activePairs.length + " 張已清空！（誤配 " + mistakes + " 次）";
+          var leftHint = timeLimitSec > 0 ? "（剩餘 " + Math.max(0, timeLimitSec - elapsedSec).toFixed(1) + " 秒）" : "";
+          summaryDetail = "耗時 <strong>" + elapsedSec.toFixed(1) + " 秒</strong>" + leftHint + " ・ 最高連擊 <strong>Combo ×" + maxCombo + "</strong>";
+        } else {
+          summaryTitle = mistakes === 0 ? "完美零失誤完賽！" : "配對完成！（誤配 " + mistakes + " 次）";
+          summaryDetail = "耗時 <strong>" + elapsedSec.toFixed(1) + " 秒</strong> ・ 最高連擊 <strong>Combo ×" + maxCombo + "</strong>";
+        }
+        html.push('<div class="feedback-box ' + (isPass ? "is-ok" : "is-err") + '">');
         html.push('<div class="match-summary-row">');
-        html.push('<div><strong>' + (mistakes === 0 ? "完美零失誤完賽！" : "配對完成！（誤配 " + mistakes + " 次）") + '</strong>');
-        html.push('<div style="font-size:14px;margin-top:4px;">耗時 <strong>' + elapsedSec.toFixed(1) + ' 秒</strong> ・ 最高連擊 <strong>Combo ×' + maxCombo + '</strong></div></div>');
+        html.push('<div><strong>' + summaryTitle + '</strong>');
+        html.push('<div style="font-size:14px;margin-top:4px;">' + summaryDetail + '</div></div>');
         html.push('<button type="button" class="btn btn-sm btn-primary js-match-replay">再挑戰一次</button>');
         html.push('</div>');
         if (config.explanation) {
@@ -919,6 +1061,7 @@
     }
 
     initGame();
+    return { destroy: stopTimer, replay: initGame };
   }
 
   // -------------------------------------------------------------------------

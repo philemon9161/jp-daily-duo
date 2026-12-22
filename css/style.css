@@ -2641,9 +2641,9 @@ body.hide-ruby .jp-text {
 
 .vc-stage-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 10px;
-  margin: 14px 0 18px;
+  margin: 14px 0 8px;
 }
 
 .vc-stage-card {
@@ -2652,7 +2652,7 @@ body.hide-ruby .jp-text {
   border: 1.5px solid var(--line-strong);
   border-bottom-width: 3px;
   border-radius: var(--radius-md);
-  padding: 12px;
+  padding: 13px 14px;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
 }
@@ -2665,6 +2665,120 @@ body.hide-ruby .jp-text {
 .vc-stage-card.is-active {
   background: var(--indigo-tint);
   border-color: var(--indigo);
+}
+
+.vc-stage-card.is-boss {
+  grid-column: 1 / -1;
+  background: #FDF5F3;
+  border-color: var(--vermilion);
+}
+
+.vc-stage-card.is-boss:hover {
+  border-color: #9E3024;
+  background: #FCECE9;
+}
+
+.vc-stage-badge.is-boss {
+  color: #fff;
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+}
+
+.vc-drill-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 6px 0 14px;
+}
+
+.vc-stage-match-btn {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.vc-boss-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.vc-boss-card {
+  background: var(--washi-paper);
+  border: 1.5px solid var(--line-strong);
+  border-bottom-width: 3px;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vc-boss-card.is-timed {
+  background: #FDF5F3;
+  border-color: var(--vermilion);
+}
+
+.vc-boss-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vc-boss-num {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--indigo);
+  letter-spacing: 0.04em;
+}
+
+.vc-boss-num.is-vermilion {
+  color: var(--vermilion);
+}
+
+.vc-boss-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.vc-boss-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  flex: 1;
+}
+
+.vc-boss-record {
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--washi-warm);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  padding: 8px 10px;
+}
+
+.vc-requeue-banner {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  background: #FDF2F0;
+  border: 1px solid #EAC5BF;
+  color: var(--vermilion);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.match-timer.is-urgent {
+  color: #fff;
+  background: var(--vermilion);
+  border-color: var(--vermilion);
 }
 
 .vc-stage-top {
@@ -3238,6 +3352,9 @@ body.hide-ruby .jp-text {
   }
   .vc-stage-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .vc-boss-grid {
+    grid-template-columns: 1fr;
   }
   .vc-sub-grid {
     grid-template-columns: 1fr;

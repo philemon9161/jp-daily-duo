@@ -30,7 +30,7 @@
   - `2026-12-16`（v3.1，已補齊副標題／假名生字／多音字對齊與對話題幹音檔）
   - `2026-12-17`（v3.2 三段實質分級：週四時事文化《班克西街頭新作亮相，幽默聊年末日常》，134 個 MP3，已修正「壁」與「描いたり」發音並補齊副標題音檔）
   - `2026-12-18`（v3.3 三段實質分級＋文法雙例句對比：週五醫療科技《修圖可一鍵關AI，數位創作自由選》，168 個 MP3，可供今日超前學習）
-- **產課部署規範**：**以後每次產生課程後，直接自動提交並上推 GitHub**（`pipeline/workflow_daily.py` 已內建 Phase 7 自動執行 `git add data/ index.html` → `git commit` → `git push`，預設開啟；若手動單步產課亦須於建置完成後直接提交上推 GitHub）。
+- **產課與改版部署規範**：**以後所有完成事項（含每日產課、前後端功能修正與詞庫更新）皆直接自動提交並上推 GitHub Pages 上線**（`pipeline/workflow_daily.py` 已內建 Phase 7 自動執行 `git add data/ index.html` → `git commit` → `git push`；手動產課或程式碼改版亦於驗證通過後直接 `git commit` + `git push`）。
 - **測試指令**：`uv run python -m unittest discover -s tests -v`（22 項執行測試全數通過、2 項 Node 測試於未安裝 Node 環境自動略過）
 
 ---
@@ -105,6 +105,10 @@
   - 建立 4 大關 × 40 小類總表 [catalog.json](file:///c:/Users/gemini/Documents/gemini/jp_daily_duo/pipeline/vocab_challenge/catalog.json)（9 / 13 / 10 / 8）與自動驗證／建置／TTS 腳本 [build_vocab_challenge.py](file:///c:/Users/gemini/Documents/gemini/jp_daily_duo/pipeline/build_vocab_challenge.py)。
   - 完成第一關「新手挑戰（採買食材與調味）」全 9 小類豐富詞庫（[stage_1.json](file:///c:/Users/gemini/Documents/gemini/jp_daily_duo/pipeline/vocab_challenge/stage_1.json)）：水果 36、蔬菜 48、肉類與蛋奶 35、魚介與水產 36、穀物與豆類 30、基本調味料 26、高湯醬汁與沙拉醬 24、香辛料與油品 26、乾貨與海藻類 26，合計 **287 字**、每字皆附 1 組生活搭配短句與 **574 支 `edge-tts` MP3**。
   - 完成前端完整骨架：`js/progress.js` 輕量 SRS 進度與星號紀錄、`js/app.js` 三段切換／4 大關卡／40 小類格狀卡片／3 種翻卡模式（日→中、中→日、聽音辨字）／3 級自評（不熟重出、有印象、已熟記）／分回挑戰與單字表瀏覽、`css/style.css` 日式手帳樣式。
+- [x] **6. 單字挑戰改版為分頁鑽入架構、全層級閃卡配對遊戲與「第五關・魔王挑戰」**：
+  - 取消關卡與細項同頁捲幕式呈現，改為「關卡總覽 → 點選關卡直接跳轉至該關細項分類頁（附返回關卡總覽）」。
+  - 每一細項分類啟動視窗新增「閃卡配對遊戲（隨機抽 20 組）」，並於每一關卡細項頁頂部增設「本關全單字・閃卡配對遊戲」。
+  - 新增「第五關・魔王挑戰」，內含 **(1) 初級配對**（全分類隨機抽 20 張，答錯放回牌堆底層，直到 20 張全清空過關）與 **(2) 限時速配對**（全分類隨機抽 20 張、限時 60 秒、答錯放回牌堆底層，20 張全清空過關），並於 `js/quiz_engine.js` 實作 `requeueOnError` 與 `timeLimitSec` 倒數機制、`js/progress.js` 記錄魔王通關次數與最佳秒數。
 
 ### v3.4（2026-12-17）
 - [x] **1. 升級週六「日劇動漫（`drama_anime`）」產課機制（30 部片單庫 × 熱門時事雙軌制 × 三級各自 1 部作品）**：

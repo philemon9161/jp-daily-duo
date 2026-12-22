@@ -37,6 +37,10 @@
       errorCounts: {},    // { "vocab:v-xxx": 2, ... }
       mistakes: {},       // { "YYYY-MM-DD::section::itemId": { key, lessonDate, section, itemId, promptPreview, linkedIds, stage, lapses, nextDueDate, lastReviewedAt, mastered } }
       vocabChallenge: {}, // { "vc_s1_01_001": { status, stage, nextDue, wrongCount, starred, lastSeen } }
+      vocabChallengeBoss: {
+        basic: { clears: 0, bestSec: null },
+        timed: { clears: 0, bestSec: null }
+      },
       skillStats: {
         reading: { ok: 0, total: 0 },
         listening: { ok: 0, total: 0 },
@@ -69,6 +73,10 @@
       errorCounts: raw.errorCounts && typeof raw.errorCounts === "object" ? raw.errorCounts : {},
       mistakes: raw.mistakes && typeof raw.mistakes === "object" ? raw.mistakes : {},
       vocabChallenge: raw.vocabChallenge && typeof raw.vocabChallenge === "object" ? raw.vocabChallenge : {},
+      vocabChallengeBoss: {
+        basic: Object.assign({ clears: 0, bestSec: null }, (raw.vocabChallengeBoss && raw.vocabChallengeBoss.basic) || {}),
+        timed: Object.assign({ clears: 0, bestSec: null }, (raw.vocabChallengeBoss && raw.vocabChallengeBoss.timed) || {})
+      },
       skillStats: {
         reading: Object.assign({ ok: 0, total: 0 }, (raw.skillStats && raw.skillStats.reading) || {}),
         listening: Object.assign({ ok: 0, total: 0 }, (raw.skillStats && raw.skillStats.listening) || {}),
@@ -574,6 +582,34 @@
     return ordered;
   }
 
+  function getChallengeBossStats() {
+    var st = load().vocabChallengeBoss || {};
+    return {
+      basic: Object.assign({ clears: 0, bestSec: null }, st.basic || {}),
+      timed: Object.assign({ clears: 0, bestSec: null }, st.timed || {})
+    };
+  }
+
+  function recordChallengeBossClear(mode, elapsedSec) {
+    var key = mode === "timed" ? "timed" : "basic";
+    var state = load();
+    if (!state.vocabChallengeBoss) {
+      state.vocabChallengeBoss = {
+        basic: { clears: 0, bestSec: null },
+        timed: { clears: 0, bestSec: null }
+      };
+    }
+    var rec = Object.assign({ clears: 0, bestSec: null }, state.vocabChallengeBoss[key] || {});
+    rec.clears = (rec.clears || 0) + 1;
+    var sec = typeof elapsedSec === "number" && isFinite(elapsedSec) ? Math.round(elapsedSec * 10) / 10 : null;
+    if (sec !== null && (rec.bestSec === null || sec < rec.bestSec)) {
+      rec.bestSec = sec;
+    }
+    state.vocabChallengeBoss[key] = rec;
+    save(state);
+    return rec;
+  }
+
   // -------------------------------------------------------------------------
   // Prefs & Backup Export/Import
   // -------------------------------------------------------------------------
@@ -669,6 +705,8 @@
     toggleChallengeStar: toggleChallengeStar,
     getChallengeStats: getChallengeStats,
     buildChallengeQueue: buildChallengeQueue,
+    getChallengeBossStats: getChallengeBossStats,
+    recordChallengeBossClear: recordChallengeBossClear,
     getPrefs: getPrefs,
     setPref: setPref,
     getDashboardStats: getDashboardStats,
