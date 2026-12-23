@@ -117,7 +117,21 @@
     if (!fname) return null;
     var base = m.basePath || "audio";
     var voice = currentVoice || m.defaultVoice || "nanami";
-    return base + "/" + voice + "/" + fname + "?v=2";
+    return base + "/" + voice + "/" + fname + "?v=3";
+  }
+
+  function preload(textList) {
+    if (!Array.isArray(textList) || typeof global.Audio !== "function") return;
+    for (var i = 0; i < textList.length; i++) {
+      var url = resolveMp3Url(String(textList[i] || ""));
+      if (!url || audioCache[url]) continue;
+      try {
+        var el = new global.Audio(url);
+        el.preload = "auto";
+        el.load();
+        audioCache[url] = el;
+      } catch (_e) {}
+    }
   }
 
   function speak(text, opts) {
@@ -270,6 +284,7 @@
   global.KANA_AUDIO = {
     speak: speak,
     stop: stopPlayback,
+    preload: preload,
     getRate: getRate,
     cycleRate: cycleRate,
     getVoices: getVoices,

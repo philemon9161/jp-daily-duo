@@ -15,14 +15,17 @@
     chartCategory: "seion",// seion | dakuon | youon
     chartScript: "both",   // hira | kata | both
     arenaScript: "hira",   // hira | kata | mix
-    activeDojo: null,      // { rowId, stage, idx, items, words, score, combo, answered, built, bank }
-    activeGame: null,      // { type, ... }
-    blitzTimerId: null
+    blitzDuration: 60,     // 30 | 60
+    activeDojo: null,
+    activeGame: null,
+    blitzTimerId: null,
+    autoTimerId: null
   };
 
   var rootEl = null;
   var modalBackdrop = null;
   var modalContent = null;
+  var gameKeyBound = false;
 
   /* ---------- Utilities ---------- */
   function esc(str) {
@@ -56,8 +59,52 @@
     }
   }
 
+  function clearAutoTimer() {
+    if (state.autoTimerId) {
+      clearTimeout(state.autoTimerId);
+      state.autoTimerId = null;
+    }
+  }
+
+  function scheduleAuto(fn, ms) {
+    clearAutoTimer();
+    state.autoTimerId = setTimeout(function () {
+      state.autoTimerId = null;
+      fn();
+    }, ms);
+  }
+
+  // Build interleaved multi-round queue without back-to-back duplicate keys
+  function buildInterleavedRounds(items, rounds, makeTask) {
+    var out = [];
+    for (var r = 1; r <= rounds; r++) {
+      var batch = shuffle(items);
+      if (out.length > 0 && batch.length > 1) {
+        var prevKey = out[out.length - 1].key;
+        var firstTask = makeTask(batch[0], r);
+        if (firstTask.key === prevKey) {
+          var swap = batch[0];
+          batch[0] = batch[1];
+          batch[1] = swap;
+        }
+      }
+      for (var i = 0; i < batch.length; i++) {
+        out.push(makeTask(batch[i], r));
+      }
+    }
+    return out;
+  }
+
+  // Re-insert a failed task 2-3 slots ahead in the remaining queue
+  function requeueMistake(queue, currentTask) {
+    var retryTask = Object.assign({}, currentTask, { isRetry: true });
+    var insertPos = Math.min(2 + Math.floor(Math.random() * 2), queue.length);
+    queue.splice(insertPos, 0, retryTask);
+  }
+
   function setTab(tab) {
     clearBlitzTimer();
+    clearAutoTimer();
     state.tab = tab;
     state.activeDojo = null;
     state.activeGame = null;
@@ -566,7 +613,7 @@
   }
 
   /* ========================================================================
-     TAB 2: 分行道場 (Drops-style 3-Stage Row Micro-Lessons)
+     TAB 2: 分行道場 (Interleaved 3x Kana + 2x 5-Word Mastery with Mistake Re-Queue)
      ======================================================================== */
   function renderDojo() {
     if (state.activeDojo) {
@@ -577,7 +624,7 @@
     var summary = STORE.getMasterySummary(DATA.SEION.map(function (x) { return x.id; }));
     var html = '<section class="washi-card">';
     html += '  <div class="section-head">';
-    html += '    <div><h1 class="section-title">分行微課程道場</h1><p class="section-sub">每關只需 2–3 分鐘：先看聯想卡 → 聽音辨字 → 馬上拼出真實日文單字，通關蓋上朱紅「済」印章！</p></div>';
+    html += '    <div><h1 class="section-title">分行微課程道場</h1><p class="section-sub">每字交叉重複 3 次＋5 個生字各 2 次（先聽選、再積木拼字），錯題自動回流直到全對才蓋朱紅「済」印章！</p></div>';
     html += '  </div>';
     html += '  <div class="dojo-grid">';
 
@@ -589,11 +636,11 @@
 
       html += '<button type="button" class="dojo-row-card" data-start-dojo="' + row.id + '">';
       html += '  <div class="dojo-card-top">';
-      html += '    <div><div class="dojo-row-name">' + esc(row.label) + '</div><div style="font-size:12.5px;color:var(--ink-muted)">' + esc(row.sub) + '</div></div>';
+      html += '    <div><div class="dojo-row-name">' + esc(row.label) + '</div><div style="font-size:12.5px;color:var(--ink-muted)">' + esc(row.sub) + '・共 ' + (items.length * 3 + words.length * 2) + ' 題</div></div>';
       html += cleared ? '<span class="hanko-cleared" title="已通關">済</span>' : '<span class="stage-pill">開始闖關</span>';
       html += '  </div>';
       html += '  <div class="dojo-kana-preview">' + items.map(function (x) { return esc(x.hira); }).join(" ") + '</div>';
-      html += '  <div style="font-size:12.5px;color:var(--ink-secondary);">可拼單字：' + words.slice(0, 3).map(function (w) { return esc(w.jp) + "(" + esc(w.zh) + ")"; }).join("、") + '</div>';
+      html += '  <div style="font-size:12.5px;color:var(--ink-secondary);">5 生字：' + words.map(function (w) { return esc(w.jp); }).join("、") + '</div>';
       html += '</button>';
     }
 
@@ -603,20 +650,41 @@
   }
 
   function startDojoRow(rowId) {
+    clearAutoTimer();
     var row = DATA.ROWS.find(function (r) { return r.id === rowId; });
     var items = DATA.getRowItems(rowId);
-    var words = shuffle(DATA.ROW_WORDS[rowId] || []).slice(0, 3);
+    var words = (DATA.ROW_WORDS[rowId] || []).slice(0, 5);
+
+    // Preload all kana & word MP3s for this row immediately
+    if (typeof AUDIO.preload === "function") {
+      AUDIO.preload(items.map(function (x) { return x.hira; }).concat(words.map(function (w) { return w.jp; })));
+    }
+
+    var kanaQueue = buildInterleavedRounds(items, 3, function (item, round) {
+      return { key: item.id, item: item, round: round, isRetry: false };
+    });
+    var wordQueue = buildInterleavedRounds(words, 2, function (word, round) {
+      return { key: word.jp, word: word, mode: round === 1 ? "word_listen" : "word_build", round: round, isRetry: false };
+    });
+
     state.tab = "dojo";
     syncNavActive();
     state.activeDojo = {
       row: row,
       items: items,
-      quizItems: shuffle(items.concat(items.slice(0, Math.max(0, 5 - items.length)))).slice(0, 5),
       words: words,
-      stage: "intro", // intro | listen | build | done
+      stage: "intro", // intro | kana_drill | mid | word_drill | done
       idx: 0,
+      kanaQueue: kanaQueue,
+      kanaTotal: kanaQueue.length,
+      kanaDone: 0,
+      wordQueue: wordQueue,
+      wordTotal: wordQueue.length,
+      wordDone: 0,
+      currentTask: null,
       combo: 0,
-      correctCount: 0,
+      maxCombo: 0,
+      mistakes: 0,
       feedback: null,
       options: [],
       built: [],
@@ -626,44 +694,79 @@
     renderDojoLesson();
   }
 
-  function prepareDojoListenQuestion(d) {
-    var target = d.quizItems[d.idx];
+  function advanceDojoKana(d) {
+    clearAutoTimer();
+    if (d.kanaQueue.length === 0) {
+      d.stage = "mid";
+      d.currentTask = null;
+      d.feedback = null;
+      AUDIO.sfxStamp();
+      renderDojoLesson();
+      return;
+    }
+    var task = d.kanaQueue.shift();
+    d.currentTask = task;
+    var target = task.item;
     var pool = d.items.filter(function (x) { return x.id !== target.id; });
-    if (pool.length < 3) {
-      var extra = shuffle(DATA.SEION.filter(function (x) { return x.row !== d.row.id; }));
-      pool = pool.concat(extra);
+    if (task.round === 3 || pool.length < 3) {
+      var extra = shuffle(DATA.SEION.filter(function (x) { return x.id !== target.id && x.row !== d.row.id; }));
+      pool = task.round === 3 ? shuffle(pool.slice(0, 2).concat(extra.slice(0, 4))) : pool.concat(extra);
     }
     d.options = shuffle([target].concat(shuffle(pool).slice(0, 3)));
     d.feedback = null;
     AUDIO.speak(target.hira);
+    renderDojoLesson();
   }
 
-  function prepareDojoBuildWord(d) {
-    var word = d.words[d.idx];
-    var distractors = shuffle(d.items.map(function (x) { return x.hira; }).filter(function (ch) {
-      return word.chars.indexOf(ch) === -1;
-    })).slice(0, 3);
-    var tiles = shuffle(word.chars.concat(distractors)).map(function (ch, idx) {
-      return { ch: ch, uid: idx, used: false };
-    });
-    d.built = [];
-    d.tileBank = tiles;
+  function advanceDojoWord(d) {
+    clearAutoTimer();
+    if (d.wordQueue.length === 0) {
+      d.stage = "done";
+      d.currentTask = null;
+      d.feedback = null;
+      STORE.markRowCleared(d.row.id);
+      AUDIO.sfxStamp();
+      renderDojoLesson();
+      return;
+    }
+    var task = d.wordQueue.shift();
+    d.currentTask = task;
     d.feedback = null;
+    var word = task.word;
+
+    if (task.mode === "word_listen") {
+      var otherWords = shuffle(d.words.filter(function (w) { return w.jp !== word.jp; }));
+      d.options = shuffle([word].concat(otherWords.slice(0, 3)));
+      d.built = [];
+      d.tileBank = [];
+    } else {
+      var distractors = shuffle(d.items.map(function (x) { return x.hira; }).filter(function (ch) {
+        return word.chars.indexOf(ch) === -1;
+      })).slice(0, 3);
+      d.built = [];
+      d.tileBank = shuffle(word.chars.concat(distractors)).map(function (ch, idx) {
+        return { ch: ch, uid: idx, used: false };
+      });
+      d.options = [];
+    }
     AUDIO.speak(word.jp);
+    renderDojoLesson();
   }
 
   function renderDojoLesson() {
     var d = state.activeDojo;
-    var totalSteps = d.items.length + d.quizItems.length + d.words.length;
+    var totalSteps = d.items.length + d.kanaTotal + d.wordTotal;
     var currentStep = d.stage === "intro" ? d.idx
-      : d.stage === "listen" ? d.items.length + d.idx
-      : d.stage === "build" ? d.items.length + d.quizItems.length + d.idx
+      : d.stage === "kana_drill" ? d.items.length + d.kanaDone
+      : d.stage === "mid" ? d.items.length + d.kanaTotal
+      : d.stage === "word_drill" ? d.items.length + d.kanaTotal + d.wordDone
       : totalSteps;
     var pct = Math.round((currentStep / Math.max(totalSteps, 1)) * 100);
 
     var stageLabel = d.stage === "intro" ? "步驟 1/3・認識假名"
-      : d.stage === "listen" ? "步驟 2/3・聽音選字"
-      : d.stage === "build" ? "步驟 3/3・拼出真單字"
+      : d.stage === "kana_drill" ? "步驟 2/3・假名特訓 (" + d.kanaDone + "/" + d.kanaTotal + ")"
+      : d.stage === "mid" ? "中場達陣！"
+      : d.stage === "word_drill" ? "步驟 3/3・生字實戰 (" + d.wordDone + "/" + d.wordTotal + ")"
       : "通關蓋章！";
 
     var html = '<section class="washi-card">';
@@ -682,12 +785,23 @@
       html += '  <div style="margin:8px 0 14px;"><span class="modal-romaji-pill">' + esc(item.romaji) + '</span> <button type="button" class="btn btn-sm" data-speak="' + esc(item.hira) + '">🔊 聽發音</button></div>';
       html += '  <div class="origin-box" style="text-align:left;max-width:480px;margin:0 auto 12px;"><div class="origin-head"><span>字源聯想</span><span class="origin-kanji">' + esc(item.hiraOrigin) + ' → ' + esc(item.hira) + '</span></div><p class="origin-text">' + esc(item.hiraMnemonic) + '</p></div>';
       html += '  <div class="pron-tip" style="text-align:left;max-width:480px;margin:0 auto 16px;"><strong>發音提示：</strong>' + esc(item.zhHint) + '</div>';
-      html += '  <button type="button" class="btn btn-primary" data-dojo-next-intro="1">' + (d.idx + 1 < d.items.length ? "下一個假名 →" : "進入聽音測驗 →") + '</button>';
+      html += '  <button type="button" class="btn btn-primary" data-dojo-next-intro="1">' + (d.idx + 1 < d.items.length ? "下一個假名 →" : "開始假名 3 輪特訓 (" + d.kanaTotal + " 題) →") + '</button>';
       html += '</div>';
-    } else if (d.stage === "listen") {
-      var target = d.quizItems[d.idx];
+    } else if (d.stage === "kana_drill" && d.currentTask) {
+      var task = d.currentTask;
+      var target = task.item;
+      var roundDesc = task.round === 1 ? "第 1 輪・本行聽音辨字"
+        : task.round === 2 ? "第 2 輪・音形對應（" + target.romaji + "）"
+        : "第 3 輪・進階干擾辨識";
       html += '<div class="quiz-prompt-box">';
-      html += '  <div style="font-size:13px;color:var(--ink-muted);margin-bottom:10px;">請聽發音，選出正確的假名（第 ' + (d.idx + 1) + ' / ' + d.quizItems.length + ' 題）</div>';
+      html += '  <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">';
+      if (task.isRetry) html += '<span class="retry-badge">↻ 錯題重練</span>';
+      html += '    <span style="font-size:13px;color:var(--ink-muted);">' + esc(roundDesc) + '・剩餘 ' + (d.kanaQueue.length + 1) + ' 題</span>';
+      if (d.combo >= 2) html += '<span class="combo-badge is-pop">' + d.combo + ' COMBO</span>';
+      html += '  </div>';
+      if (task.round === 2) {
+        html += '  <div style="font-size:20px;font-weight:700;color:var(--indigo);margin-bottom:8px;">' + esc(target.romaji) + '</div>';
+      }
       html += '  <button type="button" class="quiz-audio-btn" data-speak="' + esc(target.hira) + '" aria-label="播放發音">🔊</button>';
       html += '</div>';
       html += '<div class="quiz-options">';
@@ -699,6 +813,7 @@
           else if (d.feedback.picked === opt.id) cls += " is-wrong";
         }
         html += '<button type="button" class="' + cls + '" data-dojo-pick="' + opt.id + '" ' + (d.feedback ? "disabled" : "") + '>';
+        html += '  <span class="keycap-hint">' + (i + 1) + '</span>';
         html += '  <span>' + esc(opt.hira) + '</span>';
         if (d.feedback) html += '<span style="font-size:13px;font-family:var(--font-sans);color:var(--ink-muted)">' + esc(opt.romaji) + '</span>';
         html += '</button>';
@@ -706,39 +821,88 @@
       html += '</div>';
       if (d.feedback) {
         html += '<div class="quiz-feedback ' + (d.feedback.ok ? "ok" : "ng") + '">' + esc(d.feedback.msg) + '</div>';
-        html += '<div style="text-align:center;margin-top:14px;"><button type="button" class="btn btn-primary" data-dojo-next-listen="1">繼續 →</button></div>';
+        if (!d.feedback.ok) {
+          html += '<div style="text-align:center;margin-top:12px;"><button type="button" class="btn btn-primary" data-dojo-next-kana="1">繼續（本題稍後重考）→</button></div>';
+        }
       }
-    } else if (d.stage === "build") {
-      var word = d.words[d.idx];
-      html += '<div class="quiz-prompt-box">';
-      html += '  <div style="font-size:13px;color:var(--ink-muted);margin-bottom:6px;">學以致用！拼出這個日文單字（第 ' + (d.idx + 1) + ' / ' + d.words.length + ' 題）</div>';
-      html += '  <div style="font-family:var(--font-serif);font-size:28px;font-weight:700;margin-bottom:8px;">' + esc(word.zh) + (word.kanji ? ' <small style="font-size:16px;color:var(--ink-muted)">（' + esc(word.kanji) + '）</small>' : '') + '</div>';
-      html += '  <button type="button" class="btn btn-sm" data-speak="' + esc(word.jp) + '">🔊 聽單字發音</button>';
+    } else if (d.stage === "mid") {
+      html += '<div class="intro-card">';
+      html += '  <div style="margin-bottom:12px;"><span class="hanko-cleared is-slam" style="width:66px;height:66px;font-size:26px;">良</span></div>';
+      html += '  <h2 style="font-family:var(--font-serif);margin:0 0 8px;">假名 ' + d.kanaTotal + ' 題全數過關！</h2>';
+      html += '  <p style="color:var(--ink-secondary);margin:0 0 18px;">接下來進入「5 個生字 × 2 輪實戰」（共 ' + d.wordTotal + ' 題）：第 1 輪聽音選字義、第 2 輪積木拼字！</p>';
+      html += '  <button type="button" class="btn btn-primary" data-dojo-start-words="1">開始生字實戰 →</button>';
       html += '</div>';
+    } else if (d.stage === "word_drill" && d.currentTask) {
+      var wTask = d.currentTask;
+      var word = wTask.word;
+      if (wTask.mode === "word_listen") {
+        html += '<div class="quiz-prompt-box">';
+        html += '  <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">';
+        if (wTask.isRetry) html += '<span class="retry-badge">↻ 錯題重練</span>';
+        html += '    <span style="font-size:13px;color:var(--ink-muted);">第 1 輪・聽音選字義與假名・剩餘 ' + (d.wordQueue.length + 1) + ' 題</span>';
+        if (d.combo >= 2) html += '<span class="combo-badge is-pop">' + d.combo + ' COMBO</span>';
+        html += '  </div>';
+        html += '  <button type="button" class="quiz-audio-btn" data-speak="' + esc(word.jp) + '" aria-label="播放單字發音">🔊</button>';
+        html += '</div>';
+        html += '<div class="quiz-options">';
+        for (var wi = 0; wi < d.options.length; wi++) {
+          var wOpt = d.options[wi];
+          var wCls = "quiz-opt quiz-opt-word";
+          if (d.feedback) {
+            if (wOpt.jp === word.jp) wCls += " is-correct";
+            else if (d.feedback.picked === wOpt.jp) wCls += " is-wrong";
+          }
+          html += '<button type="button" class="' + wCls + '" data-dojo-word-pick="' + esc(wOpt.jp) + '" ' + (d.feedback ? "disabled" : "") + '>';
+          html += '  <span class="keycap-hint">' + (wi + 1) + '</span>';
+          html += '  <span>' + esc(wOpt.jp) + '</span>';
+          html += '  <span style="font-size:13.5px;font-family:var(--font-sans);color:var(--ink-secondary)">' + esc(wOpt.zh) + (wOpt.kanji ? '（' + esc(wOpt.kanji) + '）' : '') + '</span>';
+          html += '</button>';
+        }
+        html += '</div>';
+        if (d.feedback) {
+          html += '<div class="quiz-feedback ' + (d.feedback.ok ? "ok" : "ng") + '">' + esc(d.feedback.msg) + '</div>';
+          if (!d.feedback.ok) {
+            html += '<div style="text-align:center;margin-top:12px;"><button type="button" class="btn btn-primary" data-dojo-next-word="1">繼續（本題稍後重考）→</button></div>';
+          }
+        }
+      } else {
+        html += '<div class="quiz-prompt-box">';
+        html += '  <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">';
+        if (wTask.isRetry) html += '<span class="retry-badge">↻ 錯題重練</span>';
+        html += '    <span style="font-size:13px;color:var(--ink-muted);">第 2 輪・積木拼出日文單字・剩餘 ' + (d.wordQueue.length + 1) + ' 題</span>';
+        if (d.combo >= 2) html += '<span class="combo-badge is-pop">' + d.combo + ' COMBO</span>';
+        html += '  </div>';
+        html += '  <div style="font-family:var(--font-serif);font-size:28px;font-weight:700;margin-bottom:8px;">' + esc(word.zh) + (word.kanji ? ' <small style="font-size:16px;color:var(--ink-muted)">（' + esc(word.kanji) + '）</small>' : '') + '</div>';
+        html += '  <button type="button" class="btn btn-sm" data-speak="' + esc(word.jp) + '">🔊 聽單字發音</button>';
+        html += '</div>';
 
-      html += '<div class="puzzle-slots">';
-      for (var s = 0; s < word.chars.length; s++) {
-        var placed = d.built[s];
-        html += '<button type="button" class="puzzle-slot ' + (placed ? "is-filled" : "") + '" data-dojo-unbuild="' + s + '">' + (placed ? esc(placed.ch) : "") + '</button>';
-      }
-      html += '</div>';
+        html += '<div class="puzzle-slots">';
+        for (var s = 0; s < word.chars.length; s++) {
+          var placed = d.built[s];
+          html += '<button type="button" class="puzzle-slot ' + (placed ? "is-filled" : "") + '" data-dojo-unbuild="' + s + '">' + (placed ? esc(placed.ch) : "") + '</button>';
+        }
+        html += '</div>';
 
-      html += '<div class="puzzle-bank">';
-      for (var t = 0; t < d.tileBank.length; t++) {
-        var tile = d.tileBank[t];
-        html += '<button type="button" class="puzzle-tile" data-dojo-tile="' + tile.uid + '" ' + (tile.used || d.feedback ? "disabled" : "") + '>' + esc(tile.ch) + '</button>';
-      }
-      html += '</div>';
+        html += '<div class="puzzle-bank">';
+        for (var t = 0; t < d.tileBank.length; t++) {
+          var tile = d.tileBank[t];
+          html += '<button type="button" class="puzzle-tile" data-dojo-tile="' + tile.uid + '" ' + (tile.used || d.feedback ? "disabled" : "") + '>' + esc(tile.ch) + '</button>';
+        }
+        html += '</div>';
 
-      if (d.feedback) {
-        html += '<div class="quiz-feedback ' + (d.feedback.ok ? "ok" : "ng") + '">' + esc(d.feedback.msg) + '</div>';
-        html += '<div style="text-align:center;margin-top:14px;"><button type="button" class="btn btn-primary" data-dojo-next-build="1">' + (d.feedback.ok ? "繼續 →" : "重試這一題") + '</button></div>';
+        if (d.feedback) {
+          html += '<div class="quiz-feedback ' + (d.feedback.ok ? "ok" : "ng") + '">' + esc(d.feedback.msg) + '</div>';
+          if (!d.feedback.ok) {
+            html += '<div style="text-align:center;margin-top:12px;"><button type="button" class="btn btn-primary" data-dojo-next-word="1">繼續（本題稍後重考）→</button></div>';
+          }
+        }
       }
     } else if (d.stage === "done") {
       html += '<div class="intro-card">';
       html += '  <div style="margin-bottom:14px;"><span class="hanko-cleared is-slam" style="width:74px;height:74px;font-size:34px;border-width:3px;">済</span></div>';
-      html += '  <h2 style="font-family:var(--font-serif);margin:0 0 6px;">' + esc(d.row.label) + ' 道場通關！</h2>';
-      html += '  <p style="color:var(--ink-secondary);margin:0 0 18px;">已獲得朱紅印章，並學會用這行假名拼出 ' + d.words.map(function (w) { return "「" + esc(w.jp) + "」"; }).join("、") + '！</p>';
+      html += '  <h2 style="font-family:var(--font-serif);margin:0 0 6px;">' + esc(d.row.label) + ' 道場完美通關！</h2>';
+      html += '  <p style="color:var(--ink-secondary);margin:0 0 8px;">最高連擊 ' + d.maxCombo + ' Combo・錯題全數修正（共補考 ' + d.mistakes + ' 次）</p>';
+      html += '  <p style="color:var(--ink-muted);font-size:13.5px;margin:0 0 18px;">已熟練 5 生字：' + d.words.map(function (w) { return "「" + esc(w.jp) + "」"; }).join("、") + '</p>';
       html += '  <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">';
       html += '    <button type="button" class="btn" data-action="exit-dojo">回道場選單</button>';
       html += '    <button type="button" class="btn btn-primary" data-tab="arena">去趣味挑戰場試身手 →</button>';
@@ -767,16 +931,22 @@
     var html = '<section class="washi-card">';
     html += '  <div class="section-head">';
     html += '    <div><h1 class="section-title">趣味挑戰場</h1><p class="section-sub">把枯燥背誦變成 1 分鐘微遊戲！所有答題紀錄都會自動更新圖鑑熟練度。</p></div>';
-    html += '    <div class="segmented" role="group" aria-label="挑戰字體">';
-    html += '      <button type="button" class="seg-btn ' + (state.arenaScript === "hira" ? "is-active" : "") + '" data-arena-script="hira">平假名</button>';
-    html += '      <button type="button" class="seg-btn ' + (state.arenaScript === "kata" ? "is-active" : "") + '" data-arena-script="kata">片假名</button>';
-    html += '      <button type="button" class="seg-btn ' + (state.arenaScript === "mix" ? "is-active" : "") + '" data-arena-script="mix">混合</button>';
+    html += '    <div style="display:flex;flex-wrap:wrap;gap:8px;">';
+    html += '      <div class="segmented" role="group" aria-label="閃電戰秒數">';
+    html += '        <button type="button" class="seg-btn ' + (state.blitzDuration === 30 ? "is-active" : "") + '" data-blitz-dur="30">30s 極速</button>';
+    html += '        <button type="button" class="seg-btn ' + (state.blitzDuration === 60 ? "is-active" : "") + '" data-blitz-dur="60">60s 標準</button>';
+    html += '      </div>';
+    html += '      <div class="segmented" role="group" aria-label="挑戰字體">';
+    html += '        <button type="button" class="seg-btn ' + (state.arenaScript === "hira" ? "is-active" : "") + '" data-arena-script="hira">平假名</button>';
+    html += '        <button type="button" class="seg-btn ' + (state.arenaScript === "kata" ? "is-active" : "") + '" data-arena-script="kata">片假名</button>';
+    html += '        <button type="button" class="seg-btn ' + (state.arenaScript === "mix" ? "is-active" : "") + '" data-arena-script="mix">混合</button>';
+    html += '      </div>';
     html += '    </div>';
     html += '  </div>';
 
     html += '  <div class="arena-grid">';
     html += '    <button type="button" class="arena-card" data-start-game="blitz">';
-    html += '      <div><span class="arena-badge blitz">60 秒連擊</span><h3 style="margin:10px 0 6px;font-family:var(--font-serif);">聽音閃電戰</h3><p style="margin:0;font-size:13.5px;color:var(--ink-secondary);">聽到發音馬上選出正確假名，連擊 Combo 越高分數加乘越快！</p></div>';
+    html += '      <div><span class="arena-badge blitz">' + state.blitzDuration + ' 秒連擊</span><h3 style="margin:10px 0 6px;font-family:var(--font-serif);">聽音閃電戰</h3><p style="margin:0;font-size:13.5px;color:var(--ink-secondary);">聽到發音馬上選出正確假名，每 5 連擊加時 +2 秒，支援鍵盤 1–4 連打！</p></div>';
     html += '      <div style="font-size:12.5px;color:var(--indigo);font-weight:700;">最高紀錄：' + summary.stats.bestBlitzScore + ' 分 →</div>';
     html += '    </button>';
 
@@ -799,18 +969,26 @@
     rootEl.innerHTML = html;
   }
 
-  /* --- Game 1: 60s Audio Blitz --- */
+  /* --- Game 1: Fast Audio Blitz (30s / 60s + Preload + 5-Combo +2s Bonus) --- */
   function startBlitzGame() {
     clearBlitzTimer();
+    clearAutoTimer();
+    var upcoming = shuffle(DATA.SEION);
+    if (typeof AUDIO.preload === "function") {
+      AUDIO.preload(upcoming.slice(0, 8).map(function (x) { return x.hira; }));
+    }
     var g = {
       type: "blitz",
-      timeLeft: 60,
+      duration: state.blitzDuration || 60,
+      timeLeft: state.blitzDuration || 60,
       score: 0,
       combo: 0,
       maxCombo: 0,
       correct: 0,
       wrong: 0,
+      bonusFlash: false,
       done: false,
+      queue: upcoming,
       target: null,
       script: "hira",
       options: [],
@@ -840,10 +1018,17 @@
   }
 
   function nextBlitzQuestion(g) {
-    var pool = shuffle(DATA.SEION);
-    g.target = pool[0];
+    if (!g.queue || g.queue.length < 6) {
+      g.queue = (g.queue || []).concat(shuffle(DATA.SEION));
+    }
+    var target = g.queue.shift();
+    if (typeof AUDIO.preload === "function") {
+      AUDIO.preload(g.queue.slice(0, 5).map(function (x) { return x.hira; }));
+    }
+    var distractors = shuffle(DATA.SEION.filter(function (x) { return x.id !== target.id; })).slice(0, 3);
+    g.target = target;
     g.script = pickScript(state.arenaScript);
-    g.options = shuffle(pool.slice(0, 4));
+    g.options = shuffle([target].concat(distractors));
     g.lastWrongId = null;
     AUDIO.speak(g.target.hira);
   }
@@ -853,7 +1038,7 @@
     var html = '<section class="washi-card">';
     html += '  <div class="game-hud">';
     html += '    <button type="button" class="btn btn-sm" data-action="exit-game">← 結束</button>';
-    html += '    <div class="hud-stat">剩餘<strong id="blitz-timer-val">' + g.timeLeft + 's</strong></div>';
+    html += '    <div class="hud-stat">剩餘<strong id="blitz-timer-val">' + g.timeLeft + 's</strong>' + (g.bonusFlash ? '<span class="bonus-pop">+2s</span>' : '') + '</div>';
     html += '    <div class="hud-stat">分數<strong>' + g.score + '</strong></div>';
     html += '    ' + (g.combo >= 2 ? '<span class="combo-badge is-pop">' + g.combo + ' COMBO!</span>' : '<span class="hud-stat">連擊<strong>' + g.combo + '</strong></span>');
     html += '  </div>';
@@ -863,11 +1048,11 @@
       html += '  <div style="margin-bottom:12px;"><span class="hanko-cleared is-slam" style="width:72px;height:72px;font-size:28px;">完</span></div>';
       html += '  <h2 style="font-family:var(--font-serif);margin:0 0 8px;">閃電戰結束！總分 ' + g.score + ' 分</h2>';
       html += '  <p style="color:var(--ink-secondary);margin:0 0 18px;">答對 ' + g.correct + ' 題、答錯 ' + g.wrong + ' 題、最高連擊 ' + g.maxCombo + ' Combo</p>';
-      html += '  <div style="display:flex;justify-content:center;gap:10px;"><button type="button" class="btn" data-action="exit-game">回挑戰場</button><button type="button" class="btn btn-primary" data-start-game="blitz">再戰 60 秒</button></div>';
+      html += '  <div style="display:flex;justify-content:center;gap:10px;"><button type="button" class="btn" data-action="exit-game">回挑戰場</button><button type="button" class="btn btn-primary" data-start-game="blitz">再戰 ' + g.duration + ' 秒</button></div>';
       html += '</div>';
     } else {
       html += '<div class="quiz-prompt-box">';
-      html += '  <div style="font-size:13px;color:var(--ink-muted);margin-bottom:10px;">聽音快速選出正確假名（點喇叭可重播）</div>';
+      html += '  <div style="font-size:13px;color:var(--ink-muted);margin-bottom:10px;">聽音秒選正確假名（每 5 連擊 +2 秒・鍵盤 1–4 可連打）</div>';
       html += '  <button type="button" class="quiz-audio-btn" data-speak="' + esc(g.target.hira) + '">🔊</button>';
       html += '</div>';
       html += '<div class="quiz-options">';
@@ -875,7 +1060,7 @@
         var opt = g.options[i];
         var ch = g.script === "kata" ? opt.kata : opt.hira;
         var cls = "quiz-opt" + (g.lastWrongId === opt.id ? " is-wrong" : "");
-        html += '<button type="button" class="' + cls + '" data-blitz-pick="' + opt.id + '">' + esc(ch) + '</button>';
+        html += '<button type="button" class="' + cls + '" data-blitz-pick="' + opt.id + '"><span class="keycap-hint">' + (i + 1) + '</span><span>' + esc(ch) + '</span></button>';
       }
       html += '</div>';
     }
@@ -908,7 +1093,24 @@
       feedback: null,
       done: false
     };
+    if (typeof AUDIO.preload === "function") {
+      AUDIO.preload(questions.map(function (q) { return q.target.hira; }));
+    }
     AUDIO.speak(questions[0].target.hira);
+    renderTwinGame();
+  }
+
+  function advanceTwinGame(g) {
+    clearAutoTimer();
+    if (g.idx + 1 < g.questions.length) {
+      g.idx += 1;
+      g.feedback = null;
+      AUDIO.speak(g.questions[g.idx].target.hira);
+    } else {
+      g.done = true;
+      STORE.incrementGameClear("twinCleared");
+      AUDIO.sfxStamp();
+    }
     renderTwinGame();
   }
 
@@ -946,6 +1148,7 @@
           else if (g.feedback.picked === opt.id) cls += " is-wrong";
         }
         html += '<button type="button" class="' + cls + '" data-twin-pick="' + opt.id + '" ' + (g.feedback ? "disabled" : "") + '>';
+        html += '  <span class="keycap-hint">' + (i + 1) + '</span>';
         html += '  <span>' + esc(ch) + '</span>';
         if (g.feedback) html += '<span style="font-size:13px;font-family:var(--font-sans);color:var(--ink-muted)">' + esc(opt.romaji) + '</span>';
         html += '</button>';
@@ -954,8 +1157,10 @@
 
       if (g.feedback) {
         html += '<div class="quiz-feedback ' + (g.feedback.ok ? "ok" : "ng") + '">' + esc(g.feedback.msg) + '</div>';
-        html += '<div class="pron-tip" style="margin-top:10px;"><strong>辨別口訣：</strong>' + esc(q.group.tip) + '</div>';
-        html += '<div style="text-align:center;margin-top:12px;"><button type="button" class="btn btn-primary" data-twin-next="1">下一題 →</button></div>';
+        if (!g.feedback.ok) {
+          html += '<div class="pron-tip" style="margin-top:10px;"><strong>辨別口訣：</strong>' + esc(q.group.tip) + '</div>';
+          html += '<div style="text-align:center;margin-top:12px;"><button type="button" class="btn btn-primary" data-twin-next="1">下一題 →</button></div>';
+        }
       }
     }
 
@@ -965,7 +1170,11 @@
 
   /* --- Game 3: Hiragana <-> Katakana Match (平片消消樂) --- */
   function startMatchGame() {
+    clearAutoTimer();
     var chosen = shuffle(DATA.SEION).slice(0, 6);
+    if (typeof AUDIO.preload === "function") {
+      AUDIO.preload(chosen.map(function (x) { return x.hira; }));
+    }
     var tiles = [];
     for (var i = 0; i < chosen.length; i++) {
       tiles.push({ uid: "h-" + chosen[i].id, id: chosen[i].id, char: chosen[i].hira, tag: "平", matched: false });
@@ -1039,7 +1248,25 @@
       done: false
     };
     state.activeGame = g;
+    if (typeof AUDIO.preload === "function") {
+      AUDIO.preload(words.map(function (w) { return w.jp; }));
+    }
     preparePuzzleWord(g);
+    renderPuzzleGame();
+  }
+
+  function advancePuzzleGame(g) {
+    clearAutoTimer();
+    if (g.feedback && !g.feedback.ok) {
+      preparePuzzleWord(g);
+    } else if (g.idx + 1 < g.words.length) {
+      g.idx += 1;
+      preparePuzzleWord(g);
+    } else {
+      g.done = true;
+      STORE.incrementGameClear("puzzleCleared");
+      AUDIO.sfxStamp();
+    }
     renderPuzzleGame();
   }
 
@@ -1099,7 +1326,9 @@
 
       if (g.feedback) {
         html += '<div class="quiz-feedback ' + (g.feedback.ok ? "ok" : "ng") + '">' + esc(g.feedback.msg) + '</div>';
-        html += '<div style="text-align:center;margin-top:12px;"><button type="button" class="btn btn-primary" data-puzzle-next="1">' + (g.feedback.ok ? "下一題 →" : "再試一次") + '</button></div>';
+        if (!g.feedback.ok) {
+          html += '<div style="text-align:center;margin-top:12px;"><button type="button" class="btn btn-primary" data-puzzle-next="1">再試一次</button></div>';
+        }
       }
     }
 
@@ -1123,7 +1352,22 @@
       done: false
     };
     state.activeGame = g;
+    if (typeof AUDIO.preload === "function") {
+      AUDIO.preload(g.items.map(function (x) { return x.hira; }));
+    }
     prepareWeakQuestion(g);
+    renderWeakDrillGame();
+  }
+
+  function advanceWeakGame(g) {
+    clearAutoTimer();
+    if (g.idx + 1 < g.items.length) {
+      g.idx += 1;
+      prepareWeakQuestion(g);
+    } else {
+      g.done = true;
+      AUDIO.sfxStamp();
+    }
     renderWeakDrillGame();
   }
 
@@ -1165,6 +1409,7 @@
           else if (g.feedback.picked === opt.id) cls += " is-wrong";
         }
         html += '<button type="button" class="' + cls + '" data-weak-pick="' + opt.id + '" ' + (g.feedback ? "disabled" : "") + '>';
+        html += '  <span class="keycap-hint">' + (i + 1) + '</span>';
         html += '  <span>' + esc(opt.hira) + ' <small style="font-size:20px;color:var(--ink-muted)">' + esc(opt.kata) + '</small></span>';
         if (g.feedback) html += '<span style="font-size:13px;font-family:var(--font-sans);color:var(--ink-muted)">' + esc(opt.romaji) + '</span>';
         html += '</button>';
@@ -1172,8 +1417,10 @@
       html += '</div>';
       if (g.feedback) {
         html += '<div class="quiz-feedback ' + (g.feedback.ok ? "ok" : "ng") + '">' + esc(g.feedback.msg) + '</div>';
-        html += '<div class="pron-tip" style="margin-top:10px;"><strong>口訣複習：</strong>' + esc(target.hiraMnemonic) + '</div>';
-        html += '<div style="text-align:center;margin-top:12px;"><button type="button" class="btn btn-primary" data-weak-next="1">繼續 →</button></div>';
+        if (!g.feedback.ok) {
+          html += '<div class="pron-tip" style="margin-top:10px;"><strong>口訣複習：</strong>' + esc(target.hiraMnemonic) + '</div>';
+          html += '<div style="text-align:center;margin-top:12px;"><button type="button" class="btn btn-primary" data-weak-next="1">繼續 →</button></div>';
+        }
       }
     }
 
@@ -1293,6 +1540,7 @@
       return;
     }
     if (target.getAttribute("data-action") === "exit-dojo") {
+      clearAutoTimer();
       state.activeDojo = null;
       renderDojo();
       return;
@@ -1303,53 +1551,90 @@
       if (d.idx + 1 < d.items.length) {
         d.idx += 1;
         AUDIO.speak(d.items[d.idx].hira);
+        renderDojoLesson();
       } else {
-        d.stage = "listen";
-        d.idx = 0;
-        prepareDojoListenQuestion(d);
+        d.stage = "kana_drill";
+        advanceDojoKana(d);
       }
-      renderDojoLesson();
       return;
     }
     if (target.hasAttribute("data-dojo-pick")) {
       var d2 = state.activeDojo;
+      if (!d2 || !d2.currentTask || d2.feedback) return;
       var picked = target.getAttribute("data-dojo-pick");
-      var ans = d2.quizItems[d2.idx];
+      var ans = d2.currentTask.item;
       var ok = picked === ans.id;
-      d2.combo = ok ? d2.combo + 1 : 0;
       if (ok) {
-        d2.correctCount += 1;
+        d2.combo += 1;
+        if (d2.combo > d2.maxCombo) d2.maxCombo = d2.combo;
+        if (!d2.currentTask.isRetry) d2.kanaDone += 1;
         AUDIO.sfxCorrect(d2.combo);
       } else {
+        d2.combo = 0;
+        d2.mistakes += 1;
+        requeueMistake(d2.kanaQueue, d2.currentTask);
         AUDIO.sfxWrong();
       }
       STORE.recordAnswer(ans.id, ok, d2.combo);
       d2.feedback = {
         ok: ok,
         picked: picked,
-        msg: ok ? "答對了！" + ans.hira + " (" + ans.romaji + ")" : "正確答案是「" + ans.hira + " (" + ans.romaji + ")」"
+        msg: ok ? "答對了！" + ans.hira + " (" + ans.romaji + ")" : "正確答案是「" + ans.hira + " (" + ans.romaji + ")」，本題稍後會再出現！"
       };
       renderDojoLesson();
+      if (ok) {
+        scheduleAuto(function () {
+          if (state.activeDojo === d2 && d2.stage === "kana_drill") advanceDojoKana(d2);
+        }, 420);
+      }
       return;
     }
-    if (target.hasAttribute("data-dojo-next-listen")) {
-      var d3 = state.activeDojo;
-      if (d3.idx + 1 < d3.quizItems.length) {
-        d3.idx += 1;
-        prepareDojoListenQuestion(d3);
+    if (target.hasAttribute("data-dojo-next-kana")) {
+      advanceDojoKana(state.activeDojo);
+      return;
+    }
+    if (target.hasAttribute("data-dojo-start-words")) {
+      var dm = state.activeDojo;
+      dm.stage = "word_drill";
+      advanceDojoWord(dm);
+      return;
+    }
+    if (target.hasAttribute("data-dojo-word-pick")) {
+      var dw = state.activeDojo;
+      if (!dw || !dw.currentTask || dw.feedback) return;
+      var wPicked = target.getAttribute("data-dojo-word-pick");
+      var wTarget = dw.currentTask.word;
+      var wOk = wPicked === wTarget.jp;
+      if (wOk) {
+        dw.combo += 1;
+        if (dw.combo > dw.maxCombo) dw.maxCombo = dw.combo;
+        if (!dw.currentTask.isRetry) dw.wordDone += 1;
+        AUDIO.sfxCorrect(dw.combo);
       } else {
-        d3.stage = "build";
-        d3.idx = 0;
-        prepareDojoBuildWord(d3);
+        dw.combo = 0;
+        dw.mistakes += 1;
+        requeueMistake(dw.wordQueue, dw.currentTask);
+        AUDIO.sfxWrong();
       }
+      dw.feedback = {
+        ok: wOk,
+        picked: wPicked,
+        msg: wOk ? "答對了！「" + wTarget.jp + "」＝ " + wTarget.zh : "正確答案是「" + wTarget.jp + "（" + wTarget.zh + "）」，稍後再考一次！"
+      };
       renderDojoLesson();
+      if (wOk) {
+        scheduleAuto(function () {
+          if (state.activeDojo === dw && dw.stage === "word_drill") advanceDojoWord(dw);
+        }, 480);
+      }
       return;
     }
     if (target.hasAttribute("data-dojo-tile")) {
       var d4 = state.activeDojo;
+      if (!d4 || !d4.currentTask || d4.feedback) return;
       var uid = parseInt(target.getAttribute("data-dojo-tile"), 10);
       var tile = d4.tileBank.find(function (t) { return t.uid === uid; });
-      var word = d4.words[d4.idx];
+      var word = d4.currentTask.word;
       if (!tile || tile.used || d4.built.length >= word.chars.length) return;
       tile.used = true;
       d4.built.push(tile);
@@ -1358,39 +1643,41 @@
         var attempt = d4.built.map(function (t) { return t.ch; }).join("");
         var isOk = attempt === word.jp;
         if (isOk) {
-          AUDIO.sfxCorrect(3);
+          d4.combo += 1;
+          if (d4.combo > d4.maxCombo) d4.maxCombo = d4.combo;
+          if (!d4.currentTask.isRetry) d4.wordDone += 1;
+          AUDIO.sfxCorrect(d4.combo);
           AUDIO.speak(word.jp);
           d4.feedback = { ok: true, msg: "太棒了！拼出「" + word.jp + "」＝ " + word.zh };
         } else {
+          d4.combo = 0;
+          d4.mistakes += 1;
+          requeueMistake(d4.wordQueue, d4.currentTask);
           AUDIO.sfxWrong();
-          d4.feedback = { ok: false, msg: "差一點點！你拼成「" + attempt + "」，正確是「" + word.jp + "」" };
+          d4.feedback = { ok: false, msg: "差一點點！你拼成「" + attempt + "」，正確是「" + word.jp + "」，本題稍後會再考一次！" };
         }
+        renderDojoLesson();
+        if (isOk) {
+          scheduleAuto(function () {
+            if (state.activeDojo === d4 && d4.stage === "word_drill") advanceDojoWord(d4);
+          }, 560);
+        }
+        return;
       }
       renderDojoLesson();
       return;
     }
     if (target.hasAttribute("data-dojo-unbuild")) {
       var d5 = state.activeDojo;
-      if (d5.feedback) return;
+      if (!d5 || d5.feedback) return;
       var slotIdx = parseInt(target.getAttribute("data-dojo-unbuild"), 10);
       var removed = d5.built.splice(slotIdx, 1)[0];
       if (removed) removed.used = false;
       renderDojoLesson();
       return;
     }
-    if (target.hasAttribute("data-dojo-next-build")) {
-      var d6 = state.activeDojo;
-      if (!d6.feedback.ok) {
-        prepareDojoBuildWord(d6);
-      } else if (d6.idx + 1 < d6.words.length) {
-        d6.idx += 1;
-        prepareDojoBuildWord(d6);
-      } else {
-        d6.stage = "done";
-        STORE.markRowCleared(d6.row.id);
-        AUDIO.sfxStamp();
-      }
-      renderDojoLesson();
+    if (target.hasAttribute("data-dojo-next-word")) {
+      advanceDojoWord(state.activeDojo);
       return;
     }
 
@@ -1401,8 +1688,15 @@
       renderArena();
       return;
     }
+    if (target.hasAttribute("data-blitz-dur")) {
+      state.blitzDuration = parseInt(target.getAttribute("data-blitz-dur"), 10) || 60;
+      AUDIO.sfxClick();
+      renderArena();
+      return;
+    }
     if (target.getAttribute("data-action") === "exit-game") {
       clearBlitzTimer();
+      clearAutoTimer();
       state.activeGame = null;
       renderArena();
       return;
@@ -1423,17 +1717,21 @@
     // Blitz pick
     if (target.hasAttribute("data-blitz-pick")) {
       var bg = state.activeGame;
+      if (!bg || bg.done) return;
       var bPick = target.getAttribute("data-blitz-pick");
       if (bPick === bg.target.id) {
         bg.combo += 1;
         if (bg.combo > bg.maxCombo) bg.maxCombo = bg.combo;
         bg.correct += 1;
         bg.score += 10 + Math.min(bg.combo, 10) * 2;
+        bg.bonusFlash = (bg.combo > 0 && bg.combo % 5 === 0);
+        if (bg.bonusFlash) bg.timeLeft += 2;
         AUDIO.sfxCorrect(bg.combo);
         STORE.recordAnswer(bg.target.id, true, bg.combo);
         nextBlitzQuestion(bg);
       } else {
         bg.combo = 0;
+        bg.bonusFlash = false;
         bg.wrong += 1;
         bg.lastWrongId = bPick;
         AUDIO.sfxWrong();
@@ -1446,6 +1744,7 @@
     // Twin pick
     if (target.hasAttribute("data-twin-pick")) {
       var tg = state.activeGame;
+      if (!tg || tg.feedback || tg.done) return;
       var tq = tg.questions[tg.idx];
       var tPick = target.getAttribute("data-twin-pick");
       var tOk = tPick === tq.target.id;
@@ -1464,29 +1763,26 @@
         msg: tOk ? "眼力超好！這就是「" + correctGlyph + " (" + tq.target.romaji + ")」" : "小心雙胞胎！正確答案是「" + correctGlyph + " (" + tq.target.romaji + ")」"
       };
       renderTwinGame();
+      if (tOk) {
+        scheduleAuto(function () {
+          if (state.activeGame === tg) advanceTwinGame(tg);
+        }, 420);
+      }
       return;
     }
     if (target.hasAttribute("data-twin-next")) {
-      var tg2 = state.activeGame;
-      if (tg2.idx + 1 < tg2.questions.length) {
-        tg2.idx += 1;
-        tg2.feedback = null;
-        AUDIO.speak(tg2.questions[tg2.idx].target.hira);
-      } else {
-        tg2.done = true;
-        STORE.incrementGameClear("twinCleared");
-        AUDIO.sfxStamp();
-      }
-      renderTwinGame();
+      advanceTwinGame(state.activeGame);
       return;
     }
 
     // Match tile
     if (target.hasAttribute("data-match-uid")) {
       var mg = state.activeGame;
+      if (!mg || mg.done) return;
       var mUid = target.getAttribute("data-match-uid");
       var mTile = mg.tiles.find(function (x) { return x.uid === mUid; });
       if (!mTile || mTile.matched) return;
+      clearAutoTimer();
       mg.wrongUids = [];
       if (!mg.selectedUid) {
         mg.selectedUid = mUid;
@@ -1515,6 +1811,12 @@
           mg.selectedUid = null;
           AUDIO.sfxWrong();
           STORE.recordAnswer(first.id, false, 0);
+          scheduleAuto(function () {
+            if (state.activeGame === mg && !mg.done) {
+              mg.wrongUids = [];
+              renderMatchGame();
+            }
+          }, 320);
         }
       }
       renderMatchGame();
@@ -1524,6 +1826,7 @@
     // Puzzle tile
     if (target.hasAttribute("data-puzzle-tile")) {
       var pg = state.activeGame;
+      if (!pg || pg.feedback || pg.done) return;
       var pUid = parseInt(target.getAttribute("data-puzzle-tile"), 10);
       var pTile = pg.tileBank.find(function (t) { return t.uid === pUid; });
       var pWord = pg.words[pg.idx];
@@ -1543,13 +1846,20 @@
           AUDIO.sfxWrong();
           pg.feedback = { ok: false, msg: "你拼成「" + pAttempt + "」，正確是「" + pWord.jp + "」" };
         }
+        renderPuzzleGame();
+        if (pOk) {
+          scheduleAuto(function () {
+            if (state.activeGame === pg) advancePuzzleGame(pg);
+          }, 540);
+        }
+        return;
       }
       renderPuzzleGame();
       return;
     }
     if (target.hasAttribute("data-puzzle-unbuild")) {
       var pg2 = state.activeGame;
-      if (pg2.feedback) return;
+      if (!pg2 || pg2.feedback) return;
       var pSlot = parseInt(target.getAttribute("data-puzzle-unbuild"), 10);
       var pRem = pg2.built.splice(pSlot, 1)[0];
       if (pRem) pRem.used = false;
@@ -1557,24 +1867,14 @@
       return;
     }
     if (target.hasAttribute("data-puzzle-next")) {
-      var pg3 = state.activeGame;
-      if (!pg3.feedback.ok) {
-        preparePuzzleWord(pg3);
-      } else if (pg3.idx + 1 < pg3.words.length) {
-        pg3.idx += 1;
-        preparePuzzleWord(pg3);
-      } else {
-        pg3.done = true;
-        STORE.incrementGameClear("puzzleCleared");
-        AUDIO.sfxStamp();
-      }
-      renderPuzzleGame();
+      advancePuzzleGame(state.activeGame);
       return;
     }
 
     // Weak drill pick
     if (target.hasAttribute("data-weak-pick")) {
       var wg = state.activeGame;
+      if (!wg || wg.feedback || wg.done) return;
       var wTarget = wg.items[wg.idx];
       var wPick = target.getAttribute("data-weak-pick");
       var wOk = wPick === wTarget.id;
@@ -1591,18 +1891,15 @@
         msg: wOk ? "記住了！" + wTarget.hira + " / " + wTarget.kata + " (" + wTarget.romaji + ")" : "再記一次：「" + wTarget.hira + " / " + wTarget.kata + " (" + wTarget.romaji + ")」"
       };
       renderWeakDrillGame();
+      if (wOk) {
+        scheduleAuto(function () {
+          if (state.activeGame === wg) advanceWeakGame(wg);
+        }, 420);
+      }
       return;
     }
     if (target.hasAttribute("data-weak-next")) {
-      var wg2 = state.activeGame;
-      if (wg2.idx + 1 < wg2.items.length) {
-        wg2.idx += 1;
-        prepareWeakQuestion(wg2);
-      } else {
-        wg2.done = true;
-        AUDIO.sfxStamp();
-      }
-      renderWeakDrillGame();
+      advanceWeakGame(state.activeGame);
       return;
     }
 
@@ -1634,6 +1931,34 @@
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && !modalBackdrop.classList.contains("is-hidden")) {
           closeKanaModal();
+        }
+      });
+    }
+
+    if (!gameKeyBound) {
+      gameKeyBound = true;
+      document.addEventListener("keydown", function (e) {
+        if (modalBackdrop && !modalBackdrop.classList.contains("is-hidden")) return;
+        if (!rootEl) return;
+        if (e.key >= "1" && e.key <= "4") {
+          var opts = rootEl.querySelectorAll(".quiz-options .quiz-opt:not(:disabled)");
+          var idx = parseInt(e.key, 10) - 1;
+          if (opts[idx]) {
+            e.preventDefault();
+            opts[idx].click();
+          }
+        } else if (e.key === " ") {
+          var audioBtn = rootEl.querySelector(".quiz-audio-btn[data-speak], .quiz-prompt-box [data-speak]");
+          if (audioBtn) {
+            e.preventDefault();
+            audioBtn.click();
+          }
+        } else if (e.key === "Enter") {
+          var nextBtn = rootEl.querySelector("[data-dojo-next-kana], [data-dojo-next-word], [data-dojo-start-words], [data-twin-next], [data-puzzle-next], [data-weak-next]");
+          if (nextBtn) {
+            e.preventDefault();
+            nextBtn.click();
+          }
         }
       });
     }

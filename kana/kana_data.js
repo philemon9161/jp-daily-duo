@@ -643,67 +643,77 @@
     }
   ];
 
-  // Words unlocked progressively by row (using ONLY kana from this row & earlier rows!)
+  // Words unlocked progressively by row (5 words per row, using ONLY kana from this row & earlier rows!)
   var ROW_WORDS = {
     a: [
       { jp: "あい", kanji: "愛", zh: "愛", chars: ["あ", "い"] },
       { jp: "あお", kanji: "青", zh: "藍色", chars: ["あ", "お"] },
       { jp: "いえ", kanji: "家", zh: "家", chars: ["い", "え"] },
-      { jp: "うえ", kanji: "上", zh: "上面", chars: ["う", "え"] }
+      { jp: "うえ", kanji: "上", zh: "上面", chars: ["う", "え"] },
+      { jp: "あう", kanji: "会う", zh: "見面", chars: ["あ", "う"] }
     ],
     ka: [
       { jp: "あか", kanji: "赤", zh: "紅色", chars: ["あ", "か"] },
       { jp: "えき", kanji: "駅", zh: "車站", chars: ["え", "き"] },
       { jp: "いけ", kanji: "池", zh: "池塘", chars: ["い", "け"] },
-      { jp: "こえ", kanji: "声", zh: "聲音", chars: ["こ", "え"] }
+      { jp: "こえ", kanji: "声", zh: "聲音", chars: ["こ", "え"] },
+      { jp: "かお", kanji: "顔", zh: "臉", chars: ["か", "お"] }
     ],
     sa: [
       { jp: "すし", kanji: "寿司", zh: "壽司", chars: ["す", "し"] },
       { jp: "かさ", kanji: "傘", zh: "雨傘", chars: ["か", "さ"] },
       { jp: "あさ", kanji: "朝", zh: "早晨", chars: ["あ", "さ"] },
-      { jp: "せかい", kanji: "世界", zh: "世界", chars: ["せ", "か", "い"] }
+      { jp: "せかい", kanji: "世界", zh: "世界", chars: ["せ", "か", "い"] },
+      { jp: "すいか", kanji: "西瓜", zh: "西瓜", chars: ["す", "い", "か"] }
     ],
     ta: [
       { jp: "くつ", kanji: "靴", zh: "鞋子", chars: ["く", "つ"] },
       { jp: "つき", kanji: "月", zh: "月亮", chars: ["つ", "き"] },
       { jp: "あした", kanji: "明日", zh: "明天", chars: ["あ", "し", "た"] },
-      { jp: "とけい", kanji: "時計", zh: "時鐘", chars: ["と", "け", "い"] }
+      { jp: "とけい", kanji: "時計", zh: "時鐘", chars: ["と", "け", "い"] },
+      { jp: "くち", kanji: "口", zh: "嘴巴", chars: ["く", "ち"] }
     ],
     na: [
       { jp: "いぬ", kanji: "犬", zh: "狗", chars: ["い", "ぬ"] },
       { jp: "ねこ", kanji: "猫", zh: "貓咪", chars: ["ね", "こ"] },
       { jp: "なつ", kanji: "夏", zh: "夏天", chars: ["な", "つ"] },
-      { jp: "にく", kanji: "肉", zh: "肉", chars: ["に", "く"] }
+      { jp: "にく", kanji: "肉", zh: "肉", chars: ["に", "く"] },
+      { jp: "かに", kanji: "蟹", zh: "螃蟹", chars: ["か", "に"] }
     ],
     ha: [
       { jp: "はな", kanji: "花", zh: "花朵", chars: ["は", "な"] },
       { jp: "ほし", kanji: "星", zh: "星星", chars: ["ほ", "し"] },
       { jp: "ひと", kanji: "人", zh: "人", chars: ["ひ", "と"] },
-      { jp: "はし", kanji: "箸／橋", zh: "筷子／橋", chars: ["は", "し"] }
+      { jp: "はし", kanji: "箸／橋", zh: "筷子／橋", chars: ["は", "し"] },
+      { jp: "ふね", kanji: "船", zh: "船", chars: ["ふ", "ね"] }
     ],
     ma: [
       { jp: "うみ", kanji: "海", zh: "大海", chars: ["う", "み"] },
       { jp: "あめ", kanji: "雨", zh: "雨", chars: ["あ", "め"] },
       { jp: "もも", kanji: "桃", zh: "水蜜桃", chars: ["も", "も"] },
-      { jp: "まち", kanji: "町", zh: "城鎮", chars: ["ま", "ち"] }
+      { jp: "まち", kanji: "町", zh: "城鎮", chars: ["ま", "ち"] },
+      { jp: "みみ", kanji: "耳", zh: "耳朵", chars: ["み", "み"] }
     ],
     ya: [
       { jp: "やま", kanji: "山", zh: "山", chars: ["や", "ま"] },
       { jp: "ゆき", kanji: "雪", zh: "雪", chars: ["ゆ", "き"] },
       { jp: "へや", kanji: "部屋", zh: "房間", chars: ["へ", "や"] },
-      { jp: "ふゆ", kanji: "冬", zh: "冬天", chars: ["ふ", "ゆ"] }
+      { jp: "ふゆ", kanji: "冬", zh: "冬天", chars: ["ふ", "ゆ"] },
+      { jp: "ゆめ", kanji: "夢", zh: "夢／夢想", chars: ["ゆ", "め"] }
     ],
     ra: [
       { jp: "そら", kanji: "空", zh: "天空", chars: ["そ", "ら"] },
       { jp: "さくら", kanji: "桜", zh: "櫻花", chars: ["さ", "く", "ら"] },
       { jp: "よる", kanji: "夜", zh: "夜晚", chars: ["よ", "る"] },
-      { jp: "のり", kanji: "海苔", zh: "海苔", chars: ["の", "り"] }
+      { jp: "のり", kanji: "海苔", zh: "海苔", chars: ["の", "り"] },
+      { jp: "くるま", kanji: "車", zh: "汽車", chars: ["く", "る", "ま"] }
     ],
     wa: [
       { jp: "わたし", kanji: "私", zh: "我", chars: ["わ", "た", "し"] },
       { jp: "ほん", kanji: "本", zh: "書本", chars: ["ほ", "ん"] },
       { jp: "みかん", kanji: "蜜柑", zh: "橘子", chars: ["み", "か", "ん"] },
-      { jp: "にほん", kanji: "日本", zh: "日本", chars: ["に", "ほ", "ん"] }
+      { jp: "にほん", kanji: "日本", zh: "日本", chars: ["に", "ほ", "ん"] },
+      { jp: "かわ", kanji: "川", zh: "河流", chars: ["か", "わ"] }
     ]
   };
 
