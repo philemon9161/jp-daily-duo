@@ -23,6 +23,11 @@
         </button>
 
         <div class="header-controls" aria-label="快捷工具">
+          <button type="button" id="kana-voice-btn" class="tool-btn is-hidden" title="切換日語聲優">
+            <span class="tool-label">聲</span>
+            <span id="kana-voice-badge" class="tool-state">女</span>
+          </button>
+
           <button type="button" id="kana-rate-btn" class="tool-btn" title="切換語音朗讀速度">
             <span class="tool-label">速</span>
             <span id="kana-rate-badge" class="tool-state">1.0x</span>
@@ -93,6 +98,7 @@
   </div>
 
   <script src="kana_data.js"></script>
+  <script src="kana_audio_manifest.js"></script>
   <script src="kana_audio.js"></script>
   <script src="kana_store.js"></script>
   <script src="kana_app.js"></script>

@@ -1447,6 +1447,24 @@
       });
     }
 
+    // Voice selector (auto-appears when 2+ voices like nanami + keita are generated)
+    var voiceBtn = document.getElementById("kana-voice-btn");
+    var voiceBadge = document.getElementById("kana-voice-badge");
+    if (voiceBtn && typeof AUDIO.getVoices === "function" && AUDIO.getVoices().length > 1) {
+      voiceBtn.classList.remove("is-hidden");
+      var syncVoiceUI = function () {
+        var v = AUDIO.getVoice();
+        if (voiceBadge) voiceBadge.textContent = v === "keita" ? "男" : "女";
+      };
+      syncVoiceUI();
+      voiceBtn.addEventListener("click", function () {
+        AUDIO.cycleVoice();
+        syncVoiceUI();
+        AUDIO.sfxClick();
+        AUDIO.speak("あ");
+      });
+    }
+
     var sfxBtn = document.getElementById("kana-sfx-btn");
     var sfxBadge = document.getElementById("kana-sfx-badge");
     function syncSfxUI() {
