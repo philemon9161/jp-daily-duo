@@ -32,6 +32,20 @@ class TestVocabChallenge(unittest.TestCase):
                 self.assertEqual(errs, [], msg=f"Validation errors in {sub_id}: {errs}")
         self.assertGreaterEqual(len(seen_ids), 250)
 
+    def test_stage_2_all_13_subcategories_are_valid_and_rich(self) -> None:
+        subs = load_stage_words("stage_2")
+        expected_subs = [f"s2_{i:02d}" for i in range(1, 14)]
+        for sid in expected_subs:
+            self.assertIn(sid, subs, msg=f"Missing subcategory {sid}")
+            self.assertGreaterEqual(len(subs[sid]), 20, msg=f"Subcategory {sid} has too few words")
+
+        seen_ids: set[str] = set()
+        for sub_id, words in subs.items():
+            for w in words:
+                errs = validate_word_entry(w, sub_id, seen_ids)
+                self.assertEqual(errs, [], msg=f"Validation errors in {sub_id}: {errs}")
+        self.assertGreaterEqual(len(seen_ids), 300)
+
     def test_built_js_bundles_and_frontend_wiring(self) -> None:
         idx_js = (DATA_DIR / "vocab_challenge" / "index.js").read_text(encoding="utf-8")
         self.assertIn("window.JP_V3_CHALLENGE_INDEX", idx_js)
@@ -44,6 +58,8 @@ class TestVocabChallenge(unittest.TestCase):
 
         s1_js = (DATA_DIR / "vocab_challenge" / "stage_1.js").read_text(encoding="utf-8")
         self.assertIn('window.JP_V3_CHALLENGE_STAGES["stage_1"]', s1_js)
+        s2_js = (DATA_DIR / "vocab_challenge" / "stage_2.js").read_text(encoding="utf-8")
+        self.assertIn('window.JP_V3_CHALLENGE_STAGES["stage_2"]', s2_js)
 
         html = (PROJECT_ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("data/vocab_challenge/index.js", html)

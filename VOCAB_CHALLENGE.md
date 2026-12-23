@@ -12,7 +12,7 @@
 - **4 大關 × 40 小類總表**：`pipeline/vocab_challenge/catalog.json`（第一關 9 類、第二關 13 類、第三關 10 類、第四關 8 類；另有前端第五關「魔王挑戰」）
 - **各關卡詞庫原始檔**：
   - `pipeline/vocab_challenge/stage_1.json`（**已完成全部 9 小類，共 287 字**）
-  - `pipeline/vocab_challenge/stage_2.json`（待補 13 小類）
+  - `pipeline/vocab_challenge/stage_2.json`（**已完成全部 13 小類，共 328 字**）
   - `pipeline/vocab_challenge/stage_3.json`（待補 10 小類）
   - `pipeline/vocab_challenge/stage_4.json`（待補 8 小類）
 - **驗證／打包／TTS 腳本**：`pipeline/build_vocab_challenge.py`
@@ -46,23 +46,23 @@
 
 ## 二、待辦事項
 
-### 1. 剩餘 31 小類詞庫與 MP3 建置
+### 1. 剩餘 18 小類詞庫與 MP3 建置
 > 各小類詞數不固定（建議每小類 20–40 字以上），每字皆附 `word`、`ruby`、`reading`、`meaning`、`pos`、`level` 與 1 組超短生活搭配詞／點餐短句（`phraseJa`、`phraseRuby`、`phraseZh`），完成後執行 `uv run python pipeline/build_vocab_challenge.py --tts`。
 
-- **第二關・美食獵人（剩餘 13 小類，`pipeline/vocab_challenge/stage_2.json`）**：
-  - [ ] `s2_01` 10. 居酒屋菜單（居酒屋メニュー）
-  - [ ] `s2_02` 11. 壽司店菜單（寿司屋メニュー）
-  - [ ] `s2_03` 12. 拉麵店菜單（ラーメン屋メニュー）
-  - [ ] `s2_04` 13. 燒肉與串燒菜單（焼肉・焼き鳥メニュー）
-  - [ ] `s2_05` 14. 關東煮菜單（おでん屋メニュー）
-  - [ ] `s2_06` 15. 清酒與燒酒（日本酒・焼酎）
-  - [ ] `s2_07` 16. 居酒屋酒類與飲法（お酒・飲み方）
-  - [ ] `s2_08` 17. 咖啡與義式飲品（コーヒー・エスプレッソ）
-  - [ ] `s2_09` 18. 咖啡廳茶飲與特調（紅茶・ドリンク）
-  - [ ] `s2_10` 19. 西式甜點與蛋糕（洋菓子・ケーキ）
-  - [ ] `s2_11` 20. 日式傳統甜點（和菓子）
-  - [ ] `s2_12` 21. 咖啡廳輕食（軽食・モーニング）
-  - [ ] `s2_13` 22. 點餐與客製化用語（注文・カスタマイズ）
+- **第二關・美食獵人（已完成全部 13 小類，`pipeline/vocab_challenge/stage_2.json`，共 328 字與 656 支 MP3）**：
+  - [x] `s2_01` 10. 居酒屋菜單（居酒屋メニュー）— 28 字
+  - [x] `s2_02` 11. 壽司店菜單（寿司屋メニュー）— 28 字
+  - [x] `s2_03` 12. 拉麵店菜單（ラーメン屋メニュー）— 26 字
+  - [x] `s2_04` 13. 燒肉與串燒菜單（焼肉・焼き鳥メニュー）— 26 字
+  - [x] `s2_05` 14. 關東煮菜單（おでん屋メニュー）— 24 字
+  - [x] `s2_06` 15. 清酒與燒酒（日本酒・焼酎）— 24 字
+  - [x] `s2_07` 16. 居酒屋酒類與飲法（お酒・飲み方）— 26 字
+  - [x] `s2_08` 17. 咖啡與義式飲品（コーヒー・エスプレッソ）— 24 字
+  - [x] `s2_09` 18. 咖啡廳茶飲與特調（紅茶・ドリンク）— 24 字
+  - [x] `s2_10` 19. 西式甜點與蛋糕（洋菓子・ケーキ）— 24 字
+  - [x] `s2_11` 20. 日式傳統甜點（和菓子）— 24 字
+  - [x] `s2_12` 21. 咖啡廳輕食（軽食・モーニング）— 24 字
+  - [x] `s2_13` 22. 點餐與客製化用語（注文・カスタマイズ）— 26 字
 
 - **第三關・日常生存（剩餘 10 小類，`pipeline/vocab_challenge/stage_3.json`）**：
   - [ ] `s3_01` 23. 超商與超市麵包（パン・ベーカリー）
@@ -95,6 +95,9 @@
 ## 三、已完成工作紀錄
 
 ### 2026-12-23
+- [x] **完成第二關・美食獵人全 13 小類詞庫與 MP3 音檔建置**：
+  - 建立 `pipeline/vocab_challenge/stage_2.json`（`s2_01`～`s2_13` 共 13 小類、**328 字**，每字皆附振假名、純假名讀音與實用點餐短句），並以 `build_vocab_challenge.py --tts` 產出 `data/vocab_challenge/stage_2.js`、`data/vocab_challenge/index.js` 與 **656 支 `edge-tts` MP3**（失敗 0 支），累計已開放 **22 / 40 小類、615 字**。
+  - 補齊 `tests/test_vocab_challenge.py` 第二關全 13 小類驗證測試。
 - [x] **修正 Chrome 語音辨識麥克風啟動順序與錯誤診斷（Commit `c5847ff`）**：
   - `openChallengeVoiceFlashcards()` 點擊麥克風按鈕時，改為先停止 `JP_AUDIO` 與 `JP_RECORDER`，並於點擊事件內**同步呼叫 `sr.start()`**，改以就地更新按鈕與狀態文字（不先重繪整個 Modal DOM），避免 Chrome 失去使用者手勢授權。
   - 新增 `onstart`／`onaudiostart` 實際收音狀態顯示，並於錯誤訊息附上瀏覽器原始錯誤碼（如 `not-allowed`、`audio-capture`、`network`）。
