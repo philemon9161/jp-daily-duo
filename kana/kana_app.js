@@ -803,6 +803,7 @@
       var roundDesc = task.round === 1 ? "第 1 輪・本行聽音辨字"
         : task.round === 2 ? "第 2 輪・音形對應（" + target.romaji + "）"
         : "第 3 輪・進階干擾辨識";
+      html += '<div class="' + (!d.feedback ? "quiz-stage-fresh" : "") + '">';
       html += '<div class="quiz-prompt-box">';
       html += '  <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">';
       if (task.isRetry) html += '<span class="retry-badge">↻ 錯題重練</span>';
@@ -825,16 +826,15 @@
         html += '<button type="button" class="' + cls + '" data-dojo-pick="' + opt.id + '" ' + (d.feedback ? "disabled" : "") + '>';
         html += '  <span class="keycap-hint">' + (i + 1) + '</span>';
         html += '  <span>' + esc(opt.hira) + '</span>';
-        if (d.feedback) html += '<span style="font-size:13px;font-family:var(--font-sans);color:var(--ink-muted)">' + esc(opt.romaji) + '</span>';
+        if (d.feedback && !d.feedback.ok) html += '<span style="font-size:13px;font-family:var(--font-sans);color:var(--ink-muted)">' + esc(opt.romaji) + '</span>';
         html += '</button>';
       }
       html += '</div>';
-      if (d.feedback) {
-        html += '<div class="quiz-feedback ' + (d.feedback.ok ? "ok" : "ng") + '">' + esc(d.feedback.msg) + '</div>';
-        if (!d.feedback.ok) {
-          html += '<div style="text-align:center;margin-top:12px;"><button type="button" class="btn btn-primary" data-dojo-next-kana="1">繼續（本題稍後重考）→</button></div>';
-        }
+      if (d.feedback && !d.feedback.ok) {
+        html += '<div class="quiz-feedback ng">' + esc(d.feedback.msg) + '</div>';
+        html += '<div style="text-align:center;margin-top:12px;"><button type="button" class="btn btn-primary" data-dojo-next-kana="1">繼續（本題稍後重考）→</button></div>';
       }
+      html += '</div>';
     } else if (d.stage === "mid") {
       html += '<div class="intro-card">';
       html += '  <div style="margin-bottom:12px;"><span class="hanko-cleared is-slam" style="width:66px;height:66px;font-size:26px;">良</span></div>';
@@ -846,6 +846,7 @@
       var wTask = d.currentTask;
       var word = wTask.word;
       if (wTask.mode === "word_listen") {
+        html += '<div class="' + (!d.feedback ? "quiz-stage-fresh" : "") + '">';
         html += '<div class="quiz-prompt-box">';
         html += '  <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">';
         if (wTask.isRetry) html += '<span class="retry-badge">↻ 錯題重練</span>';
@@ -869,13 +870,13 @@
           html += '</button>';
         }
         html += '</div>';
-        if (d.feedback) {
-          html += '<div class="quiz-feedback ' + (d.feedback.ok ? "ok" : "ng") + '">' + esc(d.feedback.msg) + '</div>';
-          if (!d.feedback.ok) {
-            html += '<div style="text-align:center;margin-top:12px;"><button type="button" class="btn btn-primary" data-dojo-next-word="1">繼續（本題稍後重考）→</button></div>';
-          }
+        if (d.feedback && !d.feedback.ok) {
+          html += '<div class="quiz-feedback ng">' + esc(d.feedback.msg) + '</div>';
+          html += '<div style="text-align:center;margin-top:12px;"><button type="button" class="btn btn-primary" data-dojo-next-word="1">繼續（本題稍後重考）→</button></div>';
         }
+        html += '</div>';
       } else {
+        html += '<div class="' + (!d.feedback && d.built.length === 0 ? "quiz-stage-fresh" : "") + '">';
         html += '<div class="quiz-prompt-box">';
         html += '  <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">';
         if (wTask.isRetry) html += '<span class="retry-badge">↻ 錯題重練</span>';
@@ -900,12 +901,11 @@
         }
         html += '</div>';
 
-        if (d.feedback) {
-          html += '<div class="quiz-feedback ' + (d.feedback.ok ? "ok" : "ng") + '">' + esc(d.feedback.msg) + '</div>';
-          if (!d.feedback.ok) {
-            html += '<div style="text-align:center;margin-top:12px;"><button type="button" class="btn btn-primary" data-dojo-next-word="1">繼續（本題稍後重考）→</button></div>';
-          }
+        if (d.feedback && !d.feedback.ok) {
+          html += '<div class="quiz-feedback ng">' + esc(d.feedback.msg) + '</div>';
+          html += '<div style="text-align:center;margin-top:12px;"><button type="button" class="btn btn-primary" data-dojo-next-word="1">繼續（本題稍後重考）→</button></div>';
         }
+        html += '</div>';
       }
     } else if (d.stage === "done") {
       html += '<div class="intro-card">';
@@ -1615,7 +1615,7 @@
       if (ok) {
         scheduleAuto(function () {
           if (state.activeDojo === d2 && d2.stage === "kana_drill") advanceDojoKana(d2);
-        }, 420);
+        }, 180);
       }
       return;
     }
@@ -1655,7 +1655,7 @@
       if (wOk) {
         scheduleAuto(function () {
           if (state.activeDojo === dw && dw.stage === "word_drill") advanceDojoWord(dw);
-        }, 480);
+        }, 200);
       }
       return;
     }
@@ -1690,7 +1690,7 @@
         if (isOk) {
           scheduleAuto(function () {
             if (state.activeDojo === d4 && d4.stage === "word_drill") advanceDojoWord(d4);
-          }, 560);
+          }, 340);
         }
         return;
       }
