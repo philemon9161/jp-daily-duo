@@ -66,6 +66,14 @@
     }
   }
 
+  function clearFocus() {
+    try {
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
+    } catch (_e) {}
+  }
+
   function scheduleAuto(fn, ms) {
     clearAutoTimer();
     state.autoTimerId = setTimeout(function () {
@@ -696,6 +704,7 @@
 
   function advanceDojoKana(d) {
     clearAutoTimer();
+    clearFocus();
     if (d.kanaQueue.length === 0) {
       d.stage = "mid";
       d.currentTask = null;
@@ -720,6 +729,7 @@
 
   function advanceDojoWord(d) {
     clearAutoTimer();
+    clearFocus();
     if (d.wordQueue.length === 0) {
       d.stage = "done";
       d.currentTask = null;
@@ -988,11 +998,14 @@
       wrong: 0,
       bonusFlash: false,
       done: false,
+      locked: false,
       queue: upcoming,
       target: null,
+      prevTargetId: null,
       script: "hira",
       options: [],
-      lastWrongId: null
+      lastWrongId: null,
+      correctFlashId: null
     };
     state.activeGame = g;
     nextBlitzQuestion(g);
@@ -1018,18 +1031,26 @@
   }
 
   function nextBlitzQuestion(g) {
+    clearFocus();
     if (!g.queue || g.queue.length < 6) {
       g.queue = (g.queue || []).concat(shuffle(DATA.SEION));
     }
     var target = g.queue.shift();
+    if (g.prevTargetId && target.id === g.prevTargetId && g.queue.length > 0) {
+      g.queue.push(target);
+      target = g.queue.shift();
+    }
     if (typeof AUDIO.preload === "function") {
       AUDIO.preload(g.queue.slice(0, 5).map(function (x) { return x.hira; }));
     }
     var distractors = shuffle(DATA.SEION.filter(function (x) { return x.id !== target.id; })).slice(0, 3);
+    g.prevTargetId = target.id;
     g.target = target;
     g.script = pickScript(state.arenaScript);
     g.options = shuffle([target].concat(distractors));
     g.lastWrongId = null;
+    g.correctFlashId = null;
+    g.locked = false;
     AUDIO.speak(g.target.hira);
   }
 
@@ -1051,6 +1072,8 @@
       html += '  <div style="display:flex;justify-content:center;gap:10px;"><button type="button" class="btn" data-action="exit-game">回挑戰場</button><button type="button" class="btn btn-primary" data-start-game="blitz">再戰 ' + g.duration + ' 秒</button></div>';
       html += '</div>';
     } else {
+      var freshCls = (!g.locked && !g.lastWrongId) ? " quiz-stage-fresh" : "";
+      html += '<div class="' + freshCls.trim() + '">';
       html += '<div class="quiz-prompt-box">';
       html += '  <div style="font-size:13px;color:var(--ink-muted);margin-bottom:10px;">聽音秒選正確假名（每 5 連擊 +2 秒・鍵盤 1–4 可連打）</div>';
       html += '  <button type="button" class="quiz-audio-btn" data-speak="' + esc(g.target.hira) + '">🔊</button>';
@@ -1059,9 +1082,12 @@
       for (var i = 0; i < g.options.length; i++) {
         var opt = g.options[i];
         var ch = g.script === "kata" ? opt.kata : opt.hira;
-        var cls = "quiz-opt" + (g.lastWrongId === opt.id ? " is-wrong" : "");
-        html += '<button type="button" class="' + cls + '" data-blitz-pick="' + opt.id + '"><span class="keycap-hint">' + (i + 1) + '</span><span>' + esc(ch) + '</span></button>';
+        var cls = "quiz-opt";
+        if (g.correctFlashId === opt.id) cls += " is-correct";
+        else if (g.lastWrongId === opt.id) cls += " is-wrong";
+        html += '<button type="button" class="' + cls + '" data-blitz-pick="' + opt.id + '" ' + (g.locked ? "disabled" : "") + '><span class="keycap-hint">' + (i + 1) + '</span><span>' + esc(ch) + '</span></button>';
       }
+      html += '</div>';
       html += '</div>';
     }
 
@@ -1102,6 +1128,7 @@
 
   function advanceTwinGame(g) {
     clearAutoTimer();
+    clearFocus();
     if (g.idx + 1 < g.questions.length) {
       g.idx += 1;
       g.feedback = null;
@@ -1132,6 +1159,8 @@
       html += '</div>';
     } else {
       var q = g.questions[g.idx];
+      var twinFresh = !g.feedback ? "quiz-stage-fresh" : "";
+      html += '<div class="' + twinFresh + '">';
       html += '<div class="quiz-prompt-box">';
       html += '  <div style="margin-bottom:8px;"><span class="arena-badge twin">' + esc(q.group.title) + '</span></div>';
       html += '  <div style="font-size:14px;color:var(--ink-muted);margin-bottom:10px;">請找出讀音為 <strong style="color:var(--indigo);font-size:20px;">' + esc(q.target.romaji) + '</strong> 的假名</div>';
@@ -1150,18 +1179,17 @@
         html += '<button type="button" class="' + cls + '" data-twin-pick="' + opt.id + '" ' + (g.feedback ? "disabled" : "") + '>';
         html += '  <span class="keycap-hint">' + (i + 1) + '</span>';
         html += '  <span>' + esc(ch) + '</span>';
-        if (g.feedback) html += '<span style="font-size:13px;font-family:var(--font-sans);color:var(--ink-muted)">' + esc(opt.romaji) + '</span>';
+        if (g.feedback && !g.feedback.ok) html += '<span style="font-size:13px;font-family:var(--font-sans);color:var(--ink-muted)">' + esc(opt.romaji) + '</span>';
         html += '</button>';
       }
       html += '</div>';
 
-      if (g.feedback) {
-        html += '<div class="quiz-feedback ' + (g.feedback.ok ? "ok" : "ng") + '">' + esc(g.feedback.msg) + '</div>';
-        if (!g.feedback.ok) {
-          html += '<div class="pron-tip" style="margin-top:10px;"><strong>辨別口訣：</strong>' + esc(q.group.tip) + '</div>';
-          html += '<div style="text-align:center;margin-top:12px;"><button type="button" class="btn btn-primary" data-twin-next="1">下一題 →</button></div>';
-        }
+      if (g.feedback && !g.feedback.ok) {
+        html += '<div class="quiz-feedback ng">' + esc(g.feedback.msg) + '</div>';
+        html += '<div class="pron-tip" style="margin-top:10px;"><strong>辨別口訣：</strong>' + esc(q.group.tip) + '</div>';
+        html += '<div style="text-align:center;margin-top:12px;"><button type="button" class="btn btn-primary" data-twin-next="1">下一題 →</button></div>';
       }
+      html += '</div>';
     }
 
     html += '</section>';
@@ -1257,6 +1285,7 @@
 
   function advancePuzzleGame(g) {
     clearAutoTimer();
+    clearFocus();
     if (g.feedback && !g.feedback.ok) {
       preparePuzzleWord(g);
     } else if (g.idx + 1 < g.words.length) {
@@ -1361,6 +1390,7 @@
 
   function advanceWeakGame(g) {
     clearAutoTimer();
+    clearFocus();
     if (g.idx + 1 < g.items.length) {
       g.idx += 1;
       prepareWeakQuestion(g);
@@ -1717,7 +1747,7 @@
     // Blitz pick
     if (target.hasAttribute("data-blitz-pick")) {
       var bg = state.activeGame;
-      if (!bg || bg.done) return;
+      if (!bg || bg.done || bg.locked) return;
       var bPick = target.getAttribute("data-blitz-pick");
       if (bPick === bg.target.id) {
         bg.combo += 1;
@@ -1726,9 +1756,18 @@
         bg.score += 10 + Math.min(bg.combo, 10) * 2;
         bg.bonusFlash = (bg.combo > 0 && bg.combo % 5 === 0);
         if (bg.bonusFlash) bg.timeLeft += 2;
+        bg.lastWrongId = null;
+        bg.correctFlashId = bPick;
+        bg.locked = true;
         AUDIO.sfxCorrect(bg.combo);
         STORE.recordAnswer(bg.target.id, true, bg.combo);
-        nextBlitzQuestion(bg);
+        renderBlitzGame();
+        scheduleAuto(function () {
+          if (state.activeGame === bg && !bg.done) {
+            nextBlitzQuestion(bg);
+            renderBlitzGame();
+          }
+        }, 140);
       } else {
         bg.combo = 0;
         bg.bonusFlash = false;
@@ -1736,8 +1775,8 @@
         bg.lastWrongId = bPick;
         AUDIO.sfxWrong();
         STORE.recordAnswer(bg.target.id, false, 0);
+        renderBlitzGame();
       }
-      renderBlitzGame();
       return;
     }
 
@@ -1760,13 +1799,13 @@
       tg.feedback = {
         ok: tOk,
         picked: tPick,
-        msg: tOk ? "眼力超好！這就是「" + correctGlyph + " (" + tq.target.romaji + ")」" : "小心雙胞胎！正確答案是「" + correctGlyph + " (" + tq.target.romaji + ")」"
+        msg: tOk ? "" : "小心雙胞胎！正確答案是「" + correctGlyph + " (" + tq.target.romaji + ")」"
       };
       renderTwinGame();
       if (tOk) {
         scheduleAuto(function () {
           if (state.activeGame === tg) advanceTwinGame(tg);
-        }, 420);
+        }, 180);
       }
       return;
     }
