@@ -2992,11 +2992,11 @@
           body.push(
             '<button type="button" class="vc-voice-mic-btn js-vcv-mic' + (isListening ? " is-listening" : "") + '">' +
             '<span class="vc-voice-mic-icon">' + (isListening ? STOP_SVG : MIC_SVG) + '</span>' +
-            '<span>' + (isListening ? "聆聽中… 請說出日文（點擊停止）" : (cardState.status === "wrong_retry" ? "再唸一次日文" : "點擊開始語音輸入日文")) + '</span>' +
+            '<span class="js-vcv-mic-label">' + (isListening ? "聆聽中… 請說出日文（點擊停止）" : (cardState.status === "wrong_retry" ? "再唸一次日文" : "點擊開始語音輸入日文")) + '</span>' +
             '</button>'
           );
         } else {
-          body.push('<div class="vc-voice-warn">目前瀏覽器不支援 Web Speech 日語語音辨識（建議使用 Chrome / Edge / Safari），可改用下方日文輸入作答。</div>');
+          body.push('<div class="vc-voice-warn">目前瀏覽器不支援日語語音辨識（iPhone／iPad 請改用 Safari；電腦／Android 請使用 Chrome 或 Edge），您也可直接用下方日文鍵盤作答。</div>');
         }
 
         body.push('<div class="vc-voice-transcript' + (cardState.status === "wrong_retry" ? " is-mismatch" : "") + '" id="vc-voice-live-text">');
@@ -3080,19 +3080,41 @@
 
         var micBtn = box.querySelector(".js-vcv-mic");
         if (micBtn && SpeechRec) {
+          var setListeningUi = function (listening, statusHtml) {
+            micBtn.classList.toggle("is-listening", listening);
+            var iconEl = micBtn.querySelector(".vc-voice-mic-icon");
+            if (iconEl) iconEl.innerHTML = listening ? STOP_SVG : MIC_SVG;
+            var lblEl = micBtn.querySelector(".js-vcv-mic-label");
+            if (lblEl) {
+              lblEl.textContent = listening
+                ? "聆聽中… 請說出日文（點擊停止）"
+                : (cardState.status === "wrong_retry" ? "再唸一次日文" : "點擊開始語音輸入日文");
+            }
+            var liveEl = document.getElementById("vc-voice-live-text");
+            if (liveEl && typeof statusHtml === "string") {
+              liveEl.classList.remove("is-mismatch");
+              liveEl.innerHTML = statusHtml;
+            }
+          };
+
           micBtn.addEventListener("click", function () {
             if (cardState.status === "listening") {
+              if (activeRec && cardState.transcript) {
+                try { activeRec.stop(); } catch (_e) { stopRecognition(); }
+                return;
+              }
               stopRecognition();
               cardState.status = cardState.retried ? "wrong_retry" : "idle";
               renderCard();
               return;
             }
+
             if (global.JP_AUDIO) global.JP_AUDIO.stop();
+            if (global.JP_RECORDER) {
+              global.JP_RECORDER.stopRecording();
+              global.JP_RECORDER.stopPlayback();
+            }
             stopRecognition();
-            cardState.status = "listening";
-            cardState.transcript = "";
-            cardState.errorMsg = "";
-            renderCard();
 
             var myToken = ++recToken;
             var sr = new SpeechRec();
@@ -3101,6 +3123,19 @@
             sr.maxAlternatives = 5;
             sr.continuous = false;
             activeRec = sr;
+            cardState.status = "listening";
+            cardState.transcript = "";
+            cardState.errorMsg = "";
+
+            sr.onstart = function () {
+              if (myToken !== recToken) return;
+              setListeningUi(true, "正在開啟麥克風…");
+            };
+
+            sr.onaudiostart = function () {
+              if (myToken !== recToken) return;
+              setListeningUi(true, "麥克風已開啟，請說出日文…");
+            };
 
             sr.onresult = function (ev) {
               if (myToken !== recToken) return;
@@ -3113,10 +3148,7 @@
               var primary = alts[0] || "";
               cardState.transcript = primary;
               if (!res.isFinal) {
-                var liveEl = document.getElementById("vc-voice-live-text");
-                if (liveEl) {
-                  liveEl.innerHTML = '辨識中：「<strong class="jp-text">' + esc(primary) + '</strong>」';
-                }
+                setListeningUi(true, '辨識中：「<strong class="jp-text">' + esc(primary) + '</strong>」');
                 return;
               }
               stopRecognition();
@@ -3132,18 +3164,20 @@
 
             sr.onerror = function (ev) {
               if (myToken !== recToken) return;
-              var code = ev && ev.error ? ev.error : "";
+              var code = ev && ev.error ? ev.error : "unknown";
               activeRec = null;
               if (code === "aborted") return;
-              var msg = "語音辨識發生錯誤，請再試一次。";
+              var msg = "語音辨識發生錯誤（" + code + "），請再試一次。";
               if (code === "not-allowed" || code === "service-not-allowed") {
-                msg = "未取得麥克風權限，請於瀏覽器網址列允許麥克風後再試。";
+                msg = "麥克風權限被拒絕（" + code + "），請點網址列左側圖示允許麥克風後重整頁面再試。";
               } else if (code === "no-speech") {
-                msg = "未偵測到語音，請靠近麥克風再唸一次。";
+                msg = "未偵測到語音（no-speech），請靠近麥克風再唸一次。";
               } else if (code === "audio-capture") {
-                msg = "找不到可用的麥克風裝置。";
+                msg = "找不到或無法存取麥克風裝置（audio-capture），請檢查系統麥克風設定。";
               } else if (code === "network") {
-                msg = "語音辨識連線異常，請確認網路或改用鍵盤輸入。";
+                msg = "語音辨識連線異常（network），請確認網路連線或改用鍵盤輸入。";
+              } else if (code === "language-not-supported") {
+                msg = "此瀏覽器環境不支援日語（ja-JP）語音辨識，請改用鍵盤輸入。";
               }
               cardState.status = cardState.retried && cardState.transcript ? "wrong_retry" : "idle";
               cardState.errorMsg = msg;
@@ -3154,8 +3188,18 @@
               if (myToken !== recToken) return;
               activeRec = null;
               if (cardState.status === "listening") {
-                cardState.status = cardState.retried && cardState.transcript ? "wrong_retry" : "idle";
-                if (!cardState.transcript && !cardState.errorMsg) {
+                if (cardState.transcript) {
+                  if (isJaSpeechMatch([cardState.transcript], item)) {
+                    finalizeCard(item, true, cardState.transcript);
+                    return;
+                  }
+                  cardState.status = "wrong_retry";
+                  cardState.retried = true;
+                  renderCard();
+                  return;
+                }
+                cardState.status = cardState.retried ? "wrong_retry" : "idle";
+                if (!cardState.errorMsg) {
                   cardState.errorMsg = "未偵測到語音，請再點擊麥克風唸一次。";
                 }
                 renderCard();
@@ -3164,10 +3208,12 @@
 
             try {
               sr.start();
-            } catch (_err) {
+              setListeningUi(true, "正在開啟麥克風，請準備說出日文…");
+            } catch (err) {
               activeRec = null;
               cardState.status = "idle";
-              cardState.errorMsg = "無法啟動語音辨識，請確認瀏覽器麥克風權限。";
+              var errInfo = err && (err.name || err.message) ? ("（" + (err.name || err.message) + "）") : "";
+              cardState.errorMsg = "無法啟動語音辨識" + errInfo + "，請確認瀏覽器麥克風權限。";
               renderCard();
             }
           });
