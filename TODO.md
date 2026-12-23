@@ -37,17 +37,12 @@
 
 ## 二、待辦事項
 
-### 1. 既有課程（其餘 11 課）中文翻譯「信・雅・達」批次潤飾
-- **背景說明**：v3.5 已於每日產課管線新增專職高階 `Translator` Subagent（[translator.md](file:///c:/Users/gemini/Documents/gemini/jp_daily_duo/pipeline/prompts/translator.md) ＋ [workflow_polish_zh.py](file:///c:/Users/gemini/Documents/gemini/jp_daily_duo/pipeline/workflow_polish_zh.py)），且 `2026-12-23` 單課已完成潤飾並正式套用上線。
-- **待辦項目**：
-  - 對其餘 11 課（`2026-12-15`、`2026-12-16`、`2026-12-17`、`2026-12-18`、`2026-12-19`、`2026-12-20`、`2026-12-21`、`2026-12-22`、`2026-12-24`、`2026-12-25`、`2026-12-26`）以 `workflow_polish_zh.py` 批次執行「信・雅・達」中文潤飾（只更新 `zh` 欄位，免重錄 MP3），並執行 `build_site_data.py` 重建後推送上線。
-
-### 2. 收藏庫「單字／文法條列清單」改為精簡 ICON 按鈕收合（不直接展開長頁）
+### 1. 收藏庫「單字／文法條列清單」改為精簡 ICON 按鈕收合（不直接展開長頁）
 - **需求說明**：收藏夾（`renderNotebookTab`）中目前會在主頁直接以條列式捲動呈現所篩選出的單字／文法內容，改為**不要直接呈現長清單**，比照其他次要列表改用精簡 SVG ICON 按鈕收合起來（顯示筆數），點擊後再於 Modal 彈窗展開瀏覽所選單字／文法清單，讓收藏夾主頁更俐落好操作。
 - **預定做法**：
   - 於 `js/app.js` 的 `renderNotebookTab()` 移除主頁直接展開的條列卡片牆，改以精簡 SVG ICON 入口按鈕（如「檢視單字清單（N 筆）」／「檢視文法清單（N 筆）」）呈現，點擊開啟 Modal 彈窗瀏覽（保留發音與取消收藏操作）。
 
-### 3. 收藏夾「單字挑戰（5 大關 × 40 小類生活閃卡）」剩餘 31 小類詞庫與進階功能
+### 2. 收藏夾「單字挑戰（5 大關 × 40 小類生活閃卡）」剩餘 31 小類詞庫與進階功能
 - **專屬文件已獨立拆出**：詳見 [VOCAB_CHALLENGE.md](file:///c:/Users/gemini/Documents/gemini/jp_daily_duo/VOCAB_CHALLENGE.md)（包含模組架構、核心檔案地圖、剩餘 31 小類待補詞清單、Phase 6 進階功能與完整工作紀錄）。
 - **接手原則**：若僅針對「單字挑戰」進行補詞、功能新增或除錯，只需閱讀 `VOCAB_CHALLENGE.md` 即可，不需翻讀本檔。
 
@@ -60,7 +55,7 @@
 ### v3.5（2026-12-23）
 - [x] **1. 修正單字發音重音異常（`期限`、`意見` 等同音詞重音跑掉）**：於 `pipeline/tts_builder.py` 新增 `prepare_vocab_tts_text()`（預設保留無歧義漢字原詞讓 `edge-tts` 維持標準東京腔高低音調，僅於多音字黑名單或 SudachiPy 讀音不一致時退回純假名 `reading`），同步套用至 `pipeline/build_vocab_challenge.py`，並批次重錄既有 12 課與單字挑戰受影響之單字 MP3。
 - [x] **2. 修正 TTS 英文縮寫發音異常（`AI` 唸成 `I`）**：於 `pipeline/tts_builder.py` 新增 `normalize_acronyms_for_tts()`（以英數邊界保護 `AI`→`エーアイ`、`SNS`、`IT`、`QR`、`IC`、`PC`、`TV`、`NG`、`Wi-Fi`），整合進 `prepare_tts_text()`、`prepare_vocab_tts_text()` 與副標題／測驗語音，並重錄 `2026-12-18` 等既有課程受影響 MP3（含單元測試驗證）。
-- [x] **3. 新增專職高階 `Translator` Subagent 台灣繁中「信・雅・達」翻譯潤飾管線並正式套用 `2026-12-23`**：建立 `pipeline/prompts/translator.md`、`pipeline/translation_polish.py` 與 `pipeline/workflow_polish_zh.py`，升級 `pipeline/workflow_daily.py`（Phase 3 Proofreader 通過後抽取純 `(ja, zh)` 句對交由高階模型潤飾再安全回填），同步強化 `author_core.md` 與 `proofreader.md` 審校門檻，並完成 `2026-12-23` 單課 90 句潤飾正式寫回與重建上線。
+- [x] **3. 新增專職高階 `Translator` Subagent 台灣繁中「信・雅・達」翻譯潤飾管線並完成全站 12 課批次升級**：建立 `pipeline/prompts/translator.md`、`pipeline/translation_polish.py` 與 `pipeline/workflow_polish_zh.py`（支援分批平行），升級 `pipeline/workflow_daily.py`（Phase 3 Proofreader 通過後抽取純 `(ja, zh)` 句對交由高階模型潤飾再安全回填），同步強化 `author_core.md` 與 `proofreader.md` 審校門檻，並已完成既有全站 12 課（`2026-12-15`～`2026-12-26`）全面「信・雅・達」中文潤飾、硬驗證與重建上線。
 
 ### v3.4.1（2026-12-22）
 - [x] **1. 修正 `2026-12-19` 中級主題中文翻譯**：將 `重啟人生：家庭餐廳的懷舊與假設閒聊` 修正為更自然貼近副標題 `ファミレスで昔を思い出しながら語り合う夜` 的 `重啟人生：家庭餐廳的懷舊夜聊`，並重建 `data/index.js`、`data/lessons/2026-12-19.js`、`data/history_topics.json` 與 `data/history_drama_anime.json`。

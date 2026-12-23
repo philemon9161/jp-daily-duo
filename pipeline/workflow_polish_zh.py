@@ -177,10 +177,14 @@ async def polish_one_lesson(lesson_date: str):
     }
 
 
-phase(f"Polish zh_TW translations for {len(target_dates)} lesson(s) (preview_only={preview_only})")
+batch_size = max(1, int(args.get("batch_size", 3)))
+phase(f"Polish zh_TW translations for {len(target_dates)} lesson(s) (preview_only={preview_only}, batch_size={batch_size})")
 results = []
-for d in target_dates:
-    results.append(await polish_one_lesson(d))
+for start in range(0, len(target_dates), batch_size):
+    chunk = target_dates[start : start + batch_size]
+    log(f"Running batch {start // batch_size + 1}: {chunk}")
+    chunk_results = await parallel(chunk, polish_one_lesson)
+    results.extend(chunk_results)
 
 if not preview_only and rebuild_site:
     phase("Rebuild static site data")
