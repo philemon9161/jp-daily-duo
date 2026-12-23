@@ -68,6 +68,37 @@ _TTS_POLYPHONIC_COMPOUNDS: frozenset[str] = frozenset(
 
 _SUDACHI_TTS_CACHE: tuple[Any, Any, bool] = (None, None, False)
 
+# Common English acronyms that Japanese edge-tts neural voices frequently swallow or misread
+# (e.g., "AI" pronounced as "I"). Matched with ASCII alphanumeric boundaries so Japanese
+# compounds like "AI機能" or "SNSで" are protected without touching regular English words.
+_TTS_ACRONYM_KANA_MAP: dict[str, str] = {
+    "AI": "エーアイ",
+    "SNS": "エスエヌエス",
+    "IT": "アイティー",
+    "QR": "キューアール",
+    "IC": "アイシー",
+    "PC": "ピーシー",
+    "TV": "ティービー",
+    "NG": "エヌジー",
+    "Wi-Fi": "ワイファイ",
+}
+_TTS_ACRONYM_RE = re.compile(
+    r"(?<![A-Za-z0-9])("
+    + "|".join(re.escape(k) for k in sorted(_TTS_ACRONYM_KANA_MAP.keys(), key=len, reverse=True))
+    + r")(?![A-Za-z0-9])"
+)
+_KANJI_CHAR_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff々〆〇ヶ]")
+
+# Manual per-vocab override map for rare edge-tts pitch/reading quirks
+_VOCAB_TTS_OVERRIDES: dict[str, str] = {}
+
+
+def normalize_acronyms_for_tts(text: str) -> str:
+    """Replace standalone English acronyms (AI, SNS, QR, etc.) with natural katakana for Japanese TTS."""
+    if not text:
+        return text
+    return _TTS_ACRONYM_RE.sub(lambda m: _TTS_ACRONYM_KANA_MAP[m.group(1)], text)
+
 
 def _get_tts_sudachi() -> tuple[Any, Any]:
     global _SUDACHI_TTS_CACHE
@@ -111,11 +142,12 @@ def prepare_tts_text(ja: str, ruby: str | None = None) -> str:
     Unambiguous kanji stay as kanji so edge-tts preserves natural Japanese pitch accent;
     polyphonic kanji clusters or clusters whose `ruby` reading disagrees with SudachiPy
     are replaced with their exact `ruby` kana so spoken audio matches visual furigana 100%.
+    English acronyms like AI/SNS/QR are expanded to katakana so neural TTS pronounces them clearly.
     """
     cleaned_ja = (ja or "").strip()
     cleaned_ruby = (ruby or "").strip()
     if not cleaned_ruby or "《" not in cleaned_ruby:
-        return cleaned_ja
+        return normalize_acronyms_for_tts(cleaned_ja)
 
     sudachi_map = _sudachi_surface_reading_map(cleaned_ja)
 
@@ -146,7 +178,71 @@ def prepare_tts_text(ja: str, ruby: str | None = None) -> str:
     result = _RUBY_CLUSTER_RE.sub(_replace_cluster, cleaned_ruby)
     # Strip any stray ruby markup if present
     result = re.sub(r"《[^《》]*》", "", result)
-    return result.strip() or cleaned_ja
+    final_text = result.strip() or cleaned_ja
+    return normalize_acronyms_for_tts(final_text)
+
+
+def _sudachi_full_reading(text: str) -> str | None:
+    """Return normalized full hiragana reading of `text` via SudachiPy, or None if unavailable."""
+    tok, mode = _get_tts_sudachi()
+    if tok is None or not text:
+        return None
+    try:
+        parts = [m.reading_form() or m.surface() for m in tok.tokenize(text, mode)]
+        joined = "".join(parts)
+        return normalize_kana_for_compare(katakana_to_hiragana(joined))
+    except Exception:
+        return None
+
+
+def prepare_vocab_tts_text(
+    word: str,
+    reading: str | None = None,
+    ruby: str | None = None,
+) -> str:
+    """Resolve optimal TTS speech text for a standalone vocabulary word.
+
+    Keeps unambiguous kanji words (e.g., 期限, 意見, 電車) as kanji so edge-tts uses
+    the correct Tokyo pitch accent instead of guessing among homophones (e.g., 機嫌/違憲).
+    Falls back to pure-kana `reading` only when the word hits polyphonic/single-kanji
+    watchlists or disagrees with SudachiPy's default reading (e.g., 壁 -> かべ).
+    """
+    cleaned_word = (word or "").strip()
+    cleaned_reading = (reading or "").strip()
+    if not cleaned_word:
+        return normalize_acronyms_for_tts(cleaned_reading)
+
+    if cleaned_word in _VOCAB_TTS_OVERRIDES:
+        return _VOCAB_TTS_OVERRIDES[cleaned_word]
+
+    # Pure kana or Latin/katakana words (expand acronyms like AI / SNS)
+    if not _KANJI_CHAR_RE.search(cleaned_word):
+        return normalize_acronyms_for_tts(cleaned_word)
+
+    # Known polyphonic single kanji or compounds -> fall back to verified pure-kana reading
+    if cleaned_reading:
+        if (
+            cleaned_word in _TTS_POLYPHONIC_SINGLE
+            or cleaned_word in _TTS_POLYPHONIC_COMPOUNDS
+            or cleaned_word in POLYPHONIC_WATCHLIST
+        ):
+            return normalize_acronyms_for_tts(cleaned_reading)
+        if any(comp in cleaned_word for comp in _TTS_POLYPHONIC_COMPOUNDS if len(comp) >= 2):
+            return normalize_acronyms_for_tts(cleaned_reading)
+        if len(cleaned_word) == 1 and any(
+            cleaned_word in k for k in POLYPHONIC_WATCHLIST if len(k) == 1
+        ):
+            return normalize_acronyms_for_tts(cleaned_reading)
+
+        # Cross-check whole-word default reading with SudachiPy
+        # (strip acronyms before SudachiPy check if mixed like "AI機能")
+        sudachi_rd = _sudachi_full_reading(cleaned_word)
+        target_rd = normalize_kana_for_compare(katakana_to_hiragana(cleaned_reading))
+        if sudachi_rd and target_rd and sudachi_rd != target_rd:
+            return normalize_acronyms_for_tts(cleaned_reading)
+
+    # Otherwise keep kanji so edge-tts preserves standard Tokyo pitch accent
+    return normalize_acronyms_for_tts(cleaned_word)
 
 
 _GRAMMAR_PATTERN_TTS_OVERRIDES: dict[str, str] = {
@@ -228,9 +324,9 @@ def _collect_block_audio_tasks(
         )
 
     for v in block.vocab:
-        # Synthesize single vocab words from verified pure-kana `reading` to prevent
-        # single-kanji on'yomi misreads (e.g., 壁 -> へき instead of かべ).
-        vocab_speech = (v.reading or "").strip() or v.word
+        # Keep unambiguous kanji words (e.g., 期限, 意見) as kanji so edge-tts uses
+        # natural Tokyo pitch accent; fall back to pure-kana only for polyphonic/mismatched words.
+        vocab_speech = prepare_vocab_tts_text(v.word, v.reading, v.ruby)
         _add(f"vocab_{v.id}", vocab_speech, "female")
 
     for idx, g in enumerate(block.grammar, start=1):
@@ -275,13 +371,13 @@ def _collect_block_audio_tasks(
 
     for ex in block.exercises:
         if ex.type == "cloze_choice":
-            _add(f"ex_{ex.id}", ex.audioJa, "female")
+            _add(f"ex_{ex.id}", normalize_acronyms_for_tts(ex.audioJa), "female")
         elif ex.type == "word_bank":
             _add(f"ex_{ex.id}", prepare_tts_text(ex.targetJa, ex.targetRuby), "female")
         elif ex.type == "dialogue_reply":
             for c_idx, turn in enumerate(ex.contextLines, start=1):
-                _add(f"ex_{ex.id}_ctx{c_idx}", turn.ja, turn.voice)
-            _add(f"ex_{ex.id}", ex.answer or ex.audioJa, "male")
+                _add(f"ex_{ex.id}_ctx{c_idx}", normalize_acronyms_for_tts(turn.ja), turn.voice)
+            _add(f"ex_{ex.id}", normalize_acronyms_for_tts(ex.answer or ex.audioJa), "male")
 
     return tasks
 
@@ -296,7 +392,7 @@ def collect_audio_tasks(
     seen_ids: set[str] = set()
 
     # Daily lesson Japanese subtitle audio (shared across tiers)
-    sub_text = (lesson.subtitleJa or "").strip()
+    sub_text = normalize_acronyms_for_tts((lesson.subtitleJa or "").strip())
     if sub_text:
         v_name = TTS_VOICES[DEFAULT_TTS_VOICE]
         tasks.append(
@@ -315,7 +411,7 @@ def collect_audio_tasks(
     if lesson.tiers:
         for tier_key, tier_block in lesson.tiers.items():
             pref = _TIER_AUDIO_PREFIX.get(tier_key, f"{tier_key}_")
-            tier_sub = (tier_block.subtitleJa or "").strip()
+            tier_sub = normalize_acronyms_for_tts((tier_block.subtitleJa or "").strip())
             if tier_sub and (tier_sub != sub_text or pref):
                 sub_id = f"{pref}subtitle"
                 if sub_id not in seen_ids:

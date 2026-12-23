@@ -22,7 +22,7 @@ if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
 from pipeline.config import AUDIO_DIR, DATA_DIR, DEFAULT_TTS_VOICE, PROJECT_ROOT, TTS_RATE, TTS_TIMEOUT_SECONDS, TTS_VOICES
-from pipeline.tts_builder import prepare_tts_text
+from pipeline.tts_builder import prepare_tts_text, prepare_vocab_tts_text
 
 SRC_DIR = PROJECT_ROOT / "pipeline" / "vocab_challenge"
 OUT_DIR = DATA_DIR / "vocab_challenge"
@@ -174,7 +174,8 @@ def build_vocab_challenge(with_tts: bool = False) -> dict[str, Any]:
                 phrase_mp3_abs = PROJECT_ROOT / phrase_mp3_rel
 
                 if with_tts:
-                    tts_jobs.append((w["reading"], word_mp3_abs))
+                    word_tts = prepare_vocab_tts_text(w["word"], w["reading"], w.get("ruby"))
+                    tts_jobs.append((word_tts, word_mp3_abs))
                     phrase_tts = prepare_tts_text(w["phraseJa"], w["phraseRuby"])
                     tts_jobs.append((phrase_tts, phrase_mp3_abs))
 

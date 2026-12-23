@@ -15,9 +15,16 @@ Pipeline stages:
 
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 workspace = Path(WORKSPACES[0]) if WORKSPACES else Path.cwd()
+if str(workspace) not in sys.path:
+    sys.path.insert(0, str(workspace))
+from pipeline.translation_polish import (
+    apply_tier_translation_updates,
+    extract_tier_translation_pairs,
+)
 target_date = args.get("date")
 category_override = args.get("category")
 subtopic_override = args.get("subtopic")
@@ -44,6 +51,8 @@ author_core_sys = (prompts_dir / "author_core.md").read_text(encoding="utf-8")
 author_practice_sys = (prompts_dir / "author_practice.md").read_text(encoding="utf-8")
 proofreader_sys = (prompts_dir / "proofreader.md").read_text(encoding="utf-8")
 revise_sys = (prompts_dir / "revise.md").read_text(encoding="utf-8")
+translator_sys = (prompts_dir / "translator.md").read_text(encoding="utf-8")
+translator_model = str(args.get("translator_model", "pro"))
 
 
 def run_uv(cmd_args):
@@ -305,6 +314,35 @@ async def build_single_tier(diff_key):
     if not approved:
         raise RuntimeError(f"[{diff_key}] Tier was not approved.")
 
+    # Dedicated high-tier Translator Subagent (信・雅・達 zh_TW polishing on lightweight ja/zh pairs only)
+    pairs = extract_tier_translation_pairs(tier_lesson, tier_label=diff_key)
+    polished_count = 0
+    if pairs:
+        polish_res = await agent(
+            prompt=(
+                f"{translator_sys}\n\n"
+                f"## 目標難易度\n- difficulty: \"{diff_key}\"（{diff_desc}）\n\n"
+                f"## 待潤飾日漢句對清單（共 {len(pairs)} 句）\n"
+                f"```json\n{json.dumps(pairs, ensure_ascii=False, indent=2)}\n```\n"
+            ),
+            schema={
+                "type": "object",
+                "properties": {
+                    "translations": {
+                        "type": "object",
+                        "additionalProperties": {"type": "string"},
+                    }
+                },
+                "required": ["translations"],
+            },
+            role=f"Translator [{diff_key}]",
+            model=translator_model,
+        )
+        translations_map = polish_res.get("translations") if isinstance(polish_res, dict) else {}
+        if isinstance(translations_map, dict) and translations_map:
+            tier_lesson, polished_count = apply_tier_translation_updates(tier_lesson, translations_map)
+            log(f"[{diff_key}] Translator polished {polished_count}/{len(pairs)} zh sentences.")
+
     return {
         "difficulty": diff_key,
         "lesson": tier_lesson,
@@ -313,6 +351,7 @@ async def build_single_tier(diff_key):
             "verdict": "PASS",
             "summaryZh": review_summary,
             "polyphonicNotesChecked": poly_count,
+            "zhPolishedCount": polished_count,
         },
     }
 

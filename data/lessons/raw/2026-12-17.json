@@ -3029,7 +3029,8 @@
           "type": "dialogue_reply",
           "audioPath": "data/audio/2026-12-17/ex_q06.mp3"
         }
-      ]
+      ],
+      "subtitleAudioPath": "data/audio/2026-12-17/subtitle.mp3"
     },
     "advanced": {
       "difficulty": "advanced",

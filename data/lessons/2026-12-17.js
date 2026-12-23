@@ -2051,7 +2051,7 @@ window.JP_V3_LESSONS["2026-12-17"] = {
       "difficulty": "intermediate",
       "titleZh": null,
       "subtitleJa": null,
-      "subtitleAudioPath": null,
+      "subtitleAudioPath": "data/audio/2026-12-17/subtitle.mp3",
       "backgroundZh": null,
       "featuredWork": null,
       "canDoZh": "中級（N5–N4）達成目標：能聽懂並說明街頭藝術新聞的亮點，比較街角創作與美術館的不同，並連結年末職場聚會話題。",

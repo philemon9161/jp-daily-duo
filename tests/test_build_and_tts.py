@@ -9,7 +9,14 @@ from pathlib import Path
 
 from pipeline.build_site_data import build_site_data
 from pipeline.schemas import DailyLesson
-from pipeline.tts_builder import build_lesson_audio, collect_audio_tasks, prepare_grammar_pattern_tts, prepare_tts_text
+from pipeline.tts_builder import (
+    build_lesson_audio,
+    collect_audio_tasks,
+    normalize_acronyms_for_tts,
+    prepare_grammar_pattern_tts,
+    prepare_tts_text,
+    prepare_vocab_tts_text,
+)
 from tests.test_schemas_and_validator import make_valid_v3_lesson
 
 
@@ -37,6 +44,36 @@ class TestV3BuildAndTts(unittest.TestCase):
         self.assertEqual(prepare_grammar_pattern_tts("～方"), "かた")
         self.assertEqual(prepare_grammar_pattern_tts("～中", "名詞＋中（ちゅう）"), "ちゅう")
         self.assertEqual(prepare_grammar_pattern_tts("～やすい"), "やすい")
+
+    def test_prepare_vocab_tts_text_preserves_kanji_pitch_and_guards_polyphonic(self) -> None:
+        # Unambiguous kanji stay as kanji for accurate Tokyo pitch accent (e.g., 期限/意見 vs 機嫌/違憲)
+        self.assertEqual(prepare_vocab_tts_text("期限", "きげん"), "期限")
+        self.assertEqual(prepare_vocab_tts_text("意見", "いけん"), "意見")
+        self.assertEqual(prepare_vocab_tts_text("電車", "でんしゃ"), "電車")
+        # Polyphonic single kanji or watchlist compounds fall back to pure-kana reading
+        self.assertEqual(prepare_vocab_tts_text("壁", "かべ"), "かべ")
+        self.assertEqual(prepare_vocab_tts_text("方", "かた"), "かた")
+        self.assertEqual(prepare_vocab_tts_text("昨日", "きのう"), "きのう")
+        # English acronyms in vocab are expanded to katakana
+        self.assertEqual(prepare_vocab_tts_text("AI機能", "えーあいきのう"), "エーアイ機能")
+        self.assertEqual(prepare_vocab_tts_text("SNS", "えすえぬえす"), "エスエヌエス")
+
+    def test_normalize_acronyms_for_tts_protects_ai_and_japanese_compounds(self) -> None:
+        self.assertEqual(
+            normalize_acronyms_for_tts("ワンクリックでAIをオフにできます。"),
+            "ワンクリックでエーアイをオフにできます。",
+        )
+        self.assertEqual(
+            normalize_acronyms_for_tts("SNSでQRコードとWi-Fiを共有する。"),
+            "エスエヌエスでキューアールコードとワイファイを共有する。",
+        )
+        # Do not alter regular English words containing "AI" or "IT"
+        self.assertEqual(normalize_acronyms_for_tts("TRAIN and WAIT"), "TRAIN and WAIT")
+        # Integrated with prepare_tts_text
+        self.assertEqual(
+            prepare_tts_text("AI機能をオフにします。", "AI機《き》能《のう》をオフにします。"),
+            "エーアイ機能をオフにします。",
+        )
 
     def test_tts_collect_and_mock_build_populates_all_v3_audio_paths(self) -> None:
         lesson_dict = make_valid_v3_lesson()
@@ -76,7 +113,7 @@ class TestV3BuildAndTts(unittest.TestCase):
             # 1 subtitle + 10 vocab + 5 grammar pattern + 5 grammar demo + 4 contrast examples + 10 examples + 4 reading + 4 dialogue + 2 listening clips + 2 writing models + 6 exercises + 2 dialogue_reply contextLines = 55
             self.assertEqual(len(tasks), 55)
             vocab_task = [t for t in tasks if t.audio_id == "vocab_v-densha"][0]
-            self.assertEqual(vocab_task.text, "でんしゃ")
+            self.assertEqual(vocab_task.text, "電車")
 
             async def fake_synth(text: str, voice_name: str, out_path: Path) -> None:
                 out_path.parent.mkdir(parents=True, exist_ok=True)

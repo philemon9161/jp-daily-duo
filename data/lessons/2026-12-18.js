@@ -2210,7 +2210,7 @@ window.JP_V3_LESSONS["2026-12-18"] = {
       "difficulty": "intermediate",
       "titleZh": null,
       "subtitleJa": null,
-      "subtitleAudioPath": null,
+      "subtitleAudioPath": "data/audio/2026-12-18/subtitle.mp3",
       "backgroundZh": null,
       "featuredWork": null,
       "canDoZh": "中級（N5–N4）達成目標：能聽懂並說明修圖軟體可以一鍵關閉生成式 AI、保留傳統修圖功能的設定變化，並分享個人偏好。",
