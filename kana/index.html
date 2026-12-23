@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" content="#1F4E79">
+  <title>日々日本語｜五十音道場・和紙互動學習帖</title>
+  <meta name="description" content="日式和紙教材風格五十音互動道場：漢字字源、聯想口訣、手寫描紅、分行微課程、聽音閃電戰、雙胞胎找碴、平片消消樂與單字積木拼圖。">
+  <link rel="stylesheet" href="kana.css">
+</head>
+<body>
+  <div id="kana-shell" class="kana-shell">
+    <!-- Top Editorial Utility Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <button type="button" id="kana-brand-btn" class="brand-lockup" aria-label="回到五十音圖鑑">
+          <span class="brand-hanko" aria-hidden="true">あ</span>
+          <span class="brand-text">
+            <span class="brand-title">五十音道場</span>
+            <span class="brand-meta">日々日本語・入門学習帖</span>
+          </span>
+        </button>
+
+        <div class="header-controls" aria-label="快捷工具">
+          <button type="button" id="kana-rate-btn" class="tool-btn" title="切換語音朗讀速度">
+            <span class="tool-label">速</span>
+            <span id="kana-rate-badge" class="tool-state">1.0x</span>
+          </button>
+
+          <button type="button" id="kana-sfx-btn" class="tool-btn is-on" aria-pressed="true" title="開關遊戲音效">
+            <span class="tool-label">音</span>
+            <span id="kana-sfx-badge" class="tool-state">ON</span>
+          </button>
+
+          <a href="../index.html" class="tool-link" title="前往日々日本語主站">
+            <span>主站</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Desktop Horizontal Nav -->
+      <nav class="desktop-nav" aria-label="主要導覽">
+        <button type="button" class="nav-link is-active" data-tab="chart">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="13" width="7" height="7" rx="1"/><rect x="14" y="13" width="7" height="7" rx="1"/></svg>
+          <span>五十音圖鑑</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="dojo">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5V21.5M8 8h8M8 12h6"/></svg>
+          <span>分行道場</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="arena">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>趣味挑戰</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="record">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>印章與弱點</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Mountable Workspace (ready for future merge into jp_daily_duo) -->
+    <main id="kana-root" class="main-workspace" aria-live="polite">
+      <div class="loading-sheet">正在展開五十音和紙學習帖…</div>
+    </main>
+
+    <!-- Mobile Bottom Single-Hand Tab Bar -->
+    <nav class="mobile-tabbar" aria-label="行動版導覽">
+      <button type="button" class="m-tab is-active" data-tab="chart">
+        <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="13" width="7" height="7" rx="1"/><rect x="14" y="13" width="7" height="7" rx="1"/></svg>
+        <span>圖鑑</span>
+      </button>
+      <button type="button" class="m-tab" data-tab="dojo">
+        <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5V21.5M8 8h8M8 12h6"/></svg>
+        <span>道場</span>
+      </button>
+      <button type="button" class="m-tab" data-tab="arena">
+        <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>挑戰</span>
+      </button>
+      <button type="button" class="m-tab" data-tab="record">
+        <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+        <span>印章</span>
+      </button>
+    </nav>
+
+    <!-- Detail Card Modal -->
+    <div id="kana-modal-backdrop" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-kana-title">
+      <div class="modal-card" id="kana-modal-content"></div>
+    </div>
+  </div>
+
+  <script src="kana_data.js"></script>
+  <script src="kana_audio.js"></script>
+  <script src="kana_store.js"></script>
+  <script src="kana_app.js"></script>
+</body>
+</html>
