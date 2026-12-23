@@ -41,6 +41,13 @@
         basic: { clears: 0, bestSec: null },
         timed: { clears: 0, bestSec: null }
       },
+      vocabChallengeVoice: {
+        totalOk: 0,
+        totalAnswered: 0,
+        sessions: 0,
+        bySub: {}, // { "s1_01": { ok, total, sessions, lastAccuracy, bestAccuracy, lastAt } }
+        recent: [] // [{ subId, title, ok, total, accuracy, at }]
+      },
       skillStats: {
         reading: { ok: 0, total: 0 },
         listening: { ok: 0, total: 0 },
@@ -76,6 +83,17 @@
       vocabChallengeBoss: {
         basic: Object.assign({ clears: 0, bestSec: null }, (raw.vocabChallengeBoss && raw.vocabChallengeBoss.basic) || {}),
         timed: Object.assign({ clears: 0, bestSec: null }, (raw.vocabChallengeBoss && raw.vocabChallengeBoss.timed) || {})
+      },
+      vocabChallengeVoice: {
+        totalOk: Number(raw.vocabChallengeVoice && raw.vocabChallengeVoice.totalOk) || 0,
+        totalAnswered: Number(raw.vocabChallengeVoice && raw.vocabChallengeVoice.totalAnswered) || 0,
+        sessions: Number(raw.vocabChallengeVoice && raw.vocabChallengeVoice.sessions) || 0,
+        bySub: (raw.vocabChallengeVoice && raw.vocabChallengeVoice.bySub && typeof raw.vocabChallengeVoice.bySub === "object")
+          ? raw.vocabChallengeVoice.bySub
+          : {},
+        recent: (raw.vocabChallengeVoice && Array.isArray(raw.vocabChallengeVoice.recent))
+          ? raw.vocabChallengeVoice.recent.slice(0, 20)
+          : []
       },
       skillStats: {
         reading: Object.assign({ ok: 0, total: 0 }, (raw.skillStats && raw.skillStats.reading) || {}),
@@ -610,6 +628,83 @@
     return rec;
   }
 
+  function getChallengeVoiceStats(subId) {
+    var vc = load().vocabChallengeVoice || {};
+    var totalOk = Number(vc.totalOk) || 0;
+    var totalAnswered = Number(vc.totalAnswered) || 0;
+    var sessions = Number(vc.sessions) || 0;
+    var accuracy = totalAnswered > 0 ? Math.round((totalOk / totalAnswered) * 100) : null;
+    var bySub = vc.bySub || {};
+    var subRaw = subId && bySub[subId] ? bySub[subId] : null;
+    var sub = subRaw ? {
+      ok: Number(subRaw.ok) || 0,
+      total: Number(subRaw.total) || 0,
+      sessions: Number(subRaw.sessions) || 0,
+      accuracy: (Number(subRaw.total) || 0) > 0 ? Math.round(((Number(subRaw.ok) || 0) / (Number(subRaw.total) || 1)) * 100) : null,
+      lastAccuracy: typeof subRaw.lastAccuracy === "number" ? subRaw.lastAccuracy : null,
+      bestAccuracy: typeof subRaw.bestAccuracy === "number" ? subRaw.bestAccuracy : null,
+      lastAt: subRaw.lastAt || null
+    } : null;
+    return {
+      totalOk: totalOk,
+      totalAnswered: totalAnswered,
+      sessions: sessions,
+      accuracy: accuracy,
+      sub: sub,
+      recent: Array.isArray(vc.recent) ? vc.recent.slice(0, 20) : []
+    };
+  }
+
+  function recordChallengeVoiceSession(info) {
+    var ok = Math.max(0, Number(info && info.ok) || 0);
+    var total = Math.max(0, Number(info && info.total) || 0);
+    if (total <= 0) return getChallengeVoiceStats(info && info.subId);
+    if (ok > total) ok = total;
+    var acc = Math.round((ok / total) * 100);
+    var subId = info && info.subId ? String(info.subId) : "";
+    var title = info && info.title ? String(info.title) : "單字語音挑戰";
+    var nowIso = new Date().toISOString();
+
+    var state = load();
+    if (!state.vocabChallengeVoice) {
+      state.vocabChallengeVoice = { totalOk: 0, totalAnswered: 0, sessions: 0, bySub: {}, recent: [] };
+    }
+    var vc = state.vocabChallengeVoice;
+    vc.totalOk = (Number(vc.totalOk) || 0) + ok;
+    vc.totalAnswered = (Number(vc.totalAnswered) || 0) + total;
+    vc.sessions = (Number(vc.sessions) || 0) + 1;
+    if (!vc.bySub || typeof vc.bySub !== "object") vc.bySub = {};
+    if (subId) {
+      var prev = vc.bySub[subId] || { ok: 0, total: 0, sessions: 0, lastAccuracy: null, bestAccuracy: null, lastAt: null };
+      prev.ok = (Number(prev.ok) || 0) + ok;
+      prev.total = (Number(prev.total) || 0) + total;
+      prev.sessions = (Number(prev.sessions) || 0) + 1;
+      prev.lastAccuracy = acc;
+      prev.bestAccuracy = prev.bestAccuracy === null ? acc : Math.max(prev.bestAccuracy, acc);
+      prev.lastAt = nowIso;
+      vc.bySub[subId] = prev;
+    }
+    if (!Array.isArray(vc.recent)) vc.recent = [];
+    vc.recent.unshift({
+      subId: subId,
+      title: title,
+      ok: ok,
+      total: total,
+      accuracy: acc,
+      at: nowIso
+    });
+    if (vc.recent.length > 20) vc.recent = vc.recent.slice(0, 20);
+
+    touchActiveToday(state);
+    appendLog(state, {
+      lessonDate: todayLocalIso(),
+      section: "單字語音挑戰",
+      detail: title + "（正確率 " + acc + "%，" + ok + "/" + total + "）"
+    });
+    save(state);
+    return getChallengeVoiceStats(subId);
+  }
+
   // -------------------------------------------------------------------------
   // Prefs & Backup Export/Import
   // -------------------------------------------------------------------------
@@ -707,6 +802,8 @@
     buildChallengeQueue: buildChallengeQueue,
     getChallengeBossStats: getChallengeBossStats,
     recordChallengeBossClear: recordChallengeBossClear,
+    getChallengeVoiceStats: getChallengeVoiceStats,
+    recordChallengeVoiceSession: recordChallengeVoiceSession,
     getPrefs: getPrefs,
     setPref: setPref,
     getDashboardStats: getDashboardStats,

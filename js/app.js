@@ -71,7 +71,7 @@
     nbLevel: "ALL",
     nbQuery: "",
     nbChallengeStage: null, // null (overview) | "stage_1".."stage_4" | "stage_5" (boss)
-    nbChallengeMode: "ja2zh",  // "ja2zh" | "zh2ja" | "audio"
+    nbChallengeMode: "ja2zh",  // "ja2zh" | "zh2ja" | "audio" | "voice"
     nbChallengeAutoPlay: true,
     challengeStageCache: {},
     activeModalCleanup: null,
@@ -355,20 +355,32 @@
     appState.activeModalCleanup = null;
   }
 
-  function openModal(title, bodyHtml, onBind) {
+  function openModal(title, bodyHtml, onBind, modalOpts) {
     var root = document.getElementById("modal-root");
     if (!root) return;
     runModalCleanup();
+    var hasBack = modalOpts && typeof modalOpts.onBack === "function";
+    var backLabel = (modalOpts && modalOpts.backLabel) || "← 返回上層";
     root.innerHTML =
       '<div class="modal-card">' +
       '<div class="modal-head">' +
       '<h3 class="section-heading" style="margin:0;font-size:20px;">' + esc(title) + '</h3>' +
+      '<div class="modal-head-actions">' +
+      (hasBack ? '<button type="button" class="btn btn-sm js-modal-back">' + esc(backLabel) + '</button>' : '') +
       '<button type="button" class="btn btn-sm js-modal-close">關閉</button>' +
+      '</div>' +
       '</div>' +
       '<div class="js-modal-body">' + bodyHtml + '</div>' +
       '</div>';
     root.classList.remove("is-hidden");
     root.querySelector(".js-modal-close").addEventListener("click", closeModal);
+    if (hasBack) {
+      root.querySelector(".js-modal-back").addEventListener("click", function () {
+        runModalCleanup();
+        if (global.JP_AUDIO) global.JP_AUDIO.stop();
+        modalOpts.onBack();
+      });
+    }
     root.onclick = function (ev) { if (ev.target === root) closeModal(); };
     if (typeof onBind === "function") {
       var cleanup = onBind(root.querySelector(".js-modal-body"));
@@ -2277,7 +2289,7 @@
       return function () {
         if (ctl && typeof ctl.destroy === "function") ctl.destroy();
       };
-    });
+    }, typeof opts.onBack === "function" ? { onBack: opts.onBack, backLabel: "← 返回上層" } : null);
   }
 
   function renderVocabChallengeView(main, challengeIdx) {
@@ -2604,8 +2616,12 @@
   function openChallengeSubcategoryModal(sub, words, onRefresh) {
     var ids = words.map(function (w) { return w.id; });
     var stats = global.JP_PROGRESS.getChallengeStats(ids);
+    var voiceStats = global.JP_PROGRESS.getChallengeVoiceStats(sub.id);
+    var subVoice = voiceStats && voiceStats.sub ? voiceStats.sub : null;
     var weakQ = global.JP_PROGRESS.buildChallengeQueue(words, { mode: "weak" });
     var hasMultiBatch = words.length > 15;
+    var voiceTargetCount = Math.min(20, words.length);
+    var goBackToSub = function () { openChallengeSubcategoryModal(sub, words, onRefresh); };
 
     function renderLaunch() {
       var mode = appState.nbChallengeMode;
@@ -2617,28 +2633,40 @@
       body.push('<span class="tag-pill">已熟記 ' + stats.mastered + '</span>');
       if (stats.due > 0) body.push('<span class="tag-pill tier-core">待複習 ' + stats.due + '</span>');
       if (stats.starred > 0) body.push('<span class="tag-pill">星號 ' + stats.starred + '</span>');
+      if (subVoice && subVoice.accuracy !== null) {
+        body.push('<span class="tag-pill vc-voice-acc-pill">語音正確率 ' + subVoice.accuracy + '%（' + subVoice.ok + '/' + subVoice.total + '）</span>');
+      }
       body.push('</div></div>');
 
       body.push('<div class="vc-launch-group">');
       body.push('<div class="vc-launch-label">選擇翻卡模式</div>');
-      body.push('<div class="seg-control vc-mode-seg">');
+      body.push('<div class="seg-control vc-mode-seg vc-mode-seg-4">');
       [
         { k: "ja2zh", lbl: "日 → 中" },
         { k: "zh2ja", lbl: "中 → 日" },
-        { k: "audio", lbl: "聽音辨字" }
+        { k: "audio", lbl: "聽音辨字" },
+        { k: "voice", lbl: "語音說日文" }
       ].forEach(function (m) {
         body.push('<button type="button" class="seg-btn js-vc-mode' + (mode === m.k ? " is-active" : "") + '" data-mode="' + m.k + '">' + m.lbl + '</button>');
       });
       body.push('</div></div>');
 
       body.push('<div class="vc-launch-actions">');
-      if (hasMultiBatch) {
-        body.push('<button type="button" class="btn btn-primary js-vc-start-15" style="width:100%;">精選 15 張挑戰（優先未學與不熟）</button>');
-        body.push('<button type="button" class="btn js-vc-start-all" style="width:100%;">全部 ' + words.length + ' 張一次挑戰</button>');
+      if (mode === "voice") {
+        body.push('<button type="button" class="btn btn-primary js-vc-start-voice" style="width:100%;">精選 ' + voiceTargetCount + ' 張語音挑戰（看中文說日文）</button>');
+        if (words.length > 20) {
+          body.push('<button type="button" class="btn js-vc-start-voice-all" style="width:100%;">全部 ' + words.length + ' 張語音挑戰</button>');
+        }
       } else {
-        body.push('<button type="button" class="btn btn-primary js-vc-start-all" style="width:100%;">開始挑戰（共 ' + words.length + ' 張）</button>');
+        if (hasMultiBatch) {
+          body.push('<button type="button" class="btn btn-primary js-vc-start-15" style="width:100%;">精選 15 張挑戰（優先未學與不熟）</button>');
+          body.push('<button type="button" class="btn js-vc-start-all" style="width:100%;">全部 ' + words.length + ' 張一次挑戰</button>');
+        } else {
+          body.push('<button type="button" class="btn btn-primary js-vc-start-all" style="width:100%;">開始挑戰（共 ' + words.length + ' 張）</button>');
+        }
+        body.push('<button type="button" class="btn vc-btn-voice js-vc-start-voice" style="width:100%;">語音輸入日文挑戰（精選 ' + voiceTargetCount + ' 張・看中文說日文）</button>');
       }
-      if (weakQ.length > 0) {
+      if (weakQ.length > 0 && mode !== "voice") {
         body.push('<button type="button" class="btn js-vc-start-weak" style="width:100%;">只練不熟與星號（' + weakQ.length + ' 張）</button>');
       }
       if (words.length >= 2) {
@@ -2654,21 +2682,36 @@
             renderLaunch();
           });
         });
+        var bVoice = box.querySelector(".js-vc-start-voice");
+        if (bVoice) {
+          bVoice.addEventListener("click", function () {
+            openChallengeVoiceFlashcards(sub, words, onRefresh, goBackToSub, { limit: 20 });
+          });
+        }
+        var bVoiceAll = box.querySelector(".js-vc-start-voice-all");
+        if (bVoiceAll) {
+          bVoiceAll.addEventListener("click", function () {
+            openChallengeVoiceFlashcards(sub, words, onRefresh, goBackToSub, { limit: 0 });
+          });
+        }
         var b15 = box.querySelector(".js-vc-start-15");
         if (b15) {
           b15.addEventListener("click", function () {
             var q = global.JP_PROGRESS.buildChallengeQueue(words, { mode: "session", limit: 15 });
-            openChallengeFlashcards(sub.nameZh, q, onRefresh, function () { openChallengeSubcategoryModal(sub, words, onRefresh); });
+            openChallengeFlashcards(sub.nameZh, q, onRefresh, goBackToSub);
           });
         }
-        box.querySelector(".js-vc-start-all").addEventListener("click", function () {
-          var q = global.JP_PROGRESS.buildChallengeQueue(words, { mode: "all" });
-          openChallengeFlashcards(sub.nameZh, q, onRefresh, function () { openChallengeSubcategoryModal(sub, words, onRefresh); });
-        });
+        var bAll = box.querySelector(".js-vc-start-all");
+        if (bAll) {
+          bAll.addEventListener("click", function () {
+            var q = global.JP_PROGRESS.buildChallengeQueue(words, { mode: "all" });
+            openChallengeFlashcards(sub.nameZh, q, onRefresh, goBackToSub);
+          });
+        }
         var bw = box.querySelector(".js-vc-start-weak");
         if (bw) {
           bw.addEventListener("click", function () {
-            openChallengeFlashcards(sub.nameZh + "・重點加強", weakQ.slice(), onRefresh, function () { openChallengeSubcategoryModal(sub, words, onRefresh); });
+            openChallengeFlashcards(sub.nameZh + "・重點加強", weakQ.slice(), onRefresh, goBackToSub);
           });
         }
         var bm = box.querySelector(".js-vc-start-match");
@@ -2680,7 +2723,7 @@
               targetCount: Math.min(20, words.length),
               badgeLabel: sub.nameZh + "配對",
               backLabel: "返回「" + sub.nameZh + "」挑戰設定",
-              onBack: function () { openChallengeSubcategoryModal(sub, words, onRefresh); }
+              onBack: goBackToSub
             });
           });
         }
@@ -2728,7 +2771,469 @@
       box.querySelector(".js-vcl-back").addEventListener("click", function () {
         openChallengeSubcategoryModal(sub, words, onRefresh);
       });
-    });
+    }, { onBack: function () { openChallengeSubcategoryModal(sub, words, onRefresh); }, backLabel: "← 返回上層" });
+  }
+
+  function normalizeJaSpeech(str) {
+    if (!str) return "";
+    return String(str)
+      .trim()
+      .toLowerCase()
+      .replace(/[ーｰ−‐]/g, "ー")
+      .replace(/[\s　。、.,!?！？・「」『』（）()〜～]/g, "")
+      .replace(/[\u30A1-\u30F6]/g, function (ch) {
+        return String.fromCharCode(ch.charCodeAt(0) - 0x60);
+      });
+  }
+
+  function isJaSpeechMatch(transcripts, item) {
+    if (!item) return false;
+    var targets = [];
+    if (item.word) targets.push(normalizeJaSpeech(item.word));
+    if (item.reading) targets.push(normalizeJaSpeech(item.reading));
+    targets = targets.filter(Boolean);
+    if (!targets.length) return false;
+    var list = Array.isArray(transcripts) ? transcripts : [transcripts];
+    for (var i = 0; i < list.length; i++) {
+      var norm = normalizeJaSpeech(list[i]);
+      if (!norm) continue;
+      for (var j = 0; j < targets.length; j++) {
+        if (norm === targets[j]) return true;
+      }
+    }
+    return false;
+  }
+
+  function openChallengeVoiceFlashcards(sub, words, onRefresh, onBack, opts) {
+    var limit = opts && typeof opts.limit === "number" ? opts.limit : 20;
+    var queue = limit > 0
+      ? global.JP_PROGRESS.buildChallengeQueue(words, { mode: "session", limit: limit })
+      : global.JP_PROGRESS.buildChallengeQueue(words, { mode: "all" });
+    if (!queue.length) {
+      toast("此分類目前沒有單字。");
+      return;
+    }
+
+    var SpeechRec = global.SpeechRecognition || global.webkitSpeechRecognition || null;
+    var totalCards = queue.length;
+    var idx = 0;
+    var correctCount = 0;
+    var wrongCount = 0;
+    var answeredCount = 0;
+    var missedItems = [];
+    var activeRec = null;
+    var recToken = 0;
+    var showFallbackInput = !SpeechRec;
+
+    var cardState = {
+      status: "idle", // "idle" | "listening" | "wrong_retry" | "correct" | "wrong"
+      transcript: "",
+      errorMsg: "",
+      retried: false
+    };
+
+    var modalBackOpts = typeof onBack === "function"
+      ? {
+          onBack: function () {
+            stopRecognition();
+            if (typeof onRefresh === "function") onRefresh();
+            onBack();
+          },
+          backLabel: "← 返回上層"
+        }
+      : null;
+
+    function playWord(item) {
+      if (!item) return;
+      global.JP_AUDIO.play({ id: "vc_vw_" + item.id, audioPath: item.audioPath, text: item.reading || item.word });
+    }
+
+    function playPhrase(item) {
+      if (!item || !item.phraseJa) return;
+      global.JP_AUDIO.play({ id: "vc_vp_" + item.id, audioPath: item.phraseAudioPath, text: item.phraseJa });
+    }
+
+    function stopRecognition() {
+      recToken++;
+      if (activeRec) {
+        try {
+          activeRec.onresult = null;
+          activeRec.onerror = null;
+          activeRec.onend = null;
+          activeRec.abort();
+        } catch (_e) {}
+        activeRec = null;
+      }
+    }
+
+    function finalizeCard(item, isCorrect, spokenText) {
+      stopRecognition();
+      cardState.status = isCorrect ? "correct" : "wrong";
+      if (spokenText) cardState.transcript = spokenText;
+      cardState.errorMsg = "";
+      answeredCount++;
+      if (isCorrect) {
+        correctCount++;
+        global.JP_PROGRESS.recordChallengeReview(item.id, cardState.retried ? "hard" : "mastered");
+      } else {
+        wrongCount++;
+        missedItems.push(item);
+        global.JP_PROGRESS.recordChallengeReview(item.id, "again");
+      }
+      renderCard();
+      if (appState.nbChallengeAutoPlay) {
+        playWord(item);
+      }
+    }
+
+    function showSummary() {
+      stopRecognition();
+      var accuracy = totalCards > 0 ? Math.round((correctCount / totalCards) * 100) : 0;
+      var savedStats = global.JP_PROGRESS.recordChallengeVoiceSession({
+        subId: sub.id,
+        title: sub.nameZh,
+        ok: correctCount,
+        total: totalCards
+      });
+      if (typeof onRefresh === "function") onRefresh();
+      var subStats = savedStats && savedStats.sub ? savedStats.sub : null;
+      var hanko = accuracy >= 90 ? "優" : (accuracy >= 70 ? "良" : "練");
+
+      var body = [];
+      body.push('<div class="vc-summary-box">');
+      body.push('<div class="vc-summary-hanko">' + hanko + '</div>');
+      body.push('<div class="vc-summary-title">語音挑戰完成・正確率 ' + accuracy + '%</div>');
+      body.push('<div class="vc-summary-grid">');
+      body.push('<div class="vc-stat-tile"><div class="vc-stat-val is-matcha">' + correctCount + '</div><div class="vc-stat-lbl">語音答對</div></div>');
+      body.push('<div class="vc-stat-tile"><div class="vc-stat-val is-vermilion">' + wrongCount + '</div><div class="vc-stat-lbl">答錯 / 跳過</div></div>');
+      body.push('<div class="vc-stat-tile"><div class="vc-stat-val is-indigo">' + (subStats && subStats.accuracy !== null ? (subStats.accuracy + '%') : (accuracy + '%')) + '</div><div class="vc-stat-lbl">本類累計正確率</div></div>');
+      body.push('</div>');
+
+      if (subStats && subStats.bestAccuracy !== null) {
+        body.push('<div class="vc-voice-hist-note">本類已挑戰 ' + subStats.sessions + ' 回合・累計 ' + subStats.ok + '/' + subStats.total + ' 題・最佳 ' + subStats.bestAccuracy + '%</div>');
+      }
+
+      if (missedItems.length > 0) {
+        body.push('<div class="vc-voice-missed">');
+        body.push('<div class="vc-voice-missed-title">本回合答錯單字複習（' + missedItems.length + ' 字）</div>');
+        body.push('<div class="vc-voice-missed-list">');
+        missedItems.forEach(function (w) {
+          body.push(
+            '<div class="vc-voice-missed-row">' +
+            '<div><div class="vc-voice-missed-ja jp-text">' + renderRuby(w.ruby) + '</div><div class="vc-voice-missed-sub">' + esc(w.reading) + '・' + esc(w.meaning) + '</div></div>' +
+            '<button type="button" class="speak-btn js-vcv-miss-speak" data-id="' + esc(w.id) + '" title="朗讀單字">' + speakSvg() + '</button>' +
+            '</div>'
+          );
+        });
+        body.push('</div></div>');
+      }
+
+      body.push('<div class="vc-launch-actions">');
+      body.push('<button type="button" class="btn btn-primary js-vcv-again" style="width:100%;">再挑戰 ' + Math.min(20, words.length) + ' 張</button>');
+      if (typeof onBack === "function") {
+        body.push('<button type="button" class="btn js-vcv-back" style="width:100%;">← 返回上層（挑戰設定）</button>');
+      }
+      body.push('<button type="button" class="btn btn-sm js-vcv-close" style="width:100%;">關閉</button>');
+      body.push('</div></div>');
+
+      openModal(sub.nameZh + "・語音結算", body.join(""), function (box) {
+        box.querySelectorAll(".js-vcv-miss-speak").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var item = missedItems.find(function (x) { return x.id === b.getAttribute("data-id"); });
+            if (item) playWord(item);
+          });
+        });
+        box.querySelector(".js-vcv-again").addEventListener("click", function () {
+          openChallengeVoiceFlashcards(sub, words, onRefresh, onBack, { limit: limit });
+        });
+        var backBtn = box.querySelector(".js-vcv-back");
+        if (backBtn && typeof onBack === "function") {
+          backBtn.addEventListener("click", onBack);
+        }
+        box.querySelector(".js-vcv-close").addEventListener("click", closeModal);
+      }, modalBackOpts);
+    }
+
+    function renderCard() {
+      if (idx >= totalCards) {
+        showSummary();
+        return;
+      }
+      var item = queue[idx];
+      var rec = global.JP_PROGRESS.getChallengeRecord(item.id);
+      var starred = !!(rec && rec.starred);
+      var liveAcc = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : null;
+      var title = sub.nameZh + "・語音挑戰（" + (idx + 1) + " / " + totalCards + "）";
+
+      var body = [];
+      body.push('<div class="vc-fc-topbar">');
+      body.push('<div class="vc-fc-modes">');
+      body.push('<span class="vc-mini-chip is-active">語音說日文</span>');
+      body.push('<span class="vc-voice-live-acc">' + (liveAcc !== null ? ('正確率 ' + liveAcc + '%（' + correctCount + '/' + answeredCount + '）') : ('精選 ' + totalCards + ' 張')) + '</span>');
+      body.push('</div>');
+      body.push('<div class="vc-fc-tools">');
+      body.push('<button type="button" class="vc-mini-chip js-vcv-auto' + (appState.nbChallengeAutoPlay ? " is-active" : "") + '">自動播音 ' + (appState.nbChallengeAutoPlay ? "ON" : "OFF") + '</button>');
+      body.push('<button type="button" class="vc-star-btn js-vcv-star' + (starred ? " is-starred" : "") + '" title="' + (starred ? "取消星號" : "標記星號重點") + '">' + STAR_SVG + '</button>');
+      body.push('</div></div>');
+
+      // Card Front (Chinese Prompt)
+      body.push('<div class="vc-fc-stage">');
+      body.push('<div class="vc-fc-meta"><span class="tag-pill level-' + esc(item.level) + '">' + esc(item.level) + '</span><span class="tag-pill">' + esc(item.pos) + '</span></div>');
+      body.push('<div class="vc-fc-meaning-front">' + esc(item.meaning) + '</div>');
+      if (cardState.status !== "correct" && cardState.status !== "wrong") {
+        body.push('<div class="vc-fc-hint">請點擊下方麥克風，用日文說出這個單字</div>');
+      }
+      body.push('</div>');
+
+      if (cardState.status === "idle" || cardState.status === "listening" || cardState.status === "wrong_retry") {
+        body.push('<div class="vc-voice-panel">');
+        if (SpeechRec) {
+          var isListening = cardState.status === "listening";
+          body.push(
+            '<button type="button" class="vc-voice-mic-btn js-vcv-mic' + (isListening ? " is-listening" : "") + '">' +
+            '<span class="vc-voice-mic-icon">' + (isListening ? STOP_SVG : MIC_SVG) + '</span>' +
+            '<span>' + (isListening ? "聆聽中… 請說出日文（點擊停止）" : (cardState.status === "wrong_retry" ? "再唸一次日文" : "點擊開始語音輸入日文")) + '</span>' +
+            '</button>'
+          );
+        } else {
+          body.push('<div class="vc-voice-warn">目前瀏覽器不支援 Web Speech 日語語音辨識（建議使用 Chrome / Edge / Safari），可改用下方日文輸入作答。</div>');
+        }
+
+        body.push('<div class="vc-voice-transcript' + (cardState.status === "wrong_retry" ? " is-mismatch" : "") + '" id="vc-voice-live-text">');
+        if (cardState.status === "listening") {
+          body.push(cardState.transcript ? ('辨識中：「<strong class="jp-text">' + esc(cardState.transcript) + '</strong>」') : '正在聆聽日文發音…');
+        } else if (cardState.status === "wrong_retry") {
+          body.push('辨識結果：「<strong class="jp-text">' + esc(cardState.transcript) + '</strong>」尚未吻合，可再唸一次或查看解答');
+        } else if (cardState.errorMsg) {
+          body.push('<span class="vc-voice-err">' + esc(cardState.errorMsg) + '</span>');
+        } else {
+          body.push('等待語音輸入（辨識語言：日文 ja-JP）');
+        }
+        body.push('</div>');
+
+        if (cardState.status === "wrong_retry") {
+          body.push('<div class="vc-voice-retry-actions">');
+          body.push('<button type="button" class="btn btn-sm btn-vermilion js-vcv-giveup">查看解答（計為答錯）</button>');
+          body.push('<button type="button" class="btn btn-sm js-vcv-override">辨識誤差，算我答對</button>');
+          body.push('</div>');
+        } else if (cardState.status === "idle") {
+          body.push('<div class="vc-voice-sub-actions">');
+          body.push('<button type="button" class="btn btn-sm js-vcv-giveup">不會／看解答（計為答錯）</button>');
+          if (SpeechRec) {
+            body.push('<button type="button" class="btn btn-sm js-vcv-toggle-input">' + (showFallbackInput ? "隱藏鍵盤輸入" : "改用鍵盤輸入") + '</button>');
+          }
+          body.push('</div>');
+        }
+
+        if (showFallbackInput && cardState.status !== "listening") {
+          body.push(
+            '<form class="vc-voice-fallback-form js-vcv-form">' +
+            '<input type="text" class="vc-voice-input js-vcv-input" placeholder="輸入日文（假名或漢字皆可）" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+            '<button type="submit" class="btn btn-primary btn-sm">送出核對</button>' +
+            '</form>'
+          );
+        }
+        body.push('</div>');
+      } else {
+        // Result + Card Back
+        var isOk = cardState.status === "correct";
+        body.push(
+          '<div class="vc-voice-result-banner ' + (isOk ? "is-ok" : "is-ng") + '">' +
+          '<strong>' + (isOk ? "回答正確！" : "本題答錯") + '</strong>' +
+          (cardState.transcript ? ('<span class="jp-text">（辨識：' + esc(cardState.transcript) + '）</span>') : '') +
+          '</div>'
+        );
+
+        body.push('<div class="vc-fc-back">');
+        body.push('<div class="vc-fc-ans-row">');
+        body.push('<div>');
+        body.push('<div class="vc-fc-ans-ja jp-text">' + renderRuby(item.ruby) + '</div>');
+        body.push('<div class="vc-fc-ans-reading">讀音：' + esc(item.reading) + '</div>');
+        body.push('<div class="vc-fc-ans-zh">' + esc(item.meaning) + '</div>');
+        body.push('</div>');
+        body.push('<button type="button" class="speak-btn js-vcv-speak-word" title="朗讀單字">' + speakSvg() + '</button>');
+        body.push('</div>');
+
+        if (item.phraseRuby) {
+          body.push('<div class="vc-phrase-box">');
+          body.push('<div class="vc-phrase-head"><span class="vc-phrase-label">實用搭配・短句</span><button type="button" class="speak-btn js-vcv-speak-phrase" title="朗讀搭配短句">' + speakSvg() + '<span>唸短句</span></button></div>');
+          body.push('<div class="vc-phrase-ja jp-text">' + renderRuby(item.phraseRuby) + '</div>');
+          body.push('<div class="vc-phrase-zh">' + esc(item.phraseZh) + '</div>');
+          body.push('</div>');
+        }
+        body.push('</div>');
+
+        body.push('<button type="button" class="btn btn-primary js-vcv-next" style="width:100%;margin-top:12px;">' + (idx + 1 < totalCards ? "下一題 →" : "查看本回正確率結算") + '</button>');
+      }
+
+      openModal(title, body.join(""), function (box) {
+        box.querySelector(".js-vcv-auto").addEventListener("click", function () {
+          appState.nbChallengeAutoPlay = !appState.nbChallengeAutoPlay;
+          renderCard();
+        });
+
+        box.querySelector(".js-vcv-star").addEventListener("click", function () {
+          var nowStar = global.JP_PROGRESS.toggleChallengeStar(item.id);
+          toast(nowStar ? "已加入星號重點" : "已取消星號標記");
+          renderCard();
+        });
+
+        var micBtn = box.querySelector(".js-vcv-mic");
+        if (micBtn && SpeechRec) {
+          micBtn.addEventListener("click", function () {
+            if (cardState.status === "listening") {
+              stopRecognition();
+              cardState.status = cardState.retried ? "wrong_retry" : "idle";
+              renderCard();
+              return;
+            }
+            if (global.JP_AUDIO) global.JP_AUDIO.stop();
+            stopRecognition();
+            cardState.status = "listening";
+            cardState.transcript = "";
+            cardState.errorMsg = "";
+            renderCard();
+
+            var myToken = ++recToken;
+            var sr = new SpeechRec();
+            sr.lang = "ja-JP";
+            sr.interimResults = true;
+            sr.maxAlternatives = 5;
+            sr.continuous = false;
+            activeRec = sr;
+
+            sr.onresult = function (ev) {
+              if (myToken !== recToken) return;
+              var res = ev.results[ev.results.length - 1];
+              if (!res) return;
+              var alts = [];
+              for (var k = 0; k < res.length; k++) {
+                if (res[k] && res[k].transcript) alts.push(res[k].transcript);
+              }
+              var primary = alts[0] || "";
+              cardState.transcript = primary;
+              if (!res.isFinal) {
+                var liveEl = document.getElementById("vc-voice-live-text");
+                if (liveEl) {
+                  liveEl.innerHTML = '辨識中：「<strong class="jp-text">' + esc(primary) + '</strong>」';
+                }
+                return;
+              }
+              stopRecognition();
+              if (isJaSpeechMatch(alts, item)) {
+                finalizeCard(item, true, primary);
+              } else {
+                cardState.status = "wrong_retry";
+                cardState.retried = true;
+                cardState.errorMsg = "";
+                renderCard();
+              }
+            };
+
+            sr.onerror = function (ev) {
+              if (myToken !== recToken) return;
+              var code = ev && ev.error ? ev.error : "";
+              activeRec = null;
+              if (code === "aborted") return;
+              var msg = "語音辨識發生錯誤，請再試一次。";
+              if (code === "not-allowed" || code === "service-not-allowed") {
+                msg = "未取得麥克風權限，請於瀏覽器網址列允許麥克風後再試。";
+              } else if (code === "no-speech") {
+                msg = "未偵測到語音，請靠近麥克風再唸一次。";
+              } else if (code === "audio-capture") {
+                msg = "找不到可用的麥克風裝置。";
+              } else if (code === "network") {
+                msg = "語音辨識連線異常，請確認網路或改用鍵盤輸入。";
+              }
+              cardState.status = cardState.retried && cardState.transcript ? "wrong_retry" : "idle";
+              cardState.errorMsg = msg;
+              renderCard();
+            };
+
+            sr.onend = function () {
+              if (myToken !== recToken) return;
+              activeRec = null;
+              if (cardState.status === "listening") {
+                cardState.status = cardState.retried && cardState.transcript ? "wrong_retry" : "idle";
+                if (!cardState.transcript && !cardState.errorMsg) {
+                  cardState.errorMsg = "未偵測到語音，請再點擊麥克風唸一次。";
+                }
+                renderCard();
+              }
+            };
+
+            try {
+              sr.start();
+            } catch (_err) {
+              activeRec = null;
+              cardState.status = "idle";
+              cardState.errorMsg = "無法啟動語音辨識，請確認瀏覽器麥克風權限。";
+              renderCard();
+            }
+          });
+        }
+
+        var giveUpBtn = box.querySelector(".js-vcv-giveup");
+        if (giveUpBtn) {
+          giveUpBtn.addEventListener("click", function () {
+            finalizeCard(item, false, cardState.transcript);
+          });
+        }
+
+        var overrideBtn = box.querySelector(".js-vcv-override");
+        if (overrideBtn) {
+          overrideBtn.addEventListener("click", function () {
+            finalizeCard(item, true, cardState.transcript || item.word);
+          });
+        }
+
+        var toggleInputBtn = box.querySelector(".js-vcv-toggle-input");
+        if (toggleInputBtn) {
+          toggleInputBtn.addEventListener("click", function () {
+            showFallbackInput = !showFallbackInput;
+            renderCard();
+          });
+        }
+
+        var form = box.querySelector(".js-vcv-form");
+        if (form) {
+          form.addEventListener("submit", function (ev) {
+            ev.preventDefault();
+            var inp = form.querySelector(".js-vcv-input");
+            var val = inp ? inp.value.trim() : "";
+            if (!val) { toast("請輸入日文單字"); return; }
+            if (isJaSpeechMatch([val], item)) {
+              finalizeCard(item, true, val);
+            } else {
+              cardState.transcript = val;
+              cardState.status = "wrong_retry";
+              cardState.retried = true;
+              renderCard();
+            }
+          });
+        }
+
+        var sw = box.querySelector(".js-vcv-speak-word");
+        if (sw) sw.addEventListener("click", function () { playWord(item); });
+        var sp = box.querySelector(".js-vcv-speak-phrase");
+        if (sp) sp.addEventListener("click", function () { playPhrase(item); });
+
+        var nextBtn = box.querySelector(".js-vcv-next");
+        if (nextBtn) {
+          nextBtn.addEventListener("click", function () {
+            idx++;
+            cardState = { status: "idle", transcript: "", errorMsg: "", retried: false };
+            renderCard();
+          });
+        }
+
+        return function () {
+          stopRecognition();
+        };
+      }, modalBackOpts);
+    }
+
+    renderCard();
   }
 
   function openChallengeFlashcards(sessionTitle, initialQueue, onRefresh, onReplayLaunch) {
@@ -2740,6 +3245,15 @@
     var hardCount = 0;
     var againCount = 0;
     var revealed = false;
+    var modalBackOpts = typeof onReplayLaunch === "function"
+      ? {
+          onBack: function () {
+            if (typeof onRefresh === "function") onRefresh();
+            onReplayLaunch();
+          },
+          backLabel: "← 返回上層"
+        }
+      : null;
 
     function playWord(item) {
       if (!item) return;
@@ -2763,15 +3277,15 @@
         '<div class="vc-stat-tile"><div class="vc-stat-val is-vermilion">' + againCount + '</div><div class="vc-stat-lbl">重練次數</div></div>' +
         '</div>' +
         '<div class="vc-launch-actions">' +
-        (typeof onReplayLaunch === "function" ? '<button type="button" class="btn btn-primary js-vc-again" style="width:100%;">再挑戰一回合</button>' : '') +
-        '<button type="button" class="btn js-vc-close" style="width:100%;">返回單字挑戰</button>' +
+        (typeof onReplayLaunch === "function" ? '<button type="button" class="btn btn-primary js-vc-again" style="width:100%;">← 返回上層（挑戰設定）</button>' : '') +
+        '<button type="button" class="btn js-vc-close" style="width:100%;">關閉並返回分類列表</button>' +
         '</div></div>';
 
       openModal(sessionTitle + "・結算", body, function (box) {
         var ag = box.querySelector(".js-vc-again");
         if (ag) ag.addEventListener("click", onReplayLaunch);
         box.querySelector(".js-vc-close").addEventListener("click", closeModal);
-      });
+      }, modalBackOpts);
     }
 
     function showCard(autoSpeak) {
@@ -2780,7 +3294,7 @@
         return;
       }
       var item = queue[0];
-      var mode = appState.nbChallengeMode;
+      var mode = appState.nbChallengeMode === "voice" ? "zh2ja" : appState.nbChallengeMode;
       var rec = global.JP_PROGRESS.getChallengeRecord(item.id);
       var starred = !!(rec && rec.starred);
       var retryPending = Math.max(0, queue.length - (totalUnique - doneCount));
@@ -2920,7 +3434,7 @@
         if (autoSpeak && appState.nbChallengeAutoPlay && (mode === "ja2zh" || mode === "audio")) {
           playWord(item);
         }
-      });
+      }, modalBackOpts);
     }
 
     showCard(true);

@@ -63,6 +63,14 @@ class TestVocabChallenge(unittest.TestCase):
             "js-vc-boss-timed",
             "timeLimitSec: 60",
             "requeueOnError: true",
+            "js-modal-back",
+            "openChallengeVoiceFlashcards",
+            "normalizeJaSpeech",
+            "isJaSpeechMatch",
+            "js-vc-start-voice",
+            "js-vcv-mic",
+            "recordChallengeVoiceSession",
+            "getChallengeVoiceStats",
         ):
             self.assertIn(sym, app_js)
 
@@ -78,6 +86,9 @@ class TestVocabChallenge(unittest.TestCase):
             "buildChallengeQueue",
             "getChallengeBossStats",
             "recordChallengeBossClear",
+            "getChallengeVoiceStats",
+            "recordChallengeVoiceSession",
+            "vocabChallengeVoice",
         ):
             self.assertIn(sym, prog_js)
 

@@ -3346,6 +3346,227 @@ body.hide-ruby .jp-text {
   border-top: 1px dashed var(--line);
 }
 
+/* Modal Back + Close Actions & Voice Flashcard Mode */
+.modal-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.vc-mode-seg-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.vc-voice-acc-pill {
+  color: #2B593B;
+  border-color: #356847;
+  background: #EFF7F1;
+}
+
+.vc-btn-voice {
+  border-color: var(--indigo);
+  background: var(--indigo-tint);
+  color: var(--indigo);
+  font-weight: 700;
+}
+
+.vc-btn-voice:hover {
+  background: #DDEAF4;
+}
+
+.vc-voice-live-acc {
+  font-size: 12px;
+  font-weight: 700;
+  color: #2B593B;
+  background: #EFF7F1;
+  border: 1px solid #BBD8C4;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.vc-voice-panel {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vc-voice-mic-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--indigo);
+  border-bottom-width: 4px;
+  background: var(--indigo);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.vc-voice-mic-btn:hover {
+  filter: brightness(1.06);
+}
+
+.vc-voice-mic-btn.is-listening {
+  border-color: var(--vermilion);
+  background: var(--vermilion);
+  animation: vcVoicePulse 1.3s ease-in-out infinite;
+}
+
+@keyframes vcVoicePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(196, 61, 46, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(196, 61, 46, 0); }
+}
+
+.vc-voice-mic-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vc-voice-mic-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.vc-voice-transcript {
+  background: var(--washi-paper);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.vc-voice-transcript.is-mismatch {
+  border-color: #EAC5BF;
+  background: #FDF2F0;
+  color: var(--vermilion);
+}
+
+.vc-voice-err {
+  color: var(--vermilion);
+  font-weight: 600;
+}
+
+.vc-voice-warn {
+  background: #FDF8EC;
+  border: 1px solid #E5C88B;
+  color: #8C5A10;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.vc-voice-retry-actions,
+.vc-voice-sub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.vc-voice-fallback-form {
+  display: flex;
+  gap: 8px;
+}
+
+.vc-voice-input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line-strong);
+  background: var(--washi-paper);
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.vc-voice-result-banner {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  text-align: center;
+  border: 1.5px solid transparent;
+}
+
+.vc-voice-result-banner.is-ok {
+  background: #EFF7F1;
+  border-color: #356847;
+  color: #2B593B;
+}
+
+.vc-voice-result-banner.is-ng {
+  background: #FDF2F0;
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+}
+
+.vc-voice-hist-note {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin: -6px 0 14px;
+}
+
+.vc-voice-missed {
+  text-align: left;
+  background: var(--washi-warm);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.vc-voice-missed-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--vermilion);
+  margin-bottom: 8px;
+}
+
+.vc-voice-missed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.vc-voice-missed-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--washi-paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  padding: 7px 10px;
+}
+
+.vc-voice-missed-ja {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.vc-voice-missed-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
 @media (max-width: 760px) {
   .vc-stat-strip {
     grid-template-columns: repeat(2, 1fr);
@@ -3358,5 +3579,11 @@ body.hide-ruby .jp-text {
   }
   .vc-sub-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .vc-mode-seg-4 {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
