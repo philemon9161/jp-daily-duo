@@ -204,7 +204,16 @@
     rootEl.innerHTML = html;
   }
 
-  /* ---------- Detail Modal + Interactive Canvas Tracing Pad ---------- */
+  /* ---------- Detail Modal + KanjiVG Stroke Order + Canvas Tracing Pad ---------- */
+  var activeStrokeTimers = [];
+
+  function clearStrokeTimers() {
+    for (var i = 0; i < activeStrokeTimers.length; i++) {
+      clearTimeout(activeStrokeTimers[i]);
+    }
+    activeStrokeTimers = [];
+  }
+
   function openKanaModal(kanaId) {
     var item = DATA.BY_ID[kanaId];
     if (!item || !modalBackdrop || !modalContent) return;
@@ -215,9 +224,115 @@
 
     var traceScript = state.chartScript === "kata" ? "kata" : "hira";
     var showGuide = true;
+    var showNumbers = true;
+    var stepIdx = -1; // -1 = resting (show base guide), 0..N-1 = highlighted stroke
+
+    function getStrokeData(ch) {
+      var bank = global.KANA_STROKES || {};
+      return bank[ch] || null;
+    }
+
+    function buildStrokeSvg(strokeData) {
+      if (!strokeData || !strokeData.p) return "";
+      var paths = strokeData.p;
+      var nums = strokeData.n || [];
+      var svg = '<svg id="trace-stroke-svg" class="trace-stroke-svg" viewBox="0 0 109 109" aria-label="筆順圖解">';
+
+      if (showGuide) {
+        for (var i = 0; i < paths.length; i++) {
+          svg += '<path class="stroke-base" d="' + esc(paths[i]) + '"/>';
+        }
+      }
+
+      // Highlighted strokes (when playing or stepping)
+      if (stepIdx >= 0) {
+        for (var j = 0; j < paths.length; j++) {
+          if (j < stepIdx) {
+            svg += '<path class="stroke-done" d="' + esc(paths[j]) + '"/>';
+          } else if (j === stepIdx) {
+            svg += '<path id="stroke-active-path" class="stroke-active" d="' + esc(paths[j]) + '"/>';
+          }
+        }
+      }
+
+      if (showNumbers) {
+        for (var k = 0; k < nums.length; k++) {
+          var pt = nums[k];
+          var cls = "stroke-num" + (k === stepIdx ? " is-current" : "");
+          svg += '<text class="' + cls + '" x="' + pt[0] + '" y="' + pt[1] + '">' + (k + 1) + '</text>';
+        }
+      }
+
+      svg += '<circle id="stroke-start-dot" class="stroke-start-dot is-hidden" r="3.4" cx="0" cy="0"/>';
+      svg += '</svg>';
+      return svg;
+    }
+
+    function animateActiveStroke(durationMs) {
+      var activePath = document.getElementById("stroke-active-path");
+      var dot = document.getElementById("stroke-start-dot");
+      if (!activePath || typeof activePath.getTotalLength !== "function") return;
+      var len = activePath.getTotalLength();
+      if (dot && typeof activePath.getPointAtLength === "function") {
+        var startPt = activePath.getPointAtLength(0);
+        dot.setAttribute("cx", String(startPt.x));
+        dot.setAttribute("cy", String(startPt.y));
+        dot.classList.remove("is-hidden");
+      }
+      activePath.style.transition = "none";
+      activePath.style.strokeDasharray = String(len);
+      activePath.style.strokeDashoffset = String(len);
+      // Force layout reflow
+      activePath.getBoundingClientRect();
+      activePath.style.transition = "stroke-dashoffset " + (durationMs || 520) + "ms ease-in-out";
+      activePath.style.strokeDashoffset = "0";
+    }
+
+    function refreshStrokeLayerOnly(shouldAnimate) {
+      var traceChar = traceScript === "kata" ? item.kata : item.hira;
+      var sData = getStrokeData(traceChar);
+      var host = document.getElementById("trace-stroke-host");
+      var statusEl = document.getElementById("stroke-status-text");
+      if (host) host.innerHTML = buildStrokeSvg(sData);
+      if (statusEl && sData) {
+        if (stepIdx >= 0) {
+          statusEl.textContent = "第 " + (stepIdx + 1) + " / " + sData.p.length + " 筆（紅點為起筆位置）";
+        } else {
+          statusEl.textContent = "共 " + sData.p.length + " 筆・點「▶ 播放筆順」看動畫，或直接於格子內手寫描紅";
+        }
+      }
+      if (shouldAnimate && stepIdx >= 0) animateActiveStroke(520);
+    }
+
+    function playFullStrokeAnimation() {
+      clearStrokeTimers();
+      var traceChar = traceScript === "kata" ? item.kata : item.hira;
+      var sData = getStrokeData(traceChar);
+      if (!sData || !sData.p.length) return;
+      AUDIO.sfxClick();
+      var total = sData.p.length;
+      for (var i = 0; i < total; i++) {
+        (function (idx) {
+          var t = setTimeout(function () {
+            stepIdx = idx;
+            refreshStrokeLayerOnly(true);
+          }, idx * 720);
+          activeStrokeTimers.push(t);
+        })(i);
+      }
+      var endT = setTimeout(function () {
+        var statusEl = document.getElementById("stroke-status-text");
+        if (statusEl) statusEl.textContent = "筆順示範完成（共 " + total + " 筆），現在可以直接在格子裡描寫！";
+      }, total * 720 + 450);
+      activeStrokeTimers.push(endT);
+    }
 
     function renderModalInner() {
+      clearStrokeTimers();
       var traceChar = traceScript === "kata" ? item.kata : item.hira;
+      var sData = getStrokeData(traceChar);
+      var strokeCount = sData && sData.p ? sData.p.length : 0;
+
       var html = "";
       html += '<div class="modal-top">';
       html += '  <div class="modal-glyph-pair">';
@@ -250,18 +365,31 @@
 
       html += '<div class="trace-section">';
       html += '  <div class="trace-head">';
-      html += '    <strong style="font-size:14px;">和紙手寫描紅練習</strong>';
+      html += '    <strong style="font-size:14px;">和紙筆順教學與描紅' + (strokeCount ? '（共 ' + strokeCount + ' 筆）' : '') + '</strong>';
       html += '    <div style="display:flex;gap:6px;flex-wrap:wrap;">';
       html += '      <button type="button" class="btn btn-sm" id="trace-toggle-script">切換：' + (traceScript === "hira" ? "片假名 " + esc(item.kata) : "平假名 " + esc(item.hira)) + '</button>';
-      html += '      <button type="button" class="btn btn-sm" id="trace-toggle-guide">' + (showGuide ? "隱藏底字" : "顯示底字") + '</button>';
-      html += '      <button type="button" class="btn btn-sm" id="trace-clear-btn">清除重寫</button>';
+      html += '      <button type="button" class="btn btn-sm" id="trace-clear-btn">清除筆跡</button>';
       html += '    </div>';
       html += '  </div>';
       html += '  <div class="trace-canvas-wrap">';
       html += '    <svg class="trace-grid-svg" viewBox="0 0 210 210" aria-hidden="true"><line x1="105" y1="0" x2="105" y2="210" stroke="#DED7C8" stroke-dasharray="4 4"/><line x1="0" y1="105" x2="210" y2="105" stroke="#DED7C8" stroke-dasharray="4 4"/></svg>';
-      html += '    <div class="trace-watermark ' + (showGuide ? "" : "is-hidden") + '">' + esc(traceChar) + '</div>';
+      if (sData) {
+        html += '    <div id="trace-stroke-host">' + buildStrokeSvg(sData) + '</div>';
+      } else {
+        html += '    <div class="trace-watermark ' + (showGuide ? "" : "is-hidden") + '">' + esc(traceChar) + '</div>';
+      }
       html += '    <canvas id="trace-canvas" class="trace-canvas" width="420" height="420"></canvas>';
       html += '  </div>';
+      if (sData) {
+        html += '  <div id="stroke-status-text" class="stroke-status">共 ' + strokeCount + ' 筆・點「▶ 播放筆順」看動畫，或直接於格子內手寫描紅</div>';
+        html += '  <div class="stroke-controls">';
+        html += '    <button type="button" class="btn btn-primary btn-sm" id="stroke-play-btn">▶ 播放筆順</button>';
+        html += '    <button type="button" class="btn btn-sm" id="stroke-prev-btn">◀ 上一筆</button>';
+        html += '    <button type="button" class="btn btn-sm" id="stroke-next-btn">下一筆 ▶</button>';
+        html += '    <button type="button" class="btn btn-sm" id="trace-toggle-num">' + (showNumbers ? "隱藏編號" : "顯示編號") + '</button>';
+        html += '    <button type="button" class="btn btn-sm" id="trace-toggle-guide">' + (showGuide ? "隱藏底字" : "顯示底字") + '</button>';
+        html += '  </div>';
+      }
       html += '</div>';
 
       modalContent.innerHTML = html;
@@ -274,22 +402,52 @@
       var speakBtn = document.getElementById("modal-speak-btn");
       var scriptBtn = document.getElementById("trace-toggle-script");
       var guideBtn = document.getElementById("trace-toggle-guide");
+      var numBtn = document.getElementById("trace-toggle-num");
       var clearBtn = document.getElementById("trace-clear-btn");
+      var playBtn = document.getElementById("stroke-play-btn");
+      var prevBtn = document.getElementById("stroke-prev-btn");
+      var nextBtn = document.getElementById("stroke-next-btn");
 
       if (closeBtn) closeBtn.addEventListener("click", closeKanaModal);
       if (speakBtn) speakBtn.addEventListener("click", function () { AUDIO.speak(item.hira); });
       if (scriptBtn) scriptBtn.addEventListener("click", function () {
         traceScript = traceScript === "hira" ? "kata" : "hira";
+        stepIdx = -1;
         renderModalInner();
       });
       if (guideBtn) guideBtn.addEventListener("click", function () {
         showGuide = !showGuide;
-        renderModalInner();
+        guideBtn.textContent = showGuide ? "隱藏底字" : "顯示底字";
+        refreshStrokeLayerOnly(false);
+      });
+      if (numBtn) numBtn.addEventListener("click", function () {
+        showNumbers = !showNumbers;
+        numBtn.textContent = showNumbers ? "隱藏編號" : "顯示編號";
+        refreshStrokeLayerOnly(false);
       });
       if (clearBtn) clearBtn.addEventListener("click", function () {
         var cv = document.getElementById("trace-canvas");
         if (cv) cv.getContext("2d").clearRect(0, 0, cv.width, cv.height);
         AUDIO.sfxClick();
+      });
+      if (playBtn) playBtn.addEventListener("click", playFullStrokeAnimation);
+      if (prevBtn) prevBtn.addEventListener("click", function () {
+        clearStrokeTimers();
+        var traceChar = traceScript === "kata" ? item.kata : item.hira;
+        var sData = getStrokeData(traceChar);
+        if (!sData) return;
+        stepIdx = stepIdx <= 0 ? sData.p.length - 1 : stepIdx - 1;
+        AUDIO.sfxClick();
+        refreshStrokeLayerOnly(true);
+      });
+      if (nextBtn) nextBtn.addEventListener("click", function () {
+        clearStrokeTimers();
+        var traceChar = traceScript === "kata" ? item.kata : item.hira;
+        var sData = getStrokeData(traceChar);
+        if (!sData) return;
+        stepIdx = (stepIdx + 1) % sData.p.length;
+        AUDIO.sfxClick();
+        refreshStrokeLayerOnly(true);
       });
 
       var wordBtns = modalContent.querySelectorAll("[data-modal-speak]");
@@ -343,6 +501,7 @@
   }
 
   function closeKanaModal() {
+    clearStrokeTimers();
     if (modalBackdrop) modalBackdrop.classList.add("is-hidden");
     if (state.tab === "chart") renderChart();
   }
