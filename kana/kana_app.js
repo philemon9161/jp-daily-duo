@@ -206,6 +206,7 @@
 
   /* ---------- Detail Modal + KanjiVG Stroke Order + Canvas Tracing Pad ---------- */
   var activeStrokeTimers = [];
+  var modalKeyHandler = null;
 
   function clearStrokeTimers() {
     for (var i = 0; i < activeStrokeTimers.length; i++) {
@@ -214,18 +215,31 @@
     activeStrokeTimers = [];
   }
 
-  function openKanaModal(kanaId) {
+  function openKanaModal(kanaId, modalOpts) {
     var item = DATA.BY_ID[kanaId];
     if (!item || !modalBackdrop || !modalContent) return;
+
+    var seionIdx = DATA.SEION.findIndex(function (x) { return x.id === item.id; });
+    var prevItem = DATA.SEION[(seionIdx - 1 + DATA.SEION.length) % DATA.SEION.length];
+    var nextItem = DATA.SEION[(seionIdx + 1) % DATA.SEION.length];
 
     STORE.markSeen(item.id);
     AUDIO.speak(item.hira);
     AUDIO.sfxClick();
 
-    var traceScript = state.chartScript === "kata" ? "kata" : "hira";
-    var showGuide = true;
-    var showNumbers = true;
+    var traceScript = (modalOpts && modalOpts.traceScript) ? modalOpts.traceScript : (state.chartScript === "kata" ? "kata" : "hira");
+    var showGuide = (modalOpts && typeof modalOpts.showGuide === "boolean") ? modalOpts.showGuide : true;
+    var showNumbers = (modalOpts && typeof modalOpts.showNumbers === "boolean") ? modalOpts.showNumbers : true;
     var stepIdx = -1; // -1 = resting (show base guide), 0..N-1 = highlighted stroke
+
+    function navigateToKana(targetItem) {
+      openKanaModal(targetItem.id, {
+        traceScript: traceScript,
+        showGuide: showGuide,
+        showNumbers: showNumbers
+      });
+      if (modalContent) modalContent.scrollTop = 0;
+    }
 
     function getStrokeData(ch) {
       var bank = global.KANA_STROKES || {};
@@ -392,6 +406,26 @@
       }
       html += '</div>';
 
+      // Sticky Prev / Back / Next Kana Footer Navigation
+      var prevGlyph = traceScript === "kata" ? prevItem.kata : prevItem.hira;
+      var nextGlyph = traceScript === "kata" ? nextItem.kata : nextItem.hira;
+      var rowMeta = DATA.ROWS.find(function (r) { return r.id === item.row; });
+      var nextRowChanged = nextItem.row !== item.row;
+      var nextRowMeta = nextRowChanged ? DATA.ROWS.find(function (r) { return r.id === nextItem.row; }) : null;
+
+      html += '<div class="modal-footer-nav" aria-label="切換上下一個假名">';
+      html += '  <button type="button" class="modal-nav-btn" id="modal-prev-kana" title="上一個假名（鍵盤 ←）">';
+      html += '    <span>←</span><span class="modal-nav-glyph">' + esc(prevGlyph) + '</span><span>(' + esc(prevItem.romaji) + ')</span>';
+      html += '  </button>';
+      html += '  <button type="button" class="modal-nav-center" id="modal-back-chart" title="返回五十音圖鑑">';
+      html += '    <span>' + (rowMeta ? esc(rowMeta.label) : "") + '・' + (seionIdx + 1) + '/' + DATA.SEION.length + '</span>';
+      html += '    <span style="text-decoration:underline;">回圖鑑</span>';
+      html += '  </button>';
+      html += '  <button type="button" class="modal-nav-btn is-next" id="modal-next-kana" title="下一個假名（鍵盤 →）">';
+      html += '    <span class="modal-nav-glyph">' + esc(nextGlyph) + '</span><span>(' + esc(nextItem.romaji) + ')' + (nextRowMeta ? '・' + esc(nextRowMeta.label) : '') + '</span><span>→</span>';
+      html += '  </button>';
+      html += '</div>';
+
       modalContent.innerHTML = html;
       bindModalEvents();
       initTraceCanvas();
@@ -407,8 +441,14 @@
       var playBtn = document.getElementById("stroke-play-btn");
       var prevBtn = document.getElementById("stroke-prev-btn");
       var nextBtn = document.getElementById("stroke-next-btn");
+      var prevKanaBtn = document.getElementById("modal-prev-kana");
+      var nextKanaBtn = document.getElementById("modal-next-kana");
+      var backChartBtn = document.getElementById("modal-back-chart");
 
       if (closeBtn) closeBtn.addEventListener("click", closeKanaModal);
+      if (backChartBtn) backChartBtn.addEventListener("click", closeKanaModal);
+      if (prevKanaBtn) prevKanaBtn.addEventListener("click", function () { navigateToKana(prevItem); });
+      if (nextKanaBtn) nextKanaBtn.addEventListener("click", function () { navigateToKana(nextItem); });
       if (speakBtn) speakBtn.addEventListener("click", function () { AUDIO.speak(item.hira); });
       if (scriptBtn) scriptBtn.addEventListener("click", function () {
         traceScript = traceScript === "hira" ? "kata" : "hira";
@@ -496,12 +536,31 @@
       cv.addEventListener("pointercancel", function () { drawing = false; });
     }
 
+    if (modalKeyHandler) {
+      document.removeEventListener("keydown", modalKeyHandler);
+    }
+    modalKeyHandler = function (e) {
+      if (!modalBackdrop || modalBackdrop.classList.contains("is-hidden")) return;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        navigateToKana(prevItem);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        navigateToKana(nextItem);
+      }
+    };
+    document.addEventListener("keydown", modalKeyHandler);
+
     renderModalInner();
     modalBackdrop.classList.remove("is-hidden");
   }
 
   function closeKanaModal() {
     clearStrokeTimers();
+    if (modalKeyHandler) {
+      document.removeEventListener("keydown", modalKeyHandler);
+      modalKeyHandler = null;
+    }
     if (modalBackdrop) modalBackdrop.classList.add("is-hidden");
     if (state.tab === "chart") renderChart();
   }

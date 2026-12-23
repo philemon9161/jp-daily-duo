@@ -899,6 +899,79 @@ button {
   cursor: crosshair;
 }
 
+.modal-footer-nav {
+  position: sticky;
+  bottom: -20px;
+  margin: 16px -22px -20px;
+  padding: 12px 18px;
+  background: rgba(247, 244, 236, 0.96);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  z-index: 5;
+}
+
+.modal-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--washi-paper);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--indigo);
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.modal-nav-btn:hover {
+  background: var(--indigo-tint);
+  border-color: var(--indigo);
+}
+
+.modal-nav-btn:active {
+  transform: scale(0.97);
+}
+
+.modal-nav-btn.is-next {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: #FFFFFF;
+}
+
+.modal-nav-btn.is-next:hover {
+  background: var(--indigo-hover);
+  border-color: var(--indigo-hover);
+}
+
+.modal-nav-glyph {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.modal-nav-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.modal-nav-center:hover {
+  color: var(--indigo);
+}
+
 /* ---------- Dojo (Row Micro-Lessons) ---------- */
 .dojo-grid {
   display: grid;
