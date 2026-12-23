@@ -2823,18 +2823,34 @@
     var missedItems = [];
     var activeRec = null;
     var recToken = 0;
+    var autoNextTimer = null;
     var showFallbackInput = !SpeechRec;
 
     var cardState = {
-      status: "idle", // "idle" | "listening" | "wrong_retry" | "correct" | "wrong"
+      status: "idle", // "idle" | "listening" | "correct" | "wrong"
       transcript: "",
-      errorMsg: "",
-      retried: false
+      errorMsg: ""
     };
+
+    function clearAutoNext() {
+      if (autoNextTimer) {
+        clearTimeout(autoNextTimer);
+        autoNextTimer = null;
+      }
+    }
+
+    function advanceToNextCard() {
+      clearAutoNext();
+      stopRecognition();
+      idx++;
+      cardState = { status: "idle", transcript: "", errorMsg: "" };
+      renderCard();
+    }
 
     var modalBackOpts = typeof onBack === "function"
       ? {
           onBack: function () {
+            clearAutoNext();
             stopRecognition();
             if (typeof onRefresh === "function") onRefresh();
             onBack();
@@ -2867,6 +2883,7 @@
     }
 
     function finalizeCard(item, isCorrect, spokenText) {
+      clearAutoNext();
       stopRecognition();
       cardState.status = isCorrect ? "correct" : "wrong";
       if (spokenText) cardState.transcript = spokenText;
@@ -2874,7 +2891,7 @@
       answeredCount++;
       if (isCorrect) {
         correctCount++;
-        global.JP_PROGRESS.recordChallengeReview(item.id, cardState.retried ? "hard" : "mastered");
+        global.JP_PROGRESS.recordChallengeReview(item.id, "mastered");
       } else {
         wrongCount++;
         missedItems.push(item);
@@ -2884,9 +2901,11 @@
       if (appState.nbChallengeAutoPlay) {
         playWord(item);
       }
+      autoNextTimer = setTimeout(advanceToNextCard, isCorrect ? 1050 : 1800);
     }
 
     function showSummary() {
+      clearAutoNext();
       stopRecognition();
       var accuracy = totalCards > 0 ? Math.round((correctCount / totalCards) * 100) : 0;
       var savedStats = global.JP_PROGRESS.recordChallengeVoiceSession({
@@ -2985,25 +3004,23 @@
       }
       body.push('</div>');
 
-      if (cardState.status === "idle" || cardState.status === "listening" || cardState.status === "wrong_retry") {
+      if (cardState.status === "idle" || cardState.status === "listening") {
         body.push('<div class="vc-voice-panel">');
         if (SpeechRec) {
           var isListening = cardState.status === "listening";
           body.push(
             '<button type="button" class="vc-voice-mic-btn js-vcv-mic' + (isListening ? " is-listening" : "") + '">' +
             '<span class="vc-voice-mic-icon">' + (isListening ? STOP_SVG : MIC_SVG) + '</span>' +
-            '<span class="js-vcv-mic-label">' + (isListening ? "聆聽中… 請說出日文（點擊停止）" : (cardState.status === "wrong_retry" ? "再唸一次日文" : "點擊開始語音輸入日文")) + '</span>' +
+            '<span class="js-vcv-mic-label">' + (isListening ? "聆聽中… 請說出日文（點擊停止）" : "點擊開始語音輸入日文") + '</span>' +
             '</button>'
           );
         } else {
           body.push('<div class="vc-voice-warn">目前瀏覽器不支援日語語音辨識（iPhone／iPad 請改用 Safari；電腦／Android 請使用 Chrome 或 Edge），您也可直接用下方日文鍵盤作答。</div>');
         }
 
-        body.push('<div class="vc-voice-transcript' + (cardState.status === "wrong_retry" ? " is-mismatch" : "") + '" id="vc-voice-live-text">');
+        body.push('<div class="vc-voice-transcript" id="vc-voice-live-text">');
         if (cardState.status === "listening") {
           body.push(cardState.transcript ? ('辨識中：「<strong class="jp-text">' + esc(cardState.transcript) + '</strong>」') : '正在聆聽日文發音…');
-        } else if (cardState.status === "wrong_retry") {
-          body.push('辨識結果：「<strong class="jp-text">' + esc(cardState.transcript) + '</strong>」尚未吻合，可再唸一次或查看解答');
         } else if (cardState.errorMsg) {
           body.push('<span class="vc-voice-err">' + esc(cardState.errorMsg) + '</span>');
         } else {
@@ -3011,14 +3028,9 @@
         }
         body.push('</div>');
 
-        if (cardState.status === "wrong_retry") {
-          body.push('<div class="vc-voice-retry-actions">');
-          body.push('<button type="button" class="btn btn-sm btn-vermilion js-vcv-giveup">查看解答（計為答錯）</button>');
-          body.push('<button type="button" class="btn btn-sm js-vcv-override">辨識誤差，算我答對</button>');
-          body.push('</div>');
-        } else if (cardState.status === "idle") {
+        if (cardState.status === "idle") {
           body.push('<div class="vc-voice-sub-actions">');
-          body.push('<button type="button" class="btn btn-sm js-vcv-giveup">不會／看解答（計為答錯）</button>');
+          body.push('<button type="button" class="btn btn-sm js-vcv-giveup">不會／跳過（計為答錯）</button>');
           if (SpeechRec) {
             body.push('<button type="button" class="btn btn-sm js-vcv-toggle-input">' + (showFallbackInput ? "隱藏鍵盤輸入" : "改用鍵盤輸入") + '</button>');
           }
@@ -3035,7 +3047,7 @@
         }
         body.push('</div>');
       } else {
-        // Result + Card Back
+        // Result + Concise Answer (no example sentence) + Auto-advance
         var isOk = cardState.status === "correct";
         body.push(
           '<div class="vc-voice-result-banner ' + (isOk ? "is-ok" : "is-ng") + '">' +
@@ -3049,21 +3061,12 @@
         body.push('<div>');
         body.push('<div class="vc-fc-ans-ja jp-text">' + renderRuby(item.ruby) + '</div>');
         body.push('<div class="vc-fc-ans-reading">讀音：' + esc(item.reading) + '</div>');
-        body.push('<div class="vc-fc-ans-zh">' + esc(item.meaning) + '</div>');
         body.push('</div>');
         body.push('<button type="button" class="speak-btn js-vcv-speak-word" title="朗讀單字">' + speakSvg() + '</button>');
         body.push('</div>');
-
-        if (item.phraseRuby) {
-          body.push('<div class="vc-phrase-box">');
-          body.push('<div class="vc-phrase-head"><span class="vc-phrase-label">實用搭配・短句</span><button type="button" class="speak-btn js-vcv-speak-phrase" title="朗讀搭配短句">' + speakSvg() + '<span>唸短句</span></button></div>');
-          body.push('<div class="vc-phrase-ja jp-text">' + renderRuby(item.phraseRuby) + '</div>');
-          body.push('<div class="vc-phrase-zh">' + esc(item.phraseZh) + '</div>');
-          body.push('</div>');
-        }
         body.push('</div>');
 
-        body.push('<button type="button" class="btn btn-primary js-vcv-next" style="width:100%;margin-top:12px;">' + (idx + 1 < totalCards ? "下一題 →" : "查看本回正確率結算") + '</button>');
+        body.push('<button type="button" class="btn btn-primary js-vcv-next" style="width:100%;margin-top:12px;">' + (idx + 1 < totalCards ? "立即下一題 →" : "查看本回正確率結算") + '</button>');
       }
 
       openModal(title, body.join(""), function (box) {
@@ -3088,7 +3091,7 @@
             if (lblEl) {
               lblEl.textContent = listening
                 ? "聆聽中… 請說出日文（點擊停止）"
-                : (cardState.status === "wrong_retry" ? "再唸一次日文" : "點擊開始語音輸入日文");
+                : "點擊開始語音輸入日文";
             }
             var liveEl = document.getElementById("vc-voice-live-text");
             if (liveEl && typeof statusHtml === "string") {
@@ -3104,7 +3107,7 @@
                 return;
               }
               stopRecognition();
-              cardState.status = cardState.retried ? "wrong_retry" : "idle";
+              cardState.status = "idle";
               renderCard();
               return;
             }
@@ -3152,14 +3155,7 @@
                 return;
               }
               stopRecognition();
-              if (isJaSpeechMatch(alts, item)) {
-                finalizeCard(item, true, primary);
-              } else {
-                cardState.status = "wrong_retry";
-                cardState.retried = true;
-                cardState.errorMsg = "";
-                renderCard();
-              }
+              finalizeCard(item, isJaSpeechMatch(alts, item), primary);
             };
 
             sr.onerror = function (ev) {
@@ -3179,7 +3175,7 @@
               } else if (code === "language-not-supported") {
                 msg = "此瀏覽器環境不支援日語（ja-JP）語音辨識，請改用鍵盤輸入。";
               }
-              cardState.status = cardState.retried && cardState.transcript ? "wrong_retry" : "idle";
+              cardState.status = "idle";
               cardState.errorMsg = msg;
               renderCard();
             };
@@ -3189,16 +3185,10 @@
               activeRec = null;
               if (cardState.status === "listening") {
                 if (cardState.transcript) {
-                  if (isJaSpeechMatch([cardState.transcript], item)) {
-                    finalizeCard(item, true, cardState.transcript);
-                    return;
-                  }
-                  cardState.status = "wrong_retry";
-                  cardState.retried = true;
-                  renderCard();
+                  finalizeCard(item, isJaSpeechMatch([cardState.transcript], item), cardState.transcript);
                   return;
                 }
-                cardState.status = cardState.retried ? "wrong_retry" : "idle";
+                cardState.status = "idle";
                 if (!cardState.errorMsg) {
                   cardState.errorMsg = "未偵測到語音，請再點擊麥克風唸一次。";
                 }
@@ -3248,32 +3238,20 @@
             var inp = form.querySelector(".js-vcv-input");
             var val = inp ? inp.value.trim() : "";
             if (!val) { toast("請輸入日文單字"); return; }
-            if (isJaSpeechMatch([val], item)) {
-              finalizeCard(item, true, val);
-            } else {
-              cardState.transcript = val;
-              cardState.status = "wrong_retry";
-              cardState.retried = true;
-              renderCard();
-            }
+            finalizeCard(item, isJaSpeechMatch([val], item), val);
           });
         }
 
         var sw = box.querySelector(".js-vcv-speak-word");
         if (sw) sw.addEventListener("click", function () { playWord(item); });
-        var sp = box.querySelector(".js-vcv-speak-phrase");
-        if (sp) sp.addEventListener("click", function () { playPhrase(item); });
 
         var nextBtn = box.querySelector(".js-vcv-next");
         if (nextBtn) {
-          nextBtn.addEventListener("click", function () {
-            idx++;
-            cardState = { status: "idle", transcript: "", errorMsg: "", retried: false };
-            renderCard();
-          });
+          nextBtn.addEventListener("click", advanceToNextCard);
         }
 
         return function () {
+          clearAutoNext();
           stopRecognition();
         };
       }, modalBackOpts);

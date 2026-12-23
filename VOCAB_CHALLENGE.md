@@ -95,6 +95,8 @@
 ## 三、已完成工作紀錄
 
 ### 2026-12-23
+- [x] **精選 20 張語音挑戰流程精簡（移除造句、即時判定對錯並自動跳下一題）**：
+  - `openChallengeVoiceFlashcards()` 移除答題後的實用搭配短句區塊，語音辨識完成（或鍵盤送出）後直接判定正確／答錯、顯示日文正解與讀音，並於短暫停留後自動跳至下一題（答對約 1 秒、答錯約 1.8 秒，亦可點「立即下一題 →」手動跳過）。
 - [x] **完成第二關・美食獵人全 13 小類詞庫與 MP3 音檔建置**：
   - 建立 `pipeline/vocab_challenge/stage_2.json`（`s2_01`～`s2_13` 共 13 小類、**328 字**，每字皆附振假名、純假名讀音與實用點餐短句），並以 `build_vocab_challenge.py --tts` 產出 `data/vocab_challenge/stage_2.js`、`data/vocab_challenge/index.js` 與 **656 支 `edge-tts` MP3**（失敗 0 支），累計已開放 **22 / 40 小類、615 字**。
   - 補齊 `tests/test_vocab_challenge.py` 第二關全 13 小類驗證測試。
