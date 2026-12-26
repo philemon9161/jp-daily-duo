@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-23T20:21:28+08:00",
+  "updatedAt": "2026-12-26T22:07:21+08:00",
   "entries": [
     {
       "date": "2026-12-15",
@@ -171,6 +171,18 @@
         "da-beg-09",
         "da-adv-01"
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "week": "2026-W52",
+      "categoryCode": "review",
+      "titleZh": "冬日鍋物與跨年規劃：一週日語總複習",
+      "subtitleJa": "鍋を囲みながら振り返る年末の予定と会話",
+      "titleKey": "鍋を囲みながら振り返る年末の予定と会話",
+      "urls": [],
+      "subTopic": null,
+      "selectionMode": "catalog",
+      "catalogIds": []
     }
   ]
 }

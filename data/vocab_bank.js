@@ -3008,7 +3008,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-19/beg_vocab_v-kau.mp3",
     "dates": [
-      "2026-12-19"
+      "2026-12-19",
+      "2026-12-27"
     ],
     "difficulties": [
       "beginner"
@@ -4043,7 +4044,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-21/beg_vocab_v-hangaku.mp3",
     "dates": [
-      "2026-12-21"
+      "2026-12-21",
+      "2026-12-27"
     ],
     "difficulties": [
       "beginner",
@@ -4084,7 +4086,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-21/beg_vocab_v-yasui.mp3",
     "dates": [
-      "2026-12-21"
+      "2026-12-21",
+      "2026-12-27"
     ],
     "difficulties": [
       "beginner",
@@ -4213,7 +4216,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-21/beg_vocab_v-harau.mp3",
     "dates": [
-      "2026-12-21"
+      "2026-12-21",
+      "2026-12-27"
     ],
     "difficulties": [
       "beginner",
@@ -4296,10 +4300,12 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-21/vocab_v-yuuhan.mp3",
     "dates": [
-      "2026-12-21"
+      "2026-12-21",
+      "2026-12-27"
     ],
     "difficulties": [
-      "intermediate"
+      "intermediate",
+      "beginner"
     ],
     "categoryCode": "life",
     "categoryName": "生活消費",
@@ -4376,10 +4382,12 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-21/vocab_v-waribiki.mp3",
     "dates": [
-      "2026-12-21"
+      "2026-12-21",
+      "2026-12-27"
     ],
     "difficulties": [
-      "intermediate"
+      "intermediate",
+      "advanced"
     ],
     "categoryCode": "life",
     "categoryName": "生活消費",
@@ -5759,7 +5767,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-23/beg_vocab_v-zasshi.mp3",
     "dates": [
-      "2026-12-23"
+      "2026-12-23",
+      "2026-12-27"
     ],
     "difficulties": [
       "beginner",
@@ -6223,7 +6232,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-23/vocab_v-mekuru.mp3",
     "dates": [
-      "2026-12-23"
+      "2026-12-23",
+      "2026-12-27"
     ],
     "difficulties": [
       "intermediate",
@@ -6390,7 +6400,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-23/adv_vocab_v-tezawari.mp3",
     "dates": [
-      "2026-12-23"
+      "2026-12-23",
+      "2026-12-27"
     ],
     "difficulties": [
       "advanced"
@@ -7188,10 +7199,12 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-24/vocab_v-sanpo-suru.mp3",
     "dates": [
-      "2026-12-24"
+      "2026-12-24",
+      "2026-12-27"
     ],
     "difficulties": [
-      "intermediate"
+      "intermediate",
+      "beginner"
     ],
     "categoryCode": "culture",
     "categoryName": "時事文化",
@@ -7478,7 +7491,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-25/beg_vocab_v-tokei.mp3",
     "dates": [
-      "2026-12-25"
+      "2026-12-25",
+      "2026-12-27"
     ],
     "difficulties": [
       "beginner",
@@ -7814,10 +7828,12 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-25/vocab_v-tsuuchi.mp3",
     "dates": [
-      "2026-12-25"
+      "2026-12-25",
+      "2026-12-27"
     ],
     "difficulties": [
-      "intermediate"
+      "intermediate",
+      "advanced"
     ],
     "categoryCode": "med_tech",
     "categoryName": "醫療科技",
@@ -8726,10 +8742,12 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-26/vocab_v-atatakai.mp3",
     "dates": [
-      "2026-12-26"
+      "2026-12-26",
+      "2026-12-27"
     ],
     "difficulties": [
-      "intermediate"
+      "intermediate",
+      "beginner"
     ],
     "categoryCode": "drama_anime",
     "categoryName": "日劇動漫",
@@ -9332,6 +9350,369 @@ window.JP_V3_VOCAB = [
         "g-to-wa-kagiranai"
       ],
       "audioPath": "data/audio/2026-12-26/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-miru",
+    "word": "見る",
+    "reading": "みる",
+    "ruby": "見《み》る",
+    "pos": "動詞（一段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "看、觀看、查看",
+    "nuance": "一段動詞，用於看時間、看雜誌、看展覽畫作等多種日常動作；「て」形為「見て」，「た」形為「見た」。",
+    "exampleIds": [
+      "E03",
+      "E04",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-27/beg_vocab_v-miru.mp3",
+    "dates": [
+      "2026-12-27"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "部屋でこの新しい雑誌を見てもいいですか。",
+      "kana": "へやでこのあたらしいざっしをみてもいいですか。",
+      "ruby": "部《へ》屋《や》でこの新《あたら》しい雑《ざっ》誌《し》を見《み》てもいいですか。",
+      "zh": "我可以在房間看這本新雜誌嗎？",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-zasshi",
+        "v-miru"
+      ],
+      "grammarIds": [
+        "g-temoiidesuka"
+      ],
+      "audioPath": "data/audio/2026-12-27/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-benkyou-ni-naru",
+    "word": "勉強になる",
+    "reading": "べんきょうになる",
+    "ruby": "勉強《べんきょう》になる",
+    "pos": "動詞片語",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "獲益良多、學到很多",
+    "nuance": "表示從他人的指導、建議或經驗中獲得寶貴知識，常用於向職場前輩或師長表達感謝。",
+    "exampleIds": [
+      "E03"
+    ],
+    "audioPath": "data/audio/2026-12-27/vocab_v-benkyou-ni-naru.mp3",
+    "dates": [
+      "2026-12-27"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "先輩に企画書の表現を直してもらって、とても勉強になりました。",
+      "kana": "せんぱいにきかくしょのひょうげんをなおしてもらって、とてもべんきょうになりました。",
+      "ruby": "先輩《せんぱい》に企画書《きかくしょ》の表現《ひょうげん》を直《なお》してもらって、とても勉強《べんきょう》になりました。",
+      "zh": "請前輩幫忙修改企劃書的措辭後，真的讓我學到很多。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-benkyou-ni-naru"
+      ],
+      "grammarIds": [
+        "g-temorau"
+      ],
+      "audioPath": "data/audio/2026-12-27/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-kyuukanbi",
+    "word": "休館日",
+    "reading": "きゅうかんび",
+    "ruby": "休館日《きゅうかんび》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "休館日、閉館日",
+    "nuance": "指美術館、博物館或圖書館等場館定期公休的日子，年末年始前後特別需要先確認。",
+    "exampleIds": [
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-27/vocab_v-kyuukanbi.mp3",
+    "dates": [
+      "2026-12-27"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "美術館の休館日を調べてから、元日の午後に行くつもりです。",
+      "kana": "びじゅつかんのきゅうかんびをしらべてから、がんじつのごごにいくつもりです。",
+      "ruby": "美術館《びじゅつかん》の休館日《きゅうかんび》を調《しら》べてから、元日《がんじつ》の午後《ごご》に行《い》くつもりです。",
+      "zh": "我打算先查好美術館的休館日，元旦下午再去參觀。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-kyuukanbi"
+      ],
+      "grammarIds": [
+        "g-tsumorida"
+      ],
+      "audioPath": "data/audio/2026-12-27/example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-henji-wo-suru",
+    "word": "返事をする",
+    "reading": "へんじをする",
+    "ruby": "返事《へんじ》をする",
+    "pos": "動詞片語",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "回覆、應答",
+    "nuance": "指回答對方的提問或回覆訊息、郵件，比單純的「答える」更常用於日常訊息與呼喚的回應。",
+    "exampleIds": [
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-27/vocab_v-henji-wo-suru.mp3",
+    "dates": [
+      "2026-12-27"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "新しい時計は通知がすぐ分かるので、大事な連絡にもすぐ返事をします。",
+      "kana": "あたらしいとけいはつうちがすぐわかるので、だいじなれんらくにもすぐへんじをします。",
+      "ruby": "新《あたら》しい時計《とけい》は通知《つうち》がすぐ分《わ》かるので、大事《だいじ》な連絡《れんらく》にもすぐ返事《へんじ》をします。",
+      "zh": "新手錶能馬上看到通知，所以有重要的聯絡訊息時，我也都會立刻回覆。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-henji-wo-suru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-27/example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-kaikei-wo-sumaseru",
+    "word": "会計を済ませる",
+    "reading": "かいけいをすませる",
+    "ruby": "会《かい》計《けい》を済《す》ませる",
+    "pos": "動詞搭配",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "完成結帳、付完帳",
+    "nuance": "比單純說「払う」更道地，常用於「セルフレジで会計を済ませる」（在自助結帳機完成結帳）。「済ませる」含有把某件事順利辦妥、告一段落的語氣。",
+    "exampleIds": [
+      "E01"
+    ],
+    "audioPath": "data/audio/2026-12-27/adv_vocab_v-kaikei-wo-sumaseru.mp3",
+    "dates": [
+      "2026-12-27"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "夕方のスーパーでは割引シールが貼られたお総菜が安く買え、セルフレジでさっと会計を済ませられる。",
+      "kana": "ゆうがたのすーぱーではわりびきしーるがはられたおそうざいがやすくかえ、せるふれじでさっとかいけいをすませられる。",
+      "ruby": "夕《ゆう》方《がた》のスーパーでは割《わり》引《びき》シールが貼《は》られたお総《そう》菜《ざい》が安《やす》く買《か》え、セルフレジでさっと会《かい》計《けい》を済《す》ませられる。",
+      "zh": "傍晚在超市可以便宜買到貼有折扣貼紙的熟食，也能透過自助結帳機快速付完帳。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-waribiki",
+        "v-kaikei-wo-sumaseru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-27/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-shiageru",
+    "word": "仕上げる",
+    "reading": "しあげる",
+    "ruby": "仕《し》上《あ》げる",
+    "pos": "他動詞（一段）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "完成、潤飾收尾",
+    "nuance": "指把工作、料理或企劃書做到最後完成、完善收尾。商務場合常說「資料を仕上げる」（把資料完成定稿），料理中也可指最後調味完成。",
+    "exampleIds": [
+      "E02"
+    ],
+    "audioPath": "data/audio/2026-12-27/adv_vocab_v-shiageru.mp3",
+    "dates": [
+      "2026-12-27"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "先輩に企画書を見てもらい、丁寧な表現に直してようやく仕上げることができた。",
+      "kana": "せんぱいにきかくしょをみてもらい、ていねいなひょうげんになおしてようやくしあげることができた。",
+      "ruby": "先《せん》輩《ぱい》に企《き》画《かく》書《しょ》を見《み》てもらい、丁《てい》寧《ねい》な表《ひょう》現《げん》に直《なお》してようやく仕《し》上《あ》げることができた。",
+      "zh": "請前輩幫忙檢視企劃書，把措辭修改得體後，終於完成定稿了。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-shiageru",
+        "v-hyougen"
+      ],
+      "grammarIds": [
+        "g-temorau"
+      ],
+      "audioPath": "data/audio/2026-12-27/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-hyougen",
+    "word": "表現",
+    "reading": "ひょうげん",
+    "ruby": "表《ひょう》現《げん》",
+    "pos": "名詞・する動詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "表達方式、措辭、表現",
+    "nuance": "既可指文章或談話中的用詞遣字（如「丁寧な表現」委婉禮貌的措辭），也可用於藝術作品或情感的呈現。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-27/adv_vocab_v-hyougen.mp3",
+    "dates": [
+      "2026-12-27"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "先輩に企画書を見てもらい、丁寧な表現に直してようやく仕上げることができた。",
+      "kana": "せんぱいにきかくしょをみてもらい、ていねいなひょうげんになおしてようやくしあげることができた。",
+      "ruby": "先《せん》輩《ぱい》に企《き》画《かく》書《しょ》を見《み》てもらい、丁《てい》寧《ねい》な表《ひょう》現《げん》に直《なお》してようやく仕《し》上《あ》げることができた。",
+      "zh": "請前輩幫忙檢視企劃書，把措辭修改得體後，終於完成定稿了。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-shiageru",
+        "v-hyougen"
+      ],
+      "grammarIds": [
+        "g-temorau"
+      ],
+      "audioPath": "data/audio/2026-12-27/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-kyuukan",
+    "word": "休館",
+    "reading": "きゅうかん",
+    "ruby": "休《きゅう》館《かん》",
+    "pos": "名詞・する動詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "休館、閉館休息",
+    "nuance": "專指美術館、博物館、圖書館等文化場館暫停開放。年末年始日本多數場館會休館，出發前務必先確認「休館日」。",
+    "exampleIds": [
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-27/adv_vocab_v-kyuukan.mp3",
+    "dates": [
+      "2026-12-27"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "お目当ての美術館は年末年始が休館だそうなので、年明けに訪れる予定だ。",
+      "kana": "おめあてのびじゅつかんはねんまつねんしがきゅうかんだそうなので、としあけにおとずれるよていだ。",
+      "ruby": "お目《め》当《あ》ての美《び》術《じゅつ》館《かん》は年《ねん》末《まつ》年《ねん》始《し》が休《きゅう》館《かん》だそうなので、年《とし》明《あ》けに訪《おとず》れる予《よ》定《てい》だ。",
+      "zh": "聽說心儀的美術館在歲末年初休館，因此預計等新年過後再前往參觀。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-kyuukan"
+      ],
+      "grammarIds": [
+        "g-souda-denbun"
+      ],
+      "audioPath": "data/audio/2026-12-27/adv_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-tsukaru",
+    "word": "温泉に浸かる",
+    "reading": "おんせんにつかる",
+    "ruby": "温《おん》泉《せん》に浸《つ》かる",
+    "pos": "動詞搭配",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "泡溫泉",
+    "nuance": "「浸かる」指全身浸泡在熱水或溫泉裡，比單說「温泉に入る」更有放鬆舒緩、沉浸其中的畫面感，常搭配「ゆっくり」「のんびり」使用。",
+    "exampleIds": [
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-27/adv_vocab_v-tsukaru.mp3",
+    "dates": [
+      "2026-12-27"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "冬のキャンプ場はかなり冷え込むそうなので、帰りに温泉に浸かってゆっくり温まるつもりだ。",
+      "kana": "ふゆのきゃんぷじょうはかなりひえこむそうなので、かえりにおんせんにつかってゆっくりあたたまるつもりだ。",
+      "ruby": "冬《ふゆ》のキャンプ場《じょう》はかなり冷《ひ》え込《こ》むそうなので、帰《かえ》りに温《おん》泉《せん》に浸《つ》かってゆっくり温《あたた》まるつもりだ。",
+      "zh": "聽說冬天的露營區相當寒冷，因此我打算回程時去泡個溫泉，好好暖暖身子。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-tsukaru"
+      ],
+      "grammarIds": [
+        "g-souda-denbun"
+      ],
+      "audioPath": "data/audio/2026-12-27/adv_example_E06.mp3"
     }
   }
 ];

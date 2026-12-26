@@ -4455,7 +4455,8 @@ window.JP_V3_GRAMMAR = [
       "E08"
     ],
     "dates": [
-      "2026-12-21"
+      "2026-12-21",
+      "2026-12-27"
     ],
     "difficulties": [
       "intermediate"
@@ -5066,10 +5067,12 @@ window.JP_V3_GRAMMAR = [
       "E05"
     ],
     "dates": [
-      "2026-12-22"
+      "2026-12-22",
+      "2026-12-27"
     ],
     "difficulties": [
-      "intermediate"
+      "intermediate",
+      "advanced"
     ],
     "categoryCode": "work_travel",
     "categoryName": "職場旅遊",
@@ -7688,10 +7691,12 @@ window.JP_V3_GRAMMAR = [
       "E06"
     ],
     "dates": [
-      "2026-12-25"
+      "2026-12-25",
+      "2026-12-27"
     ],
     "difficulties": [
-      "intermediate"
+      "intermediate",
+      "beginner"
     ],
     "categoryCode": "med_tech",
     "categoryName": "醫療科技",
@@ -9027,6 +9032,511 @@ window.JP_V3_GRAMMAR = [
           "g-koto-ni-shite-iru"
         ],
         "audioPath": "data/audio/2026-12-26/adv_example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-temoiidesuka",
+    "pattern": "～てもいいですか",
+    "tier": "core",
+    "level": "N5",
+    "connection": "動詞「て」形＋もいいですか",
+    "meaning": "可以……嗎？",
+    "nuance": "將動詞變為「て」形後加上「もいいですか」，用來徵求他人同意或詢問規定是否允許；若對方同意，常見回答為「はい、いいですよ」。",
+    "patternAudioPath": "data/audio/2026-12-27/beg_grammar_g-temoiidesuka_pattern.mp3",
+    "demoJa": "ここで写真を撮ってもいいですか。",
+    "demoKana": "ここでしゃしんをとってもいいですか。",
+    "demoRuby": "ここで写《しゃ》真《しん》を撮《と》ってもいいですか。",
+    "demoZh": "請問可以在這裡拍照嗎？",
+    "demoAudioPath": "data/audio/2026-12-27/beg_grammar_g-temoiidesuka_demo.mp3",
+    "contrast": {
+      "target": "～てはいけません",
+      "difference": "「～てもいいですか」用來禮貌地詢問對方「可以做……嗎」；「～てはいけません」則是明確禁止對方「不可以做……」，常見於美術館或圖書館等公共場合的規定。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "ここで食べ物を買ってもいいですか。",
+          "kana": "ここでたべものをかってもいいですか。",
+          "ruby": "ここで食《た》べ物《もの》を買《か》ってもいいですか。",
+          "zh": "請問可以在這裡買食物嗎？",
+          "audioPath": "data/audio/2026-12-27/beg_grammar_g-temoiidesuka_cmain1.mp3"
+        },
+        {
+          "ja": "この雑誌を見てもいいですか。",
+          "kana": "このざっしをみてもいいですか。",
+          "ruby": "この雑《ざっ》誌《し》を見《み》てもいいですか。",
+          "zh": "請問可以看這本雜誌嗎？",
+          "audioPath": "data/audio/2026-12-27/beg_grammar_g-temoiidesuka_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "美術館の中で写真を撮ってはいけません。",
+          "kana": "びじゅつかんのなかでしゃしんをとってはいけません。",
+          "ruby": "美《び》術《じゅつ》館《かん》の中《なか》で写《しゃ》真《しん》を撮《と》ってはいけません。",
+          "zh": "美術館裡面不可以拍照。",
+          "audioPath": "data/audio/2026-12-27/beg_grammar_g-temoiidesuka_ctarget1.mp3"
+        },
+        {
+          "ja": "図書館で大きい声で話してはいけません。",
+          "kana": "としょかんでおおきいこえではなしてはいけません。",
+          "ruby": "図《と》書《しょ》館《かん》で大《おお》きい声《こえ》で話《はな》してはいけません。",
+          "zh": "在圖書館不可以大聲說話。",
+          "audioPath": "data/audio/2026-12-27/beg_grammar_g-temoiidesuka_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E03"
+    ],
+    "dates": [
+      "2026-12-27"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "この安いお肉を買ってもいいですか。今晩、鍋を作りましょう。",
+        "kana": "このやすいおにくをかってもいいですか。こんばん、なべをつくりましょう。",
+        "ruby": "この安《やす》いお肉《にく》を買《か》ってもいいですか。今《こん》晩《ばん》、鍋《なべ》を作《つく》りましょう。",
+        "zh": "可以買這個便宜的肉嗎？今晚一起來煮火鍋吧。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-yasui",
+          "v-kau"
+        ],
+        "grammarIds": [
+          "g-temoiidesuka"
+        ],
+        "audioPath": "data/audio/2026-12-27/beg_example_E02.mp3"
+      },
+      {
+        "id": "E03",
+        "ja": "部屋でこの新しい雑誌を見てもいいですか。",
+        "kana": "へやでこのあたらしいざっしをみてもいいですか。",
+        "ruby": "部《へ》屋《や》でこの新《あたら》しい雑《ざっ》誌《し》を見《み》てもいいですか。",
+        "zh": "我可以在房間看這本新雜誌嗎？",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-zasshi",
+          "v-miru"
+        ],
+        "grammarIds": [
+          "g-temoiidesuka"
+        ],
+        "audioPath": "data/audio/2026-12-27/beg_example_E03.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-atode",
+    "pattern": "～あとで",
+    "tier": "support",
+    "level": "N5",
+    "connection": "動詞「た」形／名詞＋の＋あとで",
+    "meaning": "在……之後",
+    "nuance": "用來敘述兩件事情的先後順序，強調先完成前項動作後，接著進行後項安排；請特別留意前方動詞必須使用「た」形。",
+    "patternAudioPath": "data/audio/2026-12-27/beg_grammar_g-atode_pattern.mp3",
+    "demoJa": "晩ごはんを食べたあとで、少し休みます。",
+    "demoKana": "ばんごはんをたべたあとで、すこしやすみます。",
+    "demoRuby": "晩《ばん》ごはんを食《た》べたあとで、少《すこ》し休《やす》みます。",
+    "demoZh": "吃完晚餐之後，稍微休息一下。",
+    "demoAudioPath": "data/audio/2026-12-27/beg_grammar_g-atode_demo.mp3",
+    "contrast": {
+      "target": "～まえに",
+      "difference": "「～あとで」接在動詞「た」形或「名詞＋の」後面，表示「做完某事之後」；「～まえに」則接在動詞辭書形或「名詞＋の」後面，表示「做某事之前」，兩者時間順序剛好相反。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "授業のあとで、友だちと図書館へ行きます。",
+          "kana": "じゅぎょうのあとで、ともだちととしょかんへいきます。",
+          "ruby": "授《じゅ》業《ぎょう》のあとで、友《とも》だちと図《と》書《しょ》館《かん》へ行《い》きます。",
+          "zh": "下課之後，和朋友一起去圖書館。",
+          "audioPath": "data/audio/2026-12-27/beg_grammar_g-atode_cmain1.mp3"
+        },
+        {
+          "ja": "映画を見たあとで、温かいお茶を飲みました。",
+          "kana": "えいがをみたあとで、あたたかいおちゃをのみました。",
+          "ruby": "映《えい》画《が》を見《み》たあとで、温《あたた》かいお茶《ちゃ》を飲《の》みました。",
+          "zh": "看完電影之後，喝了熱茶。",
+          "audioPath": "data/audio/2026-12-27/beg_grammar_g-atode_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "寝るまえに、歯をみがきます。",
+          "kana": "ねるまえに、はをみがきます。",
+          "ruby": "寝《ね》るまえに、歯《は》をみがきます。",
+          "zh": "睡覺前會刷牙。",
+          "audioPath": "data/audio/2026-12-27/beg_grammar_g-atode_ctarget1.mp3"
+        },
+        {
+          "ja": "食事のまえに、手をきれいに洗います。",
+          "kana": "しょくじのまえに、てをきれいにあらいます。",
+          "ruby": "食《しょく》事《じ》のまえに、手《て》をきれいに洗《あら》います。",
+          "zh": "吃飯之前會把手洗乾淨。",
+          "audioPath": "data/audio/2026-12-27/beg_grammar_g-atode_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E06",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-27"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "linkedExamples": [
+      {
+        "id": "E06",
+        "ja": "仕事が終わったあとで、家で温かい夕飯を食べます。",
+        "kana": "しごとがおわったあとで、いえであたたかいゆうはんをたべます。",
+        "ruby": "仕《し》事《ごと》が終《お》わったあとで、家《いえ》で温《あたた》かい夕《ゆう》飯《はん》を食《た》べます。",
+        "zh": "工作結束之後，在家吃熱騰騰的晚餐。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-atatakai",
+          "v-yuuhan"
+        ],
+        "grammarIds": [
+          "g-atode"
+        ],
+        "audioPath": "data/audio/2026-12-27/beg_example_E06.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "美術館で絵を見たあとで、近くの公園を散歩します。",
+        "kana": "びじゅつかんでえをみたあとで、ちかくのこうえんをさんぽします。",
+        "ruby": "美《び》術《じゅつ》館《かん》で絵《え》を見《み》たあとで、近《ちか》くの公《こう》園《えん》を散《さん》歩《ぽ》します。",
+        "zh": "在美術館看完畫之後，去附近的公園散步。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-miru",
+          "v-sanpo-suru"
+        ],
+        "grammarIds": [
+          "g-atode"
+        ],
+        "audioPath": "data/audio/2026-12-27/beg_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-tsumorida",
+    "pattern": "～つもりだ",
+    "tier": "support",
+    "level": "N4",
+    "connection": "動詞辭書形／ない形＋つもりだ",
+    "meaning": "打算……、計畫……",
+    "nuance": "用來表達說話者主觀的計畫或決心；否定時多用「動詞ない形＋つもりだ」（打算不……）。注意通常不直接對上司或長輩詢問「～つもりですか」，改用「～ご予定ですか」較禮貌。",
+    "patternAudioPath": "data/audio/2026-12-27/grammar_g-tsumorida_pattern.mp3",
+    "demoJa": "年末年始は家族と家でゆっくり過ごすつもりです。",
+    "demoKana": "ねんまつねんしはかぞくといえでゆっくりすごすつもりです。",
+    "demoRuby": "年末年始《ねんまつねんし》は家族《かぞく》と家《いえ》でゆっくり過《す》ごすつもりです。",
+    "demoZh": "年底到年初，我打算和家人在家裡悠閒度過。",
+    "demoAudioPath": "data/audio/2026-12-27/grammar_g-tsumorida_demo.mp3",
+    "contrast": {
+      "target": "～予定だ",
+      "difference": "「～つもりだ」強調說話者個人的「主觀意願與打算」；「～予定だ」則側重客觀已排定好的「行程或官方安排」（如展覽期間、會議時間等）。",
+      "wrongExample": "美術館は元日に休むつもりです。",
+      "rightExample": "美術館は元日に休館の予定です。",
+      "mainExamples": [
+        {
+          "ja": "来年は毎週新しい雑誌を一冊読むつもりです。",
+          "kana": "らいねんはまいしゅうあたらしいざっしをいっさつよむつもりです。",
+          "ruby": "来年《らいねん》は毎週《まいしゅう》新《あたら》しい雑誌《ざっし》を一冊《いっさつ》読《よ》むつもりです。",
+          "zh": "明年我打算每週看一本新雜誌。",
+          "audioPath": "data/audio/2026-12-27/grammar_g-tsumorida_cmain1.mp3"
+        },
+        {
+          "ja": "寒い日は外へ出かけないで、鍋を作るつもりです。",
+          "kana": "さむいひはそとへでかけないで、なべをつくるつもりです。",
+          "ruby": "寒《さむ》い日《ひ》は外《そと》へ出《で》かけないで、鍋《なべ》を作《つく》るつもりです。",
+          "zh": "天冷的日子，我打算不出門，在家煮火鍋。",
+          "audioPath": "data/audio/2026-12-27/grammar_g-tsumorida_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "この展覧会は一月末まで開かれる予定です。",
+          "kana": "このてんらんかいはいちがつまつまでひらかれるよていです。",
+          "ruby": "この展覧会《てんらんかい》は一月末《いちがつまつ》まで開《ひら》かれる予定《よてい》です。",
+          "zh": "這場展覽預定展出到一月底。",
+          "audioPath": "data/audio/2026-12-27/grammar_g-tsumorida_ctarget1.mp3"
+        },
+        {
+          "ja": "午後三時に先輩と電話で話す予定です。",
+          "kana": "ごごさんじにせんぱいとでんわではなすよていです。",
+          "ruby": "午後三時《ごごさんじ》に先輩《せんぱい》と電話《でんわ》で話《はな》す予定《よてい》です。",
+          "zh": "我預定下午三點和前輩通電話。",
+          "audioPath": "data/audio/2026-12-27/grammar_g-tsumorida_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-27"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "美術館の休館日を調べてから、元日の午後に行くつもりです。",
+        "kana": "びじゅつかんのきゅうかんびをしらべてから、がんじつのごごにいくつもりです。",
+        "ruby": "美術館《びじゅつかん》の休館日《きゅうかんび》を調《しら》べてから、元日《がんじつ》の午後《ごご》に行《い》くつもりです。",
+        "zh": "我打算先查好美術館的休館日，元旦下午再去參觀。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-kyuukanbi"
+        ],
+        "grammarIds": [
+          "g-tsumorida"
+        ],
+        "audioPath": "data/audio/2026-12-27/example_E05.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "冬休みに先輩から面白い雑誌を貸してもらって、家でゆっくり読むつもりです。",
+        "kana": "ふゆやすみにせんぱいからおもしろいざっしをかしてもらって、いえでゆっくりよむつもりです。",
+        "ruby": "冬休《ふゆやす》みに先輩《せんぱい》から面白《おもしろ》い雑誌《ざっし》を貸《か》してもらって、家《いえ》でゆっくり読《よ》むつもりです。",
+        "zh": "我打算寒假請前輩借我有趣的雜誌，在家裡悠閒地看。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-zasshi"
+        ],
+        "grammarIds": [
+          "g-temorau",
+          "g-tsumorida"
+        ],
+        "audioPath": "data/audio/2026-12-27/example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-souda-denbun",
+    "pattern": "～そうだ（傳聞）",
+    "tier": "core",
+    "level": "N4",
+    "connection": "普通形 ＋ そうだ",
+    "meaning": "聽說……、據說……",
+    "nuance": "用來轉述從新聞、網路評價、友人或官網得知的資訊，接續時前面必須用「普通形」（な形容詞與名詞須加「だ」）。因為是客觀轉述，句子本身沒有過去式「～そうだった」的用法。",
+    "patternAudioPath": "data/audio/2026-12-27/adv_grammar_g-souda-denbun_pattern.mp3",
+    "demoJa": "天気予報によると、大晦日の夜はかなり冷え込むそうだ。",
+    "demoKana": "てんきよほうによると、おおみそかのよるはかなりひえこむそうだ。",
+    "demoRuby": "天《てん》気《き》予《よ》報《ほう》によると、大《おお》晦《みそ》日《か》の夜《よ》はかなり冷《ひ》え込《こ》むそうだ。",
+    "demoZh": "根據氣象預報，聽說除夕夜會變得相當寒冷。",
+    "demoAudioPath": "data/audio/2026-12-27/adv_grammar_g-souda-denbun_demo.mp3",
+    "contrast": {
+      "target": "～そうだ（樣態）",
+      "difference": "「傳聞」接在普通形後面，表示「聽說……」；「樣態」則接在動詞「ます」形去「ます」、い形容詞或な形容詞語幹後面，表示「看起來快要……／似乎很……」（主觀視覺推測）。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "公式サイトによれば、この美術館は月曜日が休館だそうだ。",
+          "kana": "こうしきさいとによれば、このびじゅつかんはげつようびがきゅうかんだそうだ。",
+          "ruby": "公《こう》式《しき》サイトによれば、この美《び》術《じゅつ》館《かん》は月《げつ》曜《よう》日《び》が休《きゅう》館《かん》だそうだ。",
+          "zh": "依官網資訊，聽說這間美術館週一休館。",
+          "audioPath": "data/audio/2026-12-27/adv_grammar_g-souda-denbun_cmain1.mp3"
+        },
+        {
+          "ja": "評判では、駅前の新しい温泉施設はとても広いそうだ。",
+          "kana": "ひょうばんでは、えきまえのあたらしいおんせんしせつはとてもひろいそうだ。",
+          "ruby": "評《ひょう》判《ばん》では、駅《えき》前《まえ》の新《あたら》しい温《おん》泉《せん》施《し》設《せつ》はとても広《ひろ》いそうだ。",
+          "zh": "根據大家的評價，聽說車站前新開的溫泉設施非常寬敞。",
+          "audioPath": "data/audio/2026-12-27/adv_grammar_g-souda-denbun_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "具だくさんの鍋ができて、とてもおいしそうだ。",
+          "kana": "ぐだくさんのなべができて、とてもおいしそうだ。",
+          "ruby": "具《ぐ》だくさんの鍋《なべ》ができて、とてもおいしそうだ。",
+          "zh": "配料豐富的火鍋煮好了，看起來真美味。",
+          "audioPath": "data/audio/2026-12-27/adv_grammar_g-souda-denbun_ctarget1.mp3"
+        },
+        {
+          "ja": "空が暗くなってきて、今にも雪が降りそうだ。",
+          "kana": "そらがくらくなってきて、いまにもゆきがふりそうだ。",
+          "ruby": "空《そら》が暗《くら》くなってきて、今《いま》にも雪《ゆき》が降《ふ》りそうだ。",
+          "zh": "天空漸漸暗了下來，眼看就要下雪了。",
+          "audioPath": "data/audio/2026-12-27/adv_grammar_g-souda-denbun_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-27"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "お目当ての美術館は年末年始が休館だそうなので、年明けに訪れる予定だ。",
+        "kana": "おめあてのびじゅつかんはねんまつねんしがきゅうかんだそうなので、としあけにおとずれるよていだ。",
+        "ruby": "お目《め》当《あ》ての美《び》術《じゅつ》館《かん》は年《ねん》末《まつ》年《ねん》始《し》が休《きゅう》館《かん》だそうなので、年《とし》明《あ》けに訪《おとず》れる予《よ》定《てい》だ。",
+        "zh": "聽說心儀的美術館在歲末年初休館，因此預計等新年過後再前往參觀。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-kyuukan"
+        ],
+        "grammarIds": [
+          "g-souda-denbun"
+        ],
+        "audioPath": "data/audio/2026-12-27/adv_example_E05.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "冬のキャンプ場はかなり冷え込むそうなので、帰りに温泉に浸かってゆっくり温まるつもりだ。",
+        "kana": "ふゆのきゃんぷじょうはかなりひえこむそうなので、かえりにおんせんにつかってゆっくりあたたまるつもりだ。",
+        "ruby": "冬《ふゆ》のキャンプ場《じょう》はかなり冷《ひ》え込《こ》むそうなので、帰《かえ》りに温《おん》泉《せん》に浸《つ》かってゆっくり温《あたた》まるつもりだ。",
+        "zh": "聽說冬天的露營區相當寒冷，因此我打算回程時去泡個溫泉，好好暖暖身子。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-tsukaru"
+        ],
+        "grammarIds": [
+          "g-souda-denbun"
+        ],
+        "audioPath": "data/audio/2026-12-27/adv_example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ippou-de",
+    "pattern": "～一方（で）",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞普通形／い形容詞普通形／な形容詞な・である／名詞の・である ＋ 一方（で）",
+    "meaning": "一方面……，另一方面……",
+    "nuance": "N3 重要書面與評論句型，用來並舉同一事物的正反兩面，或對比兩個不同對象的情況（如數位閱讀的便利性與紙本雜誌的質感）。在口語評論與新聞報導中都非常常用。",
+    "patternAudioPath": "data/audio/2026-12-27/adv_grammar_g-ippou-de_pattern.mp3",
+    "demoJa": "キャッシュレス決済は便利な一方で、使いすぎに気づきにくい面もある。",
+    "demoKana": "きゃっしゅれすけっさいはべんりないっぽうで、つかいすぎにきづきにくいめんもある。",
+    "demoRuby": "キャッシュレス決《けっ》済《さい》は便《べん》利《り》な一《いっ》方《ぽう》で、使《つか》いすぎに気《き》づきにくい面《めん》もある。",
+    "demoZh": "無現金支付一方面十分便利，另一方面也有讓人難以察覺過度消費的情況。",
+    "demoAudioPath": "data/audio/2026-12-27/adv_grammar_g-ippou-de_demo.mp3",
+    "contrast": {
+      "target": "～それに",
+      "difference": "「～一方（で）」強調前後兩項之間的「對比或雙面性」（優點與缺點、兩者相異的情況）；「～それに」則單純累加同方向的理由或條件（而且、再加上），不具對比語氣。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "電子書籍は持ち運びやすい一方で、紙の質感は味わえない。",
+          "kana": "でんししょせきはもちはこびやすいいっぽうで、かみのしつかんはあじわえない。",
+          "ruby": "電《でん》子《し》書《しょ》籍《せき》は持《も》ち運《はこ》びやすい一《いっ》方《ぽう》で、紙《かみ》の質《しつ》感《かん》は味《あじ》わえない。",
+          "zh": "電子書一方面便於攜帶，另一方面卻無法體會紙張的質感。",
+          "audioPath": "data/audio/2026-12-27/adv_grammar_g-ippou-de_cmain1.mp3"
+        },
+        {
+          "ja": "冬は空気が澄んで美しい一方で、肌の乾燥対策が欠かせない。",
+          "kana": "ふゆはくうきがすんでうつくしいいっぽうで、はだのかんそうたいさくがかかせない。",
+          "ruby": "冬《ふゆ》は空《くう》気《き》が澄《す》んで美《うつく》しい一《いっ》方《ぽう》で、肌《はだ》の乾《かん》燥《そう》対《たい》策《さく》が欠《か》かせない。",
+          "zh": "冬天一方面空氣清澈美麗，另一方面防止肌膚乾燥的對策也不可或缺。",
+          "audioPath": "data/audio/2026-12-27/adv_grammar_g-ippou-de_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "この温泉は景色がきれいで、それに食事も評判がいい。",
+          "kana": "このおんせんはけしきがきれいで、それにしょくじもひょうばんがいい。",
+          "ruby": "この温《おん》泉《せん》は景《け》色《しき》がきれいで、それに食《しょく》事《じ》も評《ひょう》判《ばん》がいい。",
+          "zh": "這處溫泉風景優美，而且餐點評價也很好。",
+          "audioPath": "data/audio/2026-12-27/adv_grammar_g-ippou-de_ctarget1.mp3"
+        },
+        {
+          "ja": "駅に近くて通いやすいし、それに館内も清潔で過ごしやすい。",
+          "kana": "えきにちかくてかよいやすいし、それにかんないもせいけつですごしやすい。",
+          "ruby": "駅《えき》に近《ちか》くて通《かよ》いやすいし、それに館《かん》内《ない》も清《せい》潔《けつ》で過《す》ごしやすい。",
+          "zh": "離車站近、方便往返，而且館內也很整潔舒適。",
+          "audioPath": "data/audio/2026-12-27/adv_grammar_g-ippou-de_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E04"
+    ],
+    "dates": [
+      "2026-12-27"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "スマートウォッチは通知をすぐ確認できる一方で、気が散りやすいという声もある。",
+        "kana": "すまーとうぉっちはつうちをすぐかくにんできるいっぽうで、きがちりやすいというこえもある。",
+        "ruby": "スマートウォッチは通《つう》知《ち》をすぐ確《かく》認《にん》できる一《いっ》方《ぽう》で、気《き》が散《ち》りやすいという声《こえ》もある。",
+        "zh": "智慧手錶一方面能立即查看通知，另一方面也有人反映容易讓人分心。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-tsuuchi"
+        ],
+        "grammarIds": [
+          "g-ippou-de"
+        ],
+        "audioPath": "data/audio/2026-12-27/adv_example_E03.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "スマホで漫画を読む人が増えている一方で、紙の雑誌の手触りを大切にするファンも多い。",
+        "kana": "すまほでまんがをよむひとがふえているいっぽうで、かみのざっしのてざわりをたいせつにするふぁんもおおい。",
+        "ruby": "スマホで漫《まん》画《が》を読《よ》む人《ひと》が増《ふ》えている一《いっ》方《ぽう》で、紙《かみ》の雑《ざっ》誌《し》の手《て》触《ざわ》りを大《たい》切《せつ》にするファンも多《おお》い。",
+        "zh": "一方面用手機看漫畫的人持續增加，另一方面重視紙本雜誌手感的粉絲也很多。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-tezawari"
+        ],
+        "grammarIds": [
+          "g-ippou-de"
+        ],
+        "audioPath": "data/audio/2026-12-27/adv_example_E04.mp3"
       }
     ]
   }
