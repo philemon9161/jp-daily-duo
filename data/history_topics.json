@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-26T22:07:21+08:00",
+  "updatedAt": "2026-12-26T22:24:33+08:00",
   "entries": [
     {
       "date": "2026-12-15",
@@ -179,6 +179,18 @@
       "titleZh": "冬日鍋物與跨年規劃：一週日語總複習",
       "subtitleJa": "鍋を囲みながら振り返る年末の予定と会話",
       "titleKey": "鍋を囲みながら振り返る年末の予定と会話",
+      "urls": [],
+      "subTopic": null,
+      "selectionMode": "catalog",
+      "catalogIds": []
+    },
+    {
+      "date": "2026-12-28",
+      "week": "2026-W53",
+      "categoryCode": "life",
+      "titleZh": "居酒屋初體驗：先點飲料與お通し",
+      "subtitleJa": "居酒屋での最初の注文とお通し文化",
+      "titleKey": "居酒屋での最初の注文とお通し文化",
       "urls": [],
       "subTopic": null,
       "selectionMode": "catalog",

@@ -9714,5 +9714,701 @@ window.JP_V3_VOCAB = [
       ],
       "audioPath": "data/audio/2026-12-27/adv_example_E06.mp3"
     }
+  },
+  {
+    "id": "v-izakaya",
+    "word": "居酒屋",
+    "reading": "いざかや",
+    "ruby": "居酒屋《いざかや》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "居酒屋（日式小酒館）",
+    "nuance": "提供酒類、無酒精飲料與下酒菜的日式餐館，常作為下班後聚餐的場所。",
+    "exampleIds": [
+      "E01"
+    ],
+    "audioPath": "data/audio/2026-12-28/beg_vocab_v-izakaya.mp3",
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "駅から五分ぐらいの居酒屋に行きます。",
+      "kana": "えきからごふんぐらいのいざかやにいきます。",
+      "ruby": "駅《えき》から五分《ごふん》ぐらいの居酒屋《いざかや》に行《い》きます。",
+      "zh": "去離車站大約五分鐘路程的居酒屋。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-izakaya"
+      ],
+      "grammarIds": [
+        "g-gurai"
+      ],
+      "audioPath": "data/audio/2026-12-28/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-seki",
+    "word": "席",
+    "reading": "せき",
+    "ruby": "席《せき》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "座位、席次",
+    "nuance": "進店時可說「すみません、二人です。席をお願いします」，向店員表示有兩位並請求帶位。",
+    "exampleIds": [
+      "E02",
+      "E03"
+    ],
+    "audioPath": "data/audio/2026-12-28/beg_vocab_v-seki.mp3",
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "すみません、二人です。席をお願いします。",
+      "kana": "すみません、ふたりです。せきをおねがいします。",
+      "ruby": "すみません、二人《ふたり》です。席《せき》をお願《ねが》いします。",
+      "zh": "不好意思，我們兩位，麻煩幫我們安排座位。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-seki"
+      ],
+      "grammarIds": [
+        "g-onegaishimasu"
+      ],
+      "audioPath": "data/audio/2026-12-28/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-suwaru",
+    "word": "座る",
+    "reading": "すわる",
+    "ruby": "座《すわ》る",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "坐、就座",
+    "nuance": "表示坐在座位上時搭配助詞「に」，如「席に座ります」。",
+    "exampleIds": [
+      "E03"
+    ],
+    "audioPath": "data/audio/2026-12-28/beg_vocab_v-suwaru.mp3",
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "まず、窓の近くの席に座ります。",
+      "kana": "まず、まどのちかくのせきにすわります。",
+      "ruby": "まず、窓《まど》の近《ちか》くの席《せき》に座《すわ》ります。",
+      "zh": "先坐在靠窗的座位。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-seki",
+        "v-suwaru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-28/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-menyuu",
+    "word": "メニュー",
+    "reading": "めにゅー",
+    "ruby": "メニュー",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "菜單",
+    "nuance": "外來語片假名詞彙；現在許多日本居酒屋也備有「英語のメニュー」或「写真があるメニュー」。",
+    "exampleIds": [
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-28/beg_vocab_v-menyuu.mp3",
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "すみません、日本語のメニューをお願いします。",
+      "kana": "すみません、にほんごのめにゅーをおねがいします。",
+      "ruby": "すみません、日本語《にほんご》のメニューをお願《ねが》いします。",
+      "zh": "不好意思，麻煩給我日文菜單。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-menyuu"
+      ],
+      "grammarIds": [
+        "g-onegaishimasu"
+      ],
+      "audioPath": "data/audio/2026-12-28/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-nomimono",
+    "word": "飲み物",
+    "reading": "のみもの",
+    "ruby": "飲《の》み物《もの》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "飲料、飲品",
+    "nuance": "包含酒類、茶、果汁等各種飲品；在日本居酒屋入座後通常會先點「飲み物」。",
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-28/beg_vocab_v-nomimono.mp3",
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "飲み物は、冷たいお茶はどうですか。",
+      "kana": "のみものは、つめたいおちゃはどうですか。",
+      "ruby": "飲《の》み物《もの》は、冷《つめ》たいお茶《ちゃ》はどうですか。",
+      "zh": "飲料點冰茶怎麼樣呢？",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-nomimono"
+      ],
+      "grammarIds": [
+        "g-wa-dou-desu-ka"
+      ],
+      "audioPath": "data/audio/2026-12-28/beg_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-nomu",
+    "word": "飲む",
+    "reading": "のむ",
+    "ruby": "飲《の》む",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "喝",
+    "nuance": "丁寧體為「飲みます」，否定形「飲みません」可用於禮貌表達自己不喝酒。",
+    "exampleIds": [
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-28/beg_vocab_v-nomu.mp3",
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "友だちと一緒においしい飲み物を飲みます。",
+      "kana": "ともだちといっしょにおいしいのみものをのみます。",
+      "ruby": "友《とも》だちと一緒《いっしょ》においしい飲《の》み物《もの》を飲《の》みます。",
+      "zh": "和朋友一起喝好喝的飲料。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-nomimono",
+        "v-nomu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-28/beg_example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-ryouri",
+    "word": "料理",
+    "reading": "りょうり",
+    "ruby": "料理《りょうり》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "料理、菜餚",
+    "nuance": "「お通し」也是店家隨第一杯飲料端上的一道「小さい料理」（小菜）。",
+    "exampleIds": [
+      "E07",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-28/beg_vocab_v-ryouri.mp3",
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E07",
+      "ja": "このお店の料理はどうですか。とてもおいしいです。",
+      "kana": "このおみせのりょうりはどうですか。とてもおいしいです。",
+      "ruby": "このお店《みせ》の料理《りょうり》はどうですか。とてもおいしいです。",
+      "zh": "這家店的料理怎麼樣呢？非常好吃。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-ryouri"
+      ],
+      "grammarIds": [
+        "g-wa-dou-desu-ka"
+      ],
+      "audioPath": "data/audio/2026-12-28/beg_example_E07.mp3"
+    }
+  },
+  {
+    "id": "v-taberu",
+    "word": "食べる",
+    "reading": "たべる",
+    "ruby": "食《た》べる",
+    "pos": "動詞（一段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "吃",
+    "nuance": "丁寧體為「食べます」，常用於表達用餐或飲食習慣。",
+    "exampleIds": [
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-28/beg_vocab_v-taberu.mp3",
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E08",
+      "ja": "みんなで二時間ぐらいゆっくり料理を食べます。",
+      "kana": "みんなでにじかんぐらいゆっくりりょうりをたべます。",
+      "ruby": "みんなで二時間《にじかん》ぐらいゆっくり料理《りょうり》を食《た》べます。",
+      "zh": "大家一起花大約兩個小時，悠閒地吃料理。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-ryouri",
+        "v-taberu"
+      ],
+      "grammarIds": [
+        "g-gurai"
+      ],
+      "audioPath": "data/audio/2026-12-28/beg_example_E08.mp3"
+    }
+  },
+  {
+    "id": "v-otooshi",
+    "word": "お通し",
+    "reading": "おとおし",
+    "ruby": "お通《とお》し",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "入座開胃小菜（兼具席位費性質）",
+    "nuance": "日本居酒屋特有的文化，客人入座點完第一杯飲料後店員會直接送上，通常會計入帳單，類似席位費或服務費的概念。",
+    "exampleIds": [
+      "E02"
+    ],
+    "audioPath": "data/audio/2026-12-28/vocab_v-otooshi.mp3",
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "お通しは、お酒や飲み物を待っている間に最初に出る小皿料理です。",
+      "kana": "おとおしは、おさけやのみものをまっているあいだにさいしょにでるこざらりょうりです。",
+      "ruby": "お通《とお》しは、お酒《さけ》や飲《の》み物《もの》を待《ま》っている間《あいだ》に最初《さいしょ》に出《で》る小皿料理《こざらりょうり》です。",
+      "zh": "「お通し」是在等待酒或飲料時，最先送上桌的開胃小菜。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-otooshi",
+        "v-nomimono"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-28/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-nigate",
+    "word": "苦手",
+    "reading": "にがて",
+    "ruby": "苦手《にがて》",
+    "pos": "な形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "不擅長、不愛吃（委婉表示忌口）",
+    "nuance": "除了表示不擅長某件事，在餐廳表達「對某種食材不喜歡、不敢吃」時非常實用，語氣比「嫌い」（討厭）更溫和委婉。",
+    "exampleIds": [
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-28/vocab_v-nigate.mp3",
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "苦手な食べ物を伝えると、店員さんが別の材料に変えてくれました。",
+      "kana": "にがてなたべものをつたえると、てんいんさんがべつのざいりょうにかえてくれました。",
+      "ruby": "苦手《にがて》な食《た》べ物《もの》を伝《つた》えると、店員《てんいん》さんが別《べつ》の材料《ざいりょう》に変《か》えてくれました。",
+      "zh": "告訴店員不敢吃的食物後，店員便幫我換成了其他食材。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-nigate"
+      ],
+      "grammarIds": [
+        "g-te-kureru"
+      ],
+      "audioPath": "data/audio/2026-12-28/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-tanomu",
+    "word": "頼む",
+    "reading": "たのむ",
+    "ruby": "頼《たの》む",
+    "pos": "動詞（五段・他）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "點餐、拜託",
+    "nuance": "在口語點餐情境中非常常用，語氣比「注文する」更自然口語；也可以表示「拜託別人做某事」。",
+    "exampleIds": [
+      "E05",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-28/vocab_v-tanomu.mp3",
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "初めての店だったので、先輩が定番の焼き鳥を一緒に頼んでくれました。",
+      "kana": "はじめてのみせだったので、せんぱいがていばんのやきとりをいっしょにたのんでくれました。",
+      "ruby": "初《はじ》めての店《みせ》だったので、先輩《せんぱい》が定番《ていばん》の焼《や》き鳥《とり》を一緒《いっしょ》に頼《たの》んでくれました。",
+      "zh": "因為是第一次來這家店，前輩便陪我一起點了招牌串燒。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-tanomu"
+      ],
+      "grammarIds": [
+        "g-te-kureru"
+      ],
+      "audioPath": "data/audio/2026-12-28/example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-tsuika-suru",
+    "word": "追加する",
+    "reading": "ついかする",
+    "ruby": "追加《ついか》する",
+    "pos": "動詞（サ變・他）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "追加、加點",
+    "nuance": "表示在原本的項目之外再增加，如用餐途中加點料理「料理を追加する」，或追加飲料「飲み物を追加する」。",
+    "exampleIds": [
+      "E06",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-28/vocab_v-tsuika-suru.mp3",
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "混んでいる居酒屋では店員を呼びにくいため、席のタブレットで料理を追加するお店が増えています。",
+      "kana": "こんでいるいざかやではてんいんをよびにくいため、せきのたぶれっとでりょうりをついかするおみせがふえています。",
+      "ruby": "混《こ》んでいる居酒屋《いざかや》では店員《てんいん》を呼《よ》びにくいため、席《せき》のタブレットで料理《りょうり》を追加《ついか》するお店《みせ》が増《ふ》えています。",
+      "zh": "在人很多的居酒屋裡不太好叫店員，因此能用座位上的平板加點料理的店家越來越多。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-izakaya",
+        "v-tsuika-suru"
+      ],
+      "grammarIds": [
+        "g-nikui"
+      ],
+      "audioPath": "data/audio/2026-12-28/example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-betsubetsu",
+    "word": "別々",
+    "reading": "べつべつ",
+    "ruby": "別々《べつべつ》",
+    "pos": "名詞・な形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "分開、各自",
+    "nuance": "結帳時想跟朋友各付各的，最實用的說法就是「別々に払う」或「別々にお願いします」。",
+    "exampleIds": [
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-28/vocab_v-betsubetsu.mp3",
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E08",
+      "ja": "レジでの支払いは、一人ずつ別々にします。",
+      "kana": "れじでのしはらいは、ひとりずつべつべつにします。",
+      "ruby": "レジでの支払《しはら》いは、一人《ひとり》ずつ別々《べつべつ》にします。",
+      "zh": "到櫃檯結帳時，我們要分開各自付款。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-betsubetsu"
+      ],
+      "grammarIds": [
+        "g-ni-suru"
+      ],
+      "audioPath": "data/audio/2026-12-28/example_E08.mp3"
+    }
+  },
+  {
+    "id": "v-sekiryo",
+    "word": "席料",
+    "reading": "せきりょう",
+    "ruby": "席料《せきりょう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "座位費、席位費",
+    "nuance": "指進入居酒屋或酒吧入座所產生的基本座位費用，在日本往往以提供「お通し」的形式計價。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-28/adv_vocab_v-sekiryo.mp3",
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "お通しには席料の意味合いがあるため、頼んでいなくても料金に含まれるわけだ。",
+      "kana": "おとおしにはせきりょうのいみあいがあるため、たのんでいなくてもりょうきんにふくまれるわけだ。",
+      "ruby": "お通《とお》しには席料《せきりょう》の意味合《いみあ》いがあるため、頼《たの》んでいなくても料金《りょうきん》に含《ふく》まれるわけだ。",
+      "zh": "由於「お通し」帶有座位費的性質，即使沒有點這道小菜，費用自然也會包含在帳單裡。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-otooshi",
+        "v-sekiryo"
+      ],
+      "grammarIds": [
+        "g-wake-da"
+      ],
+      "audioPath": "data/audio/2026-12-28/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-shokuzai",
+    "word": "食材",
+    "reading": "しょくざい",
+    "ruby": "食材《しょくざい》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "食材、烹飪材料",
+    "nuance": "泛指料理所使用的各類材料，在餐廳溝通忌口、過敏原或詢問菜色內容時十分實用。",
+    "exampleIds": [
+      "E03",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-28/adv_vocab_v-shokuzai.mp3",
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "苦手な食材がある場合は、最初の注文の段階で店員に伝えておいたほうがいい。",
+      "kana": "にがてなしょくざいがあるばあいは、さいしょのちゅうもんのだんかいでてんいんにつたえておいたほうがいい。",
+      "ruby": "苦手《にがて》な食材《しょくざい》がある場合《ばあい》は、最初《さいしょ》の注文《ちゅうもん》の段階《だんかい》で店員《てんいん》に伝《つた》えておいたほうがいい。",
+      "zh": "若有不敢吃的食材，最好在一開始點餐時就先告知店員。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-nigate",
+        "v-shokuzai"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-28/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-hikaeru",
+    "word": "控える",
+    "reading": "ひかえる",
+    "ruby": "控《ひか》える",
+    "pos": "他動詞（一段）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "節制、減少攝取；克制",
+    "nuance": "常用於表達減少飲酒、油膩食物或糖分等，例如「お酒を控える」（少喝酒）或「塩分を控える」（減鹽）。",
+    "exampleIds": [
+      "E06",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-28/adv_vocab_v-hikaeru.mp3",
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "健康志向の高まりから、居酒屋でも飲酒を控えてソフトドリンクを選ぶ傾向が広がりつつある。",
+      "kana": "けんこうしこうのたかまりから、いざかやでもいんしゅをひかえてソフトドリンクをえらぶけいこうがひろがりつつある。",
+      "ruby": "健康志向《けんこうしこう》の高《た》まりから、居酒屋《いざかや》でも飲酒《いんしゅ》を控《ひか》えてソフトドリンクを選《えら》ぶ傾向《けいこう》が広《ひろ》がりつつある。",
+      "zh": "隨著健康意識抬頭，即使在居酒屋，減少飲酒、選擇軟性飲料的趨勢也正逐漸擴大。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-hikaeru",
+        "v-keiko"
+      ],
+      "grammarIds": [
+        "g-tsutsu-aru"
+      ],
+      "audioPath": "data/audio/2026-12-28/adv_example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-keiko",
+    "word": "傾向",
+    "reading": "けいこう",
+    "ruby": "傾向《けいこう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "傾向、趨勢",
+    "nuance": "書面與評論常見名詞，用於客觀描述消費習慣或社會風氣的動向，常搭配「〜傾向がある」、「〜傾向が広がる」。",
+    "exampleIds": [
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-28/adv_vocab_v-keiko.mp3",
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "健康志向の高まりから、居酒屋でも飲酒を控えてソフトドリンクを選ぶ傾向が広がりつつある。",
+      "kana": "けんこうしこうのたかまりから、いざかやでもいんしゅをひかえてソフトドリンクをえらぶけいこうがひろがりつつある。",
+      "ruby": "健康志向《けんこうしこう》の高《た》まりから、居酒屋《いざかや》でも飲酒《いんしゅ》を控《ひか》えてソフトドリンクを選《えら》ぶ傾向《けいこう》が広《ひろ》がりつつある。",
+      "zh": "隨著健康意識抬頭，即使在居酒屋，減少飲酒、選擇軟性飲料的趨勢也正逐漸擴大。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-hikaeru",
+        "v-keiko"
+      ],
+      "grammarIds": [
+        "g-tsutsu-aru"
+      ],
+      "audioPath": "data/audio/2026-12-28/adv_example_E06.mp3"
+    }
   }
 ];

@@ -9539,5 +9539,912 @@ window.JP_V3_GRAMMAR = [
         "audioPath": "data/audio/2026-12-27/adv_example_E04.mp3"
       }
     ]
+  },
+  {
+    "id": "g-onegaishimasu",
+    "pattern": "～をお願いします",
+    "tier": "core",
+    "level": "N5",
+    "connection": "名詞＋をお願いします",
+    "meaning": "請給我……／麻煩……",
+    "nuance": "接在名詞後面，是點餐、向店員索取菜單或請店員帶位時最自然且禮貌的請求句型。",
+    "patternAudioPath": "data/audio/2026-12-28/beg_grammar_g-onegaishimasu_pattern.mp3",
+    "demoJa": "すみません、冷たいお茶をお願いします。",
+    "demoKana": "すみません、つめたいおちゃをおねがいします。",
+    "demoRuby": "すみません、冷《つめ》たいお茶《ちゃ》をお願《ねが》いします。",
+    "demoZh": "不好意思，麻煩給我一杯冰茶。",
+    "demoAudioPath": "data/audio/2026-12-28/beg_grammar_g-onegaishimasu_demo.mp3",
+    "contrast": {
+      "target": "～をください",
+      "difference": "「～をお願いします」語氣較委婉有禮，適合在餐廳點餐、請店員帶位或索取菜單；「～をください」則偏向直接指明購買或索取某樣具體物品，兩者皆可用於點餐，但「～をお願いします」在服務場合更柔和自然。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "すみません、水をお願いします。",
+          "kana": "すみません、みずをおねがいします。",
+          "ruby": "すみません、水《みず》をお願《ねが》いします。",
+          "zh": "不好意思，麻煩給我一杯水。",
+          "audioPath": "data/audio/2026-12-28/beg_grammar_g-onegaishimasu_cmain1.mp3"
+        },
+        {
+          "ja": "日本語のメニューをお願いします。",
+          "kana": "にほんごのめにゅーをおねがいします。",
+          "ruby": "日本《にほん》語《ご》のメニューをお願《ねが》いします。",
+          "zh": "麻煩給我日文菜單。",
+          "audioPath": "data/audio/2026-12-28/beg_grammar_g-onegaishimasu_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "このりんごを二つください。",
+          "kana": "このりんごをふたつください。",
+          "ruby": "このりんごを二《ふた》つください。",
+          "zh": "這個蘋果請給我兩個。",
+          "audioPath": "data/audio/2026-12-28/beg_grammar_g-onegaishimasu_ctarget1.mp3"
+        },
+        {
+          "ja": "大きい袋をください。",
+          "kana": "おおきいふくろをください。",
+          "ruby": "大《おお》きい袋《ふくろ》をください。",
+          "zh": "請給我一個大袋子。",
+          "audioPath": "data/audio/2026-12-28/beg_grammar_g-onegaishimasu_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E04"
+    ],
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "すみません、二人です。席をお願いします。",
+        "kana": "すみません、ふたりです。せきをおねがいします。",
+        "ruby": "すみません、二人《ふたり》です。席《せき》をお願《ねが》いします。",
+        "zh": "不好意思，我們兩位，麻煩幫我們安排座位。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-seki"
+        ],
+        "grammarIds": [
+          "g-onegaishimasu"
+        ],
+        "audioPath": "data/audio/2026-12-28/beg_example_E02.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "すみません、日本語のメニューをお願いします。",
+        "kana": "すみません、にほんごのめにゅーをおねがいします。",
+        "ruby": "すみません、日本語《にほんご》のメニューをお願《ねが》いします。",
+        "zh": "不好意思，麻煩給我日文菜單。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-menyuu"
+        ],
+        "grammarIds": [
+          "g-onegaishimasu"
+        ],
+        "audioPath": "data/audio/2026-12-28/beg_example_E04.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-wa-dou-desu-ka",
+    "pattern": "～はどうですか",
+    "tier": "core",
+    "level": "N5",
+    "connection": "名詞＋はどうですか",
+    "meaning": "……怎麼樣呢？／要不要……？",
+    "nuance": "接在名詞後面，用來向同行友人提議點某樣飲料或菜色，或詢問對方對料理的感想。",
+    "patternAudioPath": "data/audio/2026-12-28/beg_grammar_g-wa-dou-desu-ka_pattern.mp3",
+    "demoJa": "飲み物は冷たいお茶はどうですか。",
+    "demoKana": "のみものはつめたいおちゃはどうですか。",
+    "demoRuby": "飲《の》み物《もの》は冷《つめ》たいお茶《ちゃ》はどうですか。",
+    "demoZh": "飲料點冰茶怎麼樣呢？",
+    "demoAudioPath": "data/audio/2026-12-28/beg_grammar_g-wa-dou-desu-ka_demo.mp3",
+    "contrast": {
+      "target": "～ませんか",
+      "difference": "「～はどうですか」接在名詞後面，用來提議某項選擇或詢問對方意見；「～ませんか」則是接在動詞ます形語幹後，直接邀請對方「要不要一起做……」，兩者常搭配使用來決定餐飲與行程。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "あたたかいお茶はどうですか。",
+          "kana": "あたたかいおちゃはどうですか。",
+          "ruby": "あたたかいお茶《ちゃ》はどうですか。",
+          "zh": "來一杯熱茶怎麼樣呢？",
+          "audioPath": "data/audio/2026-12-28/beg_grammar_g-wa-dou-desu-ka_cmain1.mp3"
+        },
+        {
+          "ja": "この焼き鳥の味はどうですか。",
+          "kana": "このやきとりのあじはどうですか。",
+          "ruby": "この焼《や》き鳥《とり》の味《あじ》はどうですか。",
+          "zh": "這道串燒的味道怎麼樣呢？",
+          "audioPath": "data/audio/2026-12-28/beg_grammar_g-wa-dou-desu-ka_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "窓の近くの席に座りませんか。",
+          "kana": "まどのちかくのせきにすわりませんか。",
+          "ruby": "窓《まど》の近《ちか》くの席《せき》に座《すわ》りませんか。",
+          "zh": "要不要坐靠窗的座位呢？",
+          "audioPath": "data/audio/2026-12-28/beg_grammar_g-wa-dou-desu-ka_ctarget1.mp3"
+        },
+        {
+          "ja": "これから居酒屋へ行きませんか。",
+          "kana": "これからいざかやへいきませんか。",
+          "ruby": "これから居酒屋《いざかや》へ行《い》きませんか。",
+          "zh": "等一下要不要去居酒屋呢？",
+          "audioPath": "data/audio/2026-12-28/beg_grammar_g-wa-dou-desu-ka_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E05",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "飲み物は、冷たいお茶はどうですか。",
+        "kana": "のみものは、つめたいおちゃはどうですか。",
+        "ruby": "飲《の》み物《もの》は、冷《つめ》たいお茶《ちゃ》はどうですか。",
+        "zh": "飲料點冰茶怎麼樣呢？",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-nomimono"
+        ],
+        "grammarIds": [
+          "g-wa-dou-desu-ka"
+        ],
+        "audioPath": "data/audio/2026-12-28/beg_example_E05.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "このお店の料理はどうですか。とてもおいしいです。",
+        "kana": "このおみせのりょうりはどうですか。とてもおいしいです。",
+        "ruby": "このお店《みせ》の料理《りょうり》はどうですか。とてもおいしいです。",
+        "zh": "這家店的料理怎麼樣呢？非常好吃。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-ryouri"
+        ],
+        "grammarIds": [
+          "g-wa-dou-desu-ka"
+        ],
+        "audioPath": "data/audio/2026-12-28/beg_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-gurai",
+    "pattern": "～ぐらい",
+    "tier": "support",
+    "level": "N5",
+    "connection": "數量詞（金額／時間／距離）＋ぐらい",
+    "meaning": "大約……、……左右",
+    "nuance": "接在金額、距離、時間長度或數量詞後面，表示「大約……」的概略數值。",
+    "patternAudioPath": "data/audio/2026-12-28/beg_grammar_g-gurai_pattern.mp3",
+    "demoJa": "お通しは五百円ぐらいです。",
+    "demoKana": "おとおしはごひゃくえんぐらいです。",
+    "demoRuby": "お通《とお》しは五百円《ごひゃくえん》ぐらいです。",
+    "demoZh": "開胃小菜（お通し）大約五百日圓。",
+    "demoAudioPath": "data/audio/2026-12-28/beg_grammar_g-gurai_demo.mp3",
+    "contrast": {
+      "target": "～ごろ",
+      "difference": "「～ぐらい」接在時間長度、金額或距離等「數量」後面，表示「大約……左右」；「～ごろ」則只能接在「時刻、時間點」（如幾點、星期幾、幾月）後面，表示「大約在……時候」，兩者不可混用。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "店まで歩いて十分ぐらいです。",
+          "kana": "みせまであるいてじゅっぷんぐらいです。",
+          "ruby": "店《みせ》まで歩《ある》いて十分《じゅっぷん》ぐらいです。",
+          "zh": "走到店裡大約要十分鐘。",
+          "audioPath": "data/audio/2026-12-28/beg_grammar_g-gurai_cmain1.mp3"
+        },
+        {
+          "ja": "一人三千円ぐらいかかりました。",
+          "kana": "ひとりさんぜんえんぐらいかかりました。",
+          "ruby": "一人《ひとり》三千円《さんぜんえん》ぐらいかかりました。",
+          "zh": "一個人大概花了三千日圓。",
+          "audioPath": "data/audio/2026-12-28/beg_grammar_g-gurai_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "毎日七時ごろ夕飯を食べます。",
+          "kana": "まいにちしちじごろゆうはんをたべます。",
+          "ruby": "毎日《まいにち》七時《しちじ》ごろ夕飯《ゆうはん》を食《た》べます。",
+          "zh": "每天七點左右吃晚餐。",
+          "audioPath": "data/audio/2026-12-28/beg_grammar_g-gurai_ctarget1.mp3"
+        },
+        {
+          "ja": "来週の木曜日ごろ日本へ行きます。",
+          "kana": "らいしゅうのもくようびごろにほんへいきます。",
+          "ruby": "来週《らいしゅう》の木曜日《もくようび》ごろ日本《にほん》へ行《い》きます。",
+          "zh": "下週四左右要去日本。",
+          "audioPath": "data/audio/2026-12-28/beg_grammar_g-gurai_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "駅から五分ぐらいの居酒屋に行きます。",
+        "kana": "えきからごふんぐらいのいざかやにいきます。",
+        "ruby": "駅《えき》から五分《ごふん》ぐらいの居酒屋《いざかや》に行《い》きます。",
+        "zh": "去離車站大約五分鐘路程的居酒屋。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-izakaya"
+        ],
+        "grammarIds": [
+          "g-gurai"
+        ],
+        "audioPath": "data/audio/2026-12-28/beg_example_E01.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "みんなで二時間ぐらいゆっくり料理を食べます。",
+        "kana": "みんなでにじかんぐらいゆっくりりょうりをたべます。",
+        "ruby": "みんなで二時間《にじかん》ぐらいゆっくり料理《りょうり》を食《た》べます。",
+        "zh": "大家一起花大約兩個小時，悠閒地吃料理。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-ryouri",
+          "v-taberu"
+        ],
+        "grammarIds": [
+          "g-gurai"
+        ],
+        "audioPath": "data/audio/2026-12-28/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ni-suru",
+    "pattern": "～にする",
+    "tier": "core",
+    "level": "N5",
+    "connection": "名詞＋にする",
+    "meaning": "決定選擇……、點（某樣餐點或方案）",
+    "nuance": "在多個選項中由自己主動決定或選擇某一樣東西時使用。在居酒屋點飲料、點菜，或是向店員表示要分開結帳時都非常常用，語氣自然且直接。",
+    "patternAudioPath": "data/audio/2026-12-28/grammar_g-ni-suru_pattern.mp3",
+    "demoJa": "最初の一杯は、ノンアルコールの梅酒にします。",
+    "demoKana": "さいしょのいっぱいは、のんあるこーるのうめしゅにします。",
+    "demoRuby": "最初《さいしょ》の一杯《いっぱい》は、ノンアルコールの梅酒《うめしゅ》にします。",
+    "demoZh": "第一杯飲料，我要點無酒精的梅酒。",
+    "demoAudioPath": "data/audio/2026-12-28/grammar_g-ni-suru_demo.mp3",
+    "contrast": {
+      "target": "～になる",
+      "difference": "「～にする」強調說話者「主觀主動做決定或選擇」（如點餐說「お茶にします」）；「～になる」則表示狀態自然變化或由他人、制度決定的結果（如「合計で四千円になります」）。",
+      "wrongExample": "（點餐時）すみません、ビールになります。",
+      "rightExample": "（點餐時）すみません、ビールにします。",
+      "mainExamples": [
+        {
+          "ja": "辛い料理が苦手なので、塩味の焼き鳥にします。",
+          "kana": "からいりょうりがにがてなので、しおあじのやきとりにします。",
+          "ruby": "辛《から》い料理《りょうり》が苦手《にがて》なので、塩味《しおあじ》の焼《や》き鳥《とり》にします。",
+          "zh": "因為我不太能吃辣的料理，所以決定點鹽味的串燒。",
+          "audioPath": "data/audio/2026-12-28/grammar_g-ni-suru_cmain1.mp3"
+        },
+        {
+          "ja": "今日はお酒を飲まないので、温かいウーロン茶にします。",
+          "kana": "きょうはおさけをのまないので、あたたかいうーろんちゃにします。",
+          "ruby": "今日《きょう》はお酒《さけ》を飲《の》まないので、温《あたた》かいウーロン茶《ちゃ》にします。",
+          "zh": "今天不喝酒，所以我要點熱烏龍茶。",
+          "audioPath": "data/audio/2026-12-28/grammar_g-ni-suru_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "お通しと飲み物を合わせて、合計で四千円になります。",
+          "kana": "おとおしとのみものをあわせて、ごうけいでよんせんえんになります。",
+          "ruby": "お通《とお》しと飲《の》み物《もの》を合《あ》わせて、合計《ごうけい》で四千円《よんせんえん》になります。",
+          "zh": "開胃小菜和飲料加起來，總共是四千日圓。",
+          "audioPath": "data/audio/2026-12-28/grammar_g-ni-suru_ctarget1.mp3"
+        },
+        {
+          "ja": "来月からこの居酒屋の営業時間が少し長くなります。",
+          "kana": "らいげつからこのいざかやのえいぎょうじかんがすこしながくなります。",
+          "ruby": "来月《らいげつ》からこの居酒屋《いざかや》の営業時間《えいぎょうじかん》が少《すこ》し長《なが》くなります。",
+          "zh": "從下個月起，這家居酒屋的營業時間會稍微延長。",
+          "audioPath": "data/audio/2026-12-28/grammar_g-ni-suru_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "居酒屋に入って、最初の飲み物は冷たいウーロン茶にします。",
+        "kana": "いざかやにはいって、さいしょののみものはつめたいうーろんちゃにします。",
+        "ruby": "居酒屋《いざかや》に入《はい》って、最初《さいしょ》の飲《の》み物《もの》は冷《つめ》たいウーロン茶《ちゃ》にします。",
+        "zh": "進到居酒屋後，第一杯飲料我要點冰烏龍茶。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-izakaya",
+          "v-nomimono"
+        ],
+        "grammarIds": [
+          "g-ni-suru"
+        ],
+        "audioPath": "data/audio/2026-12-28/example_E01.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "レジでの支払いは、一人ずつ別々にします。",
+        "kana": "れじでのしはらいは、ひとりずつべつべつにします。",
+        "ruby": "レジでの支払《しはら》いは、一人《ひとり》ずつ別々《べつべつ》にします。",
+        "zh": "到櫃檯結帳時，我們要分開各自付款。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-betsubetsu"
+        ],
+        "grammarIds": [
+          "g-ni-suru"
+        ],
+        "audioPath": "data/audio/2026-12-28/example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-te-kureru",
+    "pattern": "～てくれる",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞て形＋くれる",
+    "meaning": "（別人）為我／我們做……",
+    "nuance": "以提供幫助的人為主詞，表達對方主動為自己或我方貼心做某件事，帶有感謝的心情。在餐廳情境常用於「店員幫忙介紹菜單」「幫忙去掉忌口食材」等互動。",
+    "patternAudioPath": "data/audio/2026-12-28/grammar_g-te-kureru_pattern.mp3",
+    "demoJa": "店員さんが写真付きのメニューを見せてくれました。",
+    "demoKana": "てんいんさんがしゃしんつきのめにゅーをみせてくれました。",
+    "demoRuby": "店員《てんいん》さんが写真付《しゃしんつ》きのメニューを見《み》せてくれました。",
+    "demoZh": "店員拿了附照片的菜單給我看。",
+    "demoAudioPath": "data/audio/2026-12-28/grammar_g-te-kureru_demo.mp3",
+    "contrast": {
+      "target": "～てもらう",
+      "difference": "兩者都表示自己受益，但主詞不同：「～てくれる」以「對方（店員・朋友）」為主詞，強調對方主動幫忙；「～てもらう」以「我方」為主詞，強調「自己請託對方並獲得協助」。",
+      "wrongExample": "店員さんが私にメニューを教えてもらいました。",
+      "rightExample": "店員さんが私にメニューを教えてくれました。",
+      "mainExamples": [
+        {
+          "ja": "店員さんがお通しの説明を丁寧にしてくれました。",
+          "kana": "てんいんさんがおとおしのせつめいをていねいにしてくれました。",
+          "ruby": "店員《てんいん》さんがお通《とお》しの説明《せつめい》を丁寧《ていねい》にしてくれました。",
+          "zh": "店員仔細地幫我說明了開胃小菜的內容。",
+          "audioPath": "data/audio/2026-12-28/grammar_g-te-kureru_cmain1.mp3"
+        },
+        {
+          "ja": "友達が飲み物を追加するときに、私の分も頼んでくれました。",
+          "kana": "ともだちがのみものをついかするときに、わたしのぶんもたのんでくれました。",
+          "ruby": "友達《ともだち》が飲《の》み物《もの》を追加《ついか》するときに、私《わたし》の分《ぶん》も頼《たの》んでくれました。",
+          "zh": "朋友加點飲料時，也幫我點了一杯。",
+          "audioPath": "data/audio/2026-12-28/grammar_g-te-kureru_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "苦手なねぎを抜いてもらって、おいしく食べられました。",
+          "kana": "にがてなねぎをぬいてもらって、おいしくたべられました。",
+          "ruby": "苦手《にがて》なねぎを抜《ぬ》いてもらって、おいしく食《た》べられました。",
+          "zh": "請店家幫我去掉不敢吃的蔥後，我吃得津津有味。",
+          "audioPath": "data/audio/2026-12-28/grammar_g-te-kureru_ctarget1.mp3"
+        },
+        {
+          "ja": "初めてだったので、おすすめの料理を選んでもらいました。",
+          "kana": "はじめてだったので、おすすめのりょうりをえらんでもらいました。",
+          "ruby": "初《はじ》めてだったので、おすすめの料理《りょうり》を選《えら》んでもらいました。",
+          "zh": "因為是第一次來，所以請店員幫我挑了推薦的料理。",
+          "audioPath": "data/audio/2026-12-28/grammar_g-te-kureru_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E04",
+      "E05"
+    ],
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "苦手な食べ物を伝えると、店員さんが別の材料に変えてくれました。",
+        "kana": "にがてなたべものをつたえると、てんいんさんがべつのざいりょうにかえてくれました。",
+        "ruby": "苦手《にがて》な食《た》べ物《もの》を伝《つた》えると、店員《てんいん》さんが別《べつ》の材料《ざいりょう》に変《か》えてくれました。",
+        "zh": "告訴店員不敢吃的食物後，店員便幫我換成了其他食材。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-nigate"
+        ],
+        "grammarIds": [
+          "g-te-kureru"
+        ],
+        "audioPath": "data/audio/2026-12-28/example_E04.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "初めての店だったので、先輩が定番の焼き鳥を一緒に頼んでくれました。",
+        "kana": "はじめてのみせだったので、せんぱいがていばんのやきとりをいっしょにたのんでくれました。",
+        "ruby": "初《はじ》めての店《みせ》だったので、先輩《せんぱい》が定番《ていばん》の焼《や》き鳥《とり》を一緒《いっしょ》に頼《たの》んでくれました。",
+        "zh": "因為是第一次來這家店，前輩便陪我一起點了招牌串燒。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-tanomu"
+        ],
+        "grammarIds": [
+          "g-te-kureru"
+        ],
+        "audioPath": "data/audio/2026-12-28/example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-nikui",
+    "pattern": "～にくい",
+    "tier": "support",
+    "level": "N4",
+    "connection": "動詞ます形（去ます）＋にくい",
+    "meaning": "難以……、不太好……",
+    "nuance": "接在動詞「ます」形去掉「ます」之後，表示該動作在心理上或實際操作上「不容易做到、不太方便」，變化規則與い形容詞相同（如「言いにくいです」「分かりにくかった」）。",
+    "patternAudioPath": "data/audio/2026-12-28/grammar_g-nikui_pattern.mp3",
+    "demoJa": "手書きのメニューは漢字が多くて少し読みにくいです。",
+    "demoKana": "てがきのめにゅーはかんじがおおくてすこしよみにくいです。",
+    "demoRuby": "手書《てが》きのメニューは漢字《かんじ》が多《おお》くて少《すこ》し読《よ》みにくいです。",
+    "demoZh": "手寫菜單的漢字很多，有點不太好讀。",
+    "demoAudioPath": "data/audio/2026-12-28/grammar_g-nikui_demo.mp3",
+    "contrast": {
+      "target": "～やすい",
+      "difference": "「～にくい」表示「難以……、不方便……」；相反詞「～やすい」則表示「容易……、好操作」，兩者皆接於動詞ます形去掉「ます」之後。",
+      "wrongExample": "文字が大きくてとても読みにくいです。",
+      "rightExample": "文字が小さくてとても読みにくいです。",
+      "mainExamples": [
+        {
+          "ja": "混んでいる居酒屋では、店員に声をかけにくいです。",
+          "kana": "こんでいるいざかやでは、てんいんにこえをかけにくいです。",
+          "ruby": "混《こ》んでいる居酒屋《いざかや》では、店員《てんいん》に声《こえ》をかけにくいです。",
+          "zh": "在人很多的居酒屋裡，不太好開口叫店員。",
+          "audioPath": "data/audio/2026-12-28/grammar_g-nikui_cmain1.mp3"
+        },
+        {
+          "ja": "お通しのルールは、初めての人には少し分かりにくいです。",
+          "kana": "おとおしのるーるは、はじめてのひとにはすこしわかりにくいです。",
+          "ruby": "お通《とお》しのルールは、初《はじ》めての人《ひと》には少《すこ》し分《わ》かりにくいです。",
+          "zh": "開胃小菜（お通し）的規則，對第一次來的人來說有點難懂。",
+          "audioPath": "data/audio/2026-12-28/grammar_g-nikui_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "写真付きのメニューはとても見やすいです。",
+          "kana": "しゃしんつきのめにゅーはとてもみやすいです。",
+          "ruby": "写真付《しゃしんつ》きのメニューはとても見《み》やすいです。",
+          "zh": "附照片的菜單看起來非常清楚。",
+          "audioPath": "data/audio/2026-12-28/grammar_g-nikui_ctarget1.mp3"
+        },
+        {
+          "ja": "タブレットで頼めるお店は、追加の注文がしやすいです。",
+          "kana": "たぶれっとでたのめるおみせは、ついかのちゅうもんがしやすいです。",
+          "ruby": "タブレットで頼《たの》めるお店《みせ》は、追加《ついか》の注文《ちゅうもん》がしやすいです。",
+          "zh": "可以用平板點餐的店家，加點起來很方便。",
+          "audioPath": "data/audio/2026-12-28/grammar_g-nikui_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "日本語だけのメニューは漢字が多くて読みにくいので、写真付きがあると安心です。",
+        "kana": "にほんごだけのめにゅーはかんじがおおくてよみにくいので、しゃしんつきがあるとあんしんです。",
+        "ruby": "日本語《にほんご》だけのメニューは漢字《かんじ》が多《おお》くて読《よ》みにくいので、写真付《しゃしんつ》きがあると安心《あんしん》です。",
+        "zh": "只有日文的菜單漢字很多，不太好讀，所以如果有附照片的菜單會讓人比較安心。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-menyuu"
+        ],
+        "grammarIds": [
+          "g-nikui"
+        ],
+        "audioPath": "data/audio/2026-12-28/example_E03.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "混んでいる居酒屋では店員を呼びにくいため、席のタブレットで料理を追加するお店が増えています。",
+        "kana": "こんでいるいざかやではてんいんをよびにくいため、せきのたぶれっとでりょうりをついかするおみせがふえています。",
+        "ruby": "混《こ》んでいる居酒屋《いざかや》では店員《てんいん》を呼《よ》びにくいため、席《せき》のタブレットで料理《りょうり》を追加《ついか》するお店《みせ》が増《ふ》えています。",
+        "zh": "在人很多的居酒屋裡不太好叫店員，因此能用座位上的平板加點料理的店家越來越多。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-izakaya",
+          "v-tsuika-suru"
+        ],
+        "grammarIds": [
+          "g-nikui"
+        ],
+        "audioPath": "data/audio/2026-12-28/example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ni-atatte",
+    "pattern": "～にあたって",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞辭書形・名詞＋にあたって（は）",
+    "meaning": "在……之際、面臨……之前",
+    "nuance": "用於開始某項新行動、迎接重要場合或做決策之前，帶有鄭重或書面的語氣，常接後續的準備、注意事項或確認事項。",
+    "patternAudioPath": "data/audio/2026-12-28/adv_grammar_g-ni-atatte_pattern.mp3",
+    "demoJa": "店を利用するにあたって、席料の有無を確認しておきたい。",
+    "demoKana": "みせをりようするにあたって、せきりょうのうむをかくにんしておきたい。",
+    "demoRuby": "店《みせ》を利用《りよう》するにあたって、席料《せきりょう》の有無《うむ》を確認《かくにん》しておきたい。",
+    "demoZh": "在前往這家店消費之際，我想事先確認是否收取座位費。",
+    "demoAudioPath": "data/audio/2026-12-28/adv_grammar_g-ni-atatte_demo.mp3",
+    "contrast": {
+      "target": "～ときに",
+      "difference": "「～ときに」為一般口語中性的「在……的時候」，可用於任何日常動作或過去回憶；「～にあたって」則偏重在「即將著手某事或面對特定場合之際」，後續多接準備、說明或心態上的叮嚀，語氣較為正式。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "海外からの客を案内するにあたって、居酒屋の習慣を説明した。",
+          "kana": "かいがいからのきゃくをあんないするにあたって、いざかやのしゅうかんをせつめいした。",
+          "ruby": "海外《かいがい》からの客《きゃく》を案内《あんない》するにあたって、居酒屋《いざかや》の習慣《しゅうかん》を説明《せつめい》した。",
+          "zh": "在接待來自海外的客人之際，我說明了居酒屋的習慣。",
+          "audioPath": "data/audio/2026-12-28/adv_grammar_g-ni-atatte_cmain1.mp3"
+        },
+        {
+          "ja": "新しいメニューを導入するにあたって、顧客の意見を集めた。",
+          "kana": "あたらしいめにゅーをどうにゅうするにあたって、こきゃくのいけんをあつめた。",
+          "ruby": "新《あたら》しいメニューを導入《どうにゅう》するにあたって、顧客《こきゃく》の意見《いけん》を集《あつ》めた。",
+          "zh": "在推出新菜單之際，店家蒐集了顧客的意見。",
+          "audioPath": "data/audio/2026-12-28/adv_grammar_g-ni-atatte_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "昨日居酒屋に行ったときに、めずらしい焼き鳥を食べた。",
+          "kana": "きのういざかやにいったときに、めずらしいやきとりをたべた。",
+          "ruby": "昨日《きのう》居酒屋《いざかや》に行《い》ったときに、めずらしい焼《や》き鳥《とり》を食《た》べた。",
+          "zh": "昨天去居酒屋的時候，吃了少見的烤雞肉串。",
+          "audioPath": "data/audio/2026-12-28/adv_grammar_g-ni-atatte_ctarget1.mp3"
+        },
+        {
+          "ja": "店を出るときに、傘を忘れないように気をつけた。",
+          "kana": "みせをでるときに、かさをわすれないようにきをつけた。",
+          "ruby": "店《みせ》を出《で》るときに、傘《かさ》を忘《わす》れないように気《き》をつけた。",
+          "zh": "離開店裡的時候，我特別留意別忘了拿傘。",
+          "audioPath": "data/audio/2026-12-28/adv_grammar_g-ni-atatte_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "初めて居酒屋を利用するにあたって、お通しの仕組みを知っておくと安心だ。",
+        "kana": "はじめていざかやをりようするにあたって、おとおしのしくみをしっておくとあんしんだ。",
+        "ruby": "初《はじ》めて居酒屋《いざかや》を利用《りよう》するにあたって、お通《とお》しの仕組《しく》みを知《し》っておくと安心《あんしん》だ。",
+        "zh": "初次造訪居酒屋之際，事先了解「お通し」的機制會讓人更安心。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-otooshi"
+        ],
+        "grammarIds": [
+          "g-ni-atatte"
+        ],
+        "audioPath": "data/audio/2026-12-28/adv_example_E01.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "大人数での食事を精算するにあたって、会計を別々にしてもらえるか店側に尋ねた。",
+        "kana": "おおにんずうでのしょくじをせいさんするにあたって、かいけいをべつべつにしてもらえるかみせがわにたずねた。",
+        "ruby": "大人数《おおにんずう》での食事《しょくじ》を精算《せいさん》するにあたって、会計《かいけい》を別々《べつべつ》にしてもらえるか店側《みせがわ》に尋《たず》ねた。",
+        "zh": "在結算多人聚餐的費用之際，我們向店家詢問是否能分開結帳。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-betsubetsu"
+        ],
+        "grammarIds": [
+          "g-ni-atatte"
+        ],
+        "audioPath": "data/audio/2026-12-28/adv_example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-wake-da",
+    "pattern": "～わけだ",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞・い形容詞普通形／な形容詞＋な（である）／名詞＋である（という）＋わけだ",
+    "meaning": "難怪……、原來是……、也就是說……",
+    "nuance": "根據已知的事實、制度或理由，自然推導出必然的結果，或是聽完說明後表示「原來如此、難怪會這樣」的恍然大悟感。",
+    "patternAudioPath": "data/audio/2026-12-28/adv_grammar_g-wake-da_pattern.mp3",
+    "demoJa": "お通しが席料なら、一皿だけでも一定の金額がかかるわけだ。",
+    "demoKana": "おとおしがせきりょうなら、ひとさらだけでもいっていのきんがくがかかるわけだ。",
+    "demoRuby": "お通《とお》しが席料《せきりょう》なら、一皿《ひとさら》だけでも一定《いってい》の金額《きんがく》がかかるわけだ。",
+    "demoZh": "既然「お通し」是座位費，也就是說，即使只有一盤也會收取固定金額。",
+    "demoAudioPath": "data/audio/2026-12-28/adv_grammar_g-wake-da_demo.mp3",
+    "contrast": {
+      "target": "～はずだ",
+      "difference": "「～はずだ」強調說話者依線索或常識做出的「推測與預期（應該會……）」；「～わけだ」則是針對既成事實或邏輯條件所做的「必然歸結或理解（難怪……／也就是說……）」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "事前説明がないと、観光客が注文ミスと勘違いするわけだ。",
+          "kana": "じぜんせつめいがないと、かんこうきゃくがちゅうもんみすとかんちがいするわけだ。",
+          "ruby": "事前《じぜん》説明《せつめい》がないと、観光客《かんこうきゃく》が注文《ちゅうもん》ミスと勘違《かんちが》いするわけだ。",
+          "zh": "如果沒有事先說明，難怪觀光客會誤以為點錯餐。",
+          "audioPath": "data/audio/2026-12-28/adv_grammar_g-wake-da_cmain1.mp3"
+        },
+        {
+          "ja": "ここは全員に同じ小鉢が出るから、一人分ずつ計算しやすいわけだね。",
+          "kana": "ここはぜんいんにおなじこばちがでるから、ひとりぶんずつけいさんしやすいわけだね。",
+          "ruby": "ここは全員《ぜんいん》に同《おな》じ小鉢《こばち》が出《で》るから、一人分《ひとりぶん》ずつ計算《けいさん》しやすいわけだね。",
+          "zh": "這裡每位客人上的小菜都一樣，也就是說，依人頭逐份計算起來相當方便呢。",
+          "audioPath": "data/audio/2026-12-28/adv_grammar_g-wake-da_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "今予約を入れたので、金曜の夜でも席が取れるはずだ。",
+          "kana": "いまよやくをいれたので、きんようのよるでもせきがとれるはずだ。",
+          "ruby": "今《いま》予約《よやく》を入《い》れたので、金曜《きんよう》の夜《よる》でも席《せき》が取《と》れるはずだ。",
+          "zh": "因為剛剛已經預約了，就算是週五晚上，應該也能訂到座位。",
+          "audioPath": "data/audio/2026-12-28/adv_grammar_g-wake-da_ctarget1.mp3"
+        },
+        {
+          "ja": "駅前の人気店だから、週末はいつも混んでいるはずだ。",
+          "kana": "えきまえのにんきてんだから、しゅうまつはいつもこんでいるはずだ。",
+          "ruby": "駅前《えきまえ》の人気店《にんきてん》だから、週末《しゅうまつ》はいつも混《こ》んでいるはずだ。",
+          "zh": "因為是車站前的人氣店家，週末應該總是客滿。",
+          "audioPath": "data/audio/2026-12-28/adv_grammar_g-wake-da_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "お通しには席料の意味合いがあるため、頼んでいなくても料金に含まれるわけだ。",
+        "kana": "おとおしにはせきりょうのいみあいがあるため、たのんでいなくてもりょうきんにふくまれるわけだ。",
+        "ruby": "お通《とお》しには席料《せきりょう》の意味合《いみあ》いがあるため、頼《たの》んでいなくても料金《りょうきん》に含《ふく》まれるわけだ。",
+        "zh": "由於「お通し」帶有座位費的性質，即使沒有點這道小菜，費用自然也會包含在帳單裡。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-otooshi",
+          "v-sekiryo"
+        ],
+        "grammarIds": [
+          "g-wake-da"
+        ],
+        "audioPath": "data/audio/2026-12-28/adv_example_E02.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "メニューに席料の金額が明記されていれば、後で別々に精算する際も納得しやすいわけだ。",
+        "kana": "メニューにせきりょうのきんがくがめいきされていれば、あとでべつべつにせいさんするさいもなっとくしやすいわけだ。",
+        "ruby": "メニューに席料《せきりょう》の金額《きんがく》が明記《めいき》されていれば、後《あと》で別々《べつべつ》に精算《せいさん》する際《さい》も納得《なっとく》しやすいわけだ。",
+        "zh": "只要菜單上明確標示座位費金額，之後分開結帳時自然也更容易讓人接受。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-sekiryo",
+          "v-betsubetsu"
+        ],
+        "grammarIds": [
+          "g-wake-da"
+        ],
+        "audioPath": "data/audio/2026-12-28/adv_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-tsutsu-aru",
+    "pattern": "～つつある",
+    "tier": "support",
+    "level": "N3",
+    "connection": "動詞ます形（去ます）＋つつある",
+    "meaning": "正在逐漸……、正朝著……方向變化",
+    "nuance": "偏書面或新聞報導常用的表現，強調某種現象、趨勢或變化正在持續進行並逐步擴大，常搭配「増える」、「変わる」、「広がる」等表示變化的動詞。",
+    "patternAudioPath": "data/audio/2026-12-28/adv_grammar_g-tsutsu-aru_pattern.mp3",
+    "demoJa": "近年、お酒を飲まない人向けの居酒屋メニューが充実しつつある。",
+    "demoKana": "きんねん、おさけをのまないひとむけのいざかやめにゅーがじゅうじつしつつある。",
+    "demoRuby": "近年《きんねん》、お酒《さけ》を飲《の》まない人向《ひとむ》けの居酒屋《いざかや》メニューが充実《じゅうじつ》しつつある。",
+    "demoZh": "近年來，專為不喝酒族群設計的居酒屋菜單正日益豐富。",
+    "demoAudioPath": "data/audio/2026-12-28/adv_grammar_g-tsutsu-aru_demo.mp3",
+    "contrast": {
+      "target": "～ている",
+      "difference": "「～ている」可用於描述一般的進行動作或固定狀態；「～つつある」則專注於表達「某種情況或趨勢正在逐步發生變化」，帶有明顯的動態推移感與書面語氣。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "若い世代を中心に、お通し不要の店を選ぶ動きが広がりつつある。",
+          "kana": "わかいせだいをちゅうしんに、おとおしふようのみせをえらぶうごきがひろがりつつある。",
+          "ruby": "若《わか》い世代《せだい》を中心《ちゅうしん》に、お通《とお》し不要《ふよう》の店《みせ》を選《えら》ぶ動《うご》きが広《ひろ》がりつつある。",
+          "zh": "以年輕世代為主，選擇不收「お通し」店家的風潮正逐漸擴大。",
+          "audioPath": "data/audio/2026-12-28/adv_grammar_g-tsutsu-aru_cmain1.mp3"
+        },
+        {
+          "ja": "外国語メニューの表記が改善されつつあり、観光客も安心して注文できる。",
+          "kana": "がいこくごめにゅーのひょうきがかいぜんされつつあり、かんこうきゃくもあんしんしてちゅうもんできる。",
+          "ruby": "外国語《がいこくご》メニューの表記《ひょうき》が改善《かいぜん》されつつあり、観光客《かんこうきゃく》も安心《あんしん》して注文《ちゅうもん》できる。",
+          "zh": "外語菜單的標示正逐步改善，觀光客也能安心點餐。",
+          "audioPath": "data/audio/2026-12-28/adv_grammar_g-tsutsu-aru_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "カウンター席では、今ちょうど店員が焼き鳥を焼いている。",
+          "kana": "かうんたーせきでは、いまちょうどてんいんがやきとりをやいている。",
+          "ruby": "カウンター席《せき》では、今《いま》ちょうど店員《てんいん》が焼《や》き鳥《とり》を焼《や》いている。",
+          "zh": "在吧台區，店員此刻正好在烤雞肉串。",
+          "audioPath": "data/audio/2026-12-28/adv_grammar_g-tsutsu-aru_ctarget1.mp3"
+        },
+        {
+          "ja": "この居酒屋は地元で長年愛されている。",
+          "kana": "このいざかやはじもとでながねんあいされている。",
+          "ruby": "この居酒屋《いざかや》は地元《じもと》で長年《ながねん》愛《あい》されている。",
+          "zh": "這家居酒屋長年深受當地人喜愛。",
+          "audioPath": "data/audio/2026-12-28/adv_grammar_g-tsutsu-aru_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E06",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-28"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E06",
+        "ja": "健康志向の高まりから、居酒屋でも飲酒を控えてソフトドリンクを選ぶ傾向が広がりつつある。",
+        "kana": "けんこうしこうのたかまりから、いざかやでもいんしゅをひかえてソフトドリンクをえらぶけいこうがひろがりつつある。",
+        "ruby": "健康志向《けんこうしこう》の高《た》まりから、居酒屋《いざかや》でも飲酒《いんしゅ》を控《ひか》えてソフトドリンクを選《えら》ぶ傾向《けいこう》が広《ひろ》がりつつある。",
+        "zh": "隨著健康意識抬頭，即使在居酒屋，減少飲酒、選擇軟性飲料的趨勢也正逐漸擴大。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-hikaeru",
+          "v-keiko"
+        ],
+        "grammarIds": [
+          "g-tsutsu-aru"
+        ],
+        "audioPath": "data/audio/2026-12-28/adv_example_E06.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "食べ過ぎや注文のしすぎを控えるため、様子を見ながら料理を少しずつ追加するスタイルが定着しつつある。",
+        "kana": "たべすぎやちゅうもんのしすぎをひかえるため、ようすをみながらりょうりをすこしずつついかするスタイルがていちゃくしつつある。",
+        "ruby": "食《た》べ過《す》ぎや注文《ちゅうもん》のしすぎを控《ひか》えるため、様子《ようす》を見《み》ながら料理《りょうり》を少《すこ》しずつ追加《ついか》するスタイルが定着《ていちゃく》しつつある。",
+        "zh": "為了避免吃太多或點過量，視情況少量加點料理的用餐方式正逐漸普及。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-hikaeru",
+          "v-tsuika-suru"
+        ],
+        "grammarIds": [
+          "g-tsutsu-aru"
+        ],
+        "audioPath": "data/audio/2026-12-28/adv_example_E08.mp3"
+      }
+    ]
   }
 ];

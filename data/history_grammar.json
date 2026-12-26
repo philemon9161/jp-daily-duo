@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-26T22:07:21+08:00",
+  "updatedAt": "2026-12-26T22:24:33+08:00",
   "entries": [
     {
       "pattern": "～ことになった",
@@ -819,6 +819,87 @@
       "lastDate": "2026-12-26",
       "dates": [
         "2026-12-26"
+      ]
+    },
+    {
+      "pattern": "～をお願いします",
+      "patternKey": "をお願いします",
+      "firstDate": "2026-12-28",
+      "lastDate": "2026-12-28",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "pattern": "～はどうですか",
+      "patternKey": "はどうですか",
+      "firstDate": "2026-12-28",
+      "lastDate": "2026-12-28",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "pattern": "～ぐらい",
+      "patternKey": "ぐらい",
+      "firstDate": "2026-12-28",
+      "lastDate": "2026-12-28",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "pattern": "～にする",
+      "patternKey": "にする",
+      "firstDate": "2026-12-28",
+      "lastDate": "2026-12-28",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "pattern": "～てくれる",
+      "patternKey": "てくれる",
+      "firstDate": "2026-12-28",
+      "lastDate": "2026-12-28",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "pattern": "～にくい",
+      "patternKey": "にくい",
+      "firstDate": "2026-12-28",
+      "lastDate": "2026-12-28",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "pattern": "～にあたって",
+      "patternKey": "にあたって",
+      "firstDate": "2026-12-28",
+      "lastDate": "2026-12-28",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "pattern": "～わけだ",
+      "patternKey": "わけだ",
+      "firstDate": "2026-12-28",
+      "lastDate": "2026-12-28",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "pattern": "～つつある",
+      "patternKey": "つつある",
+      "firstDate": "2026-12-28",
+      "lastDate": "2026-12-28",
+      "dates": [
+        "2026-12-28"
       ]
     }
   ]
