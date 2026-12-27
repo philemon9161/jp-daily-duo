@@ -37,12 +37,23 @@
 
 ## 二、待辦事項
 
-### 1. 收藏庫「單字／文法條列清單」改為精簡 ICON 按鈕收合（不直接展開長頁）
+### 1. 建立「每日自動產出明天課程」Antigravity 背景自動化排程（含防漏防重）
+- **已拍板規格**：
+  - **架構**：採行 **方案 1（Antigravity 內建 Scheduled Automation 背景排程）**，100% 沿用現有 v3.5 完整產課管線（[workflow_daily.py](file:///c:/Users/gemini/Documents/gemini/jp_daily_duo/pipeline/workflow_daily.py)）與 Phase 7 自動 `git push`。
+  - **每日執行時間**：台北時間每天 **21:00**（`CRON_TZ=Asia/Taipei 0 21 * * *`）。
+  - **涵蓋星期**：**每週七天皆執行**（週一～週六六大主題＋週日 `review` 週複習）。
+  - **補漏與防重策略**：每次觸發時**檢查「今天」與「明天」（台北時區）兩天**，若 `data/lessons/raw/{YYYY-MM-DD}.json` 不存在即自動補產並推送上線，若已存在則安全略過（冪等不覆蓋、不浪費額度）。
+- **預定實作步驟（供新對話直接接手執行）**：
+  1. 於 `pipeline/workflow_daily.py` 補齊 `date` 動態日期解析（支援 `"today"`／`"tomorrow"` 台北時區）與 `skip_if_exists=True` 冪等防重複檢查（並確認週日 `review` 模式可順暢執行）。
+  2. 依 `automation` skill 規範建立背景排程自動化（`CRON_TZ=Asia/Taipei 0 21 * * *`），自包含提示詞明確指示檢查今天＋明天並對缺課日期呼叫 `workflow_daily.py`（`auto_push: true`）。
+  3. 執行一次完整測試試跑，驗證權限（工作區、`uv run python`、`git` 推送）並將實際所需權限寫入 `agent_permissions`，最後提示使用者於卡片點擊 **Enable** 正式啟用。
+
+### 2. 收藏庫「單字／文法條列清單」改為精簡 ICON 按鈕收合（不直接展開長頁）
 - **需求說明**：收藏夾（`renderNotebookTab`）中目前會在主頁直接以條列式捲動呈現所篩選出的單字／文法內容，改為**不要直接呈現長清單**，比照其他次要列表改用精簡 SVG ICON 按鈕收合起來（顯示筆數），點擊後再於 Modal 彈窗展開瀏覽所選單字／文法清單，讓收藏夾主頁更俐落好操作。
 - **預定做法**：
   - 於 `js/app.js` 的 `renderNotebookTab()` 移除主頁直接展開的條列卡片牆，改以精簡 SVG ICON 入口按鈕（如「檢視單字清單（N 筆）」／「檢視文法清單（N 筆）」）呈現，點擊開啟 Modal 彈窗瀏覽（保留發音與取消收藏操作）。
 
-### 2. 收藏夾「單字挑戰（5 大關 × 40 小類生活閃卡）」剩餘 31 小類詞庫與進階功能
+### 3. 收藏夾「單字挑戰（5 大關 × 40 小類生活閃卡）」剩餘 31 小類詞庫與進階功能
 - **專屬文件已獨立拆出**：詳見 [VOCAB_CHALLENGE.md](file:///c:/Users/gemini/Documents/gemini/jp_daily_duo/VOCAB_CHALLENGE.md)（包含模組架構、核心檔案地圖、剩餘 31 小類待補詞清單、Phase 6 進階功能與完整工作紀錄）。
 - **接手原則**：若僅針對「單字挑戰」進行補詞、功能新增或除錯，只需閱讀 `VOCAB_CHALLENGE.md` 即可，不需翻讀本檔。
 
