@@ -47,12 +47,14 @@ _RUBY_CLUSTER_RE = re.compile(
     r"(?:[0-9０-９]*[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff々〆〇ヶ]+《[^《》]+》)+"
 )
 
-# Polyphonic / TTS-prone single kanji stems whose reading can diverge from furigana
+# Polyphonic / TTS-prone single kanji stems whose reading frequently diverges in neural TTS
+# even with surrounding context. Common verbs/nouns with okurigana or strong context
+# (e.g., 着いて, 入れながら, その場で, 行って, 入り口, お気に入り) are intentionally kept
+# as kanji so edge-tts preserves natural Tokyo pitch accent and does not misread them
+# as particles (e.g., 家に着いて -> 家について).
 _TTS_POLYPHONIC_SINGLE: frozenset[str] = frozenset(
     {
-        "描", "壁", "開", "空", "行", "何", "辛", "方", "間", "表", "裏",
-        "風", "角", "通", "経", "生", "止", "着", "入", "出", "弾", "避",
-        "温", "暖", "良", "好", "主", "額", "柄", "訳", "仮", "値", "場", "所",
+        "描", "壁", "空", "辛", "方", "角", "柄", "額",
     }
 )
 
@@ -64,6 +66,17 @@ _TTS_POLYPHONIC_COMPOUNDS: frozenset[str] = frozenset(
         "街角", "今年", "来年", "去年", "今朝", "今夜", "今度", "今回", "工夫", "利益",
         "紅葉", "大勢", "白髪", "笑顔", "最中", "年中", "一時", "一言", "一生",
     }
+)
+
+# Unambiguous compound overrides for plain-text fields that have no `ruby` annotation
+# (e.g. subtitleJa, cloze_choice.audioJa, dialogue_reply turns).
+_PLAIN_TTS_COMPOUND_OVERRIDES: tuple[tuple[str, str], ...] = (
+    ("休館日", "きゅうかんび"),
+    ("開館日", "かいかんび"),
+    ("一週間", "いっしゅうかん"),
+    ("一杯", "いっぱい"),
+    ("一皿", "ひとさら"),
+    ("九時", "くじ"),
 )
 
 _SUDACHI_TTS_CACHE: tuple[Any, Any, bool] = (None, None, False)
@@ -117,68 +130,152 @@ def _get_tts_sudachi() -> tuple[Any, Any]:
     return tok, mode
 
 
-def _sudachi_surface_reading_map(ja: str) -> dict[str, set[str]]:
-    """Map surface spans tokenized by SudachiPy to their normalized hiragana readings."""
+def _sudachi_span_readings(text: str) -> list[tuple[int, int, str, str]]:
+    """Return list of (start, end, surface, hiragana_reading) spans from SudachiPy."""
     tok, mode = _get_tts_sudachi()
-    if tok is None:
-        return {}
-    mapping: dict[str, set[str]] = {}
+    if tok is None or not text:
+        return []
+    spans: list[tuple[int, int, str, str]] = []
+    pos = 0
     try:
-        for m in tok.tokenize(ja, mode):
+        for m in tok.tokenize(text, mode):
             surf = m.surface()
-            rd = m.reading_form()
-            if surf and rd:
-                mapping.setdefault(surf, set()).add(
-                    normalize_kana_for_compare(katakana_to_hiragana(rd))
-                )
+            if not surf:
+                continue
+            start = pos
+            end = pos + len(surf)
+            pos = end
+            rd = m.reading_form() or surf
+            hira = katakana_to_hiragana(rd)
+            spans.append((start, end, surf, hira))
     except Exception:
-        return {}
-    return mapping
+        return []
+    return spans
+
+
+def _sudachi_reading_for_span(
+    spans: list[tuple[int, int, str, str]],
+    start: int,
+    end: int,
+) -> str | None:
+    """Resolve SudachiPy's normalized hiragana reading for character range [start, end).
+
+    Handles both multi-morpheme compounds (e.g., 休館日 = 休館 + 日, 一杯 = 一 + 杯)
+    and single morphemes with trailing okurigana (e.g., 着いて -> 着い, 飲酒離れ -> 離れ).
+    """
+    overlapping = [sp for sp in spans if sp[1] > start and sp[0] < end]
+    if not overlapping:
+        return None
+
+    first_start = overlapping[0][0]
+    last_end = overlapping[-1][1]
+    joined_surf = "".join(sp[2] for sp in overlapping)
+    joined_hira = "".join(sp[3] for sp in overlapping)
+
+    # Trim leading pure-kana prefix if a morpheme started before `start`
+    lead_len = start - first_start
+    if lead_len > 0:
+        lead_surf = joined_surf[:lead_len]
+        if _KANJI_CHAR_RE.search(lead_surf):
+            return None
+        lead_hira = katakana_to_hiragana(lead_surf)
+        if joined_hira.startswith(lead_hira):
+            joined_hira = joined_hira[len(lead_hira):]
+        else:
+            return None
+
+    # Trim trailing pure-kana okurigana if a morpheme extended past `end`
+    trail_len = last_end - end
+    if trail_len > 0:
+        trail_surf = joined_surf[len(joined_surf) - trail_len:]
+        if _KANJI_CHAR_RE.search(trail_surf):
+            return None
+        trail_hira = katakana_to_hiragana(trail_surf)
+        if joined_hira.endswith(trail_hira):
+            joined_hira = joined_hira[: len(joined_hira) - len(trail_hira)]
+        else:
+            return None
+
+    return normalize_kana_for_compare(joined_hira)
+
+
+def prepare_plain_tts_text(ja: str) -> str:
+    """Prepare plain Japanese text without `ruby` markup for neural TTS."""
+    cleaned = (ja or "").strip()
+    if not cleaned:
+        return cleaned
+    out = cleaned
+    for src, dst in _PLAIN_TTS_COMPOUND_OVERRIDES:
+        if src in out:
+            out = out.replace(src, dst)
+    return normalize_acronyms_for_tts(out)
 
 
 def prepare_tts_text(ja: str, ruby: str | None = None) -> str:
     """Align polyphonic / misread kanji in `ja` with their exact `ruby` kana before TTS synthesis.
 
     Unambiguous kanji stay as kanji so edge-tts preserves natural Japanese pitch accent;
-    polyphonic kanji clusters or clusters whose `ruby` reading disagrees with SudachiPy
+    high-risk polyphonic clusters or clusters whose `ruby` reading disagrees with SudachiPy's
+    span-aligned reading (including multi-morpheme compounds like 休館日/一杯/一皿/九時)
     are replaced with their exact `ruby` kana so spoken audio matches visual furigana 100%.
     English acronyms like AI/SNS/QR are expanded to katakana so neural TTS pronounces them clearly.
     """
     cleaned_ja = (ja or "").strip()
     cleaned_ruby = (ruby or "").strip()
     if not cleaned_ruby or "《" not in cleaned_ruby:
-        return normalize_acronyms_for_tts(cleaned_ja)
+        return prepare_plain_tts_text(cleaned_ja)
 
-    sudachi_map = _sudachi_surface_reading_map(cleaned_ja)
+    # Reconstruct plain text directly from `cleaned_ruby` so character offsets align 1:1
+    plain_from_ruby = re.sub(r"《[^《》]*》", "", cleaned_ruby)
+    spans = _sudachi_span_readings(plain_from_ruby)
 
-    def _replace_cluster(match: re.Match[str]) -> str:
+    out_parts: list[str] = []
+    last_ruby_end = 0
+    plain_cursor = 0
+
+    for match in _RUBY_CLUSTER_RE.finditer(cleaned_ruby):
+        between = cleaned_ruby[last_ruby_end : match.start()]
+        between_plain = re.sub(r"《[^《》]*》", "", between)
+        out_parts.append(between_plain)
+        plain_cursor += len(between_plain)
+
         cluster = match.group(0)
         units = _RUBY_UNIT_RE.findall(cluster)
         if not units:
-            return cluster
+            out_parts.append(cluster)
+            last_ruby_end = match.end()
+            continue
+
         base = "".join(u[0] for u in units)
         kana = "".join(u[1] for u in units)
+        cluster_start = plain_cursor
+        cluster_end = plain_cursor + len(base)
+        plain_cursor = cluster_end
+        last_ruby_end = match.end()
 
-        # 1. Exact single-kanji or compound watchlist match
+        replace_with_kana = False
+
+        # 1. Exact high-risk single-kanji or compound watchlist match
         if base in _TTS_POLYPHONIC_SINGLE or base in _TTS_POLYPHONIC_COMPOUNDS:
-            return kana
-        if any(comp in base for comp in _TTS_POLYPHONIC_COMPOUNDS if len(comp) >= 2):
-            return kana
-        if len(base) == 1 and any(base in k for k in POLYPHONIC_WATCHLIST if len(k) == 1):
-            return kana
+            replace_with_kana = True
+        elif any(comp in base for comp in _TTS_POLYPHONIC_COMPOUNDS if len(comp) >= 2):
+            replace_with_kana = True
+        elif len(base) == 1 and base in ("描", "壁", "空", "辛"):
+            replace_with_kana = True
 
-        # 2. Disagreement with SudachiPy default reading for this exact surface
-        if base in sudachi_map:
+        # 2. Span-aligned disagreement with SudachiPy (catches 休館日, 一杯, 一皿, 九時, 一週間, 飲酒離れ, etc.)
+        if not replace_with_kana and spans:
+            sudachi_rd = _sudachi_reading_for_span(spans, cluster_start, cluster_end)
             ruby_norm = normalize_kana_for_compare(kana)
-            if ruby_norm and ruby_norm not in sudachi_map[base]:
-                return kana
+            if sudachi_rd and ruby_norm and ruby_norm != sudachi_rd:
+                replace_with_kana = True
 
-        return base
+        out_parts.append(kana if replace_with_kana else base)
 
-    result = _RUBY_CLUSTER_RE.sub(_replace_cluster, cleaned_ruby)
-    # Strip any stray ruby markup if present
-    result = re.sub(r"《[^《》]*》", "", result)
-    final_text = result.strip() or cleaned_ja
+    tail = cleaned_ruby[last_ruby_end:]
+    out_parts.append(re.sub(r"《[^《》]*》", "", tail))
+
+    final_text = "".join(out_parts).strip() or cleaned_ja
     return normalize_acronyms_for_tts(final_text)
 
 
@@ -371,13 +468,13 @@ def _collect_block_audio_tasks(
 
     for ex in block.exercises:
         if ex.type == "cloze_choice":
-            _add(f"ex_{ex.id}", normalize_acronyms_for_tts(ex.audioJa), "female")
+            _add(f"ex_{ex.id}", prepare_plain_tts_text(ex.audioJa), "female")
         elif ex.type == "word_bank":
             _add(f"ex_{ex.id}", prepare_tts_text(ex.targetJa, ex.targetRuby), "female")
         elif ex.type == "dialogue_reply":
             for c_idx, turn in enumerate(ex.contextLines, start=1):
-                _add(f"ex_{ex.id}_ctx{c_idx}", normalize_acronyms_for_tts(turn.ja), turn.voice)
-            _add(f"ex_{ex.id}", normalize_acronyms_for_tts(ex.answer or ex.audioJa), "male")
+                _add(f"ex_{ex.id}_ctx{c_idx}", prepare_plain_tts_text(turn.ja), turn.voice)
+            _add(f"ex_{ex.id}", prepare_plain_tts_text(ex.answer or ex.audioJa), "male")
 
     return tasks
 
@@ -392,7 +489,7 @@ def collect_audio_tasks(
     seen_ids: set[str] = set()
 
     # Daily lesson Japanese subtitle audio (shared across tiers)
-    sub_text = normalize_acronyms_for_tts((lesson.subtitleJa or "").strip())
+    sub_text = prepare_plain_tts_text(lesson.subtitleJa or "")
     if sub_text:
         v_name = TTS_VOICES[DEFAULT_TTS_VOICE]
         tasks.append(
@@ -411,7 +508,7 @@ def collect_audio_tasks(
     if lesson.tiers:
         for tier_key, tier_block in lesson.tiers.items():
             pref = _TIER_AUDIO_PREFIX.get(tier_key, f"{tier_key}_")
-            tier_sub = normalize_acronyms_for_tts((tier_block.subtitleJa or "").strip())
+            tier_sub = prepare_plain_tts_text(tier_block.subtitleJa or "")
             if tier_sub and (tier_sub != sub_text or pref):
                 sub_id = f"{pref}subtitle"
                 if sub_id not in seen_ids:

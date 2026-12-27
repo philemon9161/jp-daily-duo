@@ -2,11 +2,12 @@
 
 Pipeline stages:
 1. Local Python: fetch_candidates.py (70/20/10 RSS sources, round-robin + negative filter + 7d recent titles + 365d vocab + 60d grammar dedup)
-2. Researcher Subagent (model="flash"): pick topic tightly aligned with today's category & avoiding recent 7d topical angles + plan 3-tier Can-do goals
+2. Researcher Subagent (default model="Gemini Hydrogen (Medium)"): pick topic tightly aligned with today's category & avoiding recent 7d topical angles + plan 3-tier Can-do goals
 3. Parallel 3-Tier Authoring & Verification (`beginner` N5 / `intermediate` N5-N4 / `advanced` N5-N3):
    - Author Core Subagent (6-9 vocab, 2-3 grammar, 6-9 examples, reading, dialogue)
    - Author Practice Subagent (4 listening, 2 multi-blank writing, 6 exercises)
    - Local Hard Validator + Independent Proofreader + Revise loop (up to max_revise_rounds)
+   - Dedicated Translator Subagent (信・雅・達 zh_TW polishing)
 4. Assemble unified v3.2 DailyLesson (root synced with `intermediate` + `tiers` containing all 3 tiers) & run final full-lesson validation
 5. Local Python: tts_builder.py (edge-tts Nanami/Keita MP3 for all 3 tiers, including dialogue_reply context turns)
 6. Local Python: build_site_data.py (compile static v3.2 JS bundles + update 365d/60d histories + index.html version)
@@ -55,7 +56,8 @@ author_practice_sys = (prompts_dir / "author_practice.md").read_text(encoding="u
 proofreader_sys = (prompts_dir / "proofreader.md").read_text(encoding="utf-8")
 revise_sys = (prompts_dir / "revise.md").read_text(encoding="utf-8")
 translator_sys = (prompts_dir / "translator.md").read_text(encoding="utf-8")
-translator_model = str(args.get("translator_model", "pro"))
+agent_model = str(args.get("agent_model", "Gemini Hydrogen (Medium)"))
+translator_model = str(args.get("translator_model", agent_model))
 
 
 def run_uv(cmd_args):
@@ -166,7 +168,7 @@ async def _run_daily_workflow():
         ),
         schema={"type": "object"},
         role=f"Researcher ({lesson_date} {category_code})",
-        model="flash",
+        model=agent_model,
     )
     (work_dir / f"{lesson_date}_research.json").write_text(
         json.dumps(research_brief, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -214,7 +216,7 @@ async def _run_daily_workflow():
             ),
             schema={"type": "object"},
             role=f"Author Core [{diff_key}]",
-            model="flash",
+            model=agent_model,
         )
         (work_dir / f"{lesson_date}_{diff_key}_core.json").write_text(
             json.dumps(core_draft, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -230,7 +232,7 @@ async def _run_daily_workflow():
             ),
             schema={"type": "object"},
             role=f"Author Practice [{diff_key}]",
-            model="flash",
+            model=agent_model,
         )
 
         tier_lesson = dict(core_draft)
@@ -279,7 +281,7 @@ async def _run_daily_workflow():
                     ),
                     schema={"type": "object"},
                     role=f"Revise Hard [{diff_key} R{attempt + 1}]",
-                    model="flash",
+                    model=agent_model,
                 )
                 continue
 
@@ -311,7 +313,7 @@ async def _run_daily_workflow():
                     "required": ["verdict", "summaryZh", "issues"],
                 },
                 role=f"Proofreader [{diff_key} R{attempt}]",
-                model="flash",
+                model=agent_model,
             )
             (work_dir / f"{lesson_date}_{diff_key}_review.json").write_text(
                 json.dumps(review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -335,7 +337,7 @@ async def _run_daily_workflow():
                 ),
                 schema={"type": "object"},
                 role=f"Revise Proofreader [{diff_key} R{attempt + 1}]",
-                model="flash",
+                model=agent_model,
             )
 
         if not approved:

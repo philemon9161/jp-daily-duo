@@ -3,7 +3,7 @@
 Usage (via run_workflow Args):
 - date: "2026-12-23" (single date) or dates: ["2026-12-15", ...]
 - preview_only: True (default True for safety: writes preview JSON + markdown diff under pipeline/work/ without overwriting raw lessons)
-- translator_model: "pro" (default "pro"; can override if needed)
+- translator_model: "Gemini Hydrogen (Medium)" (default; can override if needed)
 - rebuild_site: True (only used when preview_only=False)
 """
 
@@ -41,7 +41,7 @@ if not target_dates:
     target_dates = [single]
 
 preview_only = bool(args.get("preview_only", True))
-translator_model = str(args.get("translator_model", "pro"))
+translator_model = str(args.get("translator_model", "Gemini Hydrogen (Medium)"))
 rebuild_site = bool(args.get("rebuild_site", True))
 
 

@@ -36,6 +36,39 @@ class TestV3BuildAndTts(unittest.TestCase):
         self.assertIn("かべに", aligned_kabe)
         self.assertIn("えがきました", aligned_kabe)
 
+    def test_prepare_tts_text_preserves_context_kanji_and_fixes_compound_readings(self) -> None:
+        # Must NOT turn 家に着いて -> 家について, その場で -> そのばで, or 入り口 -> いり口
+        ja_nabe = "家に着いてからは、温かい鍋を食べながら、お気に入りの紙の漫画雑誌を二人で順番にめくりました。"
+        ruby_nabe = "家《いえ》に着《つ》いてからは、温《あたた》かい鍋《なべ》を食《た》べながら、お気《き》に入《い》りの紙《かみ》の漫画雑誌《まんがざっし》を二人《ふたり》で順番《じゅんばん》にめくりました。"
+        aligned_nabe = prepare_tts_text(ja_nabe, ruby_nabe)
+        self.assertIn("家に着いて", aligned_nabe)
+        self.assertIn("温かい鍋", aligned_nabe)
+        self.assertIn("お気に入りの", aligned_nabe)
+        self.assertIn("ふたりで", aligned_nabe)
+
+        ja_ba = "彼はその場ですぐ丁寧に返事をしました。"
+        ruby_ba = "彼《かれ》はその場《ば》ですぐ丁寧《ていねい》に返事《へんじ》をしました。"
+        self.assertIn("その場で", prepare_tts_text(ja_ba, ruby_ba))
+
+        ja_entry = "大きな入り口から、ゆっくり中に入ります。"
+        ruby_entry = "大《おお》きな入《い》り口《ぐち》から、ゆっくり中《なか》に入《はい》ります。"
+        self.assertIn("入り口", prepare_tts_text(ja_entry, ruby_entry))
+
+        # Must catch multi-morpheme SudachiPy disagreements (休館日, 一杯, 一皿, 九時)
+        ja_kyukan = "食後は美術館の休館日を調べて、年末年始に冬のキャンプと温泉へ行くつもりだと話しました。"
+        ruby_kyukan = "食後《しょくご》は美術館《びじゅつかん》の休館日《きゅうかんび》を調《しら》べて、年末年始《ねんまつねんし》に冬《ふゆ》のキャンプと温泉《おんせん》へ行《い》くつもりだと話《はな》しました。"
+        aligned_kyukan = prepare_tts_text(ja_kyukan, ruby_kyukan)
+        self.assertIn("きゅうかんび", aligned_kyukan)
+        self.assertIn("行くつもり", aligned_kyukan)
+
+        ja_ippai = "最初の一杯は、ノンアルコールの梅酒にします。"
+        ruby_ippai = "最《さい》初《しょ》の一《いっ》杯《ぱい》は、ノンアルコールの梅《うめ》酒《しゅ》にします。"
+        self.assertIn("いっぱい", prepare_tts_text(ja_ippai, ruby_ippai))
+
+        ja_kuji = "休みの日は、九時から五時まで見る時間があります。"
+        ruby_kuji = "休《やす》みの日《ひ》は、九《く》時《じ》から五《ご》時《じ》まで見《み》る時《じ》間《かん》があります。"
+        self.assertIn("くじから", prepare_tts_text(ja_kuji, ruby_kuji))
+
     def test_prepare_grammar_pattern_tts_resolves_polyphonic_kata(self) -> None:
         self.assertEqual(
             prepare_grammar_pattern_tts("～方", "動詞ます形（去ます）＋方（かた）"),

@@ -42,6 +42,10 @@ from pipeline.schemas import DailyLesson, HistoryGrammarFile, HistoryVocabFile
 # ---------------------------------------------------------------------------
 _JP_QUOTE_RE = re.compile(r"「[^「」]*」|『[^『』]*』")
 _HIRAGANA_RE = re.compile(r"[\u3041-\u3096]")
+_RUBY_UNIT_RE = re.compile(
+    r"([0-9０-９]*[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff々〆〇ヶ]+)《([^《》]+)》"
+)
+_BARE_KANJI_RE = re.compile(r"[\u4e00-\u9fff]")
 _PUNCT_SPACE_RE = re.compile(
     r"[\s\u3000、。，．！？!?「」『』【】（）()\[\]・…―—–\-～〜~：:;；\"'‘’“”,.　]+"
 )
@@ -502,6 +506,70 @@ def _iter_zh_fields(lesson: dict[str, Any]) -> list[tuple[str, str, bool]]:
     return fields
 
 
+def _iter_ruby_items(lesson: DailyLesson) -> list[tuple[str, str, str | None, str]]:
+    """Return (field_path, ja_text, kana_text_or_none, ruby_text) for all ruby-annotated fields."""
+    items: list[tuple[str, str, str | None, str]] = []
+    for prefix, block in _iter_lesson_blocks(lesson):
+        tag = f"{prefix}." if prefix else ""
+        for v in block.vocab:
+            items.append((f"{tag}vocab.{v.id}.ruby", v.word, v.reading, v.ruby))
+        for g in block.grammar:
+            items.append((f"{tag}grammar.{g.id}.demoRuby", g.demoJa, g.demoKana, g.demoRuby))
+            if g.contrast:
+                for m_idx, cex in enumerate(g.contrast.mainExamples or []):
+                    items.append((f"{tag}grammar.{g.id}.contrast.mainExamples[{m_idx}].ruby", cex.ja, cex.kana, cex.ruby))
+                for t_idx, cex in enumerate(g.contrast.targetExamples or []):
+                    items.append((f"{tag}grammar.{g.id}.contrast.targetExamples[{t_idx}].ruby", cex.ja, cex.kana, cex.ruby))
+        for ex_item in block.examples:
+            items.append((f"{tag}examples.{ex_item.id}.ruby", ex_item.ja, ex_item.kana, ex_item.ruby))
+        items.append((f"{tag}reading.titleRuby", block.reading.titleJa, None, block.reading.titleRuby))
+        for sent in block.reading.sentences:
+            items.append((f"{tag}reading.{sent.id}.ruby", sent.ja, sent.kana, sent.ruby))
+        for line in block.dialogue:
+            items.append((f"{tag}dialogue.{line.id}.ruby", line.ja, line.kana, line.ruby))
+        for lt in block.listeningTasks:
+            if lt.type == "listening_cloze":
+                items.append((f"{tag}listeningTasks.{lt.id}.audioRuby", lt.audioJa, lt.audioKana, lt.audioRuby))
+            elif lt.type == "audio_word_bank":
+                items.append((f"{tag}listeningTasks.{lt.id}.targetRuby", lt.targetJa, lt.targetKana, lt.targetRuby))
+        for wt in block.writingTasks:
+            items.append((f"{tag}writingTasks.{wt.id}.modelRuby", wt.modelJa, wt.modelKana, wt.modelRuby))
+        for ex in block.exercises:
+            if ex.type == "word_bank":
+                items.append((f"{tag}exercises.{ex.id}.targetRuby", ex.targetJa, ex.targetKana, ex.targetRuby))
+    return items
+
+
+def _check_ruby_integrity(lesson: DailyLesson) -> list[str]:
+    """Validate that all kanji in `ruby` have furigana and expanded ruby matches `kana`."""
+    errors: list[str] = []
+    for field_path, ja, kana, ruby in _iter_ruby_items(lesson):
+        if not ruby:
+            continue
+        # 1. No bare kanji left unannotated inside ruby
+        stripped = _RUBY_UNIT_RE.sub("", ruby)
+        stripped = re.sub(r"《[^《》]*》", "", stripped)
+        bare = _BARE_KANJI_RE.findall(stripped)
+        if bare:
+            errors.append(
+                f"{field_path}: 振假名漏標漢字 {''.join(bare)!r}（ruby={ruby!r}）"
+            )
+            continue
+
+        # 2. Expanded ruby reading must match `kana` when no ASCII/digits are present
+        if kana and not _ASCII_ALNUM_RE.search(ja):
+            expanded = _RUBY_UNIT_RE.sub(lambda m: m.group(2), ruby)
+            expanded = re.sub(r"《[^《》]*》", "", expanded)
+            n_exp = normalize_kana_for_compare(expanded).replace("は", "わ").replace("へ", "え")
+            n_kana = normalize_kana_for_compare(kana).replace("は", "わ").replace("へ", "え")
+            if n_exp and n_kana and n_exp != n_kana:
+                errors.append(
+                    f"{field_path}: 振假名展開讀音與 kana 不一致（可能漏送假名或誤標）；"
+                    f"ruby展開={n_exp!r}，kana={n_kana!r}（ruby={ruby!r}）"
+                )
+    return errors
+
+
 def _iter_ja_kana_pairs(lesson: DailyLesson) -> list[tuple[str, str, str]]:
     """Return (field_path, ja_text, kana_text) pairs for SudachiPy reading cross-check."""
     pairs: list[tuple[str, str, str]] = []
@@ -664,7 +732,11 @@ def validate_lesson_dict(
                     "疑為語種漂移；日文舉例請用「」括起，說明文字請用台灣繁體中文。"
                 )
 
-    # 4. SudachiPy reading cross-check & polyphonic notes
+    # 4. Ruby completeness & ruby-vs-kana consistency check
+    if lesson_model is not None:
+        hard_errors.extend(_check_ruby_integrity(lesson_model))
+
+    # 5. SudachiPy reading cross-check & polyphonic notes
     tokenizer, split_mode = _get_sudachi()
     sudachi_ok = tokenizer is not None
     if lesson_model is not None and sudachi_ok:
