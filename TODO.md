@@ -2,7 +2,7 @@
 
 > 最後更新：2026-12-27（v3.5.1）  
 > 線上網址：https://philemon9161.github.io/jp-daily-duo/  
-> 最新版本：v3.5.1（建立 Antigravity 每日 21:00 台北時區自動產課排程；`workflow_daily.py`／`fetch_candidates.py` 新增 `today`／`tomorrow` 動態日期解析與 `skip_if_exists=True` 冪等防重機制）
+> 最新版本：v3.5.1（`workflow_daily.py`／`fetch_candidates.py` 支援 `today`／`tomorrow` 動態日期解析與 `skip_if_exists=True` 冪等防重機制；已取消每日背景自動產課排程，改回手動產課）
 
 ---
 
@@ -53,10 +53,10 @@
 ## 三、已完成事項
 
 ### v3.5.1（2026-12-27）
-- [x] **1. 建立「每日自動產出明天課程」Antigravity 背景自動化排程（含防漏防重）**：
+- [x] **1. 新增手動產課防重與動態日期工具（並取消原每日背景自動產課排程）**：
   - 於 `pipeline/config.py` 新增 `resolve_target_date()`（支援 `today`／`tomorrow` 台北時區與明確 `YYYY-MM-DD`），同步整合至 `pipeline/fetch_candidates.py` 與 `pipeline/workflow_daily.py`。
-  - 於 `pipeline/workflow_daily.py` 新增 Phase 0 `skip_if_exists=True` 冪等防重檢查（既有課程直接略過，不覆蓋亦不浪費額度），並將主流程包裝為 `async def _run_daily_workflow()` 以支援 early return；補齊 `tests/test_daily_schedule_helpers.py` 單元測試並實測 `today`／`tomorrow` 冪等略過與週日 `review` 模式。
-  - 建立背景排程自動化 **`日々日本語 每日課程自動產出`**（`jp-daily-duo-lesson-sync`，`CRON_TZ=Asia/Taipei 0 21 * * *`），每日依序檢查今天＋明天並呼叫 `workflow_daily.py`（`auto_push: true`），已寫入最小必要 `agent_permissions` 並待使用者於卡片點擊 **Enable** 啟用。
+  - 於 `pipeline/workflow_daily.py` 新增 Phase 0 `skip_if_exists=True` 冪等防重檢查（既有課程直接略過，不覆蓋亦不浪費額度），並將主流程包裝為 `async def _run_daily_workflow()` 以支援 early return；補齊 `tests/test_daily_schedule_helpers.py` 單元測試。
+  - **已取消背景排程自動產課功能**：刪除 Antigravity 背景排程 `jp-daily-duo-lesson-sync`（`日々日本語 每日課程自動產出`）與排程專用輔助腳本 `pipeline/daily_cli.py`／`tests/test_daily_cli.py`，改回手動產課。
 
 ### v3.5（2026-12-23）
 - [x] **1. 修正單字發音重音異常（`期限`、`意見` 等同音詞重音跑掉）**：於 `pipeline/tts_builder.py` 新增 `prepare_vocab_tts_text()`（預設保留無歧義漢字原詞讓 `edge-tts` 維持標準東京腔高低音調，僅於多音字黑名單或 SudachiPy 讀音不一致時退回純假名 `reading`），同步套用至 `pipeline/build_vocab_challenge.py`，並批次重錄既有 12 課與單字挑戰受影響之單字 MP3。
