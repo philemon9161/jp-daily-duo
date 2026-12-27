@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-27T18:35:11+08:00",
+  "updatedAt": "2026-12-27T22:37:25+08:00",
   "entries": [
     {
       "date": "2026-12-15",
@@ -19,6 +19,23 @@
       "titleZh": "職場禮儀：上司給建議時的得體回話",
       "tierCatalogIds": {},
       "catalogIds": []
+    },
+    {
+      "date": "2026-12-29",
+      "week": "2026-W53",
+      "subTopic": "travel",
+      "selectionMode": "catalog",
+      "titleZh": "空手玩日本！飯店行李宅配寄送指南",
+      "tierCatalogIds": {
+        "beginner": "wt-trv-beg-04",
+        "intermediate": "wt-trv-int-04",
+        "advanced": "wt-trv-adv-04"
+      },
+      "catalogIds": [
+        "wt-trv-int-04",
+        "wt-trv-beg-04",
+        "wt-trv-adv-04"
+      ]
     }
   ]
 }

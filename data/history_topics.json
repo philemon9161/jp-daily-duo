@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-27T18:35:11+08:00",
+  "updatedAt": "2026-12-27T22:37:25+08:00",
   "entries": [
     {
       "date": "2026-12-15",
@@ -195,6 +195,22 @@
       "subTopic": null,
       "selectionMode": "catalog",
       "catalogIds": []
+    },
+    {
+      "date": "2026-12-29",
+      "week": "2026-W53",
+      "categoryCode": "work_travel",
+      "titleZh": "空手玩日本！飯店行李宅配寄送指南",
+      "subtitleJa": "ホテルから空港・次宿への荷物宅配サービス",
+      "titleKey": "ホテルから空港次宿への荷物宅配サービス",
+      "urls": [],
+      "subTopic": "travel",
+      "selectionMode": "catalog",
+      "catalogIds": [
+        "wt-trv-int-04",
+        "wt-trv-beg-04",
+        "wt-trv-adv-04"
+      ]
     }
   ]
 }

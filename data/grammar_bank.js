@@ -10446,5 +10446,922 @@ window.JP_V3_GRAMMAR = [
         "audioPath": "data/audio/2026-12-28/adv_example_E08.mp3"
       }
     ]
+  },
+  {
+    "id": "g-wa-doko-desu-ka",
+    "pattern": "～はどこですか",
+    "tier": "core",
+    "level": "N5",
+    "connection": "名詞（地點・設施）＋「はどこですか」",
+    "meaning": "……在哪裡？",
+    "nuance": "語氣自然禮貌，適合日常向店員、站務員或路人問路；若想更客氣或詢問方向，可改用「～はどちらですか」。",
+    "patternAudioPath": "data/audio/2026-12-29/beg_grammar_g-wa-doko-desu-ka_pattern.mp3",
+    "demoJa": "すみません、駅の出口はどこですか。",
+    "demoKana": "すみません、えきのでぐちはどこですか。",
+    "demoRuby": "すみません、駅《えき》の出口《でぐち》はどこですか。",
+    "demoZh": "不好意思，請問車站的出口在哪裡？",
+    "demoAudioPath": "data/audio/2026-12-29/beg_grammar_g-wa-doko-desu-ka_demo.mp3",
+    "contrast": {
+      "target": "～はどちらですか",
+      "difference": "「～はどこですか」是一般禮貌地詢問地點；「～はどちらですか」語氣更加客氣，也能用來詢問「方向」，在向站務員、店員或陌生人問路時特別好用。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "トイレはどこですか。",
+          "kana": "トイレはどこですか。",
+          "ruby": "トイレはどこですか。",
+          "zh": "請問洗手間在哪裡？",
+          "audioPath": "data/audio/2026-12-29/beg_grammar_g-wa-doko-desu-ka_cmain1.mp3"
+        },
+        {
+          "ja": "この駅の地図はどこですか。",
+          "kana": "このえきのちずはどこですか。",
+          "ruby": "この駅《えき》の地図《ちず》はどこですか。",
+          "zh": "請問這個車站的地圖在哪裡？",
+          "audioPath": "data/audio/2026-12-29/beg_grammar_g-wa-doko-desu-ka_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "すみません、エレベーターはどちらですか。",
+          "kana": "すみません、エレベーターはどちらですか。",
+          "ruby": "すみません、エレベーターはどちらですか。",
+          "zh": "不好意思，請問電梯在哪邊？",
+          "audioPath": "data/audio/2026-12-29/beg_grammar_g-wa-doko-desu-ka_ctarget1.mp3"
+        },
+        {
+          "ja": "駅の南口はどちらですか。",
+          "kana": "えきのみなみぐちはどちらですか。",
+          "ruby": "駅《えき》の南口《みなみぐち》はどちらですか。",
+          "zh": "請問車站的南口在哪邊？",
+          "audioPath": "data/audio/2026-12-29/beg_grammar_g-wa-doko-desu-ka_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01"
+    ],
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "すみません、駅の出口はどこですか。",
+        "kana": "すみません、えきのでぐちはどこですか。",
+        "ruby": "すみません、駅《えき》の出口《でぐち》はどこですか。",
+        "zh": "不好意思，請問車站的出口在哪裡？",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-eki",
+          "v-deguchi"
+        ],
+        "grammarIds": [
+          "g-wa-doko-desu-ka"
+        ],
+        "audioPath": "data/audio/2026-12-29/beg_example_E01.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-o-idou",
+    "pattern": "～を（移動の場所）",
+    "tier": "core",
+    "level": "N5",
+    "connection": "名詞（道路・轉角・紅綠燈等）＋「を」＋移動動詞",
+    "meaning": "沿著……／在……（轉彎）／過……（移動路徑）",
+    "nuance": "此處的「を」不表受詞，而是標示移動所經過的路徑、轉彎點或穿越處，與表示靜態動作場所的「で」有所區分。",
+    "patternAudioPath": "data/audio/2026-12-29/beg_grammar_g-o-idou_pattern.mp3",
+    "demoJa": "次の角を右に曲がります。",
+    "demoKana": "つぎのかどをみぎにまがります。",
+    "demoRuby": "次《つぎ》の角《かど》を右《みぎ》に曲《ま》がります。",
+    "demoZh": "在下一個轉角右轉。",
+    "demoAudioPath": "data/audio/2026-12-29/beg_grammar_g-o-idou_demo.mp3",
+    "contrast": {
+      "target": "～で（動作の場所）",
+      "difference": "「～を」搭配「行きます」「曲がります」「渡ります」等移動動詞時，表示移動所經過的路徑或轉彎、穿越的地點；「～で」則用於一般動作發生的場所（如喝咖啡、買東西）。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "この道をまっすぐ行きます。",
+          "kana": "このみちをまっすぐいきます。",
+          "ruby": "この道《みち》をまっすぐ行《い》きます。",
+          "zh": "沿著這條路直走。",
+          "audioPath": "data/audio/2026-12-29/beg_grammar_g-o-idou_cmain1.mp3"
+        },
+        {
+          "ja": "あそこの信号を渡ります。",
+          "kana": "あそこのしんごうをわたります。",
+          "ruby": "あそこの信号《しんごう》を渡《わた》ります。",
+          "zh": "過那邊的紅綠燈。",
+          "audioPath": "data/audio/2026-12-29/beg_grammar_g-o-idou_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "駅のカフェでコーヒーを飲みます。",
+          "kana": "えきのカフェでコーヒーをのみます。",
+          "ruby": "駅《えき》のカフェでコーヒーを飲《の》みます。",
+          "zh": "在車站的咖啡廳喝咖啡。",
+          "audioPath": "data/audio/2026-12-29/beg_grammar_g-o-idou_ctarget1.mp3"
+        },
+        {
+          "ja": "コンビニで水を買います。",
+          "kana": "コンビニでみずをかいます。",
+          "ruby": "コンビニで水《みず》を買《か》います。",
+          "zh": "在便利商店買水。",
+          "audioPath": "data/audio/2026-12-29/beg_grammar_g-o-idou_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E04",
+      "E05",
+      "E07",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "この道をまっすぐ行きます。",
+        "kana": "このみちをまっすぐいきます。",
+        "ruby": "この道《みち》をまっすぐ行《い》きます。",
+        "zh": "沿著這條路直走。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-massugu"
+        ],
+        "grammarIds": [
+          "g-o-idou"
+        ],
+        "audioPath": "data/audio/2026-12-29/beg_example_E03.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "次の角を右に曲がります。",
+        "kana": "つぎのかどをみぎにまがります。",
+        "ruby": "次《つぎ》の角《かど》を右《みぎ》に曲《ま》がります。",
+        "zh": "在下一個轉角右轉。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-kado",
+          "v-magaru"
+        ],
+        "grammarIds": [
+          "g-o-idou"
+        ],
+        "audioPath": "data/audio/2026-12-29/beg_example_E04.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "あそこの信号を渡ります。",
+        "kana": "あそこのしんごうをわたります。",
+        "ruby": "あそこの信号《しんごう》を渡《わた》ります。",
+        "zh": "過那邊的紅綠燈。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-shingo",
+          "v-wataru"
+        ],
+        "grammarIds": [
+          "g-o-idou"
+        ],
+        "audioPath": "data/audio/2026-12-29/beg_example_E05.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "次の信号を左に曲がりますか。",
+        "kana": "つぎのしんごうをひだりにまがりますか。",
+        "ruby": "次《つぎ》の信号《しんごう》を左《ひだり》に曲《ま》がりますか。",
+        "zh": "是在下一個紅綠燈左轉嗎？",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-shingo",
+          "v-magaru"
+        ],
+        "grammarIds": [
+          "g-o-idou"
+        ],
+        "audioPath": "data/audio/2026-12-29/beg_example_E07.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "どの道をまっすぐ行きますか。",
+        "kana": "どのみちをまっすぐいきますか。",
+        "ruby": "どの道《みち》をまっすぐ行《い》きますか。",
+        "zh": "請問要沿著哪一條路直走呢？",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-massugu"
+        ],
+        "grammarIds": [
+          "g-dono-noun",
+          "g-o-idou"
+        ],
+        "audioPath": "data/audio/2026-12-29/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-dono-noun",
+    "pattern": "どの＋名詞",
+    "tier": "support",
+    "level": "N5",
+    "connection": "「どの」＋名詞",
+    "meaning": "哪一個……",
+    "nuance": "用於三個以上的選項中指定「哪一個」，屬於連體詞，後方必須緊接名詞，不可單獨作主語或直接接「ですか」。",
+    "patternAudioPath": "data/audio/2026-12-29/beg_grammar_g-dono-noun_pattern.mp3",
+    "demoJa": "カフェへはどの出口が近いですか。",
+    "demoKana": "カフェへはどのでぐちがちかいですか。",
+    "demoRuby": "カフェへはどの出口《でぐち》が近《ちか》いですか。",
+    "demoZh": "去咖啡廳走哪個出口比較近呢？",
+    "demoAudioPath": "data/audio/2026-12-29/beg_grammar_g-dono-noun_demo.mp3",
+    "contrast": {
+      "target": "どんな＋名詞",
+      "difference": "「どの＋名詞」是在三個以上的具體選項中詢問「哪一個」；「どんな＋名詞」則是詢問事物的性質、種類或特色，意為「什麼樣的……」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "どの道が近いですか。",
+          "kana": "どのみちがちかいですか。",
+          "ruby": "どの道《みち》が近《ちか》いですか。",
+          "zh": "請問哪一條路比較近？",
+          "audioPath": "data/audio/2026-12-29/beg_grammar_g-dono-noun_cmain1.mp3"
+        },
+        {
+          "ja": "どのバスに乗りますか。",
+          "kana": "どのバスにのりますか。",
+          "ruby": "どのバスに乗《の》りますか。",
+          "zh": "請問要搭哪一班公車？",
+          "audioPath": "data/audio/2026-12-29/beg_grammar_g-dono-noun_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "どんなカフェですか。",
+          "kana": "どんなカフェですか。",
+          "ruby": "どんなカフェですか。",
+          "zh": "那是什麼樣的咖啡廳呢？",
+          "audioPath": "data/audio/2026-12-29/beg_grammar_g-dono-noun_ctarget1.mp3"
+        },
+        {
+          "ja": "駅の近くにどんなお店がありますか。",
+          "kana": "えきのちかくにどんなおみせがありますか。",
+          "ruby": "駅《えき》の近《ちか》くにどんなお店《みせ》がありますか。",
+          "zh": "車站附近有什麼樣的店家呢？",
+          "audioPath": "data/audio/2026-12-29/beg_grammar_g-dono-noun_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "カフェへはどの出口が近いですか。",
+        "kana": "カフェへはどのでぐちがちかいですか。",
+        "ruby": "カフェへはどの出口《でぐち》が近《ちか》いですか。",
+        "zh": "去咖啡廳走哪個出口比較近呢？",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-deguchi"
+        ],
+        "grammarIds": [
+          "g-dono-noun"
+        ],
+        "audioPath": "data/audio/2026-12-29/beg_example_E02.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "どの道をまっすぐ行きますか。",
+        "kana": "どのみちをまっすぐいきますか。",
+        "ruby": "どの道《みち》をまっすぐ行《い》きますか。",
+        "zh": "請問要沿著哪一條路直走呢？",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-massugu"
+        ],
+        "grammarIds": [
+          "g-dono-noun",
+          "g-o-idou"
+        ],
+        "audioPath": "data/audio/2026-12-29/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-madeni",
+    "pattern": "～までに",
+    "tier": "core",
+    "level": "N4",
+    "connection": "時間名詞／動詞辭書形 ＋ までに",
+    "meaning": "在……之前（截止期限）",
+    "nuance": "用來標示必須完成某個動作的最後期限，常見於收件截止、寄達時間、退房或交件等實務場合。",
+    "patternAudioPath": "data/audio/2026-12-29/grammar_g-madeni_pattern.mp3",
+    "demoJa": "明日の正午までにホテルに着くように送ります。",
+    "demoKana": "あしたのしょうごまでにホテルにつくようにおくります。",
+    "demoRuby": "明日《あした》の正午《しょうご》までにホテルに着《つ》くように送《おく》ります。",
+    "demoZh": "我會寄出，好讓行李在明天中午之前送到飯店。",
+    "demoAudioPath": "data/audio/2026-12-29/grammar_g-madeni_demo.mp3",
+    "contrast": {
+      "target": "～まで",
+      "difference": "「～までに」表示動作必須在某個截止時間點前完成（一次性完成期限）；「～まで」則表示某個狀態或動作一直持續到該時間點為止。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "チェックアウトの十時までに荷物をまとめます。",
+          "kana": "チェックアウトのじゅうじまでににもつをまとめます。",
+          "ruby": "チェックアウトの十時《じゅうじ》までに荷物《にもつ》をまとめます。",
+          "zh": "我會在十點退房之前把行李整理好。",
+          "audioPath": "data/audio/2026-12-29/grammar_g-madeni_cmain1.mp3"
+        },
+        {
+          "ja": "金曜日の夕方までに伝票を出してください。",
+          "kana": "きんようびのゆうがたまでにでんぴょうをだしてください。",
+          "ruby": "金曜日《きんようび》の夕方《ゆうがた》までに伝票《でんぴょう》を出《だ》してください。",
+          "zh": "請在星期五傍晚之前繳交託運單。",
+          "audioPath": "data/audio/2026-12-29/grammar_g-madeni_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "夕方の五時までホテルで荷物を預かってもらえます。",
+          "kana": "ゆうがたのごじまでホテルでにもつをあずかってもらえます。",
+          "ruby": "夕方《ゆうがた》の五時《ごじ》までホテルで荷物《にもつ》を預《あず》かってもらえます。",
+          "zh": "飯店可以幫忙保管行李到傍晚五點為止。",
+          "audioPath": "data/audio/2026-12-29/grammar_g-madeni_ctarget1.mp3"
+        },
+        {
+          "ja": "飛行機が出るまで空港のカフェで休みます。",
+          "kana": "ひこうきがでるまでくうこうのカフェでやすみます。",
+          "ruby": "飛行機《ひこうき》が出《で》るまで空港《くうこう》のカフェで休《やす》みます。",
+          "zh": "在飛機起飛之前，我會一直在機場的咖啡廳休息。",
+          "audioPath": "data/audio/2026-12-29/grammar_g-madeni_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "午前十時までに荷物を預ければ、明日の夕方に着きますか。",
+        "kana": "ごぜんじゅうじまでににもつをあずければ、あしたのゆうがたにつきますか。",
+        "ruby": "午前《ごぜん》十時《じゅうじ》までに荷物《にもつ》を預《あず》ければ、明日《あした》の夕方《ゆうがた》に着《つ》きますか。",
+        "zh": "如果在上午十點前交寄行李，明天傍晚會送到嗎？",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-nimotsu",
+          "v-azukeru",
+          "v-tsuku"
+        ],
+        "grammarIds": [
+          "g-madeni"
+        ],
+        "audioPath": "data/audio/2026-12-29/example_E01.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "出発の二日前までに出せば、空港で受け取れるでしょうか。",
+        "kana": "しゅっぱつのふつかまえまでにだせば、くうこうでうけとれるでしょうか。",
+        "ruby": "出発《しゅっぱつ》の二日前《ふつかまえ》までに出《だ》せば、空港《くうこう》で受《う》け取《と》れるでしょうか。",
+        "zh": "請問在出發兩天前寄出的話，能在機場領取嗎？",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-kuukou",
+          "v-uketoru"
+        ],
+        "grammarIds": [
+          "g-madeni",
+          "g-deshouka"
+        ],
+        "audioPath": "data/audio/2026-12-29/example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-deshouka",
+    "pattern": "～でしょうか",
+    "tier": "core",
+    "level": "N4",
+    "connection": "普通形（名詞・な形容詞去「だ」）＋ でしょうか",
+    "meaning": "請問……嗎？（委婉禮貌詢問）",
+    "nuance": "在向不熟的對象或飯店、店員詢問資訊與確認事項時使用，展現柔和有禮的態度。",
+    "patternAudioPath": "data/audio/2026-12-29/grammar_g-deshouka_pattern.mp3",
+    "demoJa": "伝票の書き方はこれで合っているでしょうか。",
+    "demoKana": "でんぴょうのかきかたはこれであっているでしょうか。",
+    "demoRuby": "伝票《でんぴょう》の書《か》き方《かた》はこれで合《あ》っているでしょうか。",
+    "demoZh": "請問託運單這樣填寫對嗎？",
+    "demoAudioPath": "data/audio/2026-12-29/grammar_g-deshouka_demo.mp3",
+    "contrast": {
+      "target": "～ですか",
+      "difference": "「～でしょうか」比「～ですか」語氣更委婉客氣，降低直接發問的壓迫感，特別適合在飯店櫃檯、餐廳或車站向服務人員詢問規定與費用；「～ですか」則是一般禮貌疑問句，語氣較直接。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "大きい荷物でも送れるでしょうか。",
+          "kana": "おおきいにもつでもおくれるでしょうか。",
+          "ruby": "大《おお》きい荷物《にもつ》でも送《おく》れるでしょうか。",
+          "zh": "請問大型行李也能寄送嗎？",
+          "audioPath": "data/audio/2026-12-29/grammar_g-deshouka_cmain1.mp3"
+        },
+        {
+          "ja": "受け取りの場所はどこでしょうか。",
+          "kana": "うけとりのばしょはどこでしょうか。",
+          "ruby": "受《う》け取《と》りの場所《ばしょ》はどこでしょうか。",
+          "zh": "請問領取的地點在哪裡呢？",
+          "audioPath": "data/audio/2026-12-29/grammar_g-deshouka_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "この電車は空港へ行きますか。",
+          "kana": "このでんしゃはくうこうへいきますか。",
+          "ruby": "この電車《でんしゃ》は空港《くうこう》へ行《い》きますか。",
+          "zh": "這班電車有到機場嗎？",
+          "audioPath": "data/audio/2026-12-29/grammar_g-deshouka_ctarget1.mp3"
+        },
+        {
+          "ja": "ホテルの受付は二階ですか。",
+          "kana": "ホテルのうけつけはにかいですか。",
+          "ruby": "ホテルの受付《うけつけ》は二階《にかい》ですか。",
+          "zh": "飯店的櫃檯在二樓嗎？",
+          "audioPath": "data/audio/2026-12-29/grammar_g-deshouka_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E05"
+    ],
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "すみません、このスーツケースを空港まで送る料金はいくらでしょうか。",
+        "kana": "すみません、このスーツケースをくうこうまでおくるりょうきんはいくらでしょうか。",
+        "ruby": "すみません、このスーツケースを空港《くうこう》まで送《おく》る料金《りょうきん》はいくらでしょうか。",
+        "zh": "不好意思，請問把這個行李箱寄到機場的運費是多少呢？",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-kuukou",
+          "v-ryoukin"
+        ],
+        "grammarIds": [
+          "g-deshouka"
+        ],
+        "audioPath": "data/audio/2026-12-29/example_E02.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "出発の二日前までに出せば、空港で受け取れるでしょうか。",
+        "kana": "しゅっぱつのふつかまえまでにだせば、くうこうでうけとれるでしょうか。",
+        "ruby": "出発《しゅっぱつ》の二日前《ふつかまえ》までに出《だ》せば、空港《くうこう》で受《う》け取《と》れるでしょうか。",
+        "zh": "請問在出發兩天前寄出的話，能在機場領取嗎？",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-kuukou",
+          "v-uketoru"
+        ],
+        "grammarIds": [
+          "g-madeni",
+          "g-deshouka"
+        ],
+        "audioPath": "data/audio/2026-12-29/example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-temo",
+    "pattern": "～ても",
+    "tier": "support",
+    "level": "N4",
+    "connection": "動詞て形 ＋ も／い形容詞去「い」＋ くても／な形容詞・名詞 ＋ でも",
+    "meaning": "即使……也……；就算……也……",
+    "nuance": "表示逆接讓步條件，前項提出可能遇到的狀況或限制，後項說明結果依然成立或不受影響。",
+    "patternAudioPath": "data/audio/2026-12-29/grammar_g-temo_pattern.mp3",
+    "demoJa": "スーツケースが二つあっても、まとめて送れます。",
+    "demoKana": "スーツケースがふたつあっても、まとめておくれます。",
+    "demoRuby": "スーツケースが二《ふた》つあっても、まとめて送《おく》れます。",
+    "demoZh": "就算有兩個行李箱，也能一起寄送。",
+    "demoAudioPath": "data/audio/2026-12-29/grammar_g-temo_demo.mp3",
+    "contrast": {
+      "target": "～けど",
+      "difference": "「～ても」表示假設或讓步的逆接條件「即使……也……」，強調無論前項條件是否發生，後項結果都不受影響；「～けど」則多用來連接已發生的事實並帶出轉折「雖然……但是……」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "料金が少し高くても、手ぶらで移動したいです。",
+          "kana": "りょうきんがすこしたかくても、てぶらでいどうしたいです。",
+          "ruby": "料金《りょうきん》が少《すこ》し高《たか》くても、手《て》ぶらで移動《いどう》したいです。",
+          "zh": "就算運費稍微貴一點，我也想輕裝移動。",
+          "audioPath": "data/audio/2026-12-29/grammar_g-temo_cmain1.mp3"
+        },
+        {
+          "ja": "雨が降っても、荷物がなければ歩きやすいです。",
+          "kana": "あめがふっても、にもつがなければあるきやすいです。",
+          "ruby": "雨《あめ》が降《ふ》っても、荷物《にもつ》がなければ歩《ある》きやすいです。",
+          "zh": "就算下雨，只要沒有行李也很好走。",
+          "audioPath": "data/audio/2026-12-29/grammar_g-temo_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "料金は少し高いけど、とても便利です。",
+          "kana": "りょうきんはすこしたかいけど、とてもべんりです。",
+          "ruby": "料金《りょうきん》は少《すこ》し高《たか》いけど、とても便利《べんり》です。",
+          "zh": "運費雖然稍微貴了一點，但非常方便。",
+          "audioPath": "data/audio/2026-12-29/grammar_g-temo_ctarget1.mp3"
+        },
+        {
+          "ja": "スーツケースは重いけど、自分で運びます。",
+          "kana": "スーツケースはおもいけど、じぶんではこびます。",
+          "ruby": "スーツケースは重《おも》いけど、自分《じぶん》で運《はこ》びます。",
+          "zh": "行李箱雖然很重，但我自己搬。",
+          "audioPath": "data/audio/2026-12-29/grammar_g-temo_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "荷物が重くても、ホテルから送れば楽に観光できます。",
+        "kana": "にもつがおもくても、ホテルからおくればらくにかんこうできます。",
+        "ruby": "荷物《にもつ》が重《おも》くても、ホテルから送《おく》れば楽《らく》に観光《かんこう》できます。",
+        "zh": "就算行李很重，只要從飯店寄出就能輕鬆觀光。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-nimotsu",
+          "v-omoi"
+        ],
+        "grammarIds": [
+          "g-temo"
+        ],
+        "audioPath": "data/audio/2026-12-29/example_E03.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "お土産が増えて重くなっても、宅配があれば安心ですね。",
+        "kana": "おみやげがふえておもくなっても、たくはいがあればあんしんですね。",
+        "ruby": "お土産《みやげ》が増《ふ》えて重《おも》くなっても、宅配《たくはい》があれば安心《あんしん》ですね。",
+        "zh": "就算伴手禮變多變重，只要有宅配服務就讓人安心呢。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-omoi"
+        ],
+        "grammarIds": [
+          "g-temo"
+        ],
+        "audioPath": "data/audio/2026-12-29/example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-wo-kikkake-ni",
+    "pattern": "～をきっかけに",
+    "tier": "core",
+    "level": "N3",
+    "connection": "名詞＋をきっかけに／をきっかけとして",
+    "meaning": "以……為契機；因為……而開始……",
+    "nuance": "表示某件事成為轉捩點或開端，進而引發新的行動、興趣或變化。後項多搭配「始める」「増える」「好きになる」等表示變化或開始的表現。",
+    "patternAudioPath": "data/audio/2026-12-29/adv_grammar_g-wo-kikkake-ni_pattern.mp3",
+    "demoJa": "観光列車に乗ったことをきっかけに、地方の旅が好きになりました。",
+    "demoKana": "かんこうれっしゃにのったことをきっかけに、ちほうのたびがすきになりました。",
+    "demoRuby": "観光《かんこう》列車《れっしゃ》に乗《の》ったことをきっかけに、地方《ちほう》の旅《たび》が好《す》きになりました。",
+    "demoZh": "以搭乘觀光列車為契機，我開始喜歡上地方旅行。",
+    "demoAudioPath": "data/audio/2026-12-29/adv_grammar_g-wo-kikkake-ni_demo.mp3",
+    "contrast": {
+      "target": "～ために",
+      "difference": "「～ために」單純表示目的或直接原因；「～をきっかけに」則強調某件事成為「轉捩點或開端」，帶出後續持續的變化、興趣或新行動。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "無人駅のカフェを訪れたことをきっかけに、この町へ何度も通うようになった。",
+          "kana": "むじんえきのカフェをおとずれたことをきっかけに、このまちへなんどもかようようになった。",
+          "ruby": "無人《むじん》駅《えき》のカフェを訪《おとず》れたことをきっかけに、この町《まち》へ何度《なんど》も通《かよ》うようになった。",
+          "zh": "以造訪無人車站的咖啡廳為契機，我開始一再重遊這座小鎮。",
+          "audioPath": "data/audio/2026-12-29/adv_grammar_g-wo-kikkake-ni_cmain1.mp3"
+        },
+        {
+          "ja": "友人との旅行をきっかけに、鉄道写真を撮る趣味を始めた。",
+          "kana": "ゆうじんとのりょこうをきっかけに、てつどうしゃしんをとるしゅみをはじめた。",
+          "ruby": "友人《ゆうじん》との旅行《りょこう》をきっかけに、鉄道《てつどう》写真《しゃしん》を撮《と》る趣味《しゅみ》を始《はじ》めた。",
+          "zh": "以和朋友的旅行為契機，我開始培養拍攝鐵道照片的興趣。",
+          "audioPath": "data/audio/2026-12-29/adv_grammar_g-wo-kikkake-ni_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "地元の食材を味わうために、わざわざ遠くの駅まで足を伸ばした。",
+          "kana": "じもとのしょくざいをあじわうために、わざわざとおくのえきまであしをのばした。",
+          "ruby": "地元《じもと》の食材《しょくざい》を味《あじ》わうために、わざわざ遠《とお》くの駅《えき》まで足《あし》を伸《の》ばした。",
+          "zh": "為了品嚐在地食材，我特地多走一段路前往遠方的車站。",
+          "audioPath": "data/audio/2026-12-29/adv_grammar_g-wo-kikkake-ni_ctarget1.mp3"
+        },
+        {
+          "ja": "大雪のために、午前中の列車は運休になってしまった。",
+          "kana": "おおゆきのために、ごぜんちゅうのれっしゃはうんきゅうになってしまった。",
+          "ruby": "大雪《おおゆき》のために、午前中《ごぜんちゅう》の列車《れっしゃ》は運休《うんきゅう》になってしまった。",
+          "zh": "因為大雪的緣故，上午的列車停駛了。",
+          "audioPath": "data/audio/2026-12-29/adv_grammar_g-wo-kikkake-ni_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "地方鉄道の特集を見たことをきっかけに、北陸の小さな町を訪れました。",
+        "kana": "ちほうてつどうのとくしゅうをみたことをきっかけに、ほくりくのちいさなまちをおとずれました。",
+        "ruby": "地方《ちほう》鉄道《てつどう》の特集《とくしゅう》を見《み》たことをきっかけに、北陸《ほくりく》の小《ちい》さな町《まち》を訪《おとず》れました。",
+        "zh": "以看到地方鐵道的專題報導為契機，我造訪了北陸的一座小鎮。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-chiho-tetsudo",
+          "v-otozureru"
+        ],
+        "grammarIds": [
+          "g-wo-kikkake-ni"
+        ],
+        "audioPath": "data/audio/2026-12-29/adv_example_E01.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "空きスペースを活用する取り組みをきっかけに、旅行者と地域住民の交流が広がりました。",
+        "kana": "あきスペースをかつようするとりくみをきっかけに、りょこうしゃとちいきじゅうみんのこうりゅうがひろがりました。",
+        "ruby": "空《あ》きスペースを活用《かつよう》する取《と》り組《く》みをきっかけに、旅行者《りょこうしゃ》と地域《ちいき》住民《じゅうみん》の交流《こうりゅう》が広《ひろ》がりました。",
+        "zh": "以活用閒置空間的計畫為契機，旅人與在地居民之間的交流變得更加熱絡。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-katsuyo-suru",
+          "v-koryu"
+        ],
+        "grammarIds": [
+          "g-wo-kikkake-ni"
+        ],
+        "audioPath": "data/audio/2026-12-29/adv_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-sono-mono",
+    "pattern": "～そのもの",
+    "tier": "core",
+    "level": "N3",
+    "connection": "名詞＋そのもの",
+    "meaning": "……本身；正是……",
+    "nuance": "接在名詞後方，用來強調「正是該事物本身，而非附屬結果或外在條件」（如「移動そのもの」）。在評論、專欄或深度對話中非常常見。",
+    "patternAudioPath": "data/audio/2026-12-29/adv_grammar_g-sono-mono_pattern.mp3",
+    "demoJa": "観光列車では、目的地に着く前の移動そのものを楽しめます。",
+    "demoKana": "かんこうれっしゃでは、もくてきちにつくまえのいどうそのものをたのしめます。",
+    "demoRuby": "観光《かんこう》列車《れっしゃ》では、目的地《もくてきち》に着《つ》く前《まえ》の移動《いどう》そのものを楽《たの》しめます。",
+    "demoZh": "搭乘觀光列車時，在抵達目的地之前，就能享受移動本身帶來的樂趣。",
+    "demoAudioPath": "data/audio/2026-12-29/adv_grammar_g-sono-mono_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "速さばかりを求めるのではなく、移動そのものの魅力を味わう旅が注目されています。",
+        "kana": "はやさばかりをもとめるのではなく、いどうそのもののみりょくをあじわうたびがちゅうもくされています。",
+        "ruby": "速《はや》さばかりを求《もと》めるのではなく、移動《いどう》そのものの魅力《みりょく》を味《あじ》わう旅《たび》が注目《ちゅうもく》されています。",
+        "zh": "不再一味追求速度，細細品味移動本身魅力的旅行方式正受到矚目。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-ido",
+          "v-miryoku"
+        ],
+        "grammarIds": [
+          "g-sono-mono"
+        ],
+        "audioPath": "data/audio/2026-12-29/adv_example_E05.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "地方鉄道に乗ると、目的地への移動そのものが特別な体験に変わります。",
+        "kana": "ちほうてつどうにのると、もくてきちへのいどうそのものがとくべつなたいけんにかわります。",
+        "ruby": "地方《ちほう》鉄道《てつどう》に乗《の》ると、目的地《もくてきち》への移動《いどう》そのものが特別《とくべつ》な体験《たいけん》に変《か》わります。",
+        "zh": "搭上地方鐵道後，前往目的地的移動本身就會化為一場特別的體驗。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-chiho-tetsudo",
+          "v-ido"
+        ],
+        "grammarIds": [
+          "g-sono-mono"
+        ],
+        "audioPath": "data/audio/2026-12-29/adv_example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-to-ittemo",
+    "pattern": "～といっても",
+    "tier": "core",
+    "level": "N3",
+    "connection": "名詞／普通形＋といっても",
+    "meaning": "雖說是……（但其實……）",
+    "nuance": "先承接某個名稱或說法，再補充說明實際情況並不像字面聽起來那麼單純或刻板，用來緩和語氣並修正聽者的印象。",
+    "patternAudioPath": "data/audio/2026-12-29/adv_grammar_g-to-ittemo_pattern.mp3",
+    "demoJa": "無人駅といっても、おしゃれなカフェや小さな書店が併設されている場所もあります。",
+    "demoKana": "むじんえきといっても、おしゃれなカフェやちいさなしょてんがへいせつされているばしょもあります。",
+    "demoRuby": "無人《むじん》駅《えき》といっても、おしゃれなカフェや小《ちい》さな書店《しょてん》が併設《へいせつ》されている場所《ばしょ》もあります。",
+    "demoZh": "雖說是無人車站，但有些地方其實附設了時髦的咖啡廳或小書店。",
+    "demoAudioPath": "data/audio/2026-12-29/adv_grammar_g-to-ittemo_demo.mp3",
+    "contrast": {
+      "target": "～ても",
+      "difference": "「～ても」表示一般的讓步條件「即使……也……」；「～といっても」則用來修正聽者對前項名稱或說法的既定印象，表示「雖說是……，但實際情況並非如此」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "地方鉄道といっても、車内では本格的なコース料理が味わえる列車もある。",
+          "kana": "ちほうてつどうといっても、しゃないではほんかくてきなコースりょうりがあじわえるれっしゃもある。",
+          "ruby": "地方《ちほう》鉄道《てつどう》といっても、車内《しゃない》では本格的《ほんかくてき》なコース料理《りょうり》が味《あじ》わえる列車《れっしゃ》もある。",
+          "zh": "雖說是地方鐵道，但也有些列車能在車廂內品嚐道地的套餐料理。",
+          "audioPath": "data/audio/2026-12-29/adv_grammar_g-to-ittemo_cmain1.mp3"
+        },
+        {
+          "ja": "のんびり旅といっても、乗り継ぎの時刻だけは事前に調べておくべきだ。",
+          "kana": "のんびりたびといっても、のりつぎのじこくだけはじぜんにしらべておくべきだ。",
+          "ruby": "のんびり旅《たび》といっても、乗《の》り継《つ》ぎの時刻《じこく》だけは事前《じぜん》に調《しら》べておくべきだ。",
+          "zh": "雖說是慢步調旅行，但轉乘時刻還是應該事先查好。",
+          "audioPath": "data/audio/2026-12-29/adv_grammar_g-to-ittemo_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "少し時間がかかっても、海沿いの景色を眺めながら移動したい。",
+          "kana": "すこしじかんがかかっても、うみぞいのけしきをながめながらいどうしたい。",
+          "ruby": "少《すこ》し時間《じかん》がかかっても、海沿《うみぞ》いの景色《けしき》を眺《なが》めながら移動《いどう》したい。",
+          "zh": "即使會多花一點時間，我也想一邊眺望海邊風景一邊移動。",
+          "audioPath": "data/audio/2026-12-29/adv_grammar_g-to-ittemo_ctarget1.mp3"
+        },
+        {
+          "ja": "雨が降っても、駅舎の中のカフェならゆっくり過ごせる。",
+          "kana": "あめがふっても、えきしゃのなかのカフェならゆっくりすごせる。",
+          "ruby": "雨《あめ》が降《ふ》っても、駅舎《えきしゃ》の中《なか》のカフェならゆっくり過《す》ごせる。",
+          "zh": "就算下雨，只要在車站建築裡的咖啡廳也能悠閒度過。",
+          "audioPath": "data/audio/2026-12-29/adv_grammar_g-to-ittemo_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "無人駅といっても、古い駅舎を活用して素敵なカフェに生まれ変わっていることがあります。",
+        "kana": "むじんえきといっても、ふるいえきしゃをかつようしてすてきなカフェにうまれかわっていることがあります。",
+        "ruby": "無人《むじん》駅《えき》といっても、古《ふる》い駅舎《えきしゃ》を活用《かつよう》して素敵《すてき》なカフェに生《う》まれ変《か》わっていることがあります。",
+        "zh": "雖說是無人車站，但有時也會運用老舊站舍，搖身一變成為迷人的咖啡廳。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-mujin-eki",
+          "v-katsuyo-suru"
+        ],
+        "grammarIds": [
+          "g-to-ittemo"
+        ],
+        "audioPath": "data/audio/2026-12-29/adv_example_E02.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "小さな無人駅といっても、週末には観光客が立ち寄ってにぎわうことも珍しくありません。",
+        "kana": "ちいさなむじんえきといっても、しゅうまつにはかんこうきゃくがたちよってにぎわうこともめずらしくありません。",
+        "ruby": "小《ちい》さな無人《むじん》駅《えき》といっても、週末《しゅうまつ》には観光客《かんこうきゃく》が立《た》ち寄《よ》ってにぎわうことも珍《めずら》しくありません。",
+        "zh": "雖說是座小小的無人車站，但到了週末因觀光客順道造訪而熱鬧起來的情況也不少見。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-mujin-eki",
+          "v-tachiyoru"
+        ],
+        "grammarIds": [
+          "g-to-ittemo"
+        ],
+        "audioPath": "data/audio/2026-12-29/adv_example_E07.mp3"
+      }
+    ]
   }
 ];

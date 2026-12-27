@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-27T18:35:11+08:00",
+  "updatedAt": "2026-12-27T22:37:25+08:00",
   "entries": [
     {
       "pattern": "～ことになった",
@@ -900,6 +900,87 @@
       "lastDate": "2026-12-28",
       "dates": [
         "2026-12-28"
+      ]
+    },
+    {
+      "pattern": "～はどこですか",
+      "patternKey": "はどこですか",
+      "firstDate": "2026-12-29",
+      "lastDate": "2026-12-29",
+      "dates": [
+        "2026-12-29"
+      ]
+    },
+    {
+      "pattern": "～を（移動の場所）",
+      "patternKey": "を移動の場所",
+      "firstDate": "2026-12-29",
+      "lastDate": "2026-12-29",
+      "dates": [
+        "2026-12-29"
+      ]
+    },
+    {
+      "pattern": "どの＋名詞",
+      "patternKey": "どの＋名詞",
+      "firstDate": "2026-12-29",
+      "lastDate": "2026-12-29",
+      "dates": [
+        "2026-12-29"
+      ]
+    },
+    {
+      "pattern": "～までに",
+      "patternKey": "までに",
+      "firstDate": "2026-12-29",
+      "lastDate": "2026-12-29",
+      "dates": [
+        "2026-12-29"
+      ]
+    },
+    {
+      "pattern": "～でしょうか",
+      "patternKey": "でしょうか",
+      "firstDate": "2026-12-29",
+      "lastDate": "2026-12-29",
+      "dates": [
+        "2026-12-29"
+      ]
+    },
+    {
+      "pattern": "～ても",
+      "patternKey": "ても",
+      "firstDate": "2026-12-29",
+      "lastDate": "2026-12-29",
+      "dates": [
+        "2026-12-29"
+      ]
+    },
+    {
+      "pattern": "～をきっかけに",
+      "patternKey": "をきっかけに",
+      "firstDate": "2026-12-29",
+      "lastDate": "2026-12-29",
+      "dates": [
+        "2026-12-29"
+      ]
+    },
+    {
+      "pattern": "～そのもの",
+      "patternKey": "そのもの",
+      "firstDate": "2026-12-29",
+      "lastDate": "2026-12-29",
+      "dates": [
+        "2026-12-29"
+      ]
+    },
+    {
+      "pattern": "～といっても",
+      "patternKey": "といっても",
+      "firstDate": "2026-12-29",
+      "lastDate": "2026-12-29",
+      "dates": [
+        "2026-12-29"
       ]
     }
   ]

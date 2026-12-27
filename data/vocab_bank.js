@@ -10410,5 +10410,1003 @@ window.JP_V3_VOCAB = [
       ],
       "audioPath": "data/audio/2026-12-28/adv_example_E06.mp3"
     }
+  },
+  {
+    "id": "v-deguchi",
+    "word": "出口",
+    "reading": "でぐち",
+    "ruby": "出口《でぐち》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "出口",
+    "nuance": "與「入口」相對，專指離開車站、建築物或地下街的通道；大型車站常以方位或編號區分。",
+    "exampleIds": [
+      "E01",
+      "E02"
+    ],
+    "audioPath": "data/audio/2026-12-29/beg_vocab_v-deguchi.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "すみません、駅の出口はどこですか。",
+      "kana": "すみません、えきのでぐちはどこですか。",
+      "ruby": "すみません、駅《えき》の出口《でぐち》はどこですか。",
+      "zh": "不好意思，請問車站的出口在哪裡？",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-eki",
+        "v-deguchi"
+      ],
+      "grammarIds": [
+        "g-wa-doko-desu-ka"
+      ],
+      "audioPath": "data/audio/2026-12-29/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-eki",
+    "word": "駅",
+    "reading": "えき",
+    "ruby": "駅《えき》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "車站",
+    "nuance": "專指鐵路、地下鐵或新幹線車站；公車站則稱為「バス停」，兩者用法不同。",
+    "exampleIds": [
+      "E01",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-29/beg_vocab_v-eki.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "すみません、駅の出口はどこですか。",
+      "kana": "すみません、えきのでぐちはどこですか。",
+      "ruby": "すみません、駅《えき》の出口《でぐち》はどこですか。",
+      "zh": "不好意思，請問車站的出口在哪裡？",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-eki",
+        "v-deguchi"
+      ],
+      "grammarIds": [
+        "g-wa-doko-desu-ka"
+      ],
+      "audioPath": "data/audio/2026-12-29/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-massugu",
+    "word": "まっすぐ",
+    "reading": "まっすぐ",
+    "ruby": "まっすぐ",
+    "pos": "副詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "筆直地、直走",
+    "nuance": "除了指路時表示「直走」，也可用於形容線條、姿勢或性格「筆直、坦率」。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-29/beg_vocab_v-massugu.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "この道をまっすぐ行きます。",
+      "kana": "このみちをまっすぐいきます。",
+      "ruby": "この道《みち》をまっすぐ行《い》きます。",
+      "zh": "沿著這條路直走。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-massugu"
+      ],
+      "grammarIds": [
+        "g-o-idou"
+      ],
+      "audioPath": "data/audio/2026-12-29/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-magaru",
+    "word": "曲がる",
+    "reading": "まがる",
+    "ruby": "曲《ま》がる",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "轉彎",
+    "nuance": "為自動詞，表示行走或道路本身轉彎；指路時常接「右に」「左に」標示方向。",
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-29/beg_vocab_v-magaru.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "次の角を右に曲がります。",
+      "kana": "つぎのかどをみぎにまがります。",
+      "ruby": "次《つぎ》の角《かど》を右《みぎ》に曲《ま》がります。",
+      "zh": "在下一個轉角右轉。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-kado",
+        "v-magaru"
+      ],
+      "grammarIds": [
+        "g-o-idou"
+      ],
+      "audioPath": "data/audio/2026-12-29/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-shingo",
+    "word": "信号",
+    "reading": "しんごう",
+    "ruby": "信号《しんごう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "紅綠燈",
+    "nuance": "指交通號誌或紅綠燈；指路時常用作明顯的轉彎或過馬路基準點。",
+    "exampleIds": [
+      "E05",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-29/beg_vocab_v-shingo.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "あそこの信号を渡ります。",
+      "kana": "あそこのしんごうをわたります。",
+      "ruby": "あそこの信号《しんごう》を渡《わた》ります。",
+      "zh": "過那邊的紅綠燈。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-shingo",
+        "v-wataru"
+      ],
+      "grammarIds": [
+        "g-o-idou"
+      ],
+      "audioPath": "data/audio/2026-12-29/beg_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-kado",
+    "word": "かど",
+    "reading": "かど",
+    "ruby": "かど",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "轉角、街角",
+    "nuance": "指道路交會處的轉角或建築物的外角；搭配「を曲がる」表示在該轉角轉彎。",
+    "exampleIds": [
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-29/beg_vocab_v-kado.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "次の角を右に曲がります。",
+      "kana": "つぎのかどをみぎにまがります。",
+      "ruby": "次《つぎ》の角《かど》を右《みぎ》に曲《ま》がります。",
+      "zh": "在下一個轉角右轉。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-kado",
+        "v-magaru"
+      ],
+      "grammarIds": [
+        "g-o-idou"
+      ],
+      "audioPath": "data/audio/2026-12-29/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-wataru",
+    "word": "渡る",
+    "reading": "わたる",
+    "ruby": "渡《わた》る",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "過（馬路、紅綠燈、橋）",
+    "nuance": "用於橫越馬路、斑馬線、橋梁或紅綠燈路口，強調從一側移動到另一側。",
+    "exampleIds": [
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-29/beg_vocab_v-wataru.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "あそこの信号を渡ります。",
+      "kana": "あそこのしんごうをわたります。",
+      "ruby": "あそこの信号《しんごう》を渡《わた》ります。",
+      "zh": "過那邊的紅綠燈。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-shingo",
+        "v-wataru"
+      ],
+      "grammarIds": [
+        "g-o-idou"
+      ],
+      "audioPath": "data/audio/2026-12-29/beg_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-kakaru",
+    "word": "かかる",
+    "reading": "かかる",
+    "ruby": "かかる",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "花費（時間、金錢）",
+    "nuance": "表示完成移動或某件事所需的時間或花費，前面常搭配「ぐらい」表達大約數值。",
+    "exampleIds": [
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-29/beg_vocab_v-kakaru.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "駅からホテルまで十分ぐらいかかります。",
+      "kana": "えきからホテルまでじゅっぷんぐらいかかります。",
+      "ruby": "駅《えき》からホテルまで十分《じゅっぷん》ぐらいかかります。",
+      "zh": "從車站到飯店大概要花十分鐘。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-eki",
+        "v-kakaru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-29/beg_example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-nimotsu",
+    "word": "荷物",
+    "reading": "にもつ",
+    "ruby": "荷物《にもつ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "行李、包裹",
+    "nuance": "泛指旅遊行李箱或宅配包裹，常用搭配如「荷物を預ける」（寄放／託運行李）、「荷物を受け取る」（領取行李）。",
+    "exampleIds": [
+      "E01",
+      "E03"
+    ],
+    "audioPath": "data/audio/2026-12-29/vocab_v-nimotsu.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "午前十時までに荷物を預ければ、明日の夕方に着きますか。",
+      "kana": "ごぜんじゅうじまでににもつをあずければ、あしたのゆうがたにつきますか。",
+      "ruby": "午前《ごぜん》十時《じゅうじ》までに荷物《にもつ》を預《あず》ければ、明日《あした》の夕方《ゆうがた》に着《つ》きますか。",
+      "zh": "如果在上午十點前交寄行李，明天傍晚會送到嗎？",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-nimotsu",
+        "v-azukeru",
+        "v-tsuku"
+      ],
+      "grammarIds": [
+        "g-madeni"
+      ],
+      "audioPath": "data/audio/2026-12-29/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-omoi",
+    "word": "重い",
+    "reading": "おもい",
+    "ruby": "重《おも》い",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "重的、沉重的",
+    "nuance": "描述行李箱或物品重量，與「軽い」相對；變化為「重くても」表示「即使很重」。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-29/vocab_v-omoi.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "荷物が重くても、ホテルから送れば楽に観光できます。",
+      "kana": "にもつがおもくても、ホテルからおくればらくにかんこうできます。",
+      "ruby": "荷物《にもつ》が重《おも》くても、ホテルから送《おく》れば楽《らく》に観光《かんこう》できます。",
+      "zh": "就算行李很重，只要從飯店寄出就能輕鬆觀光。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-nimotsu",
+        "v-omoi"
+      ],
+      "grammarIds": [
+        "g-temo"
+      ],
+      "audioPath": "data/audio/2026-12-29/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-tsuku",
+    "word": "着く",
+    "reading": "つく",
+    "ruby": "着《つ》く",
+    "pos": "五段動詞",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "到達、抵達",
+    "nuance": "除了人抵達車站或機場，也常用於行李與包裹寄達，如「空港に着く」（送達機場）。",
+    "exampleIds": [
+      "E01"
+    ],
+    "audioPath": "data/audio/2026-12-29/vocab_v-tsuku.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "午前十時までに荷物を預ければ、明日の夕方に着きますか。",
+      "kana": "ごぜんじゅうじまでににもつをあずければ、あしたのゆうがたにつきますか。",
+      "ruby": "午前《ごぜん》十時《じゅうじ》までに荷物《にもつ》を預《あず》ければ、明日《あした》の夕方《ゆうがた》に着《つ》きますか。",
+      "zh": "如果在上午十點前交寄行李，明天傍晚會送到嗎？",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-nimotsu",
+        "v-azukeru",
+        "v-tsuku"
+      ],
+      "grammarIds": [
+        "g-madeni"
+      ],
+      "audioPath": "data/audio/2026-12-29/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-kuukou",
+    "word": "空港",
+    "reading": "くうこう",
+    "ruby": "空港《くうこう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "機場",
+    "nuance": "寄送行李至機場時，通常會搭配「空港のカウンター」（機場櫃檯）與「空港宛て」（寄往機場）使用。",
+    "exampleIds": [
+      "E02",
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-29/vocab_v-kuukou.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "すみません、このスーツケースを空港まで送る料金はいくらでしょうか。",
+      "kana": "すみません、このスーツケースをくうこうまでおくるりょうきんはいくらでしょうか。",
+      "ruby": "すみません、このスーツケースを空港《くうこう》まで送《おく》る料金《りょうきん》はいくらでしょうか。",
+      "zh": "不好意思，請問把這個行李箱寄到機場的運費是多少呢？",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-kuukou",
+        "v-ryoukin"
+      ],
+      "grammarIds": [
+        "g-deshouka"
+      ],
+      "audioPath": "data/audio/2026-12-29/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-denpyou",
+    "word": "伝票",
+    "reading": "でんぴょう",
+    "ruby": "伝票《でんぴょう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "託運單、單據",
+    "nuance": "宅配行李時填寫的單據；寄出後務必留存「伝票の控え」（託運單存根）以便領件。",
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-29/vocab_v-denpyou.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "伝票に名前と住所を書いて、フロントに預けてください。",
+      "kana": "でんぴょうになまえとじゅうしょをかいて、フロントにあずけてください。",
+      "ruby": "伝票《でんぴょう》に名前《なまえ》と住所《じゅうしょ》を書《か》いて、フロントに預《あず》けてください。",
+      "zh": "請在託運單上寫好姓名與地址，再交給飯店櫃檯。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-denpyou",
+        "v-azukeru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-29/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-ryoukin",
+    "word": "料金",
+    "reading": "りょうきん",
+    "ruby": "料金《りょうきん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "費用、運費",
+    "nuance": "指服務或運送所需的費用，例如宅配運費；寄件付款稱「元払い」，貨到付款稱「着払い」。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-29/vocab_v-ryoukin.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "すみません、このスーツケースを空港まで送る料金はいくらでしょうか。",
+      "kana": "すみません、このスーツケースをくうこうまでおくるりょうきんはいくらでしょうか。",
+      "ruby": "すみません、このスーツケースを空港《くうこう》まで送《おく》る料金《りょうきん》はいくらでしょうか。",
+      "zh": "不好意思，請問把這個行李箱寄到機場的運費是多少呢？",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-kuukou",
+        "v-ryoukin"
+      ],
+      "grammarIds": [
+        "g-deshouka"
+      ],
+      "audioPath": "data/audio/2026-12-29/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-azukeru",
+    "word": "預ける",
+    "reading": "あずける",
+    "ruby": "預《あず》ける",
+    "pos": "一段動詞",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "寄放、託付、交寄",
+    "nuance": "表示「把東西交給對方保管或處理」，如把行李交給飯店櫃檯寄放或寄出；反方向由飯店收下保管則用「預かる」。",
+    "exampleIds": [
+      "E01",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-29/vocab_v-azukeru.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "午前十時までに荷物を預ければ、明日の夕方に着きますか。",
+      "kana": "ごぜんじゅうじまでににもつをあずければ、あしたのゆうがたにつきますか。",
+      "ruby": "午前《ごぜん》十時《じゅうじ》までに荷物《にもつ》を預《あず》ければ、明日《あした》の夕方《ゆうがた》に着《つ》きますか。",
+      "zh": "如果在上午十點前交寄行李，明天傍晚會送到嗎？",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-nimotsu",
+        "v-azukeru",
+        "v-tsuku"
+      ],
+      "grammarIds": [
+        "g-madeni"
+      ],
+      "audioPath": "data/audio/2026-12-29/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-uketoru",
+    "word": "受け取る",
+    "reading": "うけとる",
+    "ruby": "受《う》け取《と》る",
+    "pos": "五段動詞",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "領取、收下",
+    "nuance": "用於在機場櫃檯或下一間飯店領回寄送的行李，可能形「受け取れる」表示「能夠領取」。",
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-29/vocab_v-uketoru.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "出発の二日前までに出せば、空港で受け取れるでしょうか。",
+      "kana": "しゅっぱつのふつかまえまでにだせば、くうこうでうけとれるでしょうか。",
+      "ruby": "出発《しゅっぱつ》の二日前《ふつかまえ》までに出《だ》せば、空港《くうこう》で受《う》け取《と》れるでしょうか。",
+      "zh": "請問在出發兩天前寄出的話，能在機場領取嗎？",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-kuukou",
+        "v-uketoru"
+      ],
+      "grammarIds": [
+        "g-madeni",
+        "g-deshouka"
+      ],
+      "audioPath": "data/audio/2026-12-29/example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-chiho-tetsudo",
+    "word": "地方鉄道",
+    "reading": "ちほうてつどう",
+    "ruby": "地方《ちほう》鉄道《てつどう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "地方鐵道、在地鐵路",
+    "nuance": "指行駛於日本非大都會區、連結地方城鎮與農村的小型鐵路路線。",
+    "exampleIds": [
+      "E01",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-29/adv_vocab_v-chiho-tetsudo.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "地方鉄道の特集を見たことをきっかけに、北陸の小さな町を訪れました。",
+      "kana": "ちほうてつどうのとくしゅうをみたことをきっかけに、ほくりくのちいさなまちをおとずれました。",
+      "ruby": "地方《ちほう》鉄道《てつどう》の特集《とくしゅう》を見《み》たことをきっかけに、北陸《ほくりく》の小《ちい》さな町《まち》を訪《おとず》れました。",
+      "zh": "以看到地方鐵道的專題報導為契機，我造訪了北陸的一座小鎮。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-chiho-tetsudo",
+        "v-otozureru"
+      ],
+      "grammarIds": [
+        "g-wo-kikkake-ni"
+      ],
+      "audioPath": "data/audio/2026-12-29/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-mujin-eki",
+    "word": "無人駅",
+    "reading": "むじんえき",
+    "ruby": "無人《むじん》駅《えき》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "無人車站",
+    "nuance": "指沒有常駐站務員的車站，近年常被改建為咖啡廳、書店或在地交流據點。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-29/adv_vocab_v-mujin-eki.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "無人駅といっても、古い駅舎を活用して素敵なカフェに生まれ変わっていることがあります。",
+      "kana": "むじんえきといっても、ふるいえきしゃをかつようしてすてきなカフェにうまれかわっていることがあります。",
+      "ruby": "無人《むじん》駅《えき》といっても、古《ふる》い駅舎《えきしゃ》を活用《かつよう》して素敵《すてき》なカフェに生《う》まれ変《か》わっていることがあります。",
+      "zh": "雖說是無人車站，但有時也會運用老舊站舍，搖身一變成為迷人的咖啡廳。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-mujin-eki",
+        "v-katsuyo-suru"
+      ],
+      "grammarIds": [
+        "g-to-ittemo"
+      ],
+      "audioPath": "data/audio/2026-12-29/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-katsuyo-suru",
+    "word": "活用する",
+    "reading": "かつようする",
+    "ruby": "活用《かつよう》する",
+    "pos": "動詞（サ変）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "活用、有效利用",
+    "nuance": "強調將既有的空間、資源或經驗發揮出新的價值，常用於「空間を活用する」「駅舎を活用する」。",
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-29/adv_vocab_v-katsuyo-suru.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "無人駅といっても、古い駅舎を活用して素敵なカフェに生まれ変わっていることがあります。",
+      "kana": "むじんえきといっても、ふるいえきしゃをかつようしてすてきなカフェにうまれかわっていることがあります。",
+      "ruby": "無人《むじん》駅《えき》といっても、古《ふる》い駅舎《えきしゃ》を活用《かつよう》して素敵《すてき》なカフェに生《う》まれ変《か》わっていることがあります。",
+      "zh": "雖說是無人車站，但有時也會運用老舊站舍，搖身一變成為迷人的咖啡廳。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-mujin-eki",
+        "v-katsuyo-suru"
+      ],
+      "grammarIds": [
+        "g-to-ittemo"
+      ],
+      "audioPath": "data/audio/2026-12-29/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-otozureru",
+    "word": "訪れる",
+    "reading": "おとずれる",
+    "ruby": "訪《おとず》れる",
+    "pos": "動詞（一段）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "造訪、前來拜訪",
+    "nuance": "比「行く」更正式且帶有書面語氣，常用於旅遊報導、新聞或描述季節來臨。",
+    "exampleIds": [
+      "E01",
+      "E03"
+    ],
+    "audioPath": "data/audio/2026-12-29/adv_vocab_v-otozureru.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "地方鉄道の特集を見たことをきっかけに、北陸の小さな町を訪れました。",
+      "kana": "ちほうてつどうのとくしゅうをみたことをきっかけに、ほくりくのちいさなまちをおとずれました。",
+      "ruby": "地方《ちほう》鉄道《てつどう》の特集《とくしゅう》を見《み》たことをきっかけに、北陸《ほくりく》の小《ちい》さな町《まち》を訪《おとず》れました。",
+      "zh": "以看到地方鐵道的專題報導為契機，我造訪了北陸的一座小鎮。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-chiho-tetsudo",
+        "v-otozureru"
+      ],
+      "grammarIds": [
+        "g-wo-kikkake-ni"
+      ],
+      "audioPath": "data/audio/2026-12-29/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-tachiyoru",
+    "word": "立ち寄る",
+    "reading": "たちよる",
+    "ruby": "立《た》ち寄《よ》る",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "順道造訪、中途停留",
+    "nuance": "指在前往目的地的途中順路停下來看看，常搭配「～に立ち寄る」。",
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-29/adv_vocab_v-tachiyoru.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "途中の駅にふらっと立ち寄って、地元の人たちと交流する時間が一番の思い出になりました。",
+      "kana": "とちゅうのえきにふらっとたちよって、じもとのひとたちとこうりゅうするじかんがいちばんのおもいでになりました。",
+      "ruby": "途中《とちゅう》の駅《えき》にふらっと立《た》ち寄《よ》って、地元《じもと》の人《ひと》たちと交流《こうりゅう》する時間《じかん》が一番《いちばん》の思《おも》い出《で》になりました。",
+      "zh": "隨興在中途車站順道停留，與在地居民交流的時光成了最棒的回憶。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-tachiyoru",
+        "v-koryu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-29/adv_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-miryoku",
+    "word": "魅力",
+    "reading": "みりょく",
+    "ruby": "魅力《みりょく》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "魅力、吸引力",
+    "nuance": "常搭配「魅力を感じる」（感受到魅力）、「魅力を発信する」（展現魅力）使用。",
+    "exampleIds": [
+      "E03",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-29/adv_vocab_v-miryoku.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "季節ごとに景色が変わるため、何度訪れても新しい魅力に出会えます。",
+      "kana": "きせつごとにけしきがかわるため、なんどおとずれてもあたらしいみりょくにであえます。",
+      "ruby": "季節《きせつ》ごとに景色《けしき》が変《か》わるため、何度《なんど》訪《おとず》れても新《あたら》しい魅力《みりょく》に出会《であ》えます。",
+      "zh": "因為每個季節的風景都不同，無論造訪幾次都能遇見新的魅力。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-otozureru",
+        "v-miryoku"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-29/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-koryu",
+    "word": "交流",
+    "reading": "こうりゅう",
+    "ruby": "交流《こうりゅう》",
+    "pos": "名詞・動詞（サ変）",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "交流、往來互動",
+    "nuance": "常用「地元の人と交流する」（與在地居民交流）、「交流が広がる」（交流擴大）。",
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-29/adv_vocab_v-koryu.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "途中の駅にふらっと立ち寄って、地元の人たちと交流する時間が一番の思い出になりました。",
+      "kana": "とちゅうのえきにふらっとたちよって、じもとのひとたちとこうりゅうするじかんがいちばんのおもいでになりました。",
+      "ruby": "途中《とちゅう》の駅《えき》にふらっと立《た》ち寄《よ》って、地元《じもと》の人《ひと》たちと交流《こうりゅう》する時間《じかん》が一番《いちばん》の思《おも》い出《で》になりました。",
+      "zh": "隨興在中途車站順道停留，與在地居民交流的時光成了最棒的回憶。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-tachiyoru",
+        "v-koryu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-29/adv_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-ido",
+    "word": "移動",
+    "reading": "いどう",
+    "ruby": "移動《いどう》",
+    "pos": "名詞・動詞（サ変）",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "移動、交通移動",
+    "nuance": "指人或交通工具從一處前往另一處，常組成「移動時間」（移動時間）、「移動そのもの」（移動本身）。",
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-29/adv_vocab_v-ido.mp3",
+    "dates": [
+      "2026-12-29"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "速さばかりを求めるのではなく、移動そのものの魅力を味わう旅が注目されています。",
+      "kana": "はやさばかりをもとめるのではなく、いどうそのもののみりょくをあじわうたびがちゅうもくされています。",
+      "ruby": "速《はや》さばかりを求《もと》めるのではなく、移動《いどう》そのものの魅力《みりょく》を味《あじ》わう旅《たび》が注目《ちゅうもく》されています。",
+      "zh": "不再一味追求速度，細細品味移動本身魅力的旅行方式正受到矚目。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-ido",
+        "v-miryoku"
+      ],
+      "grammarIds": [
+        "g-sono-mono"
+      ],
+      "audioPath": "data/audio/2026-12-29/adv_example_E05.mp3"
+    }
   }
 ];
