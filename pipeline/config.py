@@ -82,6 +82,20 @@ def parse_date_str(date_str: str) -> date:
     return date.fromisoformat(date_str)
 
 
+def resolve_target_date(date_arg: str | None, *, now: datetime | None = None) -> str:
+    """Resolve None/'today'/'tomorrow' or explicit 'YYYY-MM-DD' in Asia/Taipei."""
+    base_date = (now.astimezone(TAIPEI_TZ) if now is not None else now_taipei()).date()
+    if date_arg is None:
+        return base_date.isoformat()
+    cleaned = str(date_arg).strip()
+    lower = cleaned.lower()
+    if not lower or lower == "today":
+        return base_date.isoformat()
+    if lower == "tomorrow":
+        return (base_date + timedelta(days=1)).isoformat()
+    return parse_date_str(cleaned).isoformat()
+
+
 def date_to_iso_week(d: date) -> str:
     iso = d.isocalendar()
     return f"{iso.year}-W{iso.week:02d}"

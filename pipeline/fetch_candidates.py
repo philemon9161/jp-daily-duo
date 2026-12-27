@@ -54,6 +54,7 @@ from pipeline.config import (
     iso_now_taipei,
     parse_date_str,
     resolve_category_code,
+    resolve_target_date,
     today_taipei_str,
 )
 from pipeline.schemas import (
@@ -870,7 +871,7 @@ def fetch_daily_candidates(
     max_candidates: int = 20,
     offline_mock: bool = False,
 ) -> dict[str, Any]:
-    date_str = target_date_str or today_taipei_str()
+    date_str = resolve_target_date(target_date_str)
     d = parse_date_str(date_str)
     week_str = date_to_iso_week(d)
 
@@ -1078,7 +1079,7 @@ def fetch_daily_candidates(
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Fetch daily Japanese RSS candidates for jp_daily_duo v3.")
-    parser.add_argument("--date", default=None, help="Target date YYYY-MM-DD (default: today in Asia/Taipei)")
+    parser.add_argument("--date", default=None, help="Target date YYYY-MM-DD, 'today', or 'tomorrow' (default: today in Asia/Taipei)")
     parser.add_argument("--category", default=None, help="Override category code or Chinese name")
     parser.add_argument("--subtopic", default=None, help="Override bi-weekly subTopic (travel/work or health/tech)")
     parser.add_argument("--max", type=int, default=20, help="Max candidate items to return")
