@@ -13028,5 +13028,795 @@ window.JP_V3_VOCAB = [
       ],
       "audioPath": "data/audio/2026-12-31/adv_example_E02.mp3"
     }
+  },
+  {
+    "id": "v-koshi",
+    "word": "腰",
+    "reading": "こし",
+    "ruby": "腰《こし》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "腰、腰部",
+    "nuance": "常與「痛い」搭配成「腰が痛い」（腰痛），是表達久坐不適最常用的身體部位詞彙。",
+    "exampleIds": [
+      "E01",
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-01/beg_vocab_v-koshi.mp3",
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "私は今日、腰が痛いです。",
+      "kana": "わたしはきょう、こしがいたいです。",
+      "ruby": "私《わたし》は今日《きょう》、腰《こし》が痛《いた》いです。",
+      "zh": "我今天腰很痛。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-koshi",
+        "v-itai"
+      ],
+      "grammarIds": [
+        "g-wa-ga-adj"
+      ],
+      "audioPath": "data/audio/2027-01-01/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-itai",
+    "word": "痛い",
+    "reading": "いたい",
+    "ruby": "痛《いた》い",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "痛的、疼痛的",
+    "nuance": "い形容詞，常以「身體部位＋が痛いです」句型表示哪裡痛，例如「腰が痛いです」。",
+    "exampleIds": [
+      "E01",
+      "E07",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-01/beg_vocab_v-itai.mp3",
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "私は今日、腰が痛いです。",
+      "kana": "わたしはきょう、こしがいたいです。",
+      "ruby": "私《わたし》は今日《きょう》、腰《こし》が痛《いた》いです。",
+      "zh": "我今天腰很痛。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-koshi",
+        "v-itai"
+      ],
+      "grammarIds": [
+        "g-wa-ga-adj"
+      ],
+      "audioPath": "data/audio/2027-01-01/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-karada",
+    "word": "体",
+    "reading": "からだ",
+    "ruby": "体《からだ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "身體",
+    "nuance": "除了形容身體狀態（「体が疲れる」），也常用於「体にいい」（對身體好）等日常保健表達。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-01/beg_vocab_v-karada.mp3",
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "長い時間、いすに座って、体が疲れました。",
+      "kana": "ながいじかん、いすにすわって、からだがつかれました。",
+      "ruby": "長《なが》い時間《じかん》、いすに座《すわ》って、体《からだ》が疲《つか》れました。",
+      "zh": "在椅子上坐了很久，身體好累。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-karada",
+        "v-tsukareru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-01/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-tsukareru",
+    "word": "疲れる",
+    "reading": "つかれる",
+    "ruby": "疲《つか》れる",
+    "pos": "動詞",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "疲累、累",
+    "nuance": "第二類動詞（一段動詞）。表示「現在很累」時，日文常用過去式「疲れました」或狀態「疲れています」。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-01/beg_vocab_v-tsukareru.mp3",
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "長い時間、いすに座って、体が疲れました。",
+      "kana": "ながいじかん、いすにすわって、からだがつかれました。",
+      "ruby": "長《なが》い時間《じかん》、いすに座《すわ》って、体《からだ》が疲《つか》れました。",
+      "zh": "在椅子上坐了很久，身體好累。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-karada",
+        "v-tsukareru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-01/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-yakkyoku",
+    "word": "薬局",
+    "reading": "やっきょく",
+    "ruby": "薬局《やっきょく》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "藥局",
+    "nuance": "指販售藥品或可領取處方藥的藥局；日本街頭常見的藥妝店則多稱為「ドラッグストア」。",
+    "exampleIds": [
+      "E03"
+    ],
+    "audioPath": "data/audio/2027-01-01/beg_vocab_v-yakkyoku.mp3",
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "駅の前の薬局で、腰の薬を買います。",
+      "kana": "えきのまえのやっきょくで、こしのくすりをかいます。",
+      "ruby": "駅《えき》の前《まえ》の薬局《やっきょく》で、腰《こし》の薬《くすり》を買《か》います。",
+      "zh": "我要在車站前的藥局買治腰痛的藥。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-yakkyoku",
+        "v-koshi",
+        "v-kusuri"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-01/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-kusuri",
+    "word": "薬",
+    "reading": "くすり",
+    "ruby": "薬《くすり》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "藥、藥品",
+    "nuance": "吃藥固定搭配動詞「飲む」（「薬を飲む」），而痠痛貼布則常說「貼る薬」（用貼的藥）。",
+    "exampleIds": [
+      "E03",
+      "E04",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-01/beg_vocab_v-kusuri.mp3",
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "駅の前の薬局で、腰の薬を買います。",
+      "kana": "えきのまえのやっきょくで、こしのくすりをかいます。",
+      "ruby": "駅《えき》の前《まえ》の薬局《やっきょく》で、腰《こし》の薬《くすり》を買《か》います。",
+      "zh": "我要在車站前的藥局買治腰痛的藥。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-yakkyoku",
+        "v-koshi",
+        "v-kusuri"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-01/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-tatsu",
+    "word": "立つ",
+    "reading": "たつ",
+    "ruby": "立《た》つ",
+    "pos": "動詞",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "站立、起身",
+    "nuance": "第一類動詞（五段動詞），「ます」形為「立ちます」、「て」形為「立って」，常用於久坐後起身伸展的情境。",
+    "exampleIds": [
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-01/beg_vocab_v-tatsu.mp3",
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "一時間に一回、いすから立ちます。",
+      "kana": "いちじかんにいっかい、いすからたちます。",
+      "ruby": "一時間《いちじかん》に一回《いっかい》、いすから立《た》ちます。",
+      "zh": "我每小時會從椅子上站起來一次。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-tatsu"
+      ],
+      "grammarIds": [
+        "g-ni-kaisu"
+      ],
+      "audioPath": "data/audio/2027-01-01/beg_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-byouin",
+    "word": "病院",
+    "reading": "びょういん",
+    "ruby": "病院《びょういん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "醫院",
+    "nuance": "注意長音發音為「びょういん」，不要和「美容院（びよういん）」混淆。",
+    "exampleIds": [
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-01/beg_vocab_v-byouin.mp3",
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E08",
+      "ja": "薬を飲んでも痛いときは、病院へ行きます。",
+      "kana": "くすりをのんでもいたいときは、びょういんへいきます。",
+      "ruby": "薬《くすり》を飲《の》んでも痛《いた》いときは、病院《びょういん》へ行《い》きます。",
+      "zh": "吃了藥還是痛的話，就去醫院。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-kusuri",
+        "v-itai",
+        "v-byouin"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-01/beg_example_E08.mp3"
+    }
+  },
+  {
+    "id": "v-senaka",
+    "word": "背中",
+    "reading": "せなか",
+    "ruby": "背中《せなか》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "背部、後背",
+    "nuance": "「背中が丸くなる」指駝背或背部弓起，「背中を伸ばす」指伸展背部。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-01/vocab_v-senaka.mp3",
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "腰が痛くならないように、一時間に一回は背中を伸ばします。",
+      "kana": "こしがいたくならないように、いちじかんにいっかいはせなかをのばします。",
+      "ruby": "腰《こし》が痛《いた》くならないように、一時間《いちじかん》に一回《いっかい》は背中《せなか》を伸《の》ばします。",
+      "zh": "為了不讓腰痠痛，我每小時會伸展一次背部。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-koshi",
+        "v-itai",
+        "v-senaka",
+        "v-nobasu"
+      ],
+      "grammarIds": [
+        "g-youni"
+      ],
+      "audioPath": "data/audio/2027-01-01/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-shippu",
+    "word": "湿布",
+    "reading": "しっぷ",
+    "ruby": "湿布《しっぷ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "痠痛貼布",
+    "nuance": "常見搭配為「湿布を貼る」（貼痠痛貼布），依體感分為冷感與溫感等種類。",
+    "exampleIds": [
+      "E03",
+      "E04"
+    ],
+    "audioPath": "data/audio/2027-01-01/vocab_v-shippu.mp3",
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "薬局で薬剤師に相談して、腰に合う湿布を買いました。",
+      "kana": "やっきょくでやくざいしにそうだんして、こしにあうしっぷをかいました。",
+      "ruby": "薬局《やっきょく》で薬剤師《やくざいし》に相談《そうだん》して、腰《こし》に合《あ》う湿布《しっぷ》を買《か》いました。",
+      "zh": "我在藥局向藥師諮詢後，買了適合腰部使用的痠痛貼布。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-yakkyoku",
+        "v-soudansuru",
+        "v-koshi",
+        "v-shippu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-01/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-nobasu",
+    "word": "伸ばす",
+    "reading": "のばす",
+    "ruby": "伸《の》ばす",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "伸展、拉直",
+    "nuance": "五段他動詞，用於伸展背部、雙腿或筋骨，如「背中を伸ばす」「足を伸ばす」。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-01/vocab_v-nobasu.mp3",
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "腰が痛くならないように、一時間に一回は背中を伸ばします。",
+      "kana": "こしがいたくならないように、いちじかんにいっかいはせなかをのばします。",
+      "ruby": "腰《こし》が痛《いた》くならないように、一時間《いちじかん》に一回《いっかい》は背中《せなか》を伸《の》ばします。",
+      "zh": "為了不讓腰痠痛，我每小時會伸展一次背部。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-koshi",
+        "v-itai",
+        "v-senaka",
+        "v-nobasu"
+      ],
+      "grammarIds": [
+        "g-youni"
+      ],
+      "audioPath": "data/audio/2027-01-01/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-soudansuru",
+    "word": "相談する",
+    "reading": "そうだんする",
+    "ruby": "相談《そうだん》する",
+    "pos": "動詞（サ變）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "諮詢、商量",
+    "nuance": "サ變動詞，以「對象＋に相談する」表示向醫師、藥師或親友請教商量。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-01/vocab_v-soudansuru.mp3",
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "薬局で薬剤師に相談して、腰に合う湿布を買いました。",
+      "kana": "やっきょくでやくざいしにそうだんして、こしにあうしっぷをかいました。",
+      "ruby": "薬局《やっきょく》で薬剤師《やくざいし》に相談《そうだん》して、腰《こし》に合《あ》う湿布《しっぷ》を買《か》いました。",
+      "zh": "我在藥局向藥師諮詢後，買了適合腰部使用的痠痛貼布。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-yakkyoku",
+        "v-soudansuru",
+        "v-koshi",
+        "v-shippu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-01/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-shisei",
+    "word": "姿勢",
+    "reading": "しせい",
+    "ruby": "姿勢《しせい》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "姿勢、體態",
+    "nuance": "常見搭配如「姿勢を正す」（端正姿勢）、「姿勢が崩れる」（姿勢歪斜），也可引申指面對事情的「態度」。",
+    "exampleIds": [
+      "E01"
+    ],
+    "audioPath": "data/audio/2027-01-01/adv_vocab_v-shisei.mp3",
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "悪い姿勢のまま長時間座りっぱなしだと、腰痛が悪化しやすい。",
+      "kana": "わるいしせいのままちょうじかんすわりっぱなしだと、ようつうがあっかしやすい。",
+      "ruby": "悪《わる》い姿勢《しせい》のまま長時間《ちょうじかん》座《すわ》りっぱなしだと、腰痛《ようつう》が悪化《あっか》しやすい。",
+      "zh": "若長時間維持不良姿勢一直坐著不動，腰痛就很容易惡化。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-shisei",
+        "v-yotsu"
+      ],
+      "grammarIds": [
+        "g-ppanashi"
+      ],
+      "audioPath": "data/audio/2027-01-01/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-yotsu",
+    "word": "腰痛",
+    "reading": "ようつう",
+    "ruby": "腰痛《ようつう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "腰痛、腰痠背痛",
+    "nuance": "看診或買藥時常搭配「腰痛に悩む」（受腰痛困擾）、「腰痛が悪化する」（腰痛惡化）使用。",
+    "exampleIds": [
+      "E01",
+      "E05",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-01/adv_vocab_v-yotsu.mp3",
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "悪い姿勢のまま長時間座りっぱなしだと、腰痛が悪化しやすい。",
+      "kana": "わるいしせいのままちょうじかんすわりっぱなしだと、ようつうがあっかしやすい。",
+      "ruby": "悪《わる》い姿勢《しせい》のまま長時間《ちょうじかん》座《すわ》りっぱなしだと、腰痛《ようつう》が悪化《あっか》しやすい。",
+      "zh": "若長時間維持不良姿勢一直坐著不動，腰痛就很容易惡化。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-shisei",
+        "v-yotsu"
+      ],
+      "grammarIds": [
+        "g-ppanashi"
+      ],
+      "audioPath": "data/audio/2027-01-01/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-sasaeru",
+    "word": "支える",
+    "reading": "ささえる",
+    "ruby": "支《ささ》える",
+    "pos": "動詞（一段）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "支撐、承托",
+    "nuance": "他動詞，除指物理上用骨骼或柱子「支える」外，也常用於「家族を支える」（撐起家庭）等抽象支援。",
+    "exampleIds": [
+      "E02"
+    ],
+    "audioPath": "data/audio/2027-01-01/adv_vocab_v-sasaeru.mp3",
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "椅子に深く座り、坐骨で体を支えることを意識すると腰が楽になる。",
+      "kana": "いすにふかくすわり、ざこつでからだをささえることをいしきするとこしがらくになる。",
+      "ruby": "椅子《いす》に深《ふか》く座《すわ》り、坐骨《ざこつ》で体《からだ》を支《ささ》えることを意識《いしき》すると腰《こし》が楽《らく》になる。",
+      "zh": "坐椅子時坐深一點，並有意識地用坐骨支撐身體，腰部就會輕鬆許多。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-sasaeru",
+        "v-ishiki-suru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-01/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-ishiki-suru",
+    "word": "意識する",
+    "reading": "いしきする",
+    "ruby": "意識《いしき》する",
+    "pos": "動詞（サ変）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "意識到、刻意留意",
+    "nuance": "在健康保健語境中常說「姿勢を意識する」（刻意留意姿勢）、「呼吸を意識する」（留意呼吸）。",
+    "exampleIds": [
+      "E02"
+    ],
+    "audioPath": "data/audio/2027-01-01/adv_vocab_v-ishiki-suru.mp3",
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "椅子に深く座り、坐骨で体を支えることを意識すると腰が楽になる。",
+      "kana": "いすにふかくすわり、ざこつでからだをささえることをいしきするとこしがらくになる。",
+      "ruby": "椅子《いす》に深《ふか》く座《すわ》り、坐骨《ざこつ》で体《からだ》を支《ささ》えることを意識《いしき》すると腰《こし》が楽《らく》になる。",
+      "zh": "坐椅子時坐深一點，並有意識地用坐骨支撐身體，腰部就會輕鬆許多。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-sasaeru",
+        "v-ishiki-suru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-01/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-kinniku",
+    "word": "筋肉",
+    "reading": "きんにく",
+    "ruby": "筋肉《きんにく》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "肌肉",
+    "nuance": "常與「筋肉が凝る」（肌肉僵硬）、「筋肉をほぐす」（放鬆肌肉）、「筋肉を伸ばす」（伸展肌肉）連用。",
+    "exampleIds": [
+      "E03",
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-01/adv_vocab_v-kinniku.mp3",
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "デスクワークが続くと、腰や背中の筋肉が凝りがちになる。",
+      "kana": "デスクワークがつづくと、こしやせなかのきんにくがこりがちになる。",
+      "ruby": "デスクワークが続《つづ》くと、腰《こし》や背中《せなか》の筋肉《きんにく》が凝《こ》りがちになる。",
+      "zh": "一旦持續久坐辦公，腰部與背部的肌肉就往往容易僵硬緊繃。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-kinniku"
+      ],
+      "grammarIds": [
+        "g-gachi"
+      ],
+      "audioPath": "data/audio/2027-01-01/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-shojo",
+    "word": "症状",
+    "reading": "しょうじょう",
+    "ruby": "症状《しょうじょう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "症狀",
+    "nuance": "就醫或諮詢藥師時的必備詞，常見「症状を伝える」（說明症狀）、「症状が落ち着く」（症狀緩解）。",
+    "exampleIds": [
+      "E04",
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-01/adv_vocab_v-shojo.mp3",
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "薬局の薬剤師に今の症状を伝えて、肌への刺激が少ない湿布を選んでもらった。",
+      "kana": "やっきょくのやくざいしにいまのしょうじょうをつたえて、はだへのしげきがすくないしっぷをえらんでもらった。",
+      "ruby": "薬局《やっきょく》の薬剤師《やくざいし》に今《いま》の症状《しょうじょう》を伝《つた》えて、肌《はだ》への刺激《しげき》が少《すく》ない湿布《しっぷ》を選《えら》んでもらった。",
+      "zh": "我向藥局藥師說明目前的症狀後，請他幫我挑選對皮膚刺激較少的痠痛貼布。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-shojo",
+        "v-shippu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-01/adv_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-yobo-suru",
+    "word": "予防する",
+    "reading": "よぼうする",
+    "ruby": "予防《よぼう》する",
+    "pos": "動詞（サ変）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "預防、防範",
+    "nuance": "常用於疾病與不適的事前防範，如「腰痛を予防する」（預防腰痛）、「風邪を予防する」（預防感冒）。",
+    "exampleIds": [
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-01/adv_vocab_v-yobo-suru.mp3",
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "腰痛を予防するためにも、一時間に一度は立ち上がって筋肉を伸ばすべきだ。",
+      "kana": "ようつうをよぼうするためにも、いちじかんにいちどはたちあがってきんにくをのばすべきだ。",
+      "ruby": "腰痛《ようつう》を予防《よぼう》するためにも、一時間《いちじかん》に一度《いちど》は立《た》ち上《あ》がって筋肉《きんにく》を伸《の》ばすべきだ。",
+      "zh": "為了預防腰痛，每小時至少也應該起身一次，伸展一下肌肉。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-yotsu",
+        "v-yobo-suru",
+        "v-kinniku"
+      ],
+      "grammarIds": [
+        "g-beki-da"
+      ],
+      "audioPath": "data/audio/2027-01-01/adv_example_E05.mp3"
+    }
   }
 ];

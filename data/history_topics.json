@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-28T14:21:17+08:00",
+  "updatedAt": "2026-12-28T14:33:28+08:00",
   "entries": [
     {
       "date": "2026-12-15",
@@ -237,6 +237,20 @@
         "https://www.nippon.com/ja/articles/-/58897"
       ],
       "subTopic": null,
+      "selectionMode": "rss",
+      "catalogIds": []
+    },
+    {
+      "date": "2027-01-01",
+      "week": "2026-W53",
+      "categoryCode": "med_tech",
+      "titleZh": "告別久坐腰痠！坐姿保健與護腰對策",
+      "subtitleJa": "長時間の座り仕事や移動でも腰がラクになる姿勢とケア",
+      "titleKey": "長時間の座り仕事や移動でも腰がラクになる姿勢とケア",
+      "urls": [
+        "https://otonanswer.jp/post/422351/"
+      ],
+      "subTopic": "health",
       "selectionMode": "rss",
       "catalogIds": []
     }

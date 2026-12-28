@@ -8082,7 +8082,8 @@ window.JP_V3_GRAMMAR = [
       "E05"
     ],
     "dates": [
-      "2026-12-25"
+      "2026-12-25",
+      "2027-01-01"
     ],
     "difficulties": [
       "advanced"
@@ -13072,6 +13073,801 @@ window.JP_V3_GRAMMAR = [
           "g-wo-chushin-ni"
         ],
         "audioPath": "data/audio/2026-12-31/adv_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-wa-ga-adj",
+    "pattern": "～は～が（形容詞）",
+    "tier": "core",
+    "level": "N5",
+    "connection": "人・物（主題）＋は＋身體部位・特徵＋が＋形容詞です",
+    "meaning": "……的……很……（描述身體部位不適或特徵）",
+    "nuance": "在診所看診或到藥局買藥時，用來說明哪裡不舒服非常實用；如果對話中已明確知道是在說自己，「私は」常可省略，直接說「腰が痛いです」。",
+    "patternAudioPath": "data/audio/2027-01-01/beg_grammar_g-wa-ga-adj_pattern.mp3",
+    "demoJa": "私は腰が痛いです。",
+    "demoKana": "わたしはこしがいたいです。",
+    "demoRuby": "私《わたし》は腰《こし》が痛《いた》いです。",
+    "demoZh": "我腰很痛。",
+    "demoAudioPath": "data/audio/2027-01-01/beg_grammar_g-wa-ga-adj_demo.mp3",
+    "contrast": {
+      "target": "～は＋形容詞です",
+      "difference": "「～は～が＋形容詞」用來描述主題的「某個部位或局部特徵」（例如「我」的「腰」很痛）；而「～は＋形容詞です」則是描述主題整體的狀態（例如「我」很忙）。描述身體哪裡不舒服時，常用「人＋は＋身體部位＋が＋痛いです」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "私は腰が痛いです。",
+          "kana": "わたしはこしがいたいです。",
+          "ruby": "私《わたし》は腰《こし》が痛《いた》いです。",
+          "zh": "我腰很痛。",
+          "audioPath": "data/audio/2027-01-01/beg_grammar_g-wa-ga-adj_cmain1.mp3"
+        },
+        {
+          "ja": "母は背が高いです。",
+          "kana": "はははせがたかいです。",
+          "ruby": "母《はは》は背《せ》が高《たか》いです。",
+          "zh": "媽媽個子很高。",
+          "audioPath": "data/audio/2027-01-01/beg_grammar_g-wa-ga-adj_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "私は今日、忙しいです。",
+          "kana": "わたしはきょう、いそがしいです。",
+          "ruby": "私《わたし》は今日《きょう》、忙《いそが》しいです。",
+          "zh": "我今天很忙。",
+          "audioPath": "data/audio/2027-01-01/beg_grammar_g-wa-ga-adj_ctarget1.mp3"
+        },
+        {
+          "ja": "この薬は安いです。",
+          "kana": "このくすりはやすいです。",
+          "ruby": "この薬《くすり》は安《やす》いです。",
+          "zh": "這個藥很便宜。",
+          "audioPath": "data/audio/2027-01-01/beg_grammar_g-wa-ga-adj_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01"
+    ],
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "私は今日、腰が痛いです。",
+        "kana": "わたしはきょう、こしがいたいです。",
+        "ruby": "私《わたし》は今日《きょう》、腰《こし》が痛《いた》いです。",
+        "zh": "我今天腰很痛。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-koshi",
+          "v-itai"
+        ],
+        "grammarIds": [
+          "g-wa-ga-adj"
+        ],
+        "audioPath": "data/audio/2027-01-01/beg_example_E01.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ni-kaisu",
+    "pattern": "～に（頻度・回数）",
+    "tier": "core",
+    "level": "N5",
+    "connection": "期間（一日・一時間・一週間等）＋に＋次數（一回・二回等）＋動詞",
+    "meaning": "每……（時間）做……次（表示頻率）",
+    "nuance": "在藥局詢問用藥次數（「一日に何回使いますか」）或分享運動、休息頻率時都會用到。注意「一時間」是指「一個小時的長度」，不是「一點鐘」。",
+    "patternAudioPath": "data/audio/2027-01-01/beg_grammar_g-ni-kaisu_pattern.mp3",
+    "demoJa": "一日に二回、薬を飲みます。",
+    "demoKana": "いちにちににかい、くすりをのみます。",
+    "demoRuby": "一日《いちにち》に二回《にかい》、薬《くすり》を飲《の》みます。",
+    "demoZh": "一天吃兩次藥。",
+    "demoAudioPath": "data/audio/2027-01-01/beg_grammar_g-ni-kaisu_demo.mp3",
+    "contrast": {
+      "target": "～に（具體時間點）",
+      "difference": "本課的「時間量＋に＋次數」表示「每隔一段時間做幾次」的頻率；而「具體時間點＋に」則用來標示動作發生的明確時刻（例如幾點、星期幾）。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "一日に二回、薬を飲みます。",
+          "kana": "いちにちににかい、くすりをのみます。",
+          "ruby": "一日《いちにち》に二回《にかい》、薬《くすり》を飲《の》みます。",
+          "zh": "一天吃兩次藥。",
+          "audioPath": "data/audio/2027-01-01/beg_grammar_g-ni-kaisu_cmain1.mp3"
+        },
+        {
+          "ja": "一時間に一回、立って休みます。",
+          "kana": "いちじかんにいっかい、たってやすみます。",
+          "ruby": "一時間《いちじかん》に一回《いっかい》、立《た》って休《やす》みます。",
+          "zh": "每小時站起來休息一次。",
+          "audioPath": "data/audio/2027-01-01/beg_grammar_g-ni-kaisu_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "朝七時に起きます。",
+          "kana": "あさしちじにおきます。",
+          "ruby": "朝《あさ》七時《しちじ》に起《お》きます。",
+          "zh": "早上七點起床。",
+          "audioPath": "data/audio/2027-01-01/beg_grammar_g-ni-kaisu_ctarget1.mp3"
+        },
+        {
+          "ja": "金曜日に病院へ行きます。",
+          "kana": "きんようびにびょういんへいきます。",
+          "ruby": "金曜日《きんようび》に病院《びょういん》へ行《い》きます。",
+          "zh": "星期五去醫院。",
+          "audioPath": "data/audio/2027-01-01/beg_grammar_g-ni-kaisu_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E04",
+      "E05"
+    ],
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "この薬は、一日に二回飲みます。",
+        "kana": "このくすりは、いちにちににかいのみます。",
+        "ruby": "この薬《くすり》は、一日《いちにち》に二回《にかい》飲《の》みます。",
+        "zh": "這個藥一天吃兩次。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-kusuri"
+        ],
+        "grammarIds": [
+          "g-ni-kaisu"
+        ],
+        "audioPath": "data/audio/2027-01-01/beg_example_E04.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "一時間に一回、いすから立ちます。",
+        "kana": "いちじかんにいっかい、いすからたちます。",
+        "ruby": "一時間《いちじかん》に一回《いっかい》、いすから立《た》ちます。",
+        "zh": "我每小時會從椅子上站起來一次。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-tatsu"
+        ],
+        "grammarIds": [
+          "g-ni-kaisu"
+        ],
+        "audioPath": "data/audio/2027-01-01/beg_example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-tewa-ikemasen",
+    "pattern": "～てはいけません",
+    "tier": "support",
+    "level": "N5",
+    "connection": "動詞て形＋はいけません（撥音便為「～ではいけません」）",
+    "meaning": "不可以……、禁止……",
+    "nuance": "常用於醫師、藥師的注意事項提醒或公共場合規範。對長輩或客戶使用時會顯得較強硬，日常對親友提醒保健事項時常在句尾加上「よ」讓語氣更親切。",
+    "patternAudioPath": "data/audio/2027-01-01/beg_grammar_g-tewa-ikemasen_pattern.mp3",
+    "demoJa": "無理をしてはいけません。",
+    "demoKana": "むりをしてはいけません。",
+    "demoRuby": "無理《むり》をしてはいけません。",
+    "demoZh": "不可以勉強自己。",
+    "demoAudioPath": "data/audio/2027-01-01/beg_grammar_g-tewa-ikemasen_demo.mp3",
+    "contrast": {
+      "target": "～ないでください",
+      "difference": "「～てはいけません」語氣較明確，用來表示規定、規則或安全上的「不可以……、禁止……」；「～ないでください」則是比較委婉的請求，意思是「請不要……」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "腰が痛いときは、重いものを持ってはいけません。",
+          "kana": "こしがいたいときは、おもいものをもってはいけません。",
+          "ruby": "腰《こし》が痛《いた》いときは、重《おも》いものを持《も》ってはいけません。",
+          "zh": "腰痛的時候，不可以提重物。",
+          "audioPath": "data/audio/2027-01-01/beg_grammar_g-tewa-ikemasen_cmain1.mp3"
+        },
+        {
+          "ja": "たくさん薬を飲んではいけません。",
+          "kana": "たくさんくすりをのんではいけません。",
+          "ruby": "たくさん薬《くすり》を飲《の》んではいけません。",
+          "zh": "不可以吃太多藥。",
+          "audioPath": "data/audio/2027-01-01/beg_grammar_g-tewa-ikemasen_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "無理をしないでください。",
+          "kana": "むりをしないでください。",
+          "ruby": "無理《むり》をしないでください。",
+          "zh": "請不要勉強自己。",
+          "audioPath": "data/audio/2027-01-01/beg_grammar_g-tewa-ikemasen_ctarget1.mp3"
+        },
+        {
+          "ja": "ここで写真を撮らないでください。",
+          "kana": "ここでしゃしんをとらないでください。",
+          "ruby": "ここで写真《しゃしん》を撮《と》らないでください。",
+          "zh": "請不要在這裡拍照。",
+          "audioPath": "data/audio/2027-01-01/beg_grammar_g-tewa-ikemasen_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E06",
+      "E07"
+    ],
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E06",
+        "ja": "体が疲れたときは、無理をしてはいけません。",
+        "kana": "からだがつかれたときは、むりをしてはいけません。",
+        "ruby": "体《からだ》が疲《つか》れたときは、無理《むり》をしてはいけません。",
+        "zh": "身體累的時候，不可以勉強自己。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-karada",
+          "v-tsukareru"
+        ],
+        "grammarIds": [
+          "g-tewa-ikemasen"
+        ],
+        "audioPath": "data/audio/2027-01-01/beg_example_E06.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "腰が痛いときは、重いものを持ってはいけません。",
+        "kana": "こしがいたいときは、おもいものをもってはいけません。",
+        "ruby": "腰《こし》が痛《いた》いときは、重《おも》いものを持《も》ってはいけません。",
+        "zh": "腰痛的時候，不可以提重物。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-koshi",
+          "v-itai"
+        ],
+        "grammarIds": [
+          "g-tewa-ikemasen"
+        ],
+        "audioPath": "data/audio/2027-01-01/beg_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-youni",
+    "pattern": "～ように（目的）",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞可能形・無意志動詞辭書形・動詞「ない形」＋「ように」",
+    "meaning": "為了……；以便……（表示達成狀態的目的）",
+    "nuance": "用於表達「為了達到某種理想狀態」或「為了避免不希望的結果」而採取的保健或生活行動，常搭配「～ならないように」（為了不變成……）。",
+    "patternAudioPath": "data/audio/2027-01-01/grammar_g-youni_pattern.mp3",
+    "demoJa": "腰が痛くならないように、毎日少し体を伸ばします。",
+    "demoKana": "こしがいたくならないように、まいにちすこしからだをのばします。",
+    "demoRuby": "腰《こし》が痛《いた》くならないように、毎日《まいにち》少《すこ》し体《からだ》を伸《の》ばします。",
+    "demoZh": "為了不讓腰痠痛，我每天都會稍微伸展一下身體。",
+    "demoAudioPath": "data/audio/2027-01-01/grammar_g-youni_demo.mp3",
+    "contrast": {
+      "target": "～ために",
+      "difference": "「～ように」前面接可能形、否定形或無意志動詞，表示為了達成某種「狀態」或避免不希望發生的結果；「～ために」前面則接意志動詞或「名詞＋の」，強調為了達成明確的「行動目標」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "風邪をひかないように、毎日よく寝ています。",
+          "kana": "かぜをひかないように、まいにちよくねています。",
+          "ruby": "風邪《かぜ》をひかないように、毎日《まいにち》よく寝《ね》ています。",
+          "zh": "為了不感冒，我每天都有睡飽。",
+          "audioPath": "data/audio/2027-01-01/grammar_g-youni_cmain1.mp3"
+        },
+        {
+          "ja": "遠くの字が見えるように、眼鏡をかけます。",
+          "kana": "とおくのじがみえるように、めがねをかけます。",
+          "ruby": "遠《とお》くの字《じ》が見《み》えるように、眼鏡《めがね》をかけます。",
+          "zh": "為了看得見遠處的字，我會戴上眼鏡。",
+          "audioPath": "data/audio/2027-01-01/grammar_g-youni_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "健康を守るために、毎日三十分歩きます。",
+          "kana": "けんこうをまもるために、まいにちさんじっぷんあるきます。",
+          "ruby": "健康《けんこう》を守《まも》るために、毎日《まいにち》三十分《さんじっぷん》歩《ある》きます。",
+          "zh": "為了維持健康，我每天走路三十分鐘。",
+          "audioPath": "data/audio/2027-01-01/grammar_g-youni_ctarget1.mp3"
+        },
+        {
+          "ja": "湿布を買うために、駅前の薬局へ行きました。",
+          "kana": "しっぷをかうために、えきまえのやっきょくへいきました。",
+          "ruby": "湿布《しっぷ》を買《か》うために、駅前《えきまえ》の薬局《やっきょく》へ行《い》きました。",
+          "zh": "為了買痠痛貼布，我去了車站前的藥局。",
+          "audioPath": "data/audio/2027-01-01/grammar_g-youni_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "腰が痛くならないように、一時間に一回は背中を伸ばします。",
+        "kana": "こしがいたくならないように、いちじかんにいっかいはせなかをのばします。",
+        "ruby": "腰《こし》が痛《いた》くならないように、一時間《いちじかん》に一回《いっかい》は背中《せなか》を伸《の》ばします。",
+        "zh": "為了不讓腰痠痛，我每小時會伸展一次背部。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-koshi",
+          "v-itai",
+          "v-senaka",
+          "v-nobasu"
+        ],
+        "grammarIds": [
+          "g-youni"
+        ],
+        "audioPath": "data/audio/2027-01-01/example_E02.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "体が硬くならないように、寝る前に足をゆっくり伸ばします。",
+        "kana": "からだがかたくならないように、ねるまえにあしをゆっくりのばします。",
+        "ruby": "体《からだ》が硬《かた》くならないように、寝《ね》る前《まえ》に足《あし》をゆっくり伸《の》ばします。",
+        "zh": "為了避免身體變得僵硬，我睡前會慢慢伸展雙腿。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-nobasu"
+        ],
+        "grammarIds": [
+          "g-youni"
+        ],
+        "audioPath": "data/audio/2027-01-01/example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ba",
+    "pattern": "～ば（條件）",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞假定形（「え段」＋「ば」）／「い形容詞」去「い」＋「ければ」／「な形容詞」・名詞＋「なら（ば）」",
+    "meaning": "如果……的話；只要……就……",
+    "nuance": "表示假定條件，說明「只要做到前項條件，就會出現後項結果」，非常適合用來說明保健方法或生活對策的效果。",
+    "patternAudioPath": "data/audio/2027-01-01/grammar_g-ba_pattern.mp3",
+    "demoJa": "正しい姿勢で座れば、腰の負担が減ります。",
+    "demoKana": "ただしいしせいですわれば、こしのふたんがへります。",
+    "demoRuby": "正《ただ》しい姿勢《しせい》で座《すわ》れば、腰《こし》の負担《ふたん》が減《へ》ります。",
+    "demoZh": "只要用正確的姿勢坐著，腰部的負擔就會減少。",
+    "demoAudioPath": "data/audio/2027-01-01/grammar_g-ba_demo.mp3",
+    "contrast": {
+      "target": "～なら",
+      "difference": "「～ば」表示只要滿足某個條件就會產生相應結果，語氣偏向客觀條件或一般規律；「～なら」則多用來承接對方提到的話題或前提，並順勢提出建議或看法。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "少し休めば、体の疲れが取れます。",
+          "kana": "すこしやすめば、からだのつかれがとれます。",
+          "ruby": "少《すこ》し休《やす》めば、体《からだ》の疲《つか》れが取《と》れます。",
+          "zh": "只要稍微休息一下，身體的疲勞就會消除。",
+          "audioPath": "data/audio/2027-01-01/grammar_g-ba_cmain1.mp3"
+        },
+        {
+          "ja": "薬を飲めば、熱はすぐ下がりますよ。",
+          "kana": "くすりをのめば、ねつはすぐさがりますよ。",
+          "ruby": "薬《くすり》を飲《の》めば、熱《ねつ》はすぐ下《さ》がりますよ。",
+          "zh": "只要吃了藥，燒很快就會退喔。",
+          "audioPath": "data/audio/2027-01-01/grammar_g-ba_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "腰が痛いなら、今日は無理をしないでください。",
+          "kana": "こしがいたいなら、きょうはむりをしないでください。",
+          "ruby": "腰《こし》が痛《いた》いなら、今日《きょう》は無理《むり》をしないでください。",
+          "zh": "如果腰會痛的話，今天請不要勉強自己。",
+          "audioPath": "data/audio/2027-01-01/grammar_g-ba_ctarget1.mp3"
+        },
+        {
+          "ja": "湿布を買うなら、あの薬局が安いですよ。",
+          "kana": "しっぷをかうなら、あのやっきょくがやすいですよ。",
+          "ruby": "湿布《しっぷ》を買《か》うなら、あの薬局《やっきょく》が安《やす》いですよ。",
+          "zh": "如果要買貼布的話，那間藥局很便宜喔。",
+          "audioPath": "data/audio/2027-01-01/grammar_g-ba_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "坐骨でしっかり座れば、腰の負担が軽くなります。",
+        "kana": "ざこつでしっかりすわれば、こしのふたんがかるくなります。",
+        "ruby": "坐骨《ざこつ》でしっかり座《すわ》れば、腰《こし》の負担《ふたん》が軽《かる》くなります。",
+        "zh": "只要穩穩地用坐骨支撐坐姿，腰部的負擔就會減輕。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-koshi"
+        ],
+        "grammarIds": [
+          "g-ba"
+        ],
+        "audioPath": "data/audio/2027-01-01/example_E05.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "椅子の高さを合わせれば、背中も疲れにくくなります。",
+        "kana": "いすのたかさをあわせれば、せなかもつかれにくくなります。",
+        "ruby": "椅子《いす》の高《たか》さを合《あ》わせれば、背中《せなか》も疲《つか》れにくくなります。",
+        "zh": "只要調整好椅子的高度，背部也比較不容易痠累。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-senaka",
+          "v-tsukareru"
+        ],
+        "grammarIds": [
+          "g-ba"
+        ],
+        "audioPath": "data/audio/2027-01-01/example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-tewaikemasen",
+    "pattern": "～てはいけません",
+    "tier": "support",
+    "level": "N5",
+    "connection": "動詞「て形」＋「はいけません」（口語常用「～てはいけない」）",
+    "meaning": "不可以……；禁止……",
+    "nuance": "用來表達規則、醫師或藥師的用藥注意事項與健康禁忌；在親友日常對話中常以普通體「～てはいけない」呈現。",
+    "patternAudioPath": "data/audio/2027-01-01/grammar_g-tewaikemasen_pattern.mp3",
+    "demoJa": "痛みが強いときは、無理に運動してはいけません。",
+    "demoKana": "いたみがつよいときは、むりにうんどうしてはいけません。",
+    "demoRuby": "痛《いた》みが強《つよ》いときは、無理《むり》に運動《うんどう》してはいけません。",
+    "demoZh": "疼痛劇烈的時候，不可以勉強運動。",
+    "demoAudioPath": "data/audio/2027-01-01/grammar_g-tewaikemasen_demo.mp3",
+    "contrast": {
+      "target": "～なくてもいいです",
+      "difference": "「～てはいけません」表示明確的禁止（不可以……），常用於醫囑、藥品使用規範或規則提醒；「～なくてもいいです」則表示沒有必要（不必……、不用……），兩者語意完全不同。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "この薬を飲んだあと、車を運転してはいけません。",
+          "kana": "このくすりをのんだあと、くるまをうんてんしてはいけません。",
+          "ruby": "この薬《くすり》を飲《の》んだあと、車《くるま》を運転《うんてん》してはいけません。",
+          "zh": "吃了這個藥之後，不可以開車。",
+          "audioPath": "data/audio/2027-01-01/grammar_g-tewaikemasen_cmain1.mp3"
+        },
+        {
+          "ja": "熱があるときは、お風呂に入ってはいけません。",
+          "kana": "ねつがあるときは、おふろにはいってはいけません。",
+          "ruby": "熱《ねつ》があるときは、お風呂《ふろ》に入《はい》ってはいけません。",
+          "zh": "發燒的時候不可以泡澡。",
+          "audioPath": "data/audio/2027-01-01/grammar_g-tewaikemasen_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "痛みがなくなったら、もう湿布を貼らなくてもいいです。",
+          "kana": "いたみがなくなったら、もうしっぷをはらなくてもいいです。",
+          "ruby": "痛《いた》みがなくなったら、もう湿布《しっぷ》を貼《は》らなくてもいいです。",
+          "zh": "如果不痛了，就不用再貼痠痛貼布了。",
+          "audioPath": "data/audio/2027-01-01/grammar_g-tewaikemasen_ctarget1.mp3"
+        },
+        {
+          "ja": "軽い疲れなら、病院へ行かなくてもいいです。",
+          "kana": "かるいつかれなら、びょういんへいかなくてもいいです。",
+          "ruby": "軽《かる》い疲《つか》れなら、病院《びょういん》へ行《い》かなくてもいいです。",
+          "zh": "如果只是輕微疲勞，就不需要去醫院。",
+          "audioPath": "data/audio/2027-01-01/grammar_g-tewaikemasen_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "同じ場所に長い時間、湿布を貼ってはいけません。",
+        "kana": "おなじばしょにながいじかん、しっぷをはってはいけません。",
+        "ruby": "同《おな》じ場所《ばしょ》に長《なが》い時間《じかん》、湿布《しっぷ》を貼《は》ってはいけません。",
+        "zh": "不可以長時間在同一個部位貼痠痛貼布。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-shippu"
+        ],
+        "grammarIds": [
+          "g-tewaikemasen"
+        ],
+        "audioPath": "data/audio/2027-01-01/example_E04.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "腰がとても痛いときは、我慢してはいけません。早めに医者に相談しましょう。",
+        "kana": "こしがとてもいたいときは、がまんしてはいけません。はやめにいしゃにそうだんしましょう。",
+        "ruby": "腰《こし》がとても痛《いた》いときは、我慢《がまん》してはいけません。早《はや》めに医者《いしゃ》に相談《そうだん》しましょう。",
+        "zh": "腰非常痛的時候不可以硬忍，及早向醫師諮詢吧。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-koshi",
+          "v-itai",
+          "v-soudansuru"
+        ],
+        "grammarIds": [
+          "g-tewaikemasen"
+        ],
+        "audioPath": "data/audio/2027-01-01/example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ppanashi",
+    "pattern": "～っぱなし",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞ます形去ます＋っぱなし（だ／にする／になる）",
+    "meaning": "一直……著不放；放任……不管",
+    "nuance": "表示長時間維持某個動作不中斷（如「座りっぱなし」、「立ちっぱなし」），或做了某動作後未做後續處理而放任不管（如「貼りっぱなし」、「開けっぱなし」），多帶有負面或不以為然的語氣。",
+    "patternAudioPath": "data/audio/2027-01-01/adv_grammar_g-ppanashi_pattern.mp3",
+    "demoJa": "長時間座りっぱなしだと血行が悪くなり、腰に負担がかかる。",
+    "demoKana": "ちょうじかんすわりっぱなしだとけっこうがわるくなり、こしにふたんがかかる。",
+    "demoRuby": "長時間《ちょうじかん》座《すわ》りっぱなしだと血行《けっこう》が悪《わる》くなり、腰《こし》に負担《ふたん》がかかる。",
+    "demoZh": "長時間一直坐著不動，會導致血液循環不良，造成腰部負擔。",
+    "demoAudioPath": "data/audio/2027-01-01/adv_grammar_g-ppanashi_demo.mp3",
+    "contrast": {
+      "target": "～まま",
+      "difference": "「～まま」只是客觀描述某個狀態維持不變，正面或負面語境皆可用；「～っぱなし」則帶有「應該停止或處理卻放任不管」的負面評價，也常用於形容長時間持續同一姿勢。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "仕事が忙しくて、朝からずっと立ちっぱなしだった。",
+          "kana": "しごとがいそがしくて、あさからずっとたちっぱなしだった。",
+          "ruby": "仕事《しごと》が忙《いそが》しくて、朝《あさ》からずっと立《た》ちっぱなしだった。",
+          "zh": "因為工作很忙，從一早就一直站著沒坐下。",
+          "audioPath": "data/audio/2027-01-01/adv_grammar_g-ppanashi_cmain1.mp3"
+        },
+        {
+          "ja": "冷房をつけっぱなしにして寝たら、翌朝体がだるくなった。",
+          "kana": "れいぼうをつけっぱなしにしてねたら、よくあさからだがだるくなった。",
+          "ruby": "冷房《れいぼう》をつけっぱなしにして寝《ね》たら、翌朝《よくあさ》体《からだ》がだるくなった。",
+          "zh": "開著冷氣一直沒關就睡著了，隔天早上覺得渾身沉重乏力。",
+          "audioPath": "data/audio/2027-01-01/adv_grammar_g-ppanashi_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "靴を履いたまま部屋に入ってはいけません。",
+          "kana": "くつをはいたままへやにはいってはいけません。",
+          "ruby": "靴《くつ》を履《は》いたまま部屋《へや》に入《はい》ってはいけません。",
+          "zh": "不可以穿著鞋子直接進房間。",
+          "audioPath": "data/audio/2027-01-01/adv_grammar_g-ppanashi_ctarget1.mp3"
+        },
+        {
+          "ja": "この野菜は、生のままサラダにして食べてもおいしい。",
+          "kana": "このやさいは、なまのままサラダにしてたべてもおいしい。",
+          "ruby": "この野菜《やさい》は、生《なま》のままサラダにして食《た》べてもおいしい。",
+          "zh": "這種蔬菜直接生吃、做成沙拉也很好吃。",
+          "audioPath": "data/audio/2027-01-01/adv_grammar_g-ppanashi_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "悪い姿勢のまま長時間座りっぱなしだと、腰痛が悪化しやすい。",
+        "kana": "わるいしせいのままちょうじかんすわりっぱなしだと、ようつうがあっかしやすい。",
+        "ruby": "悪《わる》い姿勢《しせい》のまま長時間《ちょうじかん》座《すわ》りっぱなしだと、腰痛《ようつう》が悪化《あっか》しやすい。",
+        "zh": "若長時間維持不良姿勢一直坐著不動，腰痛就很容易惡化。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-shisei",
+          "v-yotsu"
+        ],
+        "grammarIds": [
+          "g-ppanashi"
+        ],
+        "audioPath": "data/audio/2027-01-01/adv_example_E01.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "同じ場所に長時間湿布を貼りっぱなしにすると、皮膚がかぶれてしまう。",
+        "kana": "おなじばしょにちょうじかんしっぷをはりっぱなしにすると、ひふがかぶれてしまう。",
+        "ruby": "同《おな》じ場所《ばしょ》に長時間《ちょうじかん》湿布《しっぷ》を貼《は》りっぱなしにすると、皮膚《ひふ》がかぶれてしまう。",
+        "zh": "如果在同一個部位長時間一直貼著痠痛貼布，皮膚就會過敏起疹。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-shippu"
+        ],
+        "grammarIds": [
+          "g-ppanashi"
+        ],
+        "audioPath": "data/audio/2027-01-01/adv_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-beki-da",
+    "pattern": "～べきだ",
+    "tier": "support",
+    "level": "N3",
+    "connection": "動詞辞書形＋べきだ（※「する」多用「すべきだ」）",
+    "meaning": "應該……；理應……",
+    "nuance": "表示基於常識、義務或客觀必要性而提出的明確主張與忠告。注意「する」接續時通常說成「すべきだ」（亦可見「するべきだ」），對長輩直接說容易顯得說教，較適合用於一般原則或親近者之間。",
+    "patternAudioPath": "data/audio/2027-01-01/adv_grammar_g-beki-da_pattern.mp3",
+    "demoJa": "体に違和感を覚えたら、無理をせず早めに専門医に相談すべきだ。",
+    "demoKana": "からだにいわかんをおぼえたら、むりをせずはやめにせんもんいにそうだんすべきだ。",
+    "demoRuby": "体《からだ》に違和感《いわかん》を覚《おぼ》えたら、無理《むり》をせず早《はや》めに専門医《せんもんい》に相談《そうだん》すべきだ。",
+    "demoZh": "一旦察覺身體有所不適，就不該硬撐，應盡早向專科醫師諮詢。",
+    "demoAudioPath": "data/audio/2027-01-01/adv_grammar_g-beki-da_demo.mp3",
+    "contrast": {
+      "target": "～たほうがいい",
+      "difference": "「～たほうがいい」偏向針對個人狀況的溫和建議；「～べきだ」語氣較強，強調從一般常識、健康原則或專業判斷來看「理應如此」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "健康を守るためにも、毎日の睡眠時間はしっかり確保すべきだ。",
+          "kana": "けんこうをまもるためにも、まいにちのすいみんじかんはしっかりかくほすべきだ。",
+          "ruby": "健康《けんこう》を守《まも》るためにも、毎日《まいにち》の睡眠時間《すいみんじかん》はしっかり確保《かくほ》すべきだ。",
+          "zh": "為了維護健康，每天都應該確實確保睡眠時間。",
+          "audioPath": "data/audio/2027-01-01/adv_grammar_g-beki-da_cmain1.mp3"
+        },
+        {
+          "ja": "市販薬を使う前は、説明書に書かれた注意点を必ず確認すべきだ。",
+          "kana": "しはんやくをつかうまえは、せつめいしょにかかれたちゅういてんをかならずかくにんすべきだ。",
+          "ruby": "市販薬《しはんやく》を使《つか》う前《まえ》は、説明書《せつめいしょ》に書《か》かれた注意点《ちゅういてん》を必《かなら》ず確認《かくにん》すべきだ。",
+          "zh": "使用成藥前，都應該務必確認說明書上的注意事項。",
+          "audioPath": "data/audio/2027-01-01/adv_grammar_g-beki-da_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "今日は少し疲れているみたいだから、お風呂に入って早く寝たほうがいいよ。",
+          "kana": "きょうはすこしつかれているみたいだから、おふろにはいってはやくねたほうがいいよ。",
+          "ruby": "今日《きょう》は少《すこ》し疲《つか》れているみたいだから、お風呂《ふろ》に入《はい》って早《はや》く寝《ね》たほうがいいよ。",
+          "zh": "你今天看起來有點累，還是泡個澡早點睡比較好喔。",
+          "audioPath": "data/audio/2027-01-01/adv_grammar_g-beki-da_ctarget1.mp3"
+        },
+        {
+          "ja": "冷房が強い部屋では、薄手の上着を持って行ったほうがいい。",
+          "kana": "れいぼうがつよいへやでは、うすでのうわぎをもっていったほうがいい。",
+          "ruby": "冷房《れいぼう》が強《つよ》い部屋《へや》では、薄手《うすで》の上着《うわぎ》を持《も》って行《い》ったほうがいい。",
+          "zh": "在冷氣很強的房間裡，還是帶件薄外套比較好。",
+          "audioPath": "data/audio/2027-01-01/adv_grammar_g-beki-da_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "dates": [
+      "2027-01-01"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "腰痛を予防するためにも、一時間に一度は立ち上がって筋肉を伸ばすべきだ。",
+        "kana": "ようつうをよぼうするためにも、いちじかんにいちどはたちあがってきんにくをのばすべきだ。",
+        "ruby": "腰痛《ようつう》を予防《よぼう》するためにも、一時間《いちじかん》に一度《いちど》は立《た》ち上《あ》がって筋肉《きんにく》を伸《の》ばすべきだ。",
+        "zh": "為了預防腰痛，每小時至少也應該起身一次，伸展一下肌肉。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-yotsu",
+          "v-yobo-suru",
+          "v-kinniku"
+        ],
+        "grammarIds": [
+          "g-beki-da"
+        ],
+        "audioPath": "data/audio/2027-01-01/adv_example_E05.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "数日たっても症状が落ち着かない場合は、早めに整形外科を受診すべきだ。",
+        "kana": "すうじつたってもしょうじょうがおちつかないばあいは、はやめにせいけいげかをじゅしんすべきだ。",
+        "ruby": "数日《すうじつ》たっても症状《しょうじょう》が落《お》ち着《つ》かない場合《ばあい》は、早《はや》めに整形外科《せいけいげか》を受診《じゅしん》すべきだ。",
+        "zh": "若過了幾天症狀仍未緩解，就應該盡早到骨科就診。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-shojo"
+        ],
+        "grammarIds": [
+          "g-beki-da"
+        ],
+        "audioPath": "data/audio/2027-01-01/adv_example_E06.mp3"
       }
     ]
   }

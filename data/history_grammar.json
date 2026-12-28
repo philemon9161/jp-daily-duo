@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-28T14:21:17+08:00",
+  "updatedAt": "2026-12-28T14:33:28+08:00",
   "entries": [
     {
       "pattern": "～ことになった",
@@ -1134,6 +1134,78 @@
       "lastDate": "2026-12-31",
       "dates": [
         "2026-12-31"
+      ]
+    },
+    {
+      "pattern": "～は～が（形容詞）",
+      "patternKey": "はが形容詞",
+      "firstDate": "2027-01-01",
+      "lastDate": "2027-01-01",
+      "dates": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "pattern": "～に（頻度・回数）",
+      "patternKey": "に頻度回数",
+      "firstDate": "2027-01-01",
+      "lastDate": "2027-01-01",
+      "dates": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "pattern": "～てはいけません",
+      "patternKey": "てはいけません",
+      "firstDate": "2027-01-01",
+      "lastDate": "2027-01-01",
+      "dates": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "pattern": "～ように（目的）",
+      "patternKey": "ように目的",
+      "firstDate": "2027-01-01",
+      "lastDate": "2027-01-01",
+      "dates": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "pattern": "～ば（條件）",
+      "patternKey": "ば條件",
+      "firstDate": "2027-01-01",
+      "lastDate": "2027-01-01",
+      "dates": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "pattern": "～がち",
+      "patternKey": "がち",
+      "firstDate": "2027-01-01",
+      "lastDate": "2027-01-01",
+      "dates": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "pattern": "～っぱなし",
+      "patternKey": "っぱなし",
+      "firstDate": "2027-01-01",
+      "lastDate": "2027-01-01",
+      "dates": [
+        "2027-01-01"
+      ]
+    },
+    {
+      "pattern": "～べきだ",
+      "patternKey": "べきだ",
+      "firstDate": "2027-01-01",
+      "lastDate": "2027-01-01",
+      "dates": [
+        "2027-01-01"
       ]
     }
   ]
