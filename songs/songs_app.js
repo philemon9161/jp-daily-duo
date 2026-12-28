@@ -21,6 +21,7 @@
     showZh: true,
     showStandardJp: false,
     loopEnabled: false,
+    singleLineAutoStop: true,
     rate: 1.0,
     fontScale: 'lg',
     activeChallengeHandle: null,
@@ -375,10 +376,11 @@
       '<section class="player-card">' +
         '<div class="player-top-bar">' +
           '<span class="player-label">YouTube 官方影片嵌入與時間軸控制</span>' +
-          '<div class="speed-group" role="group" aria-label="播放速度">' +
+          '<div class="speed-group" role="group" aria-label="播放速度與控制">' +
             [0.75, 0.85, 1.0, 1.15].map(function (r) {
               return '<button type="button" class="chip-btn' + (state.rate === r ? ' is-active' : '') + '" data-rate="' + r + '">' + r + 'x</button>';
             }).join('') +
+            '<button type="button" id="btn-toggle-single" class="chip-btn' + (state.singleLineAutoStop ? ' is-active' : '') + '" title="點擊歌詞時只播放該句並自動暫停">單句自動停：' + (state.singleLineAutoStop ? 'ON' : 'OFF') + '</button>' +
             '<button type="button" id="btn-toggle-loop" class="chip-btn' + (state.loopEnabled ? ' is-active' : '') + '">A-B 循環：' + (state.loopEnabled ? 'ON' : 'OFF') + '</button>' +
           '</div>' +
         '</div>';
@@ -388,8 +390,18 @@
     } else {
       html +=
         '<div class="yt-placeholder">' +
-          '<p>尚未綁定 YouTube 影片 ID（點下方歌詞仍可直接使用內建日語語音朗讀）。</p>' +
-          '<p class="muted">請貼上你想搭配的官方 YouTube 網址或 11 碼影片 ID，綁定後會儲存在本機 IndexedDB，支援點擊歌詞跳轉秒數與調速跟唱。</p>' +
+          '<p>尚未綁定 YouTube 影片 ID（點下方歌詞仍可直接使用內建自然日語語音朗讀）。</p>' +
+          '<p class="muted">請貼上你想搭配的官方 YouTube 網址或 11 碼影片 ID，綁定後會儲存在本機 IndexedDB。</p>' +
+        '</div>';
+    }
+
+    if (Array.isArray(song.recommendedVideos) && song.recommendedVideos.length > 0) {
+      html +=
+        '<div class="yt-rec-row">' +
+          '<span class="yt-rec-label">推薦版本：</span>' +
+          song.recommendedVideos.map(function (rv) {
+            return '<button type="button" class="chip-btn' + (ytId === rv.id ? ' is-active' : '') + '" data-pick-yt="' + escapeHtml(rv.id) + '">' + escapeHtml(rv.label) + '</button>';
+          }).join('') +
         '</div>';
     }
 
@@ -427,10 +439,11 @@
         '<div class="lyrics-list">';
 
     targetLines.forEach(function (line) {
+      const spokenKey = line.ttsText || (Array.isArray(line.ruby) ? line.ruby.map(function (s) { return s.r || s.t; }).join('') : line.text);
       html +=
         '<div class="lyric-row" data-line-id="' + escapeHtml(line.id) + '" data-start="' + line.startSec + '" data-end="' + line.endSec + '">' +
           '<div class="lyric-time-col">' +
-            '<button type="button" class="time-jump-btn" data-seek="' + line.startSec + '" data-speak="' + escapeHtml(line.text) + '" title="跳轉至 ' + formatSec(line.startSec) + ' 或朗讀此句">' +
+            '<button type="button" class="time-jump-btn" data-seek="' + line.startSec + '" data-end="' + line.endSec + '" data-speak="' + escapeHtml(spokenKey) + '" title="播這一句（' + formatSec(line.startSec) + '–' + formatSec(line.endSec) + '）">' +
               '▶ ' + formatSec(line.startSec) +
             '</button>' +
             (line.section ? '<span class="lyric-sec-tag">' + escapeHtml(line.section) + '</span>' : '') +
@@ -441,7 +454,7 @@
             (state.showStandardJp && line.standardJp ? '<p class="lyric-std">日常說法：' + escapeHtml(line.standardJp) + '</p>' : '') +
             (line.note ? '<p class="lyric-note">' + escapeHtml(line.note) + '</p>' : '') +
           '</div>' +
-          '<button type="button" class="speak-mini-btn" data-tts="' + escapeHtml(line.text) + '" title="語音朗讀此句">朗讀</button>' +
+          '<button type="button" class="speak-mini-btn" data-tts="' + escapeHtml(spokenKey) + '" title="自然日語語音朗讀此句">朗讀</button>' +
         '</div>';
     });
     html += '</div></section>';
@@ -595,6 +608,14 @@
       });
     });
 
+    const singleBtn = root.querySelector('#btn-toggle-single');
+    if (singleBtn) {
+      singleBtn.addEventListener('click', function () {
+        state.singleLineAutoStop = !state.singleLineAutoStop;
+        render();
+      });
+    }
+
     const loopBtn = root.querySelector('#btn-toggle-loop');
     if (loopBtn) {
       loopBtn.addEventListener('click', function () {
@@ -605,6 +626,18 @@
         render();
       });
     }
+
+    root.querySelectorAll('[data-pick-yt]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const vid = btn.getAttribute('data-pick-yt');
+        const prog = getProgress(song.id);
+        prog.customYoutubeId = vid;
+        persistProgress(song.id).then(function () {
+          showToast('已切換推薦影片（' + vid + '）');
+          render();
+        });
+      });
+    });
 
     const bindYtBtn = root.querySelector('#btn-bind-yt');
     const ytInput = root.querySelector('#yt-url-input');
@@ -634,10 +667,16 @@
     root.querySelectorAll('[data-seek]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         const sec = Number(btn.getAttribute('data-seek'));
+        const end = Number(btn.getAttribute('data-end'));
         const text = btn.getAttribute('data-speak');
-        if (!global.SongsPlayer.seekTo(sec, true)) {
+        const ok = (state.singleLineAutoStop && end > sec)
+          ? global.SongsPlayer.playSegment(sec, end)
+          : global.SongsPlayer.seekTo(sec, true);
+        if (!ok) {
           global.SongsPlayer.speakJa(text, state.rate);
-          showToast('尚未綁定 YouTube，已改用日語語音朗讀此句');
+          showToast('尚未綁定 YouTube，已改用自然日語語音朗讀此句');
+        } else if (state.singleLineAutoStop && end > sec) {
+          showToast('單句播放中（' + formatSec(sec) + '–' + formatSec(end) + '），唱完自動暫停');
         }
       });
     });
