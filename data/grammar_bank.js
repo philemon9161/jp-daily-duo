@@ -12209,5 +12209,870 @@ window.JP_V3_GRAMMAR = [
         "audioPath": "data/audio/2026-12-30/adv_example_E06.mp3"
       }
     ]
+  },
+  {
+    "id": "g-kute-de",
+    "pattern": "～くて／～で（形容詞並列）",
+    "tier": "core",
+    "level": "N5",
+    "connection": "い形容詞去い＋くて／な形容詞＋で",
+    "meaning": "既……又……（形容詞並列）",
+    "nuance": "用來連接兩個形容詞，說明同一個地方或事物的多個特徵。い形容詞把字尾「い」改為「くて」（例：「広い」→「広くて」），な形容詞則直接加「で」（例：「にぎやか」→「にぎやかで」）。",
+    "patternAudioPath": "data/audio/2026-12-31/beg_grammar_g-kute-de_pattern.mp3",
+    "demoJa": "この森は広くて静かです。",
+    "demoKana": "このもりはひろくてしずかです。",
+    "demoRuby": "この森《もり》は広《ひろ》くて静《しず》かです。",
+    "demoZh": "這座森林又寬廣又安靜。",
+    "demoAudioPath": "data/audio/2026-12-31/beg_grammar_g-kute-de_demo.mp3",
+    "contrast": {
+      "target": "～が、～",
+      "difference": "「～くて／～で」用來並列兩個方向一致的特徵（例如都是優點，或都是印象相同的描述），表示「既……又……」；而「～が、～」則用來連接前後相反或帶有轉折語氣的內容，表示「雖然……但是……」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "この公園は広くてきれいです。",
+          "kana": "このこうえんはひろくてきれいです。",
+          "ruby": "この公園《こうえん》は広《ひろ》くてきれいです。",
+          "zh": "這座公園寬廣又乾淨漂亮。",
+          "audioPath": "data/audio/2026-12-31/beg_grammar_g-kute-de_cmain1.mp3"
+        },
+        {
+          "ja": "原宿の街はにぎやかで面白いです。",
+          "kana": "はらじゅくのまちはにぎやかでおもしろいです。",
+          "ruby": "原宿《はらじゅく》の街《まち》はにぎやかで面白《おもしろ》いです。",
+          "zh": "原宿的街區又熱鬧又有趣。",
+          "audioPath": "data/audio/2026-12-31/beg_grammar_g-kute-de_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "原宿の駅はにぎやかですが、神社の中は静かです。",
+          "kana": "はらじゅくのえきはにぎやかですが、じんじゃのなかはしずかです。",
+          "ruby": "原宿《はらじゅく》の駅《えき》はにぎやかですが、神社《じんじゃ》の中《なか》は静《しず》かです。",
+          "zh": "原宿車站很熱鬧，但神社裡面很安靜。",
+          "audioPath": "data/audio/2026-12-31/beg_grammar_g-kute-de_ctarget1.mp3"
+        },
+        {
+          "ja": "この道は少し狭いですが、駅に近いです。",
+          "kana": "このみちはすこしせまいですが、えきにちかいです。",
+          "ruby": "この道《みち》は少《すこ》し狭《せま》いですが、駅《えき》に近《ちか》いです。",
+          "zh": "這條路雖然有點窄，但離車站很近。",
+          "audioPath": "data/audio/2026-12-31/beg_grammar_g-kute-de_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E03"
+    ],
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "明治神宮の森は広くて静かです。",
+        "kana": "めいじじんぐうのもりはひろくてしずかです。",
+        "ruby": "明治神宮《めいじじんぐう》の森《もり》は広《ひろ》くて静《しず》かです。",
+        "zh": "明治神宮的森林又寬廣又安靜。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-mori",
+          "v-hiroi"
+        ],
+        "grammarIds": [
+          "g-kute-de"
+        ],
+        "audioPath": "data/audio/2026-12-31/beg_example_E02.mp3"
+      },
+      {
+        "id": "E03",
+        "ja": "原宿の街はにぎやかで楽しいです。",
+        "kana": "はらじゅくのまちはにぎやかでたのしいです。",
+        "ruby": "原宿《はらじゅく》の街《まち》はにぎやかで楽《たの》しいです。",
+        "zh": "原宿的街區又熱鬧又好玩。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-nigiyaka"
+        ],
+        "grammarIds": [
+          "g-kute-de"
+        ],
+        "audioPath": "data/audio/2026-12-31/beg_example_E03.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-to",
+    "pattern": "～と～（並列・同行）",
+    "tier": "core",
+    "level": "N5",
+    "connection": "名詞＋と＋名詞／人物＋と＋動詞",
+    "meaning": "和、與（並列・同行對象）",
+    "nuance": "助詞「と」有兩種最常見的初級用法：一是放在兩個名詞之間表示「和、與」（並列）；二是接在人物名詞後面，表示「和某人一起」做某件事。",
+    "patternAudioPath": "data/audio/2026-12-31/beg_grammar_g-to_pattern.mp3",
+    "demoJa": "原宿にはにぎやかな街と静かな森があります。",
+    "demoKana": "はらじゅくにはにぎやかなまちとしずかなもりがあります。",
+    "demoRuby": "原宿《はらじゅく》にはにぎやかな街《まち》と静《しず》かな森《もり》があります。",
+    "demoZh": "原宿有熱鬧的街區和安靜的森林。",
+    "demoAudioPath": "data/audio/2026-12-31/beg_grammar_g-to_demo.mp3",
+    "contrast": {
+      "target": "～や～など",
+      "difference": "「～と～」會將所有對象完整列出（只有 A 和 B）；「～や～など」則是從許多事物中舉出代表性的例子，表示「……和……等等」，暗示還有其他未列出的項目。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "かばんの中に本と傘があります。",
+          "kana": "かばんのなかにほんとかさがあります。",
+          "ruby": "かばんの中《なか》に本《ほん》と傘《かさ》があります。",
+          "zh": "包包裡面有書和雨傘（只有這兩樣）。",
+          "audioPath": "data/audio/2026-12-31/beg_grammar_g-to_cmain1.mp3"
+        },
+        {
+          "ja": "日曜日に原宿と明治神宮へ行きます。",
+          "kana": "にちようびにはらじゅくとめいじじんぐうへいきます。",
+          "ruby": "日曜日《にちようび》に原宿《はらじゅく》と明治神宮《めいじじんぐう》へ行《い》きます。",
+          "zh": "星期天要去原宿和明治神宮。",
+          "audioPath": "data/audio/2026-12-31/beg_grammar_g-to_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "東京には神社や公園などがあります。",
+          "kana": "とうきょうにはじんじゃやこうえんなどがあります。",
+          "ruby": "東京《とうきょう》には神社《じんじゃ》や公園《こうえん》などがあります。",
+          "zh": "東京有神社和公園等等。",
+          "audioPath": "data/audio/2026-12-31/beg_grammar_g-to_ctarget1.mp3"
+        },
+        {
+          "ja": "原宿で服やお菓子などを買います。",
+          "kana": "はらじゅくでふくやおかしなどをかいます。",
+          "ruby": "原宿《はらじゅく》で服《ふく》やお菓子《かし》などを買《か》います。",
+          "zh": "在原宿買衣服和點心等等。",
+          "audioPath": "data/audio/2026-12-31/beg_grammar_g-to_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "日曜日に友達と神社へ行きます。",
+        "kana": "にちようびにともだちとじんじゃへいきます。",
+        "ruby": "日曜日《にちようび》に友達《ともだち》と神社《じんじゃ》へ行《い》きます。",
+        "zh": "星期天要和朋友一起去神社。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-jinja"
+        ],
+        "grammarIds": [
+          "g-to"
+        ],
+        "audioPath": "data/audio/2026-12-31/beg_example_E05.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "広い公園で友達と楽しく話します。",
+        "kana": "ひろいこうえんでともだちとたのしくはなします。",
+        "ruby": "広《ひろ》い公園《こうえん》で友達《ともだち》と楽《たの》しく話《はな》します。",
+        "zh": "在寬廣的公園裡和朋友開心地聊天。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-hiroi",
+          "v-hanasu"
+        ],
+        "grammarIds": [
+          "g-to"
+        ],
+        "audioPath": "data/audio/2026-12-31/beg_example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-amari-nai",
+    "pattern": "あまり～ない",
+    "tier": "support",
+    "level": "N5",
+    "connection": "あまり＋動詞／形容詞否定形",
+    "meaning": "不太……、沒有很……",
+    "nuance": "副詞「あまり」後方搭配否定形（如「～ません」「～くありません」「～ではありません」），用來委婉表達「不太……、沒有很……」的意思。",
+    "patternAudioPath": "data/audio/2026-12-31/beg_grammar_g-amari-nai_pattern.mp3",
+    "demoJa": "森の中はあまり人がいません。",
+    "demoKana": "もりのなかはあまりひとがいません。",
+    "demoRuby": "森《もり》の中《なか》はあまり人《ひと》がいません。",
+    "demoZh": "森林裡面沒什麼人。",
+    "demoAudioPath": "data/audio/2026-12-31/beg_grammar_g-amari-nai_demo.mp3",
+    "contrast": {
+      "target": "全然～ない",
+      "difference": "「あまり～ない」表示程度不高的否定，翻譯為「不太……、沒有很……」，語氣較緩和；「全然～ない」則是完全否定，表示「完全不……、一點也不……」，語氣強烈得多。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "今日はあまり寒くありません。",
+          "kana": "きょうはあまりさむくありません。",
+          "ruby": "今日《きょう》はあまり寒《さむ》くありません。",
+          "zh": "今天不太冷。",
+          "audioPath": "data/audio/2026-12-31/beg_grammar_g-amari-nai_cmain1.mp3"
+        },
+        {
+          "ja": "この道はあまり人がいません。",
+          "kana": "このみちはあまりひとがいません。",
+          "ruby": "この道《みち》はあまり人《ひと》がいません。",
+          "zh": "這條路沒什麼人。",
+          "audioPath": "data/audio/2026-12-31/beg_grammar_g-amari-nai_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "森の中は車の音が全然ありません。",
+          "kana": "もりのなかはくるまのおとがぜんぜんありません。",
+          "ruby": "森《もり》の中《なか》は車《くるま》の音《おと》が全然《ぜんぜん》ありません。",
+          "zh": "森林裡面完全沒有車聲。",
+          "audioPath": "data/audio/2026-12-31/beg_grammar_g-amari-nai_ctarget1.mp3"
+        },
+        {
+          "ja": "この漢字は全然難しくありません。",
+          "kana": "このかんじはぜんぜんむずかしくありません。",
+          "ruby": "この漢字《かんじ》は全然《ぜんぜん》難《むずか》しくありません。",
+          "zh": "這個漢字一點也不難。",
+          "audioPath": "data/audio/2026-12-31/beg_grammar_g-amari-nai_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E07",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E07",
+        "ja": "この道はあまりにぎやかではありません。",
+        "kana": "このみちはあまりにぎやかではありません。",
+        "ruby": "この道《みち》はあまりにぎやかではありません。",
+        "zh": "這條路不太熱鬧。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-michi",
+          "v-nigiyaka"
+        ],
+        "grammarIds": [
+          "g-amari-nai"
+        ],
+        "audioPath": "data/audio/2026-12-31/beg_example_E07.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "駅に近いですから、あまり歩きません。",
+        "kana": "えきにちかいですから、あまりあるきません。",
+        "ruby": "駅《えき》に近《ちか》いですから、あまり歩《ある》きません。",
+        "zh": "因為離車站很近，所以不用走太多路。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-chikai"
+        ],
+        "grammarIds": [
+          "g-amari-nai"
+        ],
+        "audioPath": "data/audio/2026-12-31/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-to-joken",
+    "pattern": "～と（條件・發現）",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞辭書形／「ない形」＋「と」",
+    "meaning": "一……就……（必然結果・發現）",
+    "nuance": "強調前項動作發生後隨即出現的自然結果、客觀規律或當下發現，因此後句不可使用命令、邀請或「～たい」等個人意志表現。",
+    "patternAudioPath": "data/audio/2026-12-31/grammar_g-to-joken_pattern.mp3",
+    "demoJa": "原宿駅を出ると、すぐそばに大きな森があります。",
+    "demoKana": "はらじゅくえきをでると、すぐそばにおおきなもりがあります。",
+    "demoRuby": "原宿駅《はらじゅくえき》を出《で》ると、すぐそばに大《おお》きな森《もり》があります。",
+    "demoZh": "一出原宿車站，就在旁邊有一座大森林。",
+    "demoAudioPath": "data/audio/2026-12-31/grammar_g-to-joken_demo.mp3",
+    "contrast": {
+      "target": "～たら",
+      "difference": "「～と」用來表達「只要做前項動作，必然會出現後項結果」或「一做某動作就立刻發現某狀況」，後句不可接請求、邀請或意志表現；而「～たら」可用於一次性的假設條件，後句可以接請求、邀請或個人打算。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "鳥居を通ると、急に涼しくなります。",
+          "kana": "とりいをとおると、きゅうにすずしくなります。",
+          "ruby": "鳥居《とりい》を通《とお》ると、急《きゅう》に涼《すず》しくなります。",
+          "zh": "一穿過鳥居，就會突然變得涼爽。",
+          "audioPath": "data/audio/2026-12-31/grammar_g-to-joken_cmain1.mp3"
+        },
+        {
+          "ja": "この道をまっすぐ行くと、左に駅が見えます。",
+          "kana": "このみちをまっすぐいくと、ひだりにえきがみえます。",
+          "ruby": "この道《みち》をまっすぐ行《い》くと、左《ひだり》に駅《えき》が見《み》えます。",
+          "zh": "沿著這條路直走，就會在左邊看到車站。",
+          "audioPath": "data/audio/2026-12-31/grammar_g-to-joken_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "神社でお参りをしたら、公園へ行きませんか。",
+          "kana": "じんじゃでおまいりをしたら、こうえんへいきませんか。",
+          "ruby": "神社《じんじゃ》でお参《まい》りをしたら、公園《こうえん》へ行《い》きませんか。",
+          "zh": "在神社參拜完之後，要不要去公園呢？",
+          "audioPath": "data/audio/2026-12-31/grammar_g-to-joken_ctarget1.mp3"
+        },
+        {
+          "ja": "雨がやんだら、外を歩きましょう。",
+          "kana": "あめがやんだら、そとをあるきましょう。",
+          "ruby": "雨《あめ》がやんだら、外《そと》を歩《ある》きましょう。",
+          "zh": "雨停的話，我們去外面走走吧。",
+          "audioPath": "data/audio/2026-12-31/grammar_g-to-joken_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "駅の反対側へ渡ると、景色がぜんぜん違います。",
+        "kana": "えきのはんたいがわへわたると、けしきがぜんぜんちがいます。",
+        "ruby": "駅《えき》の反対側《はんたいがわ》へ渡《わた》ると、景色《けしき》がぜんぜん違《ちが》います。",
+        "zh": "一走到車站對面，風景就完全不同了。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-keshiki",
+          "v-chigau"
+        ],
+        "grammarIds": [],
+        "audioPath": "data/audio/2026-12-31/example_E03.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "古い神社の中を歩くと、長い歴史を感じます。",
+        "kana": "ふるいじんじゃのなかをあるくと、ながいれきしをかんじます。",
+        "ruby": "古《ふる》い神社《じんじゃ》の中《なか》を歩《ある》くと、長《なが》い歴史《れきし》を感《かん》じます。",
+        "zh": "走在古老的神社裡，就會感受到悠久的歷史。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-jinja",
+          "v-rekishi"
+        ],
+        "grammarIds": [],
+        "audioPath": "data/audio/2026-12-31/example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-noni",
+    "pattern": "～のに",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞・「い形容詞」普通形／名詞・「な形容詞」（語幹）＋「な」＋「のに」",
+    "meaning": "明明……卻……（意外的逆接）",
+    "nuance": "帶有說話者「出乎意料、反差強烈」的主觀情緒，常用來表達驚訝、佩服或不滿；接在名詞與「な形容詞」現在肯定形後面時必須加上「な」。",
+    "patternAudioPath": "data/audio/2026-12-31/grammar_g-noni_pattern.mp3",
+    "demoJa": "にぎやかな街のすぐ近くにあるのに、森の中は静かです。",
+    "demoKana": "にぎやかなまちのすぐちかくにあるのに、もりのなかはしずかです。",
+    "demoRuby": "にぎやかな街《まち》のすぐ近《ちか》くにあるのに、森《もり》の中《なか》は静《しず》かです。",
+    "demoZh": "明明就在熱鬧街區的附近，森林裡面卻很安靜。",
+    "demoAudioPath": "data/audio/2026-12-31/grammar_g-noni_demo.mp3",
+    "contrast": {
+      "target": "～けど／～が",
+      "difference": "「～のに」帶有「明明如此卻出乎意料、令人驚訝或不滿」的強烈反差語氣；而「～けど／～が」則較為中性，只是客觀並列兩個對比的事實，不一定包含意外情緒。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "大都会の真ん中にあるのに、とても静かです。",
+          "kana": "だいとかいのまんなかにあるのに、とてもしずかです。",
+          "ruby": "大都会《だいとかい》の真《ま》ん中《なか》にあるのに、とても静《しず》かです。",
+          "zh": "明明位在大都會的市中心，卻非常安靜。",
+          "audioPath": "data/audio/2026-12-31/grammar_g-noni_cmain1.mp3"
+        },
+        {
+          "ja": "休みの日なのに、この通りは人が少ないです。",
+          "kana": "やすみのひなのに、このとおりはひとがすくないです。",
+          "ruby": "休《やす》みの日《ひ》なのに、この通《とお》りは人《ひと》が少《すく》ないです。",
+          "zh": "明明是假日，這條街上人卻很少。",
+          "audioPath": "data/audio/2026-12-31/grammar_g-noni_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "ここは静かですが、駅の反対側はにぎやかです。",
+          "kana": "ここはしずかですが、えきのはんたいがわはにぎやかです。",
+          "ruby": "ここは静《しず》かですが、駅《えき》の反対側《はんたいがわ》はにぎやかです。",
+          "zh": "這裡很安靜，但車站的另一側很熱鬧。",
+          "audioPath": "data/audio/2026-12-31/grammar_g-noni_ctarget1.mp3"
+        },
+        {
+          "ja": "昨日は曇りだったけど、今日はよく晴れています。",
+          "kana": "きのうはくもりだったけど、きょうはよくはれています。",
+          "ruby": "昨日《きのう》は曇《くも》りだったけど、今日《きょう》はよく晴《は》れています。",
+          "zh": "昨天是陰天，不過今天天氣很晴朗。",
+          "audioPath": "data/audio/2026-12-31/grammar_g-noni_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "にぎやかな駅のすぐそばなのに、この森はとても静かです。",
+        "kana": "にぎやかなえきのすぐそばなのに、このもりはとてもしずかです。",
+        "ruby": "にぎやかな駅《えき》のすぐそばなのに、この森《もり》はとても静《しず》かです。",
+        "zh": "明明就在熱鬧車站的旁邊，這座森林卻非常安靜。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-nigiyaka",
+          "v-mori"
+        ],
+        "grammarIds": [],
+        "audioPath": "data/audio/2026-12-31/example_E02.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "ここは昔からの神社があるのに、すぐ近くで若い人の文化も生まれています。",
+        "kana": "ここはむかしからのじんじゃがあるのに、すぐちかくでわかいひとのぶんかもうまれています。",
+        "ruby": "ここは昔《むかし》からの神社《じんじゃ》があるのに、すぐ近《ちか》くで若《わか》い人《ひと》の文化《ぶんか》も生《う》まれています。",
+        "zh": "這裡明明有自古以來的神社，就在不遠處卻也孕育著年輕人的文化。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-jinja",
+          "v-bunka"
+        ],
+        "grammarIds": [],
+        "audioPath": "data/audio/2026-12-31/example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ta-koto-ga-aru",
+    "pattern": "～たことがある",
+    "tier": "support",
+    "level": "N5",
+    "connection": "動詞「た形」＋「ことがある／ことがあります」",
+    "meaning": "曾經……過（過去經驗）",
+    "nuance": "用來回顧過去人生或旅遊中的某次經驗，否定形式為「～たことがありません」；不適用於昨天剛發生的日常瑣事，較常用於有一定時間距離或特別的體驗。",
+    "patternAudioPath": "data/audio/2026-12-31/grammar_g-ta-koto-ga-aru_pattern.mp3",
+    "demoJa": "原宿から明治神宮まで歩いたことがあります。",
+    "demoKana": "はらじゅくからめいじじんぐうまであるいたことがあります。",
+    "demoRuby": "原宿《はらじゅく》から明治神宮《めいじじんぐう》まで歩《ある》いたことがあります。",
+    "demoZh": "我曾經從原宿一路走到明治神宮過。",
+    "demoAudioPath": "data/audio/2026-12-31/grammar_g-ta-koto-ga-aru_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "東京の有名な神社へ行ったことがありますか。",
+        "kana": "とうきょうのゆうめいなじんじゃへいったことがありますか。",
+        "ruby": "東京《とうきょう》の有名《ゆうめい》な神社《じんじゃ》へ行《い》ったことがありますか。",
+        "zh": "你去過東京有名的神社嗎？",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-jinja"
+        ],
+        "grammarIds": [],
+        "audioPath": "data/audio/2026-12-31/example_E01.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "百年前に人々が木を植えて森を作ったと聞いたことがあります。",
+        "kana": "ひゃくねんまえにひとびとがきをうえてもりをつくったときいたことがあります。",
+        "ruby": "百年前《ひゃくねんまえ》に人々《ひとびと》が木《き》を植《う》えて森《もり》を作《つく》ったと聞《き》いたことがあります。",
+        "zh": "我曾聽說一百年前人們種下樹木，打造出了這座森林。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-ueru",
+          "v-mori"
+        ],
+        "grammarIds": [],
+        "audioPath": "data/audio/2026-12-31/example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-wari-ni",
+    "pattern": "～わりに（は）",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞・い形容詞普通形／な形容詞＋な／名詞＋の＋わりに（は）",
+    "meaning": "以……來說算是相當……、雖然……但出乎意料地……",
+    "nuance": "表示結果與前項條件給人的一般印象不符，帶有『以該條件而言，程度比想像中還要……』的意外評價，口語與書面皆常用。",
+    "patternAudioPath": "data/audio/2026-12-31/adv_grammar_g-wari-ni_pattern.mp3",
+    "demoJa": "明治神宮の森は都会にあるわりには、豊かな自然を保っている。",
+    "demoKana": "めいじじんぐうのもりはとかいにあるわりには、ゆたかなしぜんをたもっている。",
+    "demoRuby": "明治神宮《めいじじんぐう》の森《もり》は都会《とかい》にあるわりには、豊《ゆた》かな自然《しぜん》を保《たも》っている。",
+    "demoZh": "明治神宮的森林以位處都會來說，依然保有相當豐富的自然生態。",
+    "demoAudioPath": "data/audio/2026-12-31/adv_grammar_g-wari-ni_demo.mp3",
+    "contrast": {
+      "target": "～のに",
+      "difference": "「～わりに（は）」著重於將實際結果與一般基準比較後產生的意外感，語氣較客觀；「～のに」則常帶有不滿、責備或遺憾等強烈主觀情緒。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "この街は都心のわりには、落ち着いた静かな空間が多い。",
+          "kana": "このまちはとしんのわりには、おちついたしずかなくうかんがおおい。",
+          "ruby": "この街《まち》は都心《としん》のわりには、落《お》ち着《つ》いた静《しず》かな空間《くうかん》が多《おお》い。",
+          "zh": "這座街區以市中心來說，沉靜清幽的空間相當多。",
+          "audioPath": "data/audio/2026-12-31/adv_grammar_g-wari-ni_cmain1.mp3"
+        },
+        {
+          "ja": "小さな公園のわりに、四季ごとの風景が楽しめる。",
+          "kana": "ちいさなこうえんのわりに、しきごとのふうけいがたのしめる。",
+          "ruby": "小《ちい》さな公園《こうえん》のわりに、四季《しき》ごとの風景《ふうけい》が楽《たの》しめる。",
+          "zh": "以一座小公園來說，卻能欣賞到四季更迭的風景。",
+          "audioPath": "data/audio/2026-12-31/adv_grammar_g-wari-ni_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "せっかく早起きして参拝に来たのに、雨が降ってきてしまった。",
+          "kana": "せっかくはやおきしてさんぱいにきたのに、あめがふってきてしまった。",
+          "ruby": "せっかく早起《はやお》きして参拝《さんぱい》に来《き》たのに、雨《あめ》が降《ふ》ってきてしまった。",
+          "zh": "好不容易早起前來參拜，卻下起雨來了。",
+          "audioPath": "data/audio/2026-12-31/adv_grammar_g-wari-ni_ctarget1.mp3"
+        },
+        {
+          "ja": "ここは有名な観光地なのに、案内の看板が少なくて少し不便だ。",
+          "kana": "ここはゆうめいなかんこうちなのに、あんないのかんばんがすくなくてすこしふべんだ。",
+          "ruby": "ここは有名《ゆうめい》な観光地《かんこうち》なのに、案内《あんない》の看板《かんばん》が少《すく》なくて少《すこ》し不便《ふべん》だ。",
+          "zh": "這裡明明是知名的觀光景點，導覽指標卻很少，有點不方便。",
+          "audioPath": "data/audio/2026-12-31/adv_grammar_g-wari-ni_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E05"
+    ],
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "ここは都会の中心にあるわりには、心を落ち着けられる静かな空間が広がっている。",
+        "kana": "ここはとかいのちゅうしんにあるわりには、こころをおちつけられるしずかなくうかんがひろがっている。",
+        "ruby": "ここは都会《とかい》の中心《ちゅうしん》にあるわりには、心《こころ》を落《お》ち着《つ》けられる静《しず》かな空間《くうかん》が広《ひろ》がっている。",
+        "zh": "這裡以位處都會中心來說，有著一片令人得以沉澱心靈的靜謐空間。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-tokai",
+          "v-kuukan"
+        ],
+        "grammarIds": [
+          "g-wari-ni"
+        ],
+        "audioPath": "data/audio/2026-12-31/adv_example_E02.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "高層ビルが並ぶ都会のわりには、自然と人々が共存する街づくりが進んでいる。",
+        "kana": "こうそうビルがならぶとかいのわりには、しぜんとひとびとがきょうぞんするまちづくりがすすんでいる。",
+        "ruby": "高層《こうそう》ビルが並《なら》ぶ都会《とかい》のわりには、自然《しぜん》と人々《ひとびと》が共存《きょうぞん》する街《まち》づくりが進《すす》んでいる。",
+        "zh": "以高樓大廈林立的都會來說，人與自然共存的城市營造已有相當進展。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-tokai",
+          "v-kyouzon"
+        ],
+        "grammarIds": [
+          "g-wari-ni"
+        ],
+        "audioPath": "data/audio/2026-12-31/adv_example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ni-kakete",
+    "pattern": "～にかけて",
+    "tier": "core",
+    "level": "N3",
+    "connection": "名詞（時間・場所）＋から＋名詞（時間・場所）＋にかけて（の＋名詞）",
+    "meaning": "從……到……（一帶／期間）",
+    "nuance": "常搭配「～から」使用，表示橫跨某段時間或某片區域的大致範圍，強調該範圍內普遍存在或持續發生的狀態，常用於新聞報導與文化介紹。",
+    "patternAudioPath": "data/audio/2026-12-31/adv_grammar_g-ni-kakete_pattern.mp3",
+    "demoJa": "原宿駅から明治神宮にかけて、伝統と流行が共存する風景が見られる。",
+    "demoKana": "はらじゅくえきからめいじじんぐうにかけて、でんとうとりゅうこうがきょうぞんするふうけいがみられる。",
+    "demoRuby": "原宿駅《はらじゅくえき》から明治神宮《めいじじんぐう》にかけて、伝統《でんとう》と流行《りゅうこう》が共存《きょうぞん》する風景《ふうけい》が見《み》られる。",
+    "demoZh": "從原宿車站到明治神宮一帶，可以看見傳統與流行共存的風景。",
+    "demoAudioPath": "data/audio/2026-12-31/adv_grammar_g-ni-kakete_demo.mp3",
+    "contrast": {
+      "target": "～まで",
+      "difference": "「～から～にかけて」表示大致的時間或空間範圍，界線較為模糊，著重於該區間內持續出現的現象或分布；「～から～まで」則明確指出起點與終點，範圍界線清楚。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "原宿から代々木公園にかけて、緑豊かな空間が広がっている。",
+          "kana": "はらじゅくからよよぎこうえんにかけて、みどりゆたかなくうかんがひろがっている。",
+          "ruby": "原宿《はらじゅく》から代々木公園《よよぎこうえん》にかけて、緑豊《みどりゆた》かな空間《くうかん》が広《ひろ》がっている。",
+          "zh": "從原宿到代代木公園一帶，綿延著一片綠意盎然的空間。",
+          "audioPath": "data/audio/2026-12-31/adv_grammar_g-ni-kakete_cmain1.mp3"
+        },
+        {
+          "ja": "年末から年始にかけて、明治神宮へ参拝する人が非常に多い。",
+          "kana": "ねんまつからねんしにかけて、めいじじんぐうへさんぱいするひとがひじょうにおおい。",
+          "ruby": "年末《ねんまつ》から年始《ねんし》にかけて、明治神宮《めいじじんぐう》へ参拝《さんぱい》する人《ひと》が非常《ひじょう》に多《おお》い。",
+          "zh": "從年底到年初這段期間，前往明治神宮參拜的人非常多。",
+          "audioPath": "data/audio/2026-12-31/adv_grammar_g-ni-kakete_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "原宿駅から明治神宮の本殿まで、歩いて十分ほどかかる。",
+          "kana": "はらじゅくえきからめいじじんぐうのほんでんまで、あるいてじゅっぷんほどかかる。",
+          "ruby": "原宿駅《はらじゅくえき》から明治神宮《めいじじんぐう》の本殿《ほんでん》まで、歩《ある》いて十分《じゅっぷん》ほどかかる。",
+          "zh": "從原宿車站步行到明治神宮本殿，大約需要十分鐘。",
+          "audioPath": "data/audio/2026-12-31/adv_grammar_g-ni-kakete_ctarget1.mp3"
+        },
+        {
+          "ja": "この展示は今月の初めから月末まで開催されている。",
+          "kana": "このてんじはこんげつのはじめからげつまつまでかいさいされている。",
+          "ruby": "この展示《てんじ》は今月《こんげつ》の初《はじ》めから月末《げつまつ》まで開催《かいさい》されている。",
+          "zh": "這場展覽從本月初舉辦至月底。",
+          "audioPath": "data/audio/2026-12-31/adv_grammar_g-ni-kakete_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "年末から年始にかけて、長い歴史を持つこの神社へ多くの人が参拝する。",
+        "kana": "ねんまつからねんしにかけて、ながいれきしをもつこのじんじゃへおおくのひとがさんぱいする。",
+        "ruby": "年末《ねんまつ》から年始《ねんし》にかけて、長《なが》い歴史《れきし》を持《も》つこの神社《じんじゃ》へ多《おお》くの人《ひと》が参拝《さんぱい》する。",
+        "zh": "從年底到年初這段期間，會有許多人前往這座擁有悠久歷史的神社參拜。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-rekishi",
+          "v-sanpai"
+        ],
+        "grammarIds": [
+          "g-ni-kakete"
+        ],
+        "audioPath": "data/audio/2026-12-31/adv_example_E01.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "原宿駅から明治神宮にかけての地域では、歴史ある森が今も大切に保存されている。",
+        "kana": "はらじゅくえきからめいじじんぐうにかけてのちいきでは、れきしあるもりがいまもたいせつにほぞんされている。",
+        "ruby": "原宿駅《はらじゅくえき》から明治神宮《めいじじんぐう》にかけての地域《ちいき》では、歴史《れきし》ある森《もり》が今《いま》も大切《たいせつ》に保存《ほぞん》されている。",
+        "zh": "從原宿車站到明治神宮一帶，歷史悠久的森林至今依然受到妥善保存。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-hozon",
+          "v-rekishi"
+        ],
+        "grammarIds": [
+          "g-ni-kakete"
+        ],
+        "audioPath": "data/audio/2026-12-31/adv_example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-wo-chushin-ni",
+    "pattern": "～を中心に",
+    "tier": "support",
+    "level": "N3",
+    "connection": "名詞＋を中心に（して）／を中心とした＋名詞",
+    "meaning": "以……為中心、圍繞著……",
+    "nuance": "表示某個地點、人物、群體或主題是核心，活動、範圍或文化以此為基準向外展開，常見於新聞報導與文化介紹。",
+    "patternAudioPath": "data/audio/2026-12-31/adv_grammar_g-wo-chushin-ni_pattern.mp3",
+    "demoJa": "原宿駅を中心に、若者向けの店やカフェが集まっている。",
+    "demoKana": "はらじゅくえきをちゅうしんに、わかものむけのみせやカフェがあつまっている。",
+    "demoRuby": "原宿駅《はらじゅくえき》を中心《ちゅうしん》に、若者向《わかものむ》けの店《みせ》やカフェが集《あつ》まっている。",
+    "demoZh": "以原宿車站為中心，聚集了許多主打年輕族群的店鋪與咖啡廳。",
+    "demoAudioPath": "data/audio/2026-12-31/adv_grammar_g-wo-chushin-ni_demo.mp3",
+    "contrast": {
+      "target": "～をもとに（して）",
+      "difference": "「～を中心に」強調某對象是活動或範圍的『核心』；「～をもとに（して）」則表示以某事物作為『基礎、素材或依據』來創作、製作或規劃。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "明治神宮を中心に、都心とは思えない豊かな緑が広がっている。",
+          "kana": "めいじじんぐうをちゅうしんに、としんとはおもえないゆたかなみどりがひろがっている。",
+          "ruby": "明治神宮《めいじじんぐう》を中心《ちゅうしん》に、都心《としん》とは思《おも》えない豊《ゆた》かな緑《みどり》が広《ひろ》がっている。",
+          "zh": "以明治神宮為中心，綿延著一片令人難以想像身處市中心的茂密綠意。",
+          "audioPath": "data/audio/2026-12-31/adv_grammar_g-wo-chushin-ni_cmain1.mp3"
+        },
+        {
+          "ja": "このイベントは大学生を中心に企画された。",
+          "kana": "このイベントはだいがくせいをちゅうしんにきかくされた。",
+          "ruby": "このイベントは大学生《だいがくせい》を中心《ちゅうしん》に企画《きかく》された。",
+          "zh": "這場活動是以大學生為核心所企劃的。",
+          "audioPath": "data/audio/2026-12-31/adv_grammar_g-wo-chushin-ni_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "この公園の計画は、百年前の資料をもとにして進められた。",
+          "kana": "このこうえんのけいかくは、ひゃくねんまえのしりょうをもとにしてすすめられた。",
+          "ruby": "この公園《こうえん》の計画《けいかく》は、百年《ひゃくねん》前《まえ》の資料《しりょう》をもとにして進《すす》められた。",
+          "zh": "這座公園的規劃，是以百年前的資料為基礎推動的。",
+          "audioPath": "data/audio/2026-12-31/adv_grammar_g-wo-chushin-ni_ctarget1.mp3"
+        },
+        {
+          "ja": "実際の歴史をもとにした映画が、若者の間で話題になっている。",
+          "kana": "じっさいのれきしをもとにしたえいがが、わかもののあいだでわだいになっている。",
+          "ruby": "実際《じっさい》の歴史《れきし》をもとにした映画《えいが》が、若者《わかもの》の間《あいだ》で話題《わだい》になっている。",
+          "zh": "以真實歷史為藍本改編的電影，正在年輕人之間掀起話題。",
+          "audioPath": "data/audio/2026-12-31/adv_grammar_g-wo-chushin-ni_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "原宿駅を中心に、古い伝統と新しい文化が自然に共存している。",
+        "kana": "はらじゅくえきをちゅうしんに、ふるいでんとうとあたらしいぶんかがしぜんにきょうぞんしている。",
+        "ruby": "原宿駅《はらじゅくえき》を中心《ちゅうしん》に、古《ふる》い伝統《でんとう》と新《あたら》しい文化《ぶんか》が自然《しぜん》に共存《きょうぞん》している。",
+        "zh": "以原宿車站為中心，古老傳統與新興文化自然共存。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-dentou",
+          "v-kyouzon"
+        ],
+        "grammarIds": [
+          "g-wo-chushin-ni"
+        ],
+        "audioPath": "data/audio/2026-12-31/adv_example_E03.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "公園を中心に緑豊かな空間が整えられ、季節ごとの風景を楽しめるようになっている。",
+        "kana": "こうえんをちゅうしんにみどりゆたかなくうかんがととのえられ、きせつごとのふうけいをたのしめるようになっている。",
+        "ruby": "公園《こうえん》を中心《ちゅうしん》に緑豊《みどりゆた》かな空間《くうかん》が整《ととの》えられ、季節《きせつ》ごとの風景《ふうけい》を楽《たの》しめるようになっている。",
+        "zh": "以公園為中心規劃出綠意盎然的空間，讓人能欣賞四季更迭的景致。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-kuukan",
+          "v-fuukei"
+        ],
+        "grammarIds": [
+          "g-wo-chushin-ni"
+        ],
+        "audioPath": "data/audio/2026-12-31/adv_example_E07.mp3"
+      }
+    ]
   }
 ];

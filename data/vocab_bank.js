@@ -12208,5 +12208,825 @@ window.JP_V3_VOCAB = [
       ],
       "audioPath": "data/audio/2026-12-30/adv_example_E02.mp3"
     }
+  },
+  {
+    "id": "v-jinja",
+    "word": "神社",
+    "reading": "じんじゃ",
+    "ruby": "神社《じんじゃ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "神社",
+    "nuance": "日本神道教的祭祀場所，入口處通常設有「鳥居《とりい》」。",
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-31/beg_vocab_v-jinja.mp3",
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "原宿の駅から神社までとても近いです。",
+      "kana": "はらじゅくのえきからじんじゃまでとてもちかいです。",
+      "ruby": "原宿《はらじゅく》の駅《えき》から神社《じんじゃ》までとても近《ちか》いです。",
+      "zh": "從原宿車站到神社非常近。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-jinja",
+        "v-chikai"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-31/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-mori",
+    "word": "森",
+    "reading": "もり",
+    "ruby": "森《もり》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "森林",
+    "nuance": "指樹木茂密的樹林，明治神宮境內的森林是百年前由人們親手種植而成的。",
+    "exampleIds": [
+      "E02",
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-31/beg_vocab_v-mori.mp3",
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "明治神宮の森は広くて静かです。",
+      "kana": "めいじじんぐうのもりはひろくてしずかです。",
+      "ruby": "明治神宮《めいじじんぐう》の森《もり》は広《ひろ》くて静《しず》かです。",
+      "zh": "明治神宮的森林又寬廣又安靜。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-mori",
+        "v-hiroi"
+      ],
+      "grammarIds": [
+        "g-kute-de"
+      ],
+      "audioPath": "data/audio/2026-12-31/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-michi",
+    "word": "道",
+    "reading": "みち",
+    "ruby": "道《みち》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "道路、小路",
+    "nuance": "泛指大馬路或公園、森林裡的小路，如「森の道」（森林小路）。",
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-31/beg_vocab_v-michi.mp3",
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "大きい鳥居の下を通って、森の道を歩きます。",
+      "kana": "おおきいとりいのしたをとおって、もりのみちをあるきます。",
+      "ruby": "大《おお》きい鳥居《とりい》の下《した》を通《とお》って、森《もり》の道《みち》を歩《ある》きます。",
+      "zh": "穿過大鳥居下方，走在森林小路上。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-tooru",
+        "v-mori",
+        "v-michi"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-31/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-nigiyaka",
+    "word": "にぎやか",
+    "reading": "にぎやか",
+    "ruby": "にぎやか",
+    "pos": "な形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "熱鬧的",
+    "nuance": "形容人潮眾多、充滿活力的氣氛，修飾名詞時須加「な」（例：「にぎやかな街」）。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-31/beg_vocab_v-nigiyaka.mp3",
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "原宿の街はにぎやかで楽しいです。",
+      "kana": "はらじゅくのまちはにぎやかでたのしいです。",
+      "ruby": "原宿《はらじゅく》の街《まち》はにぎやかで楽《たの》しいです。",
+      "zh": "原宿的街區又熱鬧又好玩。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-nigiyaka"
+      ],
+      "grammarIds": [
+        "g-kute-de"
+      ],
+      "audioPath": "data/audio/2026-12-31/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-hiroi",
+    "word": "広い",
+    "reading": "ひろい",
+    "ruby": "広《ひろ》い",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "寬廣的、遼闊的",
+    "nuance": "用來形容公園、森林、道路或房間等空間很大。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-31/beg_vocab_v-hiroi.mp3",
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "明治神宮の森は広くて静かです。",
+      "kana": "めいじじんぐうのもりはひろくてしずかです。",
+      "ruby": "明治神宮《めいじじんぐう》の森《もり》は広《ひろ》くて静《しず》かです。",
+      "zh": "明治神宮的森林又寬廣又安靜。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-mori",
+        "v-hiroi"
+      ],
+      "grammarIds": [
+        "g-kute-de"
+      ],
+      "audioPath": "data/audio/2026-12-31/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-chikai",
+    "word": "近い",
+    "reading": "ちかい",
+    "ruby": "近《ちか》い",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "近的",
+    "nuance": "表示距離很近，常搭配「～から近い」或「～に近い」使用。",
+    "exampleIds": [
+      "E01",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-31/beg_vocab_v-chikai.mp3",
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "原宿の駅から神社までとても近いです。",
+      "kana": "はらじゅくのえきからじんじゃまでとてもちかいです。",
+      "ruby": "原宿《はらじゅく》の駅《えき》から神社《じんじゃ》までとても近《ちか》いです。",
+      "zh": "從原宿車站到神社非常近。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-jinja",
+        "v-chikai"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-31/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-tooru",
+    "word": "通る",
+    "reading": "とおる",
+    "ruby": "通《とお》る",
+    "pos": "動詞",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "通過、穿過",
+    "nuance": "五段動詞，表示經過某處或穿過某個地點（例：「鳥居を通る」穿過鳥居）。",
+    "exampleIds": [
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-31/beg_vocab_v-tooru.mp3",
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "大きい鳥居の下を通って、森の道を歩きます。",
+      "kana": "おおきいとりいのしたをとおって、もりのみちをあるきます。",
+      "ruby": "大《おお》きい鳥居《とりい》の下《した》を通《とお》って、森《もり》の道《みち》を歩《ある》きます。",
+      "zh": "穿過大鳥居下方，走在森林小路上。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-tooru",
+        "v-mori",
+        "v-michi"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-31/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-hanasu",
+    "word": "話す",
+    "reading": "はなす",
+    "ruby": "話《はな》す",
+    "pos": "動詞",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "說話、聊天",
+    "nuance": "五段動詞，與人交談時常搭配「～と話す」（和某人聊天）。",
+    "exampleIds": [
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-31/beg_vocab_v-hanasu.mp3",
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "広い公園で友達と楽しく話します。",
+      "kana": "ひろいこうえんでともだちとたのしくはなします。",
+      "ruby": "広《ひろ》い公園《こうえん》で友達《ともだち》と楽《たの》しく話《はな》します。",
+      "zh": "在寬廣的公園裡和朋友開心地聊天。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-hiroi",
+        "v-hanasu"
+      ],
+      "grammarIds": [
+        "g-to"
+      ],
+      "audioPath": "data/audio/2026-12-31/beg_example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-rekishi",
+    "word": "歴史",
+    "reading": "れきし",
+    "ruby": "歴史《れきし》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "歷史",
+    "nuance": "可指國家、地區或建築的歷史沿革，常與「歴史がある」、「歴史を感じる」等表現搭配使用。",
+    "exampleIds": [
+      "E04",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-31/vocab_v-rekishi.mp3",
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "この街では、日本の歴史と新しい文化の両方を楽しめます。",
+      "kana": "このまちでは、にほんのれきしとあたらしいぶんかのりょうほうをたのしめます。",
+      "ruby": "この街《まち》では、日本《にほん》の歴史《れきし》と新《あたら》しい文化《ぶんか》の両方《りょうほう》を楽《たの》しめます。",
+      "zh": "在這個街區，可以同時享受日本的歷史與嶄新的文化。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-rekishi",
+        "v-bunka"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-31/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-keshiki",
+    "word": "景色",
+    "reading": "けしき",
+    "ruby": "景色《けしき》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "風景、景色",
+    "nuance": "指映入眼簾的自然風光或街景畫面，常與「景色がいい」、「景色が違う」等搭配。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-31/vocab_v-keshiki.mp3",
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "駅の反対側へ渡ると、景色がぜんぜん違います。",
+      "kana": "えきのはんたいがわへわたると、けしきがぜんぜんちがいます。",
+      "ruby": "駅《えき》の反対側《はんたいがわ》へ渡《わた》ると、景色《けしき》がぜんぜん違《ちが》います。",
+      "zh": "一走到車站對面，風景就完全不同了。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-keshiki",
+        "v-chigau"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-31/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-bunka",
+    "word": "文化",
+    "reading": "ぶんか",
+    "ruby": "文化《ぶんか》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "文化",
+    "nuance": "涵蓋傳統藝術、飲食、流行趨勢等生活樣貌，例如「日本の文化」、「若い人の文化」。",
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-31/vocab_v-bunka.mp3",
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "この街では、日本の歴史と新しい文化の両方を楽しめます。",
+      "kana": "このまちでは、にほんのれきしとあたらしいぶんかのりょうほうをたのしめます。",
+      "ruby": "この街《まち》では、日本《にほん》の歴史《れきし》と新《あたら》しい文化《ぶんか》の両方《りょうほう》を楽《たの》しめます。",
+      "zh": "在這個街區，可以同時享受日本的歷史與嶄新的文化。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-rekishi",
+        "v-bunka"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-31/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-ueru",
+    "word": "植える",
+    "reading": "うえる",
+    "ruby": "植《う》える",
+    "pos": "動詞（二類）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "種植、栽種",
+    "nuance": "他動詞（二類動詞），表示將樹木或花草栽種到土裡，常搭配助詞「を」使用，如「木を植える」。",
+    "exampleIds": [
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-31/vocab_v-ueru.mp3",
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "百年前に人々が木を植えて森を作ったと聞いたことがあります。",
+      "kana": "ひゃくねんまえにひとびとがきをうえてもりをつくったときいたことがあります。",
+      "ruby": "百年前《ひゃくねんまえ》に人々《ひとびと》が木《き》を植《う》えて森《もり》を作《つく》ったと聞《き》いたことがあります。",
+      "zh": "我曾聽說一百年前人們種下樹木，打造出了這座森林。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-ueru",
+        "v-mori"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-31/example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-chigau",
+    "word": "違う",
+    "reading": "ちがう",
+    "ruby": "違《ちが》う",
+    "pos": "動詞（一類）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "不同、不一樣",
+    "nuance": "自動詞（一類動詞），表示兩者有所差異，常與「ぜんぜん違う」、「まったく違う」搭配強調反差。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-31/vocab_v-chigau.mp3",
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "駅の反対側へ渡ると、景色がぜんぜん違います。",
+      "kana": "えきのはんたいがわへわたると、けしきがぜんぜんちがいます。",
+      "ruby": "駅《えき》の反対側《はんたいがわ》へ渡《わた》ると、景色《けしき》がぜんぜん違《ちが》います。",
+      "zh": "一走到車站對面，風景就完全不同了。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-keshiki",
+        "v-chigau"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-31/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-sanpai",
+    "word": "参拝する",
+    "reading": "さんぱいする",
+    "ruby": "参拝《さんぱい》する",
+    "pos": "動詞（サ変）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "參拜（神社或寺廟）",
+    "nuance": "指懷著敬意前往神社或寺廟拜拜，是比「お参りする」稍具書面與正式感的說法。",
+    "exampleIds": [
+      "E01",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-31/adv_vocab_v-sanpai.mp3",
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "年末から年始にかけて、長い歴史を持つこの神社へ多くの人が参拝する。",
+      "kana": "ねんまつからねんしにかけて、ながいれきしをもつこのじんじゃへおおくのひとがさんぱいする。",
+      "ruby": "年末《ねんまつ》から年始《ねんし》にかけて、長《なが》い歴史《れきし》を持《も》つこの神社《じんじゃ》へ多《おお》くの人《ひと》が参拝《さんぱい》する。",
+      "zh": "從年底到年初這段期間，會有許多人前往這座擁有悠久歷史的神社參拜。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-rekishi",
+        "v-sanpai"
+      ],
+      "grammarIds": [
+        "g-ni-kakete"
+      ],
+      "audioPath": "data/audio/2026-12-31/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-dentou",
+    "word": "伝統",
+    "reading": "でんとう",
+    "ruby": "伝統《でんとう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "傳統",
+    "nuance": "指世代相傳的文化、習俗、技術或精神，常搭配「伝統を守る（守護傳統）」、「伝統ある（具傳統的）」使用。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-31/adv_vocab_v-dentou.mp3",
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "原宿駅を中心に、古い伝統と新しい文化が自然に共存している。",
+      "kana": "はらじゅくえきをちゅうしんに、ふるいでんとうとあたらしいぶんかがしぜんにきょうぞんしている。",
+      "ruby": "原宿駅《はらじゅくえき》を中心《ちゅうしん》に、古《ふる》い伝統《でんとう》と新《あたら》しい文化《ぶんか》が自然《しぜん》に共存《きょうぞん》している。",
+      "zh": "以原宿車站為中心，古老傳統與新興文化自然共存。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-dentou",
+        "v-kyouzon"
+      ],
+      "grammarIds": [
+        "g-wo-chushin-ni"
+      ],
+      "audioPath": "data/audio/2026-12-31/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-kyouzon",
+    "word": "共存する",
+    "reading": "きょうぞんする",
+    "ruby": "共存《きょうぞん》する",
+    "pos": "動詞（サ変）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "共存、並存",
+    "nuance": "指兩種以上不同性質的事物（如自然與都市、傳統與流行）在同一空間或時代裡和諧存在。",
+    "exampleIds": [
+      "E03",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-31/adv_vocab_v-kyouzon.mp3",
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "原宿駅を中心に、古い伝統と新しい文化が自然に共存している。",
+      "kana": "はらじゅくえきをちゅうしんに、ふるいでんとうとあたらしいぶんかがしぜんにきょうぞんしている。",
+      "ruby": "原宿駅《はらじゅくえき》を中心《ちゅうしん》に、古《ふる》い伝統《でんとう》と新《あたら》しい文化《ぶんか》が自然《しぜん》に共存《きょうぞん》している。",
+      "zh": "以原宿車站為中心，古老傳統與新興文化自然共存。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-dentou",
+        "v-kyouzon"
+      ],
+      "grammarIds": [
+        "g-wo-chushin-ni"
+      ],
+      "audioPath": "data/audio/2026-12-31/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-tokai",
+    "word": "都会",
+    "reading": "とかい",
+    "ruby": "都会《とかい》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "都會、大都市",
+    "nuance": "相對於「田舎（鄉下）」的用語，強調人口密集、商業發達且步調緊湊的大城市氛圍。",
+    "exampleIds": [
+      "E02",
+      "E05"
+    ],
+    "audioPath": "data/audio/2026-12-31/adv_vocab_v-tokai.mp3",
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "ここは都会の中心にあるわりには、心を落ち着けられる静かな空間が広がっている。",
+      "kana": "ここはとかいのちゅうしんにあるわりには、こころをおちつけられるしずかなくうかんがひろがっている。",
+      "ruby": "ここは都会《とかい》の中心《ちゅうしん》にあるわりには、心《こころ》を落《お》ち着《つ》けられる静《しず》かな空間《くうかん》が広《ひろ》がっている。",
+      "zh": "這裡以位處都會中心來說，有著一片令人得以沉澱心靈的靜謐空間。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-tokai",
+        "v-kuukan"
+      ],
+      "grammarIds": [
+        "g-wari-ni"
+      ],
+      "audioPath": "data/audio/2026-12-31/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-fuukei",
+    "word": "風景",
+    "reading": "ふうけい",
+    "ruby": "風景《ふうけい》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "風景、景致",
+    "nuance": "不僅指自然景色，也包含人類活動與街頭文化交織而成的「日常風景」或「都市景觀」。",
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-31/adv_vocab_v-fuukei.mp3",
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "都市の開発が進む中で、昔ながらの風景を大切に保存する取り組みが注目されている。",
+      "kana": "としのかいはつがすすむなかで、むかしながらのふうけいをたいせつにほぞんするとりくみがちゅうもくされている。",
+      "ruby": "都市《とし》の開発《かいはつ》が進《すす》む中《なか》で、昔《むかし》ながらの風景《ふうけい》を大切《たいせつ》に保存《ほぞん》する取《と》り組《く》みが注目《ちゅうもく》されている。",
+      "zh": "在都市開發持續推動的同時，用心保存昔日風景的作法備受矚目。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-fuukei",
+        "v-hozon"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-31/adv_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-hozon",
+    "word": "保存する",
+    "reading": "ほぞんする",
+    "ruby": "保存《ほぞん》する",
+    "pos": "動詞（サ変）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "保存、留存",
+    "nuance": "除了食物保鮮與檔案存檔外，在文化與都市脈絡中常用來指妥善維護歷史建築、自然環境或文化資產。",
+    "exampleIds": [
+      "E04",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-31/adv_vocab_v-hozon.mp3",
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "都市の開発が進む中で、昔ながらの風景を大切に保存する取り組みが注目されている。",
+      "kana": "としのかいはつがすすむなかで、むかしながらのふうけいをたいせつにほぞんするとりくみがちゅうもくされている。",
+      "ruby": "都市《とし》の開発《かいはつ》が進《すす》む中《なか》で、昔《むかし》ながらの風景《ふうけい》を大切《たいせつ》に保存《ほぞん》する取《と》り組《く》みが注目《ちゅうもく》されている。",
+      "zh": "在都市開發持續推動的同時，用心保存昔日風景的作法備受矚目。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-fuukei",
+        "v-hozon"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-31/adv_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-kuukan",
+    "word": "空間",
+    "reading": "くうかん",
+    "ruby": "空間《くうかん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "空間",
+    "nuance": "常用來形容場所給人的整體氛圍與場域感，如「静かな空間（靜謐空間）」、「開放的な空間（開闊空間）」。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-31/adv_vocab_v-kuukan.mp3",
+    "dates": [
+      "2026-12-31"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "ここは都会の中心にあるわりには、心を落ち着けられる静かな空間が広がっている。",
+      "kana": "ここはとかいのちゅうしんにあるわりには、こころをおちつけられるしずかなくうかんがひろがっている。",
+      "ruby": "ここは都会《とかい》の中心《ちゅうしん》にあるわりには、心《こころ》を落《お》ち着《つ》けられる静《しず》かな空間《くうかん》が広《ひろ》がっている。",
+      "zh": "這裡以位處都會中心來說，有著一片令人得以沉澱心靈的靜謐空間。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-tokai",
+        "v-kuukan"
+      ],
+      "grammarIds": [
+        "g-wari-ni"
+      ],
+      "audioPath": "data/audio/2026-12-31/adv_example_E02.mp3"
+    }
   }
 ];

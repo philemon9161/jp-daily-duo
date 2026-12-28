@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-28T14:07:39+08:00",
+  "updatedAt": "2026-12-28T14:21:17+08:00",
   "entries": [
     {
       "pattern": "～ことになった",
@@ -1053,6 +1053,87 @@
       "lastDate": "2026-12-30",
       "dates": [
         "2026-12-30"
+      ]
+    },
+    {
+      "pattern": "～くて／～で（形容詞並列）",
+      "patternKey": "くて／で形容詞並列",
+      "firstDate": "2026-12-31",
+      "lastDate": "2026-12-31",
+      "dates": [
+        "2026-12-31"
+      ]
+    },
+    {
+      "pattern": "～と～（並列・同行）",
+      "patternKey": "と並列同行",
+      "firstDate": "2026-12-31",
+      "lastDate": "2026-12-31",
+      "dates": [
+        "2026-12-31"
+      ]
+    },
+    {
+      "pattern": "あまり～ない",
+      "patternKey": "あまりない",
+      "firstDate": "2026-12-31",
+      "lastDate": "2026-12-31",
+      "dates": [
+        "2026-12-31"
+      ]
+    },
+    {
+      "pattern": "～と（條件・發現）",
+      "patternKey": "と條件發現",
+      "firstDate": "2026-12-31",
+      "lastDate": "2026-12-31",
+      "dates": [
+        "2026-12-31"
+      ]
+    },
+    {
+      "pattern": "～のに",
+      "patternKey": "のに",
+      "firstDate": "2026-12-31",
+      "lastDate": "2026-12-31",
+      "dates": [
+        "2026-12-31"
+      ]
+    },
+    {
+      "pattern": "～たことがある",
+      "patternKey": "たことがある",
+      "firstDate": "2026-12-31",
+      "lastDate": "2026-12-31",
+      "dates": [
+        "2026-12-31"
+      ]
+    },
+    {
+      "pattern": "～わりに（は）",
+      "patternKey": "わりには",
+      "firstDate": "2026-12-31",
+      "lastDate": "2026-12-31",
+      "dates": [
+        "2026-12-31"
+      ]
+    },
+    {
+      "pattern": "～にかけて",
+      "patternKey": "にかけて",
+      "firstDate": "2026-12-31",
+      "lastDate": "2026-12-31",
+      "dates": [
+        "2026-12-31"
+      ]
+    },
+    {
+      "pattern": "～を中心に",
+      "patternKey": "を中心に",
+      "firstDate": "2026-12-31",
+      "lastDate": "2026-12-31",
+      "dates": [
+        "2026-12-31"
       ]
     }
   ]
