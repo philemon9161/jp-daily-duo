@@ -206,6 +206,8 @@
       completedGrammarIds: [],
       checkedTasks: {},
       customYoutubeId: '',
+      timeOffsetSec: 0,
+      customTimings: {},
       updatedAt: null
     };
   }
@@ -259,6 +261,130 @@
   }
 
   /* ------------------------------------------------------------------------
+     LRC 動態歌詞解析與自動對時（純前端，支援 [mm:ss.xx] 與間奏空白行）
+     ------------------------------------------------------------------------ */
+  function normalizeLyricForMatch(str) {
+    return String(str || '')
+      .replace(/[\s　、。,.!！?？「」『』（）()・\-~～]/g, '')
+      .toLowerCase();
+  }
+
+  function parseLrc(lrcText) {
+    const lines = String(lrcText || '').split(/\r?\n/);
+    const rawEvents = [];
+    const tagRe = /\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/g;
+
+    lines.forEach(function (line) {
+      const timestamps = [];
+      let match;
+      tagRe.lastIndex = 0;
+      while ((match = tagRe.exec(line)) !== null) {
+        const min = parseInt(match[1], 10);
+        const sec = parseInt(match[2], 10);
+        const fracRaw = match[3] || '0';
+        const frac = parseInt(fracRaw, 10) / Math.pow(10, fracRaw.length);
+        timestamps.push(Math.round((min * 60 + sec + frac) * 10) / 10);
+      }
+      if (timestamps.length === 0) return;
+      const text = line.replace(tagRe, '').trim();
+      timestamps.forEach(function (t) {
+        rawEvents.push({ time: t, text: text });
+      });
+    });
+
+    rawEvents.sort(function (a, b) { return a.time - b.time; });
+
+    const entries = [];
+    for (let i = 0; i < rawEvents.length; i++) {
+      const cur = rawEvents[i];
+      if (!cur.text) continue; // 空白行只作為前一句的結束標記
+      const next = rawEvents[i + 1];
+      const endSec = next && next.time > cur.time
+        ? Math.round(next.time * 10) / 10
+        : Math.round((cur.time + 8) * 10) / 10;
+      entries.push({
+        startSec: cur.time,
+        endSec: endSec,
+        text: cur.text,
+        norm: normalizeLyricForMatch(cur.text)
+      });
+    }
+    return entries;
+  }
+
+  function applyLrcToLyrics(lrcText, songLyrics) {
+    const entries = parseLrc(lrcText);
+    if (entries.length === 0) {
+      throw new Error('找不到有效的 [mm:ss.xx] 時間戳，請確認為標準 .lrc 格式。');
+    }
+
+    const timings = {};
+    const usedIdx = {};
+    let textMatched = 0;
+
+    songLyrics.forEach(function (line) {
+      const normText = normalizeLyricForMatch(line.text);
+      const normKana = normalizeLyricForMatch(line.ttsText || '');
+      let hitIdx = -1;
+      for (let i = 0; i < entries.length; i++) {
+        if (usedIdx[i]) continue;
+        const en = entries[i].norm;
+        if (!en) continue;
+        if (en === normText || (normKana && en === normKana) ||
+            (normText.length >= 4 && (en.indexOf(normText) >= 0 || normText.indexOf(en) >= 0))) {
+          hitIdx = i;
+          break;
+        }
+      }
+      if (hitIdx >= 0) {
+        usedIdx[hitIdx] = true;
+        timings[line.id] = {
+          startSec: entries[hitIdx].startSec,
+          endSec: entries[hitIdx].endSec
+        };
+        textMatched++;
+      }
+    });
+
+    // 若文字比對命中率低於 50%（例如假名 LRC 對漢字 JSON），改採依序對應
+    let mode = 'text';
+    if (textMatched < Math.ceil(songLyrics.length * 0.5)) {
+      mode = 'sequence';
+      const seqTimings = {};
+      const count = Math.min(songLyrics.length, entries.length);
+      for (let i = 0; i < count; i++) {
+        seqTimings[songLyrics[i].id] = {
+          startSec: entries[i].startSec,
+          endSec: entries[i].endSec
+        };
+      }
+      return { timings: seqTimings, matchedCount: count, totalLrc: entries.length, mode: mode };
+    }
+
+    return { timings: timings, matchedCount: textMatched, totalLrc: entries.length, mode: mode };
+  }
+
+  function buildExportSongWithTimings(song, prog) {
+    const copy = JSON.parse(JSON.stringify(song));
+    const offset = Number(prog && prog.timeOffsetSec) || 0;
+    const custom = (prog && prog.customTimings) || {};
+    if (prog && prog.customYoutubeId) {
+      copy.youtubeVideoId = prog.customYoutubeId;
+    }
+    if (Array.isArray(copy.lyrics)) {
+      copy.lyrics = copy.lyrics.map(function (line) {
+        const ov = custom[line.id];
+        const baseStart = ov ? Number(ov.startSec) : Number(line.startSec || 0);
+        const baseEnd = ov ? Number(ov.endSec) : Number(line.endSec || 0);
+        line.startSec = Math.max(0, Math.round((baseStart + offset) * 10) / 10);
+        line.endSec = Math.max(line.startSec, Math.round((baseEnd + offset) * 10) / 10);
+        return line;
+      });
+    }
+    return copy;
+  }
+
+  /* ------------------------------------------------------------------------
      檔案下載輔助（下載空白 JSON 範本／匯出單曲 JSON）
      ------------------------------------------------------------------------ */
   function triggerJsonDownload(obj, filename) {
@@ -291,6 +417,9 @@
     addChallengeLog: addChallengeLog,
     getChallengeLogs: getChallengeLogs,
     triggerJsonDownload: triggerJsonDownload,
-    downloadBlankTemplate: downloadBlankTemplate
+    downloadBlankTemplate: downloadBlankTemplate,
+    parseLrc: parseLrc,
+    applyLrcToLyrics: applyLrcToLyrics,
+    buildExportSongWithTimings: buildExportSongWithTimings
   };
 })(window);

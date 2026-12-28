@@ -2,7 +2,7 @@
    日々日本語・歌謠日語 (songs_app.js)
    主控制器與 4 個分頁視圖：
    1. library   : 歌曲庫（3 首公有領域示範曲 + 本機 JSON 匯入 + 下載空白範本）
-   2. study     : 分日學習教室（YouTube 時間軸/調速/A-B 循環 + 歌詞 + 每日單字/文法卡片）
+   2. study     : 分日學習教室（三步驟分頁：① 歌詞與雙軌播放＋LRC/前奏對時、② 單字單卡翻頁、③ 文法單卡翻頁）
    3. challenge : 每週挑戰中心（單字配對挑戰 + 例句填空挑戰）
    4. record    : 學習紀錄與印章（各曲進度、待複習單字清單、挑戰歷史）
    ========================================================================== */
@@ -17,11 +17,19 @@
     challengeLogs: [],
     currentSongId: 'pd-akatombo',
     currentDay: 1,
+    studyStep: 'lyrics', // 'lyrics' | 'vocab' | 'grammar'
+    vocabIndex: 0,
+    grammarIndex: 0,
+    vocabFlashcardMode: false,
+    vocabRevealed: false,
     showRuby: true,
     showZh: true,
     showStandardJp: false,
     loopEnabled: false,
     singleLineAutoStop: true,
+    syncToolsOpen: false,
+    tapSyncMode: false,
+    lrcPasteOpen: false,
     rate: 1.0,
     fontScale: 'lg',
     activeChallengeHandle: null,
@@ -77,7 +85,9 @@
         reviewVocabIds: [],
         completedGrammarIds: [],
         checkedTasks: {},
-        customYoutubeId: ''
+        customYoutubeId: '',
+        timeOffsetSec: 0,
+        customTimings: {}
       };
     }
     return state.progressMap[songId];
@@ -97,11 +107,47 @@
     return prog.customYoutubeId || song.youtubeVideoId || '';
   }
 
+  function getEffectiveLineTiming(line, prog) {
+    const offset = Number(prog && prog.timeOffsetSec) || 0;
+    const ov = prog && prog.customTimings && prog.customTimings[line.id];
+    const baseStart = ov ? Number(ov.startSec) : Number(line.startSec || 0);
+    const baseEnd = ov ? Number(ov.endSec) : Number(line.endSec || 0);
+    const startSec = Math.max(0, Math.round((baseStart + offset) * 10) / 10);
+    const endSec = Math.max(startSec, Math.round((baseEnd + offset) * 10) / 10);
+    return { startSec: startSec, endSec: endSec };
+  }
+
   function formatSec(sec) {
-    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const s = Math.max(0, Number(sec) || 0);
     const m = Math.floor(s / 60);
-    const r = s % 60;
+    const r = Math.floor(s % 60);
     return m + ':' + String(r).padStart(2, '0');
+  }
+
+  function formatOffset(sec) {
+    const v = Math.round((Number(sec) || 0) * 10) / 10;
+    if (v === 0) return '0s';
+    return (v > 0 ? '+' : '') + v + 's';
+  }
+
+  function attachSwipe(el, onLeft, onRight) {
+    if (!el) return;
+    let startX = 0;
+    let startY = 0;
+    el.addEventListener('touchstart', function (e) {
+      if (!e.touches || e.touches.length !== 1) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    }, { passive: true });
+    el.addEventListener('touchend', function (e) {
+      if (!e.changedTouches || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        if (dx < 0) onLeft();
+        else onRight();
+      }
+    }, { passive: true });
   }
 
   /* ------------------------------------------------------------------------
@@ -143,13 +189,14 @@
     const song = getSongById(songId);
     const maxDay = song && song.days ? song.days.length : 1;
     state.currentDay = Math.min(Math.max(1, dayNum || 1), maxDay);
+    state.studyStep = 'lyrics';
+    state.vocabIndex = 0;
+    state.grammarIndex = 0;
+    state.vocabRevealed = false;
     state.loopEnabled = false;
     setTab('study');
   }
 
-  /* ------------------------------------------------------------------------
-     主渲染分派
-     ------------------------------------------------------------------------ */
   function render() {
     document.body.classList.toggle('hide-ruby', !state.showRuby);
     const root = document.getElementById('songs-root');
@@ -172,7 +219,7 @@
       '<section class="hero-card">' +
         '<div class="hero-eyebrow">歌謠日語・5～7 天分日學習法</div>' +
         '<h1>用日文歌學單字與文法</h1>' +
-        '<p class="hero-desc">內建 3 首日本公有領域經典示範曲；你喜歡的 J-POP 或動漫歌可下載空白 JSON 範本、請 AI 轉換後匯入本機瀏覽器（IndexedDB），歌詞僅留存於你的裝置中，絕不上傳 GitHub。</p>' +
+        '<p class="hero-desc">內建 3 首日本公有領域經典示範曲；你喜歡的 J-POP 或動漫歌可下載空白 JSON 範本、請 AI 轉換後匯入本機瀏覽器（IndexedDB），歌詞與音檔僅留存於你的裝置中，絕不上傳 GitHub。</p>' +
         '<div class="hero-actions">' +
           '<label class="btn-primary file-import-btn">' +
             '<input type="file" id="import-json-input" accept=".json,application/json" hidden>' +
@@ -218,7 +265,7 @@
             }).catch(function (err) {
               showToast('匯入失敗：' + (err && err.message ? err.message : '格式錯誤'));
             });
-          } catch (err) {
+          } catch (_) {
             showToast('JSON 解析失敗，請確認檔案格式正確。');
           }
         };
@@ -273,8 +320,9 @@
         const sid = btn.getAttribute('data-export-song');
         const song = getSongById(sid);
         if (song) {
-          global.SongsStore.triggerJsonDownload(song, song.id + '.json');
-          showToast('已匯出《' + song.title + '》JSON');
+          const exported = global.SongsStore.buildExportSongWithTimings(song, getProgress(sid));
+          global.SongsStore.triggerJsonDownload(exported, song.id + '.json');
+          showToast('已匯出《' + song.title + '》JSON（含校準時間軸）');
         }
       });
     });
@@ -306,7 +354,7 @@
           '<button type="button" class="btn-primary" data-open-song="' + escapeHtml(song.id) + '">' +
             (doneCount > 0 ? '繼續學習' : '開始 Day 1') +
           '</button>' +
-          '<button type="button" class="btn-ghost" data-export-song="' + escapeHtml(song.id) + '" title="匯出此曲 JSON">匯出</button>' +
+          '<button type="button" class="btn-ghost" data-export-song="' + escapeHtml(song.id) + '" title="匯出此曲 JSON（含校準秒數）">匯出</button>' +
           (song.sourceType !== 'builtin_pd'
             ? '<button type="button" class="btn-ghost btn-danger" data-delete-song="' + escapeHtml(song.id) + '">刪除</button>'
             : '') +
@@ -316,7 +364,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     視圖 2：分日學習教室
+     視圖 2：分日學習教室（三步驟分頁 ＋ 單卡翻頁 ＋ 雙軌播放對時）
      ------------------------------------------------------------------------ */
   function renderStudy(root) {
     const song = getSongById(state.currentSongId);
@@ -329,6 +377,15 @@
     const dayObj = (song.days || []).find(function (d) { return d.day === state.currentDay; }) || song.days[0];
     const isDayDone = prog.completedDays.indexOf(dayObj.day) >= 0;
     const ytId = getEffectiveYoutubeId(song);
+    const localAudio = global.SongsPlayer.getLocalAudioInfo(song.id);
+
+    const vocabList = dayObj.vocab || [];
+    const grammarList = dayObj.grammar || [];
+    const hasVocab = vocabList.length > 0;
+    const hasGrammar = grammarList.length > 0;
+
+    if (state.studyStep === 'vocab' && !hasVocab) state.studyStep = 'lyrics';
+    if (state.studyStep === 'grammar' && !hasGrammar) state.studyStep = 'lyrics';
 
     const targetLines = (dayObj.targetLineIds && dayObj.targetLineIds.length > 0)
       ? song.lyrics.filter(function (l) { return dayObj.targetLineIds.indexOf(l.id) >= 0; })
@@ -370,48 +427,168 @@
     });
     html += '</div>';
 
-    /* YouTube 播放器與綁定區 */
-    const searchUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(song.youtubeSearchQuery || (song.title + ' ' + song.artist));
+    /* 三步驟子分頁（聚焦免長捲幕） */
+    if (hasVocab || hasGrammar) {
+      html +=
+        '<div class="step-tabs" role="tablist" aria-label="本日學習步驟">' +
+          '<button type="button" class="step-tab' + (state.studyStep === 'lyrics' ? ' is-active' : '') + '" data-step="lyrics">① 歌詞與播放</button>' +
+          (hasVocab
+            ? '<button type="button" class="step-tab' + (state.studyStep === 'vocab' ? ' is-active' : '') + '" data-step="vocab">② 單字翻頁 (' + (state.vocabIndex + 1) + '/' + vocabList.length + ')</button>'
+            : '') +
+          (hasGrammar
+            ? '<button type="button" class="step-tab' + (state.studyStep === 'grammar' ? ' is-active' : '') + '" data-step="grammar">③ 文法翻頁 (' + (state.grammarIndex + 1) + '/' + grammarList.length + ')</button>'
+            : '') +
+        '</div>';
+    }
+
+    if (state.studyStep === 'lyrics') {
+      html += renderLyricsStepHtml(song, dayObj, prog, targetLines, ytId, localAudio, hasVocab, hasGrammar);
+    } else if (state.studyStep === 'vocab') {
+      html += renderVocabPagerHtml(vocabList, prog, hasGrammar);
+    } else if (state.studyStep === 'grammar') {
+      html += renderGrammarPagerHtml(grammarList, prog, dayObj, isDayDone);
+    }
+
+    /* 本日完成印章列 */
     html +=
+      '<section class="day-finish-bar">' +
+        '<button type="button" id="btn-complete-day" class="' + (isDayDone ? 'btn-secondary' : 'btn-primary') + '">' +
+          (isDayDone ? '✓ Day ' + dayObj.day + ' 已蓋印完成（點擊取消）' : '完成 Day ' + dayObj.day + ' 並蓋上「済」印章') +
+        '</button>' +
+        (dayObj.day < song.days.length
+          ? '<button type="button" id="btn-next-day" class="btn-secondary">前往 Day ' + (dayObj.day + 1) + ' →</button>'
+          : '') +
+      '</section>';
+
+    root.innerHTML = html;
+
+    /* 掛載音訊／YouTube（僅在歌詞分頁） */
+    if (state.studyStep === 'lyrics') {
+      const timings = targetLines.map(function (l) { return getEffectiveLineTiming(l, prog); });
+      const firstStart = timings.length > 0 ? timings[0].startSec : 0;
+      const lastEnd = timings.length > 0 ? timings[timings.length - 1].endSec : 0;
+      const loopObj = state.loopEnabled && lastEnd > firstStart ? { start: firstStart, end: lastEnd } : null;
+      const highlightFn = function (sec) {
+        root.querySelectorAll('.lyric-row').forEach(function (row) {
+          const s = Number(row.getAttribute('data-start'));
+          const e = Number(row.getAttribute('data-end'));
+          row.classList.toggle('is-playing', e > s && sec >= s && sec < e);
+        });
+      };
+
+      if (localAudio) {
+        global.SongsPlayer.mountLocalAudio('local-audio-host', { loopRange: loopObj, onTimeUpdate: highlightFn });
+      } else if (ytId) {
+        global.SongsPlayer.mount('yt-player-host', ytId, { loopRange: loopObj, onTimeUpdate: highlightFn });
+      } else {
+        global.SongsPlayer.destroy();
+      }
+    } else {
+      global.SongsPlayer.destroy();
+    }
+
+    bindStudyEvents(root, song, dayObj, targetLines, vocabList, grammarList);
+  }
+
+  function renderLyricsStepHtml(song, dayObj, prog, targetLines, ytId, localAudio, hasVocab, hasGrammar) {
+    const searchUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(song.youtubeSearchQuery || (song.title + ' ' + song.artist));
+    const offsetSec = Number(prog.timeOffsetSec) || 0;
+
+    let html =
       '<section class="player-card">' +
         '<div class="player-top-bar">' +
-          '<span class="player-label">YouTube 官方影片嵌入與時間軸控制</span>' +
+          '<span class="player-label">' + (localAudio ? '本機音檔模式（0 廣告・毫秒精準）' : 'YouTube 嵌入與時間軸控制') + '</span>' +
           '<div class="speed-group" role="group" aria-label="播放速度與控制">' +
             [0.75, 0.85, 1.0, 1.15].map(function (r) {
               return '<button type="button" class="chip-btn' + (state.rate === r ? ' is-active' : '') + '" data-rate="' + r + '">' + r + 'x</button>';
             }).join('') +
-            '<button type="button" id="btn-toggle-single" class="chip-btn' + (state.singleLineAutoStop ? ' is-active' : '') + '" title="點擊歌詞時只播放該句並自動暫停">單句自動停：' + (state.singleLineAutoStop ? 'ON' : 'OFF') + '</button>' +
+            '<button type="button" id="btn-toggle-single" class="chip-btn' + (state.singleLineAutoStop ? ' is-active' : '') + '">單句自動停：' + (state.singleLineAutoStop ? 'ON' : 'OFF') + '</button>' +
             '<button type="button" id="btn-toggle-loop" class="chip-btn' + (state.loopEnabled ? ' is-active' : '') + '">A-B 循環：' + (state.loopEnabled ? 'ON' : 'OFF') + '</button>' +
           '</div>' +
         '</div>';
 
-    if (ytId) {
+    if (localAudio) {
+      html +=
+        '<div class="local-audio-box">' +
+          '<div class="local-audio-head">' +
+            '<span class="badge badge-pd">本機零廣告音檔</span>' +
+            '<span class="local-audio-name">' + escapeHtml(localAudio.name) + '</span>' +
+            '<button type="button" id="btn-clear-local-audio" class="btn-ghost">切回 YouTube</button>' +
+          '</div>' +
+          '<audio id="local-audio-host" class="local-audio-el" controls preload="metadata"></audio>' +
+        '</div>';
+    } else if (ytId) {
       html += '<div class="yt-frame-wrap"><div id="yt-player-host"></div></div>';
     } else {
       html +=
         '<div class="yt-placeholder">' +
-          '<p>尚未綁定 YouTube 影片 ID（點下方歌詞仍可直接使用內建自然日語語音朗讀）。</p>' +
-          '<p class="muted">請貼上你想搭配的官方 YouTube 網址或 11 碼影片 ID，綁定後會儲存在本機 IndexedDB。</p>' +
+          '<p>尚未綁定 YouTube 影片，可載入本機 MP3/M4A 音檔（0 廣告），或貼上 YouTube 網址。</p>' +
         '</div>';
     }
 
-    if (Array.isArray(song.recommendedVideos) && song.recommendedVideos.length > 0) {
-      html +=
-        '<div class="yt-rec-row">' +
-          '<span class="yt-rec-label">推薦版本：</span>' +
-          song.recommendedVideos.map(function (rv) {
-            return '<button type="button" class="chip-btn' + (ytId === rv.id ? ' is-active' : '') + '" data-pick-yt="' + escapeHtml(rv.id) + '">' + escapeHtml(rv.label) + '</button>';
-          }).join('') +
-        '</div>';
-    }
-
+    /* 音檔與對時快捷列 */
     html +=
+      '<div class="audio-utility-row">' +
+        '<label class="chip-btn file-chip-btn" title="選擇本機 MP3/M4A 音檔，只存記憶體暫播、完全零廣告">' +
+          '<input type="file" id="input-local-audio" accept="audio/*" hidden>' +
+          '<span>載入本機音檔 (MP3/M4A)</span>' +
+        '</label>' +
+        '<button type="button" id="btn-toggle-sync-tools" class="chip-btn' + (state.syncToolsOpen ? ' is-active' : '') + '">' +
+          '對時與 .lrc 工具' + (offsetSec !== 0 ? '（' + formatOffset(offsetSec) + '）' : '') +
+        '</button>' +
+        '<button type="button" id="btn-toggle-tap-sync" class="chip-btn' + (state.tapSyncMode ? ' is-vermilion' : '') + '">' +
+          '單句抓秒校準：' + (state.tapSyncMode ? 'ON' : 'OFF') +
+        '</button>' +
+      '</div>';
+
+    /* 展開式：前奏對齊 ＋ LRC 匯入 ＋ YouTube 綁定 */
+    if (state.syncToolsOpen) {
+      html +=
+        '<div class="sync-panel">' +
+          '<div class="sync-row">' +
+            '<span class="sync-label">前奏對齊（目前偏移 <strong>' + formatOffset(offsetSec) + '</strong>）：</span>' +
+            '<button type="button" id="btn-align-intro" class="btn-primary btn-sm">現在唱到第 1 句！</button>' +
+            '<button type="button" class="chip-btn" data-offset-delta="-1">-1s</button>' +
+            '<button type="button" class="chip-btn" data-offset-delta="-0.5">-0.5s</button>' +
+            '<button type="button" class="chip-btn" data-offset-delta="0.5">+0.5s</button>' +
+            '<button type="button" class="chip-btn" data-offset-delta="1">+1s</button>' +
+            '<button type="button" id="btn-reset-timings" class="btn-ghost btn-sm">重設時間軸</button>' +
+          '</div>' +
+          '<div class="sync-row">' +
+            '<span class="sync-label">動態歌詞對時：</span>' +
+            '<label class="btn-secondary btn-sm file-import-btn">' +
+              '<input type="file" id="input-lrc-file" accept=".lrc,.txt,text/plain" hidden>' +
+              '<span>匯入 .lrc 檔案</span>' +
+            '</label>' +
+            '<button type="button" id="btn-toggle-lrc-paste" class="btn-ghost btn-sm">' + (state.lrcPasteOpen ? '收合貼上區' : '直接貼上 LRC 文字') + '</button>' +
+          '</div>' +
+          (state.lrcPasteOpen
+            ? '<div class="lrc-paste-box">' +
+                '<textarea id="lrc-paste-textarea" class="lrc-textarea" rows="5" placeholder="貼上標準 LRC 內容，例如：\n[00:14.20]夕焼け小焼けの赤とんぼ\n[00:22.80]負われて見たのはいつの日か"></textarea>' +
+                '<button type="button" id="btn-apply-lrc-paste" class="btn-primary btn-sm">套用 LRC 時間軸</button>' +
+              '</div>'
+            : '') +
+        '</div>';
+    }
+
+    if (!localAudio) {
+      if (Array.isArray(song.recommendedVideos) && song.recommendedVideos.length > 0) {
+        html +=
+          '<div class="yt-rec-row">' +
+            '<span class="yt-rec-label">推薦版本：</span>' +
+            song.recommendedVideos.map(function (rv) {
+              return '<button type="button" class="chip-btn' + (ytId === rv.id ? ' is-active' : '') + '" data-pick-yt="' + escapeHtml(rv.id) + '">' + escapeHtml(rv.label) + '</button>';
+            }).join('') +
+          '</div>';
+      }
+      html +=
         '<div class="yt-bind-row">' +
-          '<input type="text" id="yt-url-input" class="text-input" placeholder="貼上 YouTube 網址或 11 碼影片 ID（例：https://www.youtube.com/watch?v=...）" value="' + escapeHtml(ytId) + '">' +
+          '<input type="text" id="yt-url-input" class="text-input" placeholder="貼上 YouTube 網址或 11 碼影片 ID" value="' + escapeHtml(ytId) + '">' +
           '<button type="button" id="btn-bind-yt" class="btn-secondary">綁定影片</button>' +
-          '<a href="' + searchUrl + '" target="_blank" rel="noopener noreferrer" class="btn-ghost">在 YouTube 搜尋 ↗</a>' +
-        '</div>' +
-      '</section>';
+          '<a href="' + searchUrl + '" target="_blank" rel="noopener noreferrer" class="btn-ghost">YouTube 搜尋 ↗</a>' +
+        '</div>';
+    }
+    html += '</section>';
 
     /* 本日標題與任務清單 */
     html +=
@@ -430,7 +607,7 @@
     html +=
       '<section class="section-block">' +
         '<div class="section-head-row">' +
-          '<h3 class="section-title">本日歌詞對照（點擊句子跳轉秒數／朗讀）</h3>' +
+          '<h3 class="section-title">本日歌詞對照</h3>' +
           '<div class="inline-toggles">' +
             '<button type="button" id="btn-toggle-zh" class="chip-btn' + (state.showZh ? ' is-active' : '') + '">中文翻譯</button>' +
             '<button type="button" id="btn-toggle-std" class="chip-btn' + (state.showStandardJp ? ' is-active' : '') + '">標準日文對照</button>' +
@@ -438,13 +615,14 @@
         '</div>' +
         '<div class="lyrics-list">';
 
-    targetLines.forEach(function (line) {
+    targetLines.forEach(function (line, idx) {
+      const timing = getEffectiveLineTiming(line, prog);
       const spokenKey = line.ttsText || (Array.isArray(line.ruby) ? line.ruby.map(function (s) { return s.r || s.t; }).join('') : line.text);
       html +=
-        '<div class="lyric-row" data-line-id="' + escapeHtml(line.id) + '" data-start="' + line.startSec + '" data-end="' + line.endSec + '">' +
+        '<div class="lyric-row" data-line-id="' + escapeHtml(line.id) + '" data-start="' + timing.startSec + '" data-end="' + timing.endSec + '">' +
           '<div class="lyric-time-col">' +
-            '<button type="button" class="time-jump-btn" data-seek="' + line.startSec + '" data-end="' + line.endSec + '" data-speak="' + escapeHtml(spokenKey) + '" title="播這一句（' + formatSec(line.startSec) + '–' + formatSec(line.endSec) + '）">' +
-              '▶ ' + formatSec(line.startSec) +
+            '<button type="button" class="time-jump-btn" data-seek="' + timing.startSec + '" data-end="' + timing.endSec + '" data-speak="' + escapeHtml(spokenKey) + '" title="播這一句（' + formatSec(timing.startSec) + '–' + formatSec(timing.endSec) + '）">' +
+              '▶ ' + formatSec(timing.startSec) +
             '</button>' +
             (line.section ? '<span class="lyric-sec-tag">' + escapeHtml(line.section) + '</span>' : '') +
           '</div>' +
@@ -453,66 +631,30 @@
             (state.showZh && line.zh ? '<p class="lyric-zh">' + escapeHtml(line.zh) + '</p>' : '') +
             (state.showStandardJp && line.standardJp ? '<p class="lyric-std">日常說法：' + escapeHtml(line.standardJp) + '</p>' : '') +
             (line.note ? '<p class="lyric-note">' + escapeHtml(line.note) + '</p>' : '') +
+            (state.tapSyncMode
+              ? '<div class="tap-sync-row">' +
+                  '<button type="button" class="chip-btn is-vermilion" data-mark-start="' + escapeHtml(line.id) + '" data-prev-id="' + (idx > 0 ? escapeHtml(targetLines[idx - 1].id) : '') + '">設為起點 (' + formatSec(timing.startSec) + ')</button>' +
+                  '<button type="button" class="chip-btn" data-mark-end="' + escapeHtml(line.id) + '">設為終點 (' + formatSec(timing.endSec) + ')</button>' +
+                '</div>'
+              : '') +
           '</div>' +
-          '<button type="button" class="speak-mini-btn" data-tts="' + escapeHtml(spokenKey) + '" title="自然日語語音朗讀此句">朗讀</button>' +
+          '<button type="button" class="speak-mini-btn" data-tts="' + escapeHtml(spokenKey) + '" title="自然女聲朗讀此句">朗讀</button>' +
         '</div>';
     });
     html += '</div></section>';
 
-    /* 本日單字卡片 */
-    if (dayObj.vocab && dayObj.vocab.length > 0) {
-      html += '<section class="section-block"><h3 class="section-title">本日單字卡片（' + dayObj.vocab.length + ' 個）</h3><div class="card-stack">';
-      dayObj.vocab.forEach(function (v) {
-        const isKnown = prog.knownVocabIds.indexOf(v.id) >= 0;
-        const isReview = prog.reviewVocabIds.indexOf(v.id) >= 0;
-        html +=
-          '<article class="study-card">' +
-            '<div class="card-head">' +
-              '<div>' +
-                '<span class="vocab-word">' + escapeHtml(v.word) + '</span>' +
-                (v.reading && v.reading !== v.word ? '<span class="vocab-reading">（' + escapeHtml(v.reading) + '）</span>' : '') +
-              '</div>' +
-              '<div class="card-badges">' +
-                (v.pos ? '<span class="badge">' + escapeHtml(v.pos) + '</span>' : '') +
-                (v.jlpt ? '<span class="badge badge-level">' + escapeHtml(v.jlpt) + '</span>' : '') +
-                '<button type="button" class="speak-mini-btn" data-tts="' + escapeHtml(v.reading || v.word) + '">發音</button>' +
-              '</div>' +
-            '</div>' +
-            '<p class="vocab-meaning">' + escapeHtml(v.meaning) + '</p>' +
-            (v.lyricNote ? '<p class="lyric-note">' + escapeHtml(v.lyricNote) + '</p>' : '') +
-            renderExamplesBlock(v.examples) +
-            '<div class="card-footer-actions">' +
-              '<button type="button" class="chip-btn' + (isKnown ? ' is-matcha' : '') + '" data-vocab-known="' + escapeHtml(v.id) + '">' + (isKnown ? '✓ 已熟記' : '標記已熟記') + '</button>' +
-              '<button type="button" class="chip-btn' + (isReview ? ' is-vermilion' : '') + '" data-vocab-review="' + escapeHtml(v.id) + '">' + (isReview ? '★ 待複習' : '加入待複習') + '</button>' +
-            '</div>' +
-          '</article>';
-      });
-      html += '</div></section>';
+    if (hasVocab) {
+      html +=
+        '<div class="step-next-cta">' +
+          '<button type="button" class="btn-primary" data-step="vocab">下一步：進入本日單字翻頁卡 →</button>' +
+        '</div>';
+    } else if (hasGrammar) {
+      html +=
+        '<div class="step-next-cta">' +
+          '<button type="button" class="btn-primary" data-step="grammar">下一步：進入本日文法翻頁卡 →</button>' +
+        '</div>';
     }
 
-    /* 本日文法卡片 */
-    if (dayObj.grammar && dayObj.grammar.length > 0) {
-      html += '<section class="section-block"><h3 class="section-title">本日文法卡片（' + dayObj.grammar.length + ' 條）</h3><div class="card-stack">';
-      dayObj.grammar.forEach(function (g) {
-        const isDone = prog.completedGrammarIds.indexOf(g.id) >= 0;
-        html +=
-          '<article class="study-card grammar-card">' +
-            '<div class="card-head">' +
-              '<span class="grammar-pattern">' + escapeHtml(g.pattern) + '</span>' +
-              (g.jlpt ? '<span class="badge badge-level">' + escapeHtml(g.jlpt) + '</span>' : '') +
-            '</div>' +
-            '<p class="vocab-meaning">' + escapeHtml(g.meaning) + '</p>' +
-            (g.explanation ? '<p class="grammar-exp">' + escapeHtml(g.explanation) + '</p>' : '') +
-            renderExamplesBlock(g.examples) +
-            '<div class="card-footer-actions">' +
-              '<button type="button" class="chip-btn' + (isDone ? ' is-matcha' : '') + '" data-grammar-done="' + escapeHtml(g.id) + '">' + (isDone ? '✓ 我理解了' : '標記已理解') + '</button>' +
-            '</div>' +
-          '</article>';
-      });
-      html += '</div></section>';
-    }
-
-    /* 若為每週挑戰日，提供直達挑戰按鈕 */
     if (dayObj.type === 'weekly_challenge') {
       html +=
         '<section class="cta-banner">' +
@@ -521,38 +663,119 @@
         '</section>';
     }
 
-    /* 本日完成印章列 */
-    html +=
-      '<section class="day-finish-bar">' +
-        '<button type="button" id="btn-complete-day" class="' + (isDayDone ? 'btn-secondary' : 'btn-primary') + '">' +
-          (isDayDone ? '✓ Day ' + dayObj.day + ' 已蓋印完成（點擊取消）' : '完成 Day ' + dayObj.day + ' 並蓋上「済」印章') +
-        '</button>' +
-        (dayObj.day < song.days.length
-          ? '<button type="button" id="btn-next-day" class="btn-secondary">前往 Day ' + (dayObj.day + 1) + ' →</button>'
-          : '') +
-      '</section>';
+    return html;
+  }
 
-    root.innerHTML = html;
+  /* ------------------------------------------------------------------------
+     單字單卡翻頁視圖（免長捲幕＋左右滑動＋閃卡遮罩）
+     ------------------------------------------------------------------------ */
+  function renderVocabPagerHtml(vocabList, prog, hasGrammar) {
+    const total = vocabList.length;
+    const idx = Math.min(Math.max(0, state.vocabIndex), total - 1);
+    state.vocabIndex = idx;
+    const v = vocabList[idx];
+    const isKnown = prog.knownVocabIds.indexOf(v.id) >= 0;
+    const isReview = prog.reviewVocabIds.indexOf(v.id) >= 0;
+    const pct = Math.round(((idx + 1) / total) * 100);
+    const hideAnswer = state.vocabFlashcardMode && !state.vocabRevealed;
 
-    /* 掛載 YouTube 播放器 */
-    if (ytId) {
-      const firstStart = targetLines.length > 0 ? targetLines[0].startSec : 0;
-      const lastEnd = targetLines.length > 0 ? targetLines[targetLines.length - 1].endSec : 0;
-      global.SongsPlayer.mount('yt-player-host', ytId, {
-        loopRange: state.loopEnabled && lastEnd > firstStart ? { start: firstStart, end: lastEnd } : null,
-        onTimeUpdate: function (sec) {
-          root.querySelectorAll('.lyric-row').forEach(function (row) {
-            const s = Number(row.getAttribute('data-start'));
-            const e = Number(row.getAttribute('data-end'));
-            row.classList.toggle('is-playing', e > s && sec >= s && sec < e);
-          });
-        }
-      });
-    } else {
-      global.SongsPlayer.destroy();
-    }
+    return (
+      '<section class="pager-section">' +
+        '<div class="pager-topbar">' +
+          '<span class="pager-counter">本日單字卡：<strong>' + (idx + 1) + ' / ' + total + '</strong></span>' +
+          '<button type="button" id="btn-toggle-flashcard" class="chip-btn' + (state.vocabFlashcardMode ? ' is-active' : '') + '">' +
+            '閃卡遮罩：' + (state.vocabFlashcardMode ? 'ON' : 'OFF') +
+          '</button>' +
+        '</div>' +
+        '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="pager-dots">' +
+          vocabList.map(function (item, i) {
+            const done = prog.knownVocabIds.indexOf(item.id) >= 0;
+            return '<button type="button" class="pager-dot' + (i === idx ? ' is-active' : '') + (done ? ' is-done' : '') + '" data-vdot="' + i + '" aria-label="第 ' + (i + 1) + ' 張"></button>';
+          }).join('') +
+        '</div>' +
+        '<article id="swipe-vocab-card" class="study-card pager-card">' +
+          '<div class="card-head">' +
+            '<div>' +
+              '<span class="vocab-word">' + escapeHtml(v.word) + '</span>' +
+              (v.reading && v.reading !== v.word ? '<span class="vocab-reading">（' + escapeHtml(v.reading) + '）</span>' : '') +
+            '</div>' +
+            '<div class="card-badges">' +
+              (v.pos ? '<span class="badge">' + escapeHtml(v.pos) + '</span>' : '') +
+              (v.jlpt ? '<span class="badge badge-level">' + escapeHtml(v.jlpt) + '</span>' : '') +
+              '<button type="button" class="speak-mini-btn" data-tts="' + escapeHtml(v.reading || v.word) + '">發音</button>' +
+            '</div>' +
+          '</div>' +
+          (hideAnswer
+            ? '<div class="flashcard-mask">' +
+                '<p class="muted">先試著回想中文意思與用法，再點擊翻面查看答案</p>' +
+                '<button type="button" id="btn-reveal-vocab" class="btn-secondary">顯示中文意思與例句</button>' +
+              '</div>'
+            : '<p class="vocab-meaning">' + escapeHtml(v.meaning) + '</p>' +
+              (v.lyricNote ? '<p class="lyric-note">' + escapeHtml(v.lyricNote) + '</p>' : '') +
+              renderExamplesBlock(v.examples)) +
+          '<div class="card-footer-actions">' +
+            '<button type="button" class="chip-btn' + (isKnown ? ' is-matcha' : '') + '" data-vocab-known="' + escapeHtml(v.id) + '">' + (isKnown ? '✓ 已熟記' : '標記已熟記') + '</button>' +
+            '<button type="button" class="chip-btn' + (isReview ? ' is-vermilion' : '') + '" data-vocab-review="' + escapeHtml(v.id) + '">' + (isReview ? '★ 待複習' : '加入待複習') + '</button>' +
+          '</div>' +
+        '</article>' +
+        '<div class="pager-nav-bar">' +
+          '<button type="button" id="btn-vocab-prev" class="btn-secondary"' + (idx === 0 ? ' disabled' : '') + '>← 上一張</button>' +
+          (idx < total - 1
+            ? '<button type="button" id="btn-vocab-next" class="btn-primary">下一張 →</button>'
+            : (hasGrammar
+                ? '<button type="button" class="btn-primary" data-step="grammar">完成單字・前往文法卡 →</button>'
+                : '<button type="button" class="btn-secondary" data-step="lyrics">回到歌詞</button>')) +
+        '</div>' +
+        '<p class="swipe-hint">提示：手機可直接在卡片上左右滑動翻頁</p>' +
+      '</section>'
+    );
+  }
 
-    bindStudyEvents(root, song, dayObj, targetLines);
+  /* ------------------------------------------------------------------------
+     文法單卡翻頁視圖（免長捲幕＋左右滑動）
+     ------------------------------------------------------------------------ */
+  function renderGrammarPagerHtml(grammarList, prog, dayObj, isDayDone) {
+    const total = grammarList.length;
+    const idx = Math.min(Math.max(0, state.grammarIndex), total - 1);
+    state.grammarIndex = idx;
+    const g = grammarList[idx];
+    const isDone = prog.completedGrammarIds.indexOf(g.id) >= 0;
+    const pct = Math.round(((idx + 1) / total) * 100);
+
+    return (
+      '<section class="pager-section">' +
+        '<div class="pager-topbar">' +
+          '<span class="pager-counter">本日文法卡：<strong>' + (idx + 1) + ' / ' + total + '</strong></span>' +
+          (g.jlpt ? '<span class="badge badge-level">' + escapeHtml(g.jlpt) + '</span>' : '') +
+        '</div>' +
+        '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="pager-dots">' +
+          grammarList.map(function (item, i) {
+            const done = prog.completedGrammarIds.indexOf(item.id) >= 0;
+            return '<button type="button" class="pager-dot' + (i === idx ? ' is-active' : '') + (done ? ' is-done' : '') + '" data-gdot="' + i + '" aria-label="第 ' + (i + 1) + ' 條"></button>';
+          }).join('') +
+        '</div>' +
+        '<article id="swipe-grammar-card" class="study-card grammar-card pager-card">' +
+          '<div class="card-head">' +
+            '<span class="grammar-pattern">' + escapeHtml(g.pattern) + '</span>' +
+          '</div>' +
+          '<p class="vocab-meaning">' + escapeHtml(g.meaning) + '</p>' +
+          (g.explanation ? '<p class="grammar-exp">' + escapeHtml(g.explanation) + '</p>' : '') +
+          renderExamplesBlock(g.examples) +
+          '<div class="card-footer-actions">' +
+            '<button type="button" class="chip-btn' + (isDone ? ' is-matcha' : '') + '" data-grammar-done="' + escapeHtml(g.id) + '">' + (isDone ? '✓ 我理解了' : '標記已理解') + '</button>' +
+          '</div>' +
+        '</article>' +
+        '<div class="pager-nav-bar">' +
+          '<button type="button" id="btn-grammar-prev" class="btn-secondary"' + (idx === 0 ? ' disabled' : '') + '>← 上一條</button>' +
+          (idx < total - 1
+            ? '<button type="button" id="btn-grammar-next" class="btn-primary">下一條 →</button>'
+            : '<button type="button" class="btn-secondary" data-step="lyrics">回到歌詞複習</button>') +
+        '</div>' +
+        '<p class="swipe-hint">提示：手機可直接在卡片上左右滑動翻頁</p>' +
+      '</section>'
+    );
   }
 
   function renderExamplesBlock(examples) {
@@ -582,24 +805,36 @@
     return '精學';
   }
 
-  function bindStudyEvents(root, song, dayObj, targetLines) {
+  function bindStudyEvents(root, song, dayObj, targetLines, vocabList, grammarList) {
     const backBtn = root.querySelector('#btn-back-library');
     if (backBtn) backBtn.addEventListener('click', function () { setTab('library'); });
 
     const songSel = root.querySelector('#study-song-select');
     if (songSel) {
-      songSel.addEventListener('change', function () {
-        openSongStudy(songSel.value, 1);
-      });
+      songSel.addEventListener('change', function () { openSongStudy(songSel.value, 1); });
     }
 
     root.querySelectorAll('.day-pill').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.currentDay = Number(btn.getAttribute('data-day'));
+        state.studyStep = 'lyrics';
+        state.vocabIndex = 0;
+        state.grammarIndex = 0;
+        state.vocabRevealed = false;
         render();
       });
     });
 
+    root.querySelectorAll('[data-step]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.studyStep = btn.getAttribute('data-step');
+        state.vocabRevealed = false;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    /* 播放速度與開關 */
     root.querySelectorAll('[data-rate]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.rate = Number(btn.getAttribute('data-rate'));
@@ -620,13 +855,186 @@
     if (loopBtn) {
       loopBtn.addEventListener('click', function () {
         state.loopEnabled = !state.loopEnabled;
-        const firstStart = targetLines.length > 0 ? targetLines[0].startSec : 0;
-        const lastEnd = targetLines.length > 0 ? targetLines[targetLines.length - 1].endSec : 0;
+        const prog = getProgress(song.id);
+        const timings = targetLines.map(function (l) { return getEffectiveLineTiming(l, prog); });
+        const firstStart = timings.length > 0 ? timings[0].startSec : 0;
+        const lastEnd = timings.length > 0 ? timings[timings.length - 1].endSec : 0;
         global.SongsPlayer.setLoopRange(state.loopEnabled && lastEnd > firstStart ? { start: firstStart, end: lastEnd } : null);
         render();
       });
     }
 
+    /* 本機音檔載入／清除 */
+    const localAudioInput = root.querySelector('#input-local-audio');
+    if (localAudioInput) {
+      localAudioInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        global.SongsPlayer.setLocalAudioFile(file, song.id);
+        showToast('已載入本機音檔「' + file.name + '」（零廣告模式）');
+        render();
+      });
+    }
+
+    const clearLocalBtn = root.querySelector('#btn-clear-local-audio');
+    if (clearLocalBtn) {
+      clearLocalBtn.addEventListener('click', function () {
+        global.SongsPlayer.clearLocalAudio();
+        showToast('已切回 YouTube 嵌入播放器');
+        render();
+      });
+    }
+
+    /* 對時工具列與單句抓秒 */
+    const syncToolsBtn = root.querySelector('#btn-toggle-sync-tools');
+    if (syncToolsBtn) syncToolsBtn.addEventListener('click', function () { state.syncToolsOpen = !state.syncToolsOpen; render(); });
+
+    const tapSyncBtn = root.querySelector('#btn-toggle-tap-sync');
+    if (tapSyncBtn) {
+      tapSyncBtn.addEventListener('click', function () {
+        state.tapSyncMode = !state.tapSyncMode;
+        if (state.tapSyncMode) showToast('已開啟單句抓秒模式：邊播歌邊點「設為起點／終點」即可校準');
+        render();
+      });
+    }
+
+    const alignIntroBtn = root.querySelector('#btn-align-intro');
+    if (alignIntroBtn) {
+      alignIntroBtn.addEventListener('click', function () {
+        const now = global.SongsPlayer.getCurrentTime();
+        if (now === null) {
+          showToast('請先播放影片或本機音檔，聽到第 1 句開唱時再點擊！');
+          return;
+        }
+        const firstLine = song.lyrics && song.lyrics[0];
+        if (!firstLine) return;
+        const prog = getProgress(song.id);
+        const ov = prog.customTimings && prog.customTimings[firstLine.id];
+        const baseStart = ov ? Number(ov.startSec) : Number(firstLine.startSec || 0);
+        prog.timeOffsetSec = Math.round((now - baseStart) * 2) / 2;
+        persistProgress(song.id).then(function () {
+          showToast('已對齊前奏！整體時間偏移：' + formatOffset(prog.timeOffsetSec));
+          render();
+        });
+      });
+    }
+
+    root.querySelectorAll('[data-offset-delta]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const delta = Number(btn.getAttribute('data-offset-delta'));
+        const prog = getProgress(song.id);
+        prog.timeOffsetSec = Math.round(((Number(prog.timeOffsetSec) || 0) + delta) * 10) / 10;
+        persistProgress(song.id).then(render);
+      });
+    });
+
+    const resetTimingsBtn = root.querySelector('#btn-reset-timings');
+    if (resetTimingsBtn) {
+      resetTimingsBtn.addEventListener('click', function () {
+        const prog = getProgress(song.id);
+        prog.timeOffsetSec = 0;
+        prog.customTimings = {};
+        persistProgress(song.id).then(function () {
+          showToast('已重設為預設時間軸');
+          render();
+        });
+      });
+    }
+
+    /* 匯入 .lrc 檔案或貼上文字 */
+    const applyLrcText = function (rawText) {
+      try {
+        const res = global.SongsStore.applyLrcToLyrics(rawText, song.lyrics || []);
+        const prog = getProgress(song.id);
+        prog.customTimings = Object.assign({}, prog.customTimings || {}, res.timings);
+        prog.timeOffsetSec = 0;
+        persistProgress(song.id).then(function () {
+          state.lrcPasteOpen = false;
+          showToast('LRC 對時完成！已更新 ' + res.matchedCount + ' 句時間戳（' + (res.mode === 'text' ? '文字比對' : '依序對應') + '）');
+          render();
+        });
+      } catch (err) {
+        showToast('LRC 套用失敗：' + (err && err.message ? err.message : '格式錯誤'));
+      }
+    };
+
+    const lrcFileInput = root.querySelector('#input-lrc-file');
+    if (lrcFileInput) {
+      lrcFileInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () { applyLrcText(String(reader.result || '')); };
+        reader.readAsText(file, 'utf-8');
+        lrcFileInput.value = '';
+      });
+    }
+
+    const toggleLrcPaste = root.querySelector('#btn-toggle-lrc-paste');
+    if (toggleLrcPaste) toggleLrcPaste.addEventListener('click', function () { state.lrcPasteOpen = !state.lrcPasteOpen; render(); });
+
+    const applyLrcPasteBtn = root.querySelector('#btn-apply-lrc-paste');
+    if (applyLrcPasteBtn) {
+      applyLrcPasteBtn.addEventListener('click', function () {
+        const ta = root.querySelector('#lrc-paste-textarea');
+        if (ta) applyLrcText(ta.value);
+      });
+    }
+
+    /* 單句抓秒按鈕 */
+    root.querySelectorAll('[data-mark-start]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const now = global.SongsPlayer.getCurrentTime();
+        if (now === null) { showToast('請先開始播放音訊再抓秒'); return; }
+        const lid = btn.getAttribute('data-mark-start');
+        const prevId = btn.getAttribute('data-prev-id');
+        const prog = getProgress(song.id);
+        const offset = Number(prog.timeOffsetSec) || 0;
+        const rawSec = Math.max(0, Math.round((now - offset) * 10) / 10);
+        prog.customTimings = prog.customTimings || {};
+        const line = song.lyrics.find(function (l) { return l.id === lid; });
+        const curOv = prog.customTimings[lid] || { startSec: line.startSec, endSec: line.endSec };
+        prog.customTimings[lid] = {
+          startSec: rawSec,
+          endSec: curOv.endSec > rawSec ? curOv.endSec : Math.round((rawSec + 8) * 10) / 10
+        };
+        if (prevId) {
+          const prevLine = song.lyrics.find(function (l) { return l.id === prevId; });
+          const prevOv = prog.customTimings[prevId] || { startSec: prevLine.startSec, endSec: prevLine.endSec };
+          if (rawSec > prevOv.startSec) {
+            prog.customTimings[prevId] = { startSec: prevOv.startSec, endSec: rawSec };
+          }
+        }
+        persistProgress(song.id).then(function () {
+          showToast('已設為起點：' + formatSec(now));
+          render();
+        });
+      });
+    });
+
+    root.querySelectorAll('[data-mark-end]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const now = global.SongsPlayer.getCurrentTime();
+        if (now === null) { showToast('請先開始播放音訊再抓秒'); return; }
+        const lid = btn.getAttribute('data-mark-end');
+        const prog = getProgress(song.id);
+        const offset = Number(prog.timeOffsetSec) || 0;
+        const rawSec = Math.max(0, Math.round((now - offset) * 10) / 10);
+        prog.customTimings = prog.customTimings || {};
+        const line = song.lyrics.find(function (l) { return l.id === lid; });
+        const curOv = prog.customTimings[lid] || { startSec: line.startSec, endSec: line.endSec };
+        prog.customTimings[lid] = {
+          startSec: Math.min(curOv.startSec, rawSec),
+          endSec: rawSec
+        };
+        persistProgress(song.id).then(function () {
+          showToast('已設為終點：' + formatSec(now));
+          render();
+        });
+      });
+    });
+
+    /* YouTube 推薦與自訂綁定 */
     root.querySelectorAll('[data-pick-yt]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         const vid = btn.getAttribute('data-pick-yt');
@@ -658,6 +1066,7 @@
       });
     }
 
+    /* 歌詞顯示切換與點擊播放 */
     const zhBtn = root.querySelector('#btn-toggle-zh');
     if (zhBtn) zhBtn.addEventListener('click', function () { state.showZh = !state.showZh; render(); });
 
@@ -674,9 +1083,9 @@
           : global.SongsPlayer.seekTo(sec, true);
         if (!ok) {
           global.SongsPlayer.speakJa(text, state.rate);
-          showToast('尚未綁定 YouTube，已改用自然日語語音朗讀此句');
+          showToast('尚未載入音訊，已改用自然日語語音朗讀此句');
         } else if (state.singleLineAutoStop && end > sec) {
-          showToast('單句播放中（' + formatSec(sec) + '–' + formatSec(end) + '），唱完自動暫停');
+          showToast('單句播放（' + formatSec(sec) + '–' + formatSec(end) + '），唱完自動暫停');
         }
       });
     });
@@ -700,6 +1109,60 @@
       });
     });
 
+    /* 單字翻頁控制與滑動 */
+    const goVocab = function (nextIdx) {
+      if (nextIdx < 0 || nextIdx >= vocabList.length) return;
+      state.vocabIndex = nextIdx;
+      state.vocabRevealed = false;
+      render();
+    };
+    const vPrev = root.querySelector('#btn-vocab-prev');
+    const vNext = root.querySelector('#btn-vocab-next');
+    if (vPrev) vPrev.addEventListener('click', function () { goVocab(state.vocabIndex - 1); });
+    if (vNext) vNext.addEventListener('click', function () { goVocab(state.vocabIndex + 1); });
+    root.querySelectorAll('[data-vdot]').forEach(function (b) {
+      b.addEventListener('click', function () { goVocab(Number(b.getAttribute('data-vdot'))); });
+    });
+    attachSwipe(root.querySelector('#swipe-vocab-card'),
+      function () { goVocab(state.vocabIndex + 1); },
+      function () { goVocab(state.vocabIndex - 1); }
+    );
+
+    const flashBtn = root.querySelector('#btn-toggle-flashcard');
+    if (flashBtn) {
+      flashBtn.addEventListener('click', function () {
+        state.vocabFlashcardMode = !state.vocabFlashcardMode;
+        state.vocabRevealed = false;
+        render();
+      });
+    }
+    const revealBtn = root.querySelector('#btn-reveal-vocab');
+    if (revealBtn) {
+      revealBtn.addEventListener('click', function () {
+        state.vocabRevealed = true;
+        render();
+      });
+    }
+
+    /* 文法翻頁控制與滑動 */
+    const goGrammar = function (nextIdx) {
+      if (nextIdx < 0 || nextIdx >= grammarList.length) return;
+      state.grammarIndex = nextIdx;
+      render();
+    };
+    const gPrev = root.querySelector('#btn-grammar-prev');
+    const gNext = root.querySelector('#btn-grammar-next');
+    if (gPrev) gPrev.addEventListener('click', function () { goGrammar(state.grammarIndex - 1); });
+    if (gNext) gNext.addEventListener('click', function () { goGrammar(state.grammarIndex + 1); });
+    root.querySelectorAll('[data-gdot]').forEach(function (b) {
+      b.addEventListener('click', function () { goGrammar(Number(b.getAttribute('data-gdot'))); });
+    });
+    attachSwipe(root.querySelector('#swipe-grammar-card'),
+      function () { goGrammar(state.grammarIndex + 1); },
+      function () { goGrammar(state.grammarIndex - 1); }
+    );
+
+    /* 單字／文法狀態標記 */
     root.querySelectorAll('[data-vocab-known]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         const vid = btn.getAttribute('data-vocab-known');
@@ -771,6 +1234,9 @@
     if (nextBtn) {
       nextBtn.addEventListener('click', function () {
         state.currentDay = dayObj.day + 1;
+        state.studyStep = 'lyrics';
+        state.vocabIndex = 0;
+        state.grammarIndex = 0;
         render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });

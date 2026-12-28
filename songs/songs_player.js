@@ -1,10 +1,11 @@
 /* ==========================================================================
    日々日本語・歌謠日語 (songs_player.js)
-   YouTube IFrame Player API ＋ 神經網路 MP3 朗讀封裝：
-   - 修正換日／重繪後 DOM 失效問題（自動偵測 iframe 是否仍在文件樹中）
+   統一雙軌播放器（本機音檔 MP3/M4A 零廣告模式 ＋ YouTube IFrame 模式）
+   ＋ 神經網路 MP3（ja-JP-NanamiNeural）朗讀引擎：
+   - 支援本機音檔載入（URL.createObjectURL，僅存記憶體、零廣告、毫秒精準）
    - 支援「單句播放自動暫停」playSegment(startSec, endSec)
    - 支援播放調速（0.75x / 0.85x / 1.0x / 1.15x）與 A-B 段落循環
-   - 朗讀優先播放預產之 ja-JP-NanamiNeural MP3，本機匯入曲則自動退回最佳化日語語音
+   - 提供 getCurrentTime() 供前奏對齊與單句抓秒校準使用
    ========================================================================== */
 
 (function (global) {
@@ -22,9 +23,16 @@
   let singleLineStopAt = null; // number | null
   let pollTimer = null;
   let onTimeCallback = null;
-  let pendingAction = null;    // queued seek/segment if clicked while YT player is initializing
+  let pendingAction = null;
 
-  let currentAudio = null;
+  // 本機音檔（MP3 / M4A / WAV）狀態
+  let localAudioUrl = '';
+  let localAudioName = '';
+  let localAudioSongId = '';
+  let localAudioEl = null;
+
+  // 單詞／例句朗讀音檔
+  let currentTtsAudio = null;
 
   function loadYouTubeAPI(cb) {
     if (ytApiReady && global.YT && global.YT.Player) {
@@ -57,28 +65,47 @@
     }
   }
 
+  function handlePlaybackTick(t, duration) {
+    // 廣告防呆：若 YouTube 正在播短廣告（影片長度明顯短於單句終點），不誤觸暫停
+    if (singleLineStopAt !== null) {
+      if (duration && duration > 0 && duration < singleLineStopAt - 2) {
+        return;
+      }
+      if (t >= singleLineStopAt) {
+        singleLineStopAt = null;
+        pausePlayback();
+        return;
+      }
+    }
+
+    if (loopRange && loopRange.end > loopRange.start && t >= loopRange.end) {
+      if (isLocalAudioActive() && localAudioEl) {
+        localAudioEl.currentTime = loopRange.start;
+      } else if (player && playerReady) {
+        try { player.seekTo(loopRange.start, true); } catch (_) {}
+      }
+      return;
+    }
+
+    if (typeof onTimeCallback === 'function') {
+      onTimeCallback(t);
+    }
+  }
+
   function startPolling() {
     stopPolling();
     pollTimer = setInterval(function () {
+      if (isLocalAudioActive() && localAudioEl) {
+        if (localAudioEl.paused) return;
+        handlePlaybackTick(localAudioEl.currentTime || 0, localAudioEl.duration || 0);
+        return;
+      }
       if (!player || !playerReady || typeof player.getCurrentTime !== 'function') return;
       if (typeof player.getPlayerState === 'function' && player.getPlayerState() !== 1) return;
       const t = player.getCurrentTime();
-
-      if (singleLineStopAt !== null && t >= singleLineStopAt) {
-        singleLineStopAt = null;
-        try { player.pauseVideo(); } catch (_) {}
-        return;
-      }
-
-      if (loopRange && loopRange.end > loopRange.start && t >= loopRange.end) {
-        try { player.seekTo(loopRange.start, true); } catch (_) {}
-        return;
-      }
-
-      if (typeof onTimeCallback === 'function') {
-        onTimeCallback(t);
-      }
-    }, 120);
+      const dur = typeof player.getDuration === 'function' ? player.getDuration() : 0;
+      handlePlaybackTick(t, dur);
+    }, 100);
   }
 
   function isPlayerAliveInDom() {
@@ -91,9 +118,12 @@
     }
   }
 
-  function destroy() {
+  function isLocalAudioActive() {
+    return Boolean(localAudioUrl && localAudioEl && document.body.contains(localAudioEl));
+  }
+
+  function destroyYouTube() {
     stopPolling();
-    loopRange = null;
     singleLineStopAt = null;
     pendingAction = null;
     playerReady = false;
@@ -104,13 +134,71 @@
     player = null;
   }
 
+  function destroy() {
+    destroyYouTube();
+    loopRange = null;
+    if (localAudioEl) {
+      try { localAudioEl.pause(); } catch (_) {}
+      localAudioEl = null;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     本機音檔（MP3/M4A）載入與掛載
+     ------------------------------------------------------------------------ */
+  function setLocalAudioFile(file, songId) {
+    if (localAudioUrl) {
+      try { URL.revokeObjectURL(localAudioUrl); } catch (_) {}
+    }
+    localAudioUrl = URL.createObjectURL(file);
+    localAudioName = file.name || '本機音檔';
+    localAudioSongId = songId || '';
+    destroyYouTube();
+  }
+
+  function clearLocalAudio() {
+    if (localAudioEl) {
+      try { localAudioEl.pause(); } catch (_) {}
+      localAudioEl = null;
+    }
+    if (localAudioUrl) {
+      try { URL.revokeObjectURL(localAudioUrl); } catch (_) {}
+    }
+    localAudioUrl = '';
+    localAudioName = '';
+    localAudioSongId = '';
+    stopPolling();
+  }
+
+  function getLocalAudioInfo(songId) {
+    if (!localAudioUrl) return null;
+    if (songId && localAudioSongId && localAudioSongId !== songId) return null;
+    return { url: localAudioUrl, name: localAudioName };
+  }
+
+  function mountLocalAudio(audioElementId, opts) {
+    const options = opts || {};
+    onTimeCallback = options.onTimeUpdate || null;
+    loopRange = options.loopRange || null;
+    const el = document.getElementById(audioElementId);
+    if (!el || !localAudioUrl) return;
+    localAudioEl = el;
+    if (el.getAttribute('src') !== localAudioUrl) {
+      el.src = localAudioUrl;
+    }
+    el.playbackRate = currentRate;
+    el.onplay = function () { startPolling(); };
+    el.onpause = function () { stopPolling(); };
+    el.onended = function () { stopPolling(); singleLineStopAt = null; };
+  }
+
   function mount(containerId, videoId, opts) {
     const options = opts || {};
     onTimeCallback = options.onTimeUpdate || null;
     loopRange = options.loopRange || null;
 
     if (!videoId) {
-      destroy();
+      destroyYouTube();
       return;
     }
 
@@ -118,7 +206,6 @@
       const el = document.getElementById(containerId);
       if (!el) return;
 
-      // 只有當同影片且 iframe 確實還在目前 DOM 中時才沿用，避免換日重繪後變黑框
       if (player && currentVideoId === videoId && isPlayerAliveInDom()) {
         if (playerReady) {
           try { player.setPlaybackRate(currentRate); } catch (_) {}
@@ -126,7 +213,7 @@
         return;
       }
 
-      destroy();
+      destroyYouTube();
       currentVideoId = videoId;
       player = new global.YT.Player(containerId, {
         videoId: videoId,
@@ -158,13 +245,23 @@
     });
   }
 
+  function pausePlayback() {
+    if (isLocalAudioActive() && localAudioEl) {
+      try { localAudioEl.pause(); } catch (_) {}
+      return;
+    }
+    if (player && playerReady && typeof player.pauseVideo === 'function') {
+      try { player.pauseVideo(); } catch (_) {}
+    }
+  }
+
   function stopAudio() {
-    if (currentAudio) {
+    if (currentTtsAudio) {
       try {
-        currentAudio.pause();
-        currentAudio.currentTime = 0;
+        currentTtsAudio.pause();
+        currentTtsAudio.currentTime = 0;
       } catch (_) {}
-      currentAudio = null;
+      currentTtsAudio = null;
     }
     if (global.speechSynthesis) {
       try { global.speechSynthesis.cancel(); } catch (_) {}
@@ -174,19 +271,29 @@
   function seekTo(sec, autoPlay) {
     stopAudio();
     singleLineStopAt = null;
+    const s = Math.max(0, Number(sec) || 0);
+
+    if (isLocalAudioActive() && localAudioEl) {
+      localAudioEl.currentTime = s;
+      localAudioEl.playbackRate = currentRate;
+      if (autoPlay !== false) {
+        const p = localAudioEl.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+        startPolling();
+      }
+      return true;
+    }
+
     if (!currentVideoId || !isPlayerAliveInDom()) return false;
     const run = function () {
       if (!player || typeof player.seekTo !== 'function') return;
-      player.seekTo(Math.max(0, Number(sec) || 0), true);
+      player.seekTo(s, true);
       if (autoPlay !== false && typeof player.playVideo === 'function') {
         player.playVideo();
       }
     };
-    if (playerReady) {
-      run();
-    } else {
-      pendingAction = run;
-    }
+    if (playerReady) run();
+    else pendingAction = run;
     return true;
   }
 
@@ -194,6 +301,17 @@
     stopAudio();
     const s = Math.max(0, Number(startSec) || 0);
     const e = Number(endSec) || 0;
+
+    if (isLocalAudioActive() && localAudioEl) {
+      singleLineStopAt = e > s ? e : null;
+      localAudioEl.currentTime = s;
+      localAudioEl.playbackRate = currentRate;
+      const p = localAudioEl.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+      startPolling();
+      return true;
+    }
+
     if (!currentVideoId || !isPlayerAliveInDom()) return false;
     const run = function () {
       if (!player || typeof player.seekTo !== 'function') return;
@@ -204,16 +322,26 @@
       }
       startPolling();
     };
-    if (playerReady) {
-      run();
-    } else {
-      pendingAction = run;
-    }
+    if (playerReady) run();
+    else pendingAction = run;
     return true;
+  }
+
+  function getCurrentTime() {
+    if (isLocalAudioActive() && localAudioEl) {
+      return Math.round((localAudioEl.currentTime || 0) * 10) / 10;
+    }
+    if (player && playerReady && isPlayerAliveInDom() && typeof player.getCurrentTime === 'function') {
+      return Math.round((player.getCurrentTime() || 0) * 10) / 10;
+    }
+    return null;
   }
 
   function setRate(rate) {
     currentRate = Number(rate) || 1.0;
+    if (isLocalAudioActive() && localAudioEl) {
+      localAudioEl.playbackRate = currentRate;
+    }
     if (player && playerReady && isPlayerAliveInDom() && typeof player.setPlaybackRate === 'function') {
       try { player.setPlaybackRate(currentRate); } catch (_) {}
     }
@@ -227,12 +355,8 @@
     loopRange = range;
   }
 
-  function hasActiveVideo() {
-    return Boolean(currentVideoId && isPlayerAliveInDom());
-  }
-
   /* ------------------------------------------------------------------------
-     日語朗讀：優先使用預產神經網路 MP3（ja-JP-NanamiNeural），否則退回 Web Speech API
+     日語朗讀：優先播放預產神經網路 MP3（ja-JP-NanamiNeural）
      ------------------------------------------------------------------------ */
   function pickBestJaVoice() {
     if (!global.speechSynthesis || !global.speechSynthesis.getVoices) return null;
@@ -262,7 +386,7 @@
       try {
         const audio = new Audio(manifest[key]);
         audio.playbackRate = Math.min(1.5, Math.max(0.6, rate));
-        currentAudio = audio;
+        currentTtsAudio = audio;
         const p = audio.play();
         if (p && typeof p.catch === 'function') {
           p.catch(function () { fallbackWebSpeech(key, rate); });
@@ -294,13 +418,17 @@
 
   global.SongsPlayer = {
     mount: mount,
+    mountLocalAudio: mountLocalAudio,
+    setLocalAudioFile: setLocalAudioFile,
+    clearLocalAudio: clearLocalAudio,
+    getLocalAudioInfo: getLocalAudioInfo,
     destroy: destroy,
     seekTo: seekTo,
     playSegment: playSegment,
+    getCurrentTime: getCurrentTime,
     setRate: setRate,
     getRate: getRate,
     setLoopRange: setLoopRange,
-    hasActiveVideo: hasActiveVideo,
     speakJa: speakJa,
     stopAudio: stopAudio
   };
