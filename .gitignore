@@ -11,6 +11,9 @@ pipeline/work/
 *.tmp
 *.log
 
+# Local user-imported song JSONs (never commit copyrighted lyrics)
+songs/local_songs/*.json
+
 # OS & editor
 .DS_Store
 Thumbs.db

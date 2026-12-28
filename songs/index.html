@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" content="#1F4E79">
+  <title>日々日本語｜歌謠日語・5～7 天日文歌學習帖</title>
+  <meta name="description" content="用日文歌學日文：內建 3 首公有領域日本經典歌曲、YouTube 官方影片時間軸跳轉與調速、本機 JSON 匯入與 IndexedDB 儲存、每日單字文法與例句卡片、每週單字配對挑戰。">
+  <link rel="stylesheet" href="songs.css">
+</head>
+<body class="font-lg">
+  <div id="songs-shell" class="songs-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <button type="button" id="songs-brand-btn" class="brand-lockup" aria-label="回到歌曲庫">
+          <span class="brand-hanko" aria-hidden="true">歌</span>
+          <span class="brand-text">
+            <span class="brand-title">歌謠日語</span>
+            <span class="brand-meta">日々日本語・5〜7日学習帖</span>
+          </span>
+        </button>
+
+        <div class="header-controls" aria-label="閱讀快捷工具">
+          <button type="button" id="toggle-ruby-btn" class="tool-btn is-on" aria-pressed="true" title="開關漢字振假名">
+            <span class="tool-label">仮名</span>
+            <span id="ruby-state-badge" class="tool-state">ON</span>
+          </button>
+
+          <button type="button" id="cycle-font-btn" class="tool-btn" title="切換全站字體大小">
+            <span class="tool-label">字</span>
+            <span id="font-state-badge" class="tool-state">大</span>
+          </button>
+
+          <a href="../index.html" class="tool-link" title="返回日々日本語主站">
+            <span>主站</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="主要導覽">
+        <button type="button" class="nav-link is-active" data-tab="library">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>歌曲庫與匯入</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="study">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5V21.5M8 8h8M8 12h6"/></svg>
+          <span>分日學習教室</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="challenge">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>每週配對挑戰</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="record">
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>紀錄與複習</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="songs-root" class="main-workspace" aria-live="polite">
+      <div class="empty-card">正在載入歌謠日語學習帖…</div>
+    </main>
+
+    <nav class="mobile-tabbar" aria-label="行動版導覽">
+      <button type="button" class="m-tab is-active" data-tab="library">
+        <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <span>歌曲庫</span>
+      </button>
+      <button type="button" class="m-tab" data-tab="study">
+        <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5V21.5M8 8h8M8 12h6"/></svg>
+        <span>學習</span>
+      </button>
+      <button type="button" class="m-tab" data-tab="challenge">
+        <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>挑戰</span>
+      </button>
+      <button type="button" class="m-tab" data-tab="record">
+        <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+        <span>紀錄</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast-root" class="toast-stack" aria-live="polite"></div>
+
+  <script src="songs_data.js"></script>
+  <script src="songs_store.js"></script>
+  <script src="songs_player.js"></script>
+  <script src="songs_challenge.js"></script>
+  <script src="songs_app.js"></script>
+</body>
+</html>
