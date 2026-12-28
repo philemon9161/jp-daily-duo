@@ -11,8 +11,12 @@ pipeline/work/
 *.tmp
 *.log
 
-# Local user-imported song JSONs (never commit copyrighted lyrics)
+# Local user-imported song JSONs, LRC & audio (never commit copyrighted lyrics/audio)
 songs/local_songs/*.json
+songs/local_songs/*.lrc
+songs/local_songs/*.mp3
+songs/local_songs/*.m4a
+songs/local_songs/*.wav
 
 # OS & editor
 .DS_Store
