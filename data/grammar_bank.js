@@ -13870,5 +13870,913 @@ window.JP_V3_GRAMMAR = [
         "audioPath": "data/audio/2027-01-01/adv_example_E06.mp3"
       }
     ]
+  },
+  {
+    "id": "g-i-adj-noun",
+    "pattern": "～い＋名詞",
+    "tier": "core",
+    "level": "N5",
+    "connection": "い形容詞（保留「い」）＋名詞",
+    "meaning": "……的（名詞）（い形容詞修飾名詞）",
+    "nuance": "い形容詞（字尾為「い」的形容詞）可以直接放在名詞前面修飾該名詞，不需要加「の」或「な」。用來描述想買的物品或美食時非常實用。",
+    "patternAudioPath": "data/audio/2027-01-02/beg_grammar_g-i-adj-noun_pattern.mp3",
+    "demoJa": "おいしいおやつを買いました。",
+    "demoKana": "おいしいおやつをかいました。",
+    "demoRuby": "おいしいおやつを買《か》いました。",
+    "demoZh": "我買了好吃的點心。",
+    "demoAudioPath": "data/audio/2027-01-02/beg_grammar_g-i-adj-noun_demo.mp3",
+    "contrast": {
+      "target": "な形容詞＋な＋名詞",
+      "difference": "「い形容詞」修飾名詞時，直接保留字尾的「い」加上名詞（如「おいしいラーメン」）；而「な形容詞」修飾名詞時，中間必須加上「な」（如「きれいなカフェ」），不可直接接名詞。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "おいしいラーメンを食べます。",
+          "kana": "おいしいラーメンをたべます。",
+          "ruby": "おいしいラーメンを食《た》べます。",
+          "zh": "吃好吃的拉麵。",
+          "audioPath": "data/audio/2027-01-02/beg_grammar_g-i-adj-noun_cmain1.mp3"
+        },
+        {
+          "ja": "新しいかばんを買いました。",
+          "kana": "あたらしいかばんをかいました。",
+          "ruby": "新《あたら》しいかばんを買《か》いました。",
+          "zh": "買了新的包包。",
+          "audioPath": "data/audio/2027-01-02/beg_grammar_g-i-adj-noun_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "きれいなカフェへ行きます。",
+          "kana": "きれいなカフェへいきます。",
+          "ruby": "きれいなカフェへ行《い》きます。",
+          "zh": "去漂亮的咖啡廳。",
+          "audioPath": "data/audio/2027-01-02/beg_grammar_g-i-adj-noun_ctarget1.mp3"
+        },
+        {
+          "ja": "静かなお店で話します。",
+          "kana": "しずかなおみせではなします。",
+          "ruby": "静《しず》かなお店《みせ》で話《はな》します。",
+          "zh": "在安靜的店裡聊天。",
+          "audioPath": "data/audio/2027-01-02/beg_grammar_g-i-adj-noun_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E07",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E07",
+        "ja": "友達とおいしいケーキを分けます。",
+        "kana": "ともだちとおいしいケーキをわけます。",
+        "ruby": "友達《ともだち》とおいしいケーキを分《わ》けます。",
+        "zh": "我和朋友一起分享好吃的蛋糕。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-tomodachi",
+          "v-oishii",
+          "v-wakeru"
+        ],
+        "grammarIds": [
+          "g-i-adj-noun"
+        ],
+        "audioPath": "data/audio/2027-01-02/beg_example_E07.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "アルバイトのあとで、新しいカフェへ行きます。",
+        "kana": "アルバイトのあとで、あたらしいカフェへいきます。",
+        "ruby": "アルバイトのあとで、新《あたら》しいカフェへ行《い》きます。",
+        "zh": "打工結束後，我要去一家新的咖啡廳。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-arubaito"
+        ],
+        "grammarIds": [
+          "g-i-adj-noun",
+          "g-e-direction"
+        ],
+        "audioPath": "data/audio/2027-01-02/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-totemo",
+    "pattern": "とても～",
+    "tier": "core",
+    "level": "N5",
+    "connection": "とても＋い形容詞／な形容詞（肯定句）",
+    "meaning": "非常……、很……",
+    "nuance": "「とても」是表示程度很高的副詞，放在形容詞或形容動詞前面，用於肯定句，表達「非常、很」的感受，是日常表達開心或讚美食物時的高頻說法。",
+    "patternAudioPath": "data/audio/2027-01-02/beg_grammar_g-totemo_pattern.mp3",
+    "demoJa": "友達と会えて、とてもうれしいです。",
+    "demoKana": "ともだちとあえて、とてもうれしいです。",
+    "demoRuby": "友達《ともだち》と会《あ》えて、とてもうれしいです。",
+    "demoZh": "能見到朋友，我非常開心。",
+    "demoAudioPath": "data/audio/2027-01-02/beg_grammar_g-totemo_demo.mp3",
+    "contrast": {
+      "target": "あまり～ない",
+      "difference": "「とても」用於肯定句，表示「非常、很」的強烈程度；「あまり～ない」則用於否定句，表示「不太……」的委婉否定，兩者搭配的句尾肯定與否定完全相反。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "今日はとてもうれしいです。",
+          "kana": "きょうはとてもうれしいです。",
+          "ruby": "今日《きょう》はとてもうれしいです。",
+          "zh": "今天我非常開心。",
+          "audioPath": "data/audio/2027-01-02/beg_grammar_g-totemo_cmain1.mp3"
+        },
+        {
+          "ja": "このプリンはとてもおいしいです。",
+          "kana": "このプリンはとてもおいしいです。",
+          "ruby": "このプリンはとてもおいしいです。",
+          "zh": "這個布丁非常好吃。",
+          "audioPath": "data/audio/2027-01-02/beg_grammar_g-totemo_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "このお店はあまり高くないです。",
+          "kana": "このおみせはあまりたかくないです。",
+          "ruby": "このお店《みせ》はあまり高《たか》くないです。",
+          "zh": "這家店不會太貴。",
+          "audioPath": "data/audio/2027-01-02/beg_grammar_g-totemo_ctarget1.mp3"
+        },
+        {
+          "ja": "今日はあまり疲れていません。",
+          "kana": "きょうはあまりつかれていません。",
+          "ruby": "今日《きょう》はあまり疲《つか》れていません。",
+          "zh": "今天不太累。",
+          "audioPath": "data/audio/2027-01-02/beg_grammar_g-totemo_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "プレゼントをもらって、とてもうれしいです。",
+        "kana": "プレゼントをもらって、とてもうれしいです。",
+        "ruby": "プレゼントをもらって、とてもうれしいです。",
+        "zh": "收到禮物，我非常開心。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-ureshii"
+        ],
+        "grammarIds": [
+          "g-totemo"
+        ],
+        "audioPath": "data/audio/2027-01-02/beg_example_E05.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "このお店のラーメンは、とてもおいしいです。",
+        "kana": "このおみせのラーメンは、とてもおいしいです。",
+        "ruby": "このお店《みせ》のラーメンは、とてもおいしいです。",
+        "zh": "這家店的拉麵非常好吃。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-oishii"
+        ],
+        "grammarIds": [
+          "g-totemo"
+        ],
+        "audioPath": "data/audio/2027-01-02/beg_example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-e-direction",
+    "pattern": "～へ",
+    "tier": "support",
+    "level": "N5",
+    "connection": "場所名詞＋へ＋移動動詞（行きます／来ます／帰ります）",
+    "meaning": "往……、去……（移動方向）",
+    "nuance": "助詞「へ」寫作「へ」但讀作「え」，放在地點名詞後面，搭配「行きます（去）」「来ます（來）」「帰ります（回去）」等移動動詞，表示移動的方向或目的地。",
+    "patternAudioPath": "data/audio/2027-01-02/beg_grammar_g-e-direction_pattern.mp3",
+    "demoJa": "友達とラーメン屋へ行きます。",
+    "demoKana": "ともだちとラーメンやへいきます。",
+    "demoRuby": "友達《ともだち》とラーメン屋《や》へ行《い》きます。",
+    "demoZh": "我要和朋友去拉麵店。",
+    "demoAudioPath": "data/audio/2027-01-02/beg_grammar_g-e-direction_demo.mp3",
+    "contrast": {
+      "target": "～で（動作場所）",
+      "difference": "「～へ」接在場所後並搭配「行きます」「来ます」「帰ります」等移動動詞，強調移動的方向；「～で」則接在動作發生的地點後，強調在該處做某件事（如吃飯、打工）。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "駅前のお店へ行きます。",
+          "kana": "えきまえのおみせへいきます。",
+          "ruby": "駅前《えきまえ》のお店《みせ》へ行《い》きます。",
+          "zh": "去車站前的店。",
+          "audioPath": "data/audio/2027-01-02/beg_grammar_g-e-direction_cmain1.mp3"
+        },
+        {
+          "ja": "これから家へ帰ります。",
+          "kana": "これからいえへかえります。",
+          "ruby": "これから家《いえ》へ帰《かえ》ります。",
+          "zh": "待會兒要回家。",
+          "audioPath": "data/audio/2027-01-02/beg_grammar_g-e-direction_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "駅前のお店でラーメンを食べます。",
+          "kana": "えきまえのおみせでラーメンをたべます。",
+          "ruby": "駅前《えきまえ》のお店《みせ》でラーメンを食《た》べます。",
+          "zh": "在車站前的店吃拉麵。",
+          "audioPath": "data/audio/2027-01-02/beg_grammar_g-e-direction_ctarget1.mp3"
+        },
+        {
+          "ja": "カフェでアルバイトをします。",
+          "kana": "カフェでアルバイトをします。",
+          "ruby": "カフェでアルバイトをします。",
+          "zh": "在咖啡廳打工。",
+          "audioPath": "data/audio/2027-01-02/beg_grammar_g-e-direction_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "友達と駅の前のお店へ行きます。",
+        "kana": "ともだちとえきのまえのおみせへいきます。",
+        "ruby": "友達《ともだち》と駅《えき》の前《まえ》のお店《みせ》へ行《い》きます。",
+        "zh": "我和朋友要去車站前的店。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-tomodachi"
+        ],
+        "grammarIds": [
+          "g-e-direction"
+        ],
+        "audioPath": "data/audio/2027-01-02/beg_example_E04.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "アルバイトのあとで、新しいカフェへ行きます。",
+        "kana": "アルバイトのあとで、あたらしいカフェへいきます。",
+        "ruby": "アルバイトのあとで、新《あたら》しいカフェへ行《い》きます。",
+        "zh": "打工結束後，我要去一家新的咖啡廳。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-arubaito"
+        ],
+        "grammarIds": [
+          "g-i-adj-noun",
+          "g-e-direction"
+        ],
+        "audioPath": "data/audio/2027-01-02/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-mitai-da",
+    "pattern": "～みたいだ",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞普通形／い形容詞普通形／な形容詞語幹／名詞 ＋ みたいだ（丁寧體：みたいです）",
+    "meaning": "好像……；宛如……一樣（口語推量／比喻）",
+    "nuance": "在日常對話中非常常用的口語表達，可用於根據眼前線索或聽聞做出的委婉推測（「好像……」），也可表示比喻（「宛如……一樣」）。聊天時加上「～みたい」，能讓自己的看法聽起來更柔和、不武斷。",
+    "patternAudioPath": "data/audio/2027-01-02/grammar_g-mitai-da_pattern.mp3",
+    "demoJa": "あの映画、思ったよりずっと感動するみたいですよ。",
+    "demoKana": "あのえいが、おもったよりずっとかんどうするみたいですよ。",
+    "demoRuby": "あの映画《えいが》、思《おも》ったよりずっと感動《かんどう》するみたいですよ。",
+    "demoZh": "那部電影好像比想像中感人得多喔。",
+    "demoAudioPath": "data/audio/2027-01-02/grammar_g-mitai-da_demo.mp3",
+    "contrast": {
+      "target": "～ようだ",
+      "difference": "「～みたいだ」偏向日常口語，用來柔和表達推量、直覺或比喻，且名詞與な形容詞語幹可直接接續（不加「の」「な」）；「～ようだ」則偏書面或正式場合，名詞須加「の」、な形容詞須加「な」。",
+      "wrongExample": "雨のみたいですね。（不可加「の」）",
+      "rightExample": "雨みたいですね。（名詞直接接「みたい」）",
+      "mainExamples": [
+        {
+          "ja": "このカフェは週末になるとすごく混むみたいです。",
+          "kana": "このカフェはしゅうまつになるとすごくこむみたいです。",
+          "ruby": "このカフェは週末《しゅうまつ》になるとすごく混《こ》むみたいです。",
+          "zh": "這間咖啡廳一到週末好像就會非常擁擠。",
+          "audioPath": "data/audio/2027-01-02/grammar_g-mitai-da_cmain1.mp3"
+        },
+        {
+          "ja": "二人は昔から知っている友達みたいに話しています。",
+          "kana": "ふたりはむかしからしっているともだちみたいにはなしています。",
+          "ruby": "二人《ふたり》は昔《むかし》から知《し》っている友達《ともだち》みたいに話《はな》しています。",
+          "zh": "他們兩人聊起天來，簡直像認識很久的老朋友一樣。",
+          "audioPath": "data/audio/2027-01-02/grammar_g-mitai-da_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "調査の結果、若い世代の読書量は少しずつ増えているようです。",
+          "kana": "ちょうさのけっか、わかいせだいのどくしょりょうはすこしずつふえているようです。",
+          "ruby": "調査《ちょうさ》の結果《けっか》、若《わか》い世代《せだい》の読書量《どくしょりょう》は少《すこ》しずつ増《ふ》えているようです。",
+          "zh": "根據調查結果，年輕世代的閱讀量似乎正一點一點增加。",
+          "audioPath": "data/audio/2027-01-02/grammar_g-mitai-da_ctarget1.mp3"
+        },
+        {
+          "ja": "まるで映画のワンシーンのような景色でした。",
+          "kana": "まるでえいがのワンシーンのようなけしきでした。",
+          "ruby": "まるで映画《えいが》のワンシーンのような景色《けしき》でした。",
+          "zh": "那簡直就像是電影裡的一個場景般的風景。",
+          "audioPath": "data/audio/2027-01-02/grammar_g-mitai-da_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E06",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "好きな音楽も本も同じで、私たちはずいぶん気が合うみたいですね。",
+        "kana": "すきなおんがくもほんもおなじで、わたしたちはずいぶんきがあうみたいですね。",
+        "ruby": "好《す》きな音楽《おんがく》も本《ほん》も同《おな》じで、私《わたし》たちはずいぶん気《き》が合《あ》うみたいですね。",
+        "zh": "喜歡的音樂和書都一樣，我們看來真的很合得來呢。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-kigaau"
+        ],
+        "grammarIds": [
+          "g-mitai-da"
+        ],
+        "audioPath": "data/audio/2027-01-02/example_E03.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "友達が紹介してくれた小説は、思っていたよりずっと読みやすいみたいです。",
+        "kana": "ともだちがしょうかいしてくれたしょうせつは、おもっていたよりずっとよみやすいみたいです。",
+        "ruby": "友達《ともだち》が紹介《しょうかい》してくれた小説《しょうせつ》は、思《おも》っていたよりずっと読《よ》みやすいみたいです。",
+        "zh": "朋友推薦我的小說，看起來比想像中容易讀得多。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-shoukai-suru",
+          "v-shousetsu"
+        ],
+        "grammarIds": [
+          "g-mitai-da"
+        ],
+        "audioPath": "data/audio/2027-01-02/example_E06.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "この本は本屋で売り切れているみたいなので、私のを貸しましょうか。",
+        "kana": "このほんはほんやでうりきれているみたいなので、わたしのをかしましょうか。",
+        "ruby": "この本《ほん》は本屋《ほんや》で売《う》り切《き》れているみたいなので、私《わたし》のを貸《か》しましょうか。",
+        "zh": "這本書在書店好像已經賣完了，要不要借你看我的？",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-honya",
+          "v-kasu"
+        ],
+        "grammarIds": [
+          "g-mitai-da"
+        ],
+        "audioPath": "data/audio/2027-01-02/example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ta-bakari",
+    "pattern": "～たばかり",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞た形 ＋ ばかり（だ／です）",
+    "meaning": "剛剛才……（主觀覺得才剛做完不久）",
+    "nuance": "接在動詞「た形」後面，表示某個動作剛完成不久。除了句尾用「～たばかりです」，也常以「～たばかりの＋名詞」（如「見たばかりの映画」）修飾名詞，非常適合用來聊近況。",
+    "patternAudioPath": "data/audio/2027-01-02/grammar_g-ta-bakari_pattern.mp3",
+    "demoJa": "先週、新しいカメラを買ったばかりです。",
+    "demoKana": "せんしゅう、あたらしいカメラをかったばかりです。",
+    "demoRuby": "先週《せんしゅう》、新《あたら》しいカメラを買《か》ったばかりです。",
+    "demoZh": "我上週才剛買了新相機而已。",
+    "demoAudioPath": "data/audio/2027-01-02/grammar_g-ta-bakari_demo.mp3",
+    "contrast": {
+      "target": "～たところ",
+      "difference": "「～たばかり」著重在說話者「主觀上覺得剛做完不久」，即使過了幾天或幾個月也能使用；「～たところ」則強調動作「客觀上才剛結束的那一瞬間」，通常無法用來描述昨天或上個月的事。",
+      "wrongExample": "先月オープンしたところのカフェです。（無法用於上個月的事）",
+      "rightExample": "先月オープンしたばかりのカフェです。",
+      "mainExamples": [
+        {
+          "ja": "この小説は昨日読み始めたばかりなので、まだ半分も読んでいません。",
+          "kana": "このしょうせつはきのうよみはじめたばかりなので、まだはんぶんもよんでいません。",
+          "ruby": "この小説《しょうせつ》は昨日《きのう》読《よ》み始《はじ》めたばかりなので、まだ半分《はんぶん》も読《よ》んでいません。",
+          "zh": "這本小說我昨天才剛開始讀，連一半都還沒看完。",
+          "audioPath": "data/audio/2027-01-02/grammar_g-ta-bakari_cmain1.mp3"
+        },
+        {
+          "ja": "去年の春にこの町へ引っ越してきたばかりです。",
+          "kana": "きょねんのはるにこのまちへひっこしてきたばかりです。",
+          "ruby": "去年《きょねん》の春《はる》にこの町《まち》へ引《ひ》っ越《こ》してきたばかりです。",
+          "zh": "我去年春天才剛搬到這個城鎮而已。",
+          "audioPath": "data/audio/2027-01-02/grammar_g-ta-bakari_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "今、カフェに着いたところです。すぐ席を探しますね。",
+          "kana": "いま、カフェについたところです。すぐせきをさがしますね。",
+          "ruby": "今《いま》、カフェに着《つ》いたところです。すぐ席《せき》を探《さが》しますね。",
+          "zh": "我現在剛到咖啡廳，馬上找位子喔。",
+          "audioPath": "data/audio/2027-01-02/grammar_g-ta-bakari_ctarget1.mp3"
+        },
+        {
+          "ja": "ちょうどコーヒーを入れ終わったところなので、一緒に飲みましょう。",
+          "kana": "ちょうどコーヒーをいれおわったところなので、いっしょにのみましょう。",
+          "ruby": "ちょうどコーヒーを入《い》れ終《お》わったところなので、一緒《いっしょ》に飲《の》みましょう。",
+          "zh": "剛好才剛泡完咖啡，我們一起喝吧。",
+          "audioPath": "data/audio/2027-01-02/grammar_g-ta-bakari_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "昨日、話題の映画を見たばかりです。",
+        "kana": "きのう、わだいのえいがをみたばかりです。",
+        "ruby": "昨日《きのう》、話題《わだい》の映画《えいが》を見《み》たばかりです。",
+        "zh": "我昨天才剛看完那部話題電影。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-eiga"
+        ],
+        "grammarIds": [
+          "g-ta-bakari"
+        ],
+        "audioPath": "data/audio/2027-01-02/example_E01.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "駅の近くにある小さな本屋は、先月オープンしたばかりです。",
+        "kana": "えきのちかくにあるちいさなほんやは、せんげつオープンしたばかりです。",
+        "ruby": "駅《えき》の近《ちか》くにある小《ちい》さな本屋《ほんや》は、先月《せんげつ》オープンしたばかりです。",
+        "zh": "車站附近那間小書店上個月才剛開幕。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-honya"
+        ],
+        "grammarIds": [
+          "g-ta-bakari"
+        ],
+        "audioPath": "data/audio/2027-01-02/example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-no-naka-de-ichiban",
+    "pattern": "～の中で～がいちばん",
+    "tier": "support",
+    "level": "N5",
+    "connection": "名詞（範圍）＋ の中で ＋ 名詞／疑問詞 ＋ がいちばん ＋ 形容詞／動詞",
+    "meaning": "在……之中最……",
+    "nuance": "用來表示在某個特定範圍（三者以上）裡程度最高的事物。詢問對方喜好時，可搭配疑問詞「どれ／だれ／どこ／いつ」使用，是聊電影、書籍與音樂時最實用的提問句型之一。",
+    "patternAudioPath": "data/audio/2027-01-02/grammar_g-no-naka-de-ichiban_pattern.mp3",
+    "demoJa": "季節の中で、秋がいちばん好きです。",
+    "demoKana": "きせつのなかで、あきがいちばんすきです。",
+    "demoRuby": "季節《きせつ》の中《なか》で、秋《あき》がいちばん好《す》きです。",
+    "demoZh": "在四季之中，我最喜歡秋天。",
+    "demoAudioPath": "data/audio/2027-01-02/grammar_g-no-naka-de-ichiban_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E02",
+      "E04"
+    ],
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "この小説は今まで読んだ本の中でいちばん面白かったので、今度貸しますよ。",
+        "kana": "このしょうせつはいままでよんだほんのなかでいちばんおもしろかったので、こんどかしますよ。",
+        "ruby": "この小説《しょうせつ》は今《いま》まで読《よ》んだ本《ほん》の中《なか》でいちばん面白《おもしろ》かったので、今度《こんど》貸《か》しますよ。",
+        "zh": "這本小說是我目前讀過的書裡最有趣的一本，下次借你看喔。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-shousetsu",
+          "v-kasu"
+        ],
+        "grammarIds": [
+          "g-no-naka-de-ichiban"
+        ],
+        "audioPath": "data/audio/2027-01-02/example_E02.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "あの監督の映画の中で、どれがいちばん好きですか。",
+        "kana": "あのかんとくのえいがのなかで、どれがいちばんすきですか。",
+        "ruby": "あの監督《かんとく》の映画《えいが》の中《なか》で、どれがいちばん好《す》きですか。",
+        "zh": "在那個導演的電影之中，你最喜歡哪一部？",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-kantoku",
+          "v-eiga"
+        ],
+        "grammarIds": [
+          "g-no-naka-de-ichiban"
+        ],
+        "audioPath": "data/audio/2027-01-02/example_E04.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-o-go-itashimasu",
+    "pattern": "お／ご～いたします",
+    "tier": "core",
+    "level": "N4",
+    "connection": "お＋和語動詞ます形＋いたします／ご＋漢語サ變動詞詞幹＋いたします",
+    "meaning": "謹為您……（謙讓語：禮貌表達己方向對方執行的動作）",
+    "nuance": "商務場合最核心的謙讓語句型，比「お／ご～します」更加鄭重，常用於正式簡報、跨部門溝通與對外書信，展現專業與禮貌。和語動詞多接「お」（如「お送りいたします」），漢語サ變動詞多接「ご」（如「ご報告いたします」）。",
+    "patternAudioPath": "data/audio/2027-01-02/adv_grammar_g-o-go-itashimasu_pattern.mp3",
+    "demoJa": "最新の進捗状況について、私からご報告いたします。",
+    "demoKana": "さいしんのしんちょくじょうきょうについて、わたくしからごほうこくいたします。",
+    "demoRuby": "最新《さいしん》の進捗《しんちょく》状況《じょうきょう》について、私《わたくし》からご報告《ほうこく》いたします。",
+    "demoZh": "關於最新的進度狀況，由我向各位報告。",
+    "demoAudioPath": "data/audio/2027-01-02/adv_grammar_g-o-go-itashimasu_demo.mp3",
+    "contrast": {
+      "target": "お／ご～になります",
+      "difference": "「お／ご～いたします」為謙讓語，用來放低自己（或己方）的動作以向對方致敬，主語是我方；「お／ご～になります」則是尊敬語，用來抬高對方（上司、客戶）的動作，主語是對方，兩者切勿混用。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "会議の資料を事前にお送りいたします。",
+          "kana": "かいぎのしりょうをじぜんにおおくりいたします。",
+          "ruby": "会議《かいぎ》の資料《しりょう》を事前《じぜん》にお送《おく》りいたします。",
+          "zh": "我會事先將會議資料寄給您。",
+          "audioPath": "data/audio/2027-01-02/adv_grammar_g-o-go-itashimasu_cmain1.mp3"
+        },
+        {
+          "ja": "詳細につきましては、後ほどご説明いたします。",
+          "kana": "しょうさいにつきましては、のちほどごせつめいいたします。",
+          "ruby": "詳細《しょうさい》につきましては、後《のち》ほどご説明《せつめい》いたします。",
+          "zh": "關於詳細內容，稍後再向各位說明。",
+          "audioPath": "data/audio/2027-01-02/adv_grammar_g-o-go-itashimasu_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "部長はすでにこちらの資料をお読みになりましたか。",
+          "kana": "ぶちょうはすでにこちらのしりょうをおよみになりましたか。",
+          "ruby": "部長《ぶちょう》はすでにこちらの資料《しりょう》をお読《よ》みになりましたか。",
+          "zh": "部長，您已經看過這份資料了嗎？",
+          "audioPath": "data/audio/2027-01-02/adv_grammar_g-o-go-itashimasu_ctarget1.mp3"
+        },
+        {
+          "ja": "課長が明日の会議にご出席になります。",
+          "kana": "かちょうがあしたのかいぎにごしゅっせきになります。",
+          "ruby": "課長《かちょう》が明日《あした》の会議《かいぎ》にご出席《しゅっせき》になります。",
+          "zh": "課長將出席明天的會議。",
+          "audioPath": "data/audio/2027-01-02/adv_grammar_g-o-go-itashimasu_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E02",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "本日の会議で使う資料を、先ほどメールでお送りいたしました。",
+        "kana": "ほんじつのかいぎでつかうしりょうを、さきほどメールでおおくりいたしました。",
+        "ruby": "本日《ほんじつ》の会議《かいぎ》で使《つか》う資料《しりょう》を、先《さき》ほどメールでお送《おく》りいたしました。",
+        "zh": "今天會議要使用的資料，方才已透過電子郵件寄給您了。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-shiryou"
+        ],
+        "grammarIds": [
+          "g-o-go-itashimasu"
+        ],
+        "audioPath": "data/audio/2027-01-02/adv_example_E01.mp3"
+      },
+      {
+        "id": "E02",
+        "ja": "確認できた事実だけを、正確に部長へご報告いたします。",
+        "kana": "かくにんできたじじつだけを、せいかくにぶちょうへごほうこくいたします。",
+        "ruby": "確認《かくにん》できた事実《じじつ》だけを、正確《せいかく》に部長《ぶちょう》へご報告《ほうこく》いたします。",
+        "zh": "我會僅就已確認的事實，準確地向部長報告。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-jijitsu",
+          "v-houkokusuru"
+        ],
+        "grammarIds": [
+          "g-o-go-itashimasu"
+        ],
+        "audioPath": "data/audio/2027-01-02/adv_example_E02.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "弊社の立場を明確にするため、補足資料をご用意いたします。",
+        "kana": "へいしゃのたちばをめいかくにするため、ほそくしりょうをごよういいたします。",
+        "ruby": "弊社《へいしゃ》の立場《たちば》を明確《めいかく》にするため、補足《ほそく》資料《しりょう》をご用意《ようい》いたします。",
+        "zh": "為了清楚說明敝公司的立場，我們會另外準備補充資料。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-tachiba",
+          "v-shiryou"
+        ],
+        "grammarIds": [
+          "g-o-go-itashimasu"
+        ],
+        "audioPath": "data/audio/2027-01-02/adv_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ni-motozuite",
+    "pattern": "～に基づいて",
+    "tier": "core",
+    "level": "N3",
+    "connection": "名詞＋に基づいて／に基づき（書面）",
+    "meaning": "依據……、基於……",
+    "nuance": "表示以某種客觀基準、事實、資料或經驗為出發點，進行評估、提案或決策。在正式簡報與會議答辯中使用，能大幅提升論點的說服力與專業感。修飾名詞時用「～に基づいた＋名詞」。",
+    "patternAudioPath": "data/audio/2027-01-02/adv_grammar_g-ni-motozuite_pattern.mp3",
+    "demoJa": "客観的な事実に基づいて、新しい計画を作成しました。",
+    "demoKana": "きゃっかんてきなじじつにもとづいて、あたらしいけいかくをさくせいしました。",
+    "demoRuby": "客観的《きゃっかんてき》な事実《じじつ》に基《もと》づいて、新《あたら》しい計画《けいかく》を作成《さくせい》しました。",
+    "demoZh": "我們依據客觀事實，擬定了新的計畫。",
+    "demoAudioPath": "data/audio/2027-01-02/adv_grammar_g-ni-motozuite_demo.mp3",
+    "contrast": {
+      "target": "～によると",
+      "difference": "「～に基づいて」強調以某項事實、數據、規則或經驗作為「依據或基礎」來採取行動、擬定計畫或做出判斷；「～によると」則單純表示「傳聞的資訊來源」，句尾常搭配「～そうだ」「～らしい」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "過去の売上データに基づいて、今年の予算を組みました。",
+          "kana": "かこのうりあげデータにもとづいて、ことしのよさんをくみました。",
+          "ruby": "過去《かこ》の売上《うりあげ》データに基《もと》づいて、今年《ことし》の予算《よさん》を組《く》みました。",
+          "zh": "我們依據過去的營收數據，編列了今年的預算。",
+          "audioPath": "data/audio/2027-01-02/adv_grammar_g-ni-motozuite_cmain1.mp3"
+        },
+        {
+          "ja": "お客様からの意見に基づいて、サービスを見直します。",
+          "kana": "おきゃくさまからのいけんにもとづいて、サービスをみなおします。",
+          "ruby": "お客様《きゃくさま》からの意見《いけん》に基《もと》づいて、サービスを見直《みなお》します。",
+          "zh": "我們會依據顧客的意見，重新檢視服務內容。",
+          "audioPath": "data/audio/2027-01-02/adv_grammar_g-ni-motozuite_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "営業部の報告によると、来月から需要が増えるそうです。",
+          "kana": "えいぎょうぶのほうこくによると、らいげつからじゅようがふえるそうです。",
+          "ruby": "営業部《えいぎょうぶ》の報告《ほうこく》によると、来月《らいげつ》から需要《じゅよう》が増《ふ》えるそうです。",
+          "zh": "根據業務部的報告，聽說下個月起需求將會增加。",
+          "audioPath": "data/audio/2027-01-02/adv_grammar_g-ni-motozuite_ctarget1.mp3"
+        },
+        {
+          "ja": "今朝のニュースによると、新しい制度が来春始まるらしいです。",
+          "kana": "けさのニュースによると、あたらしいせいどがらいしゅんはじまるらしいです。",
+          "ruby": "今朝《けさ》のニュースによると、新《あたら》しい制度《せいど》が来春《らいしゅん》始《はじ》まるらしいです。",
+          "zh": "根據今早的新聞，新制度似乎會在明年春天上路。",
+          "audioPath": "data/audio/2027-01-02/adv_grammar_g-ni-motozuite_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E06"
+    ],
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "昨年度の実績に基づいて、今年度の予算を慎重に見積もりました。",
+        "kana": "さくねんどのじっせきにもとづいて、こんねんどのよさんをしんちょうにみつもりました。",
+        "ruby": "昨年度《さくねんど》の実績《じっせき》に基《もと》づいて、今年度《こんねんど》の予算《よさん》を慎重《しんちょう》に見積《みつ》もりました。",
+        "zh": "我們依據去年度的實績，審慎估算了本年度的預算。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-yosan"
+        ],
+        "grammarIds": [
+          "g-ni-motozuite"
+        ],
+        "audioPath": "data/audio/2027-01-02/adv_example_E03.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "数値のデータに基づいて、計画の問題点を冷静に指摘しました。",
+        "kana": "すうちのデータにもとづいて、けいかくのもんだいてんをれいせいにしてきしました。",
+        "ruby": "数値《すうち》のデータに基《もと》づいて、計画《けいかく》の問題点《もんだいてん》を冷静《れいせい》に指摘《してき》しました。",
+        "zh": "他依據數據資料，冷靜地指出了計畫中的問題。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-shitekisuru"
+        ],
+        "grammarIds": [
+          "g-ni-motozuite"
+        ],
+        "audioPath": "data/audio/2027-01-02/adv_example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ue-de",
+    "pattern": "～上で",
+    "tier": "support",
+    "level": "N3",
+    "connection": "動詞た形＋上で／名詞＋の＋上で",
+    "meaning": "在……之後（再進行下一步）、在……的前提下",
+    "nuance": "表示先完成某項調查、確認、討論或評估等前置作業，再謹慎執行後續決定。在商務協商與會議總結中極為常見，能傳達周延嚴謹的工作態度。",
+    "patternAudioPath": "data/audio/2027-01-02/adv_grammar_g-ue-de_pattern.mp3",
+    "demoJa": "関係部署と十分に話し合った上で、最終案を決定します。",
+    "demoKana": "かんけいぶしょとじゅうぶんにはなしあったうえで、さいしゅうあんをけっていします。",
+    "demoRuby": "関係《かんけい》部署《ぶしょ》と十分《じゅうぶん》に話《はな》し合《あ》った上《うえ》で、最終案《さいしゅうあん》を決定《けってい》します。",
+    "demoZh": "與相關部門充分討論後，再決定最終方案。",
+    "demoAudioPath": "data/audio/2027-01-02/adv_grammar_g-ue-de_demo.mp3",
+    "contrast": {
+      "target": "～てから",
+      "difference": "「～上で」較為正式，強調前項是後項不可或缺的前提或準備步驟（如「確認後再決定」）；「～てから」則偏日常口語，單純表示動作在時間上的先後順序。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "リスクを正確に確認した上で、次の段階へ進みます。",
+          "kana": "リスクをせいかくにかくにんしたうえで、つぎのだんかいへすすみます。",
+          "ruby": "リスクを正確《せいかく》に確認《かくにん》した上《うえ》で、次《つぎ》の段階《だんかい》へ進《すす》みます。",
+          "zh": "在精準確認風險後，再進入下一個階段。",
+          "audioPath": "data/audio/2027-01-02/adv_grammar_g-ue-de_cmain1.mp3"
+        },
+        {
+          "ja": "現場の状況を調査した上で、具体的な対策を立てます。",
+          "kana": "げんばのじょうきょうをちょうさしたうえで、ぐたいてきなたいさくをたてます。",
+          "ruby": "現場《げんば》の状況《じょうきょう》を調査《ちょうさ》した上《うえ》で、具体的《ぐたいてき》な対策《たいさく》を立《た》てます。",
+          "zh": "在調查現場狀況後，再擬定具體對策。",
+          "audioPath": "data/audio/2027-01-02/adv_grammar_g-ue-de_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "昼ご飯を食べてから、午後の会議に出席します。",
+          "kana": "ひるごはんをたべてから、ごごのかいぎにしゅっせきします。",
+          "ruby": "昼《ひる》ご飯《はん》を食《た》べてから、午後《ごご》の会議《かいぎ》に出席《しゅっせき》します。",
+          "zh": "吃完午餐後，再出席下午的會議。",
+          "audioPath": "data/audio/2027-01-02/adv_grammar_g-ue-de_ctarget1.mp3"
+        },
+        {
+          "ja": "メールを返信してから、オフィスを出るつもりです。",
+          "kana": "メールをへんしんしてから、オフィスをでるつもりです。",
+          "ruby": "メールを返信《へんしん》してから、オフィスを出《で》るつもりです。",
+          "zh": "我打算回完電子郵件後再離開辦公室。",
+          "audioPath": "data/audio/2027-01-02/adv_grammar_g-ue-de_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "すべての条件を比較検討した上で、最適な案を選びたいと思います。",
+        "kana": "すべてのじょうけんをひかくけんとうしたうえで、さいてきなあんをえらびたいとおもいます。",
+        "ruby": "すべての条件《じょうけん》を比較《ひかく》検討《けんとう》した上《うえ》で、最適《さいてき》な案《あん》を選《えら》びたいと思《おも》います。",
+        "zh": "我希望在比較評估所有條件後，再選出最適合的方案。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-kentousuru"
+        ],
+        "grammarIds": [
+          "g-ue-de"
+        ],
+        "audioPath": "data/audio/2027-01-02/adv_example_E04.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "相手の立場も尊重した上で、もう一度ご検討いただけますでしょうか。",
+        "kana": "あいてのたちばもそんちょうしたうえで、もういちどごけんとういただけますでしょうか。",
+        "ruby": "相手《あいて》の立場《たちば》も尊重《そんちょう》した上《うえ》で、もう一度《いちど》ご検討《けんとう》いただけますでしょうか。",
+        "zh": "在尊重對方立場的前提下，能否請您再重新評估一次？",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-tachiba",
+          "v-kentousuru"
+        ],
+        "grammarIds": [
+          "g-ue-de"
+        ],
+        "audioPath": "data/audio/2027-01-02/adv_example_E07.mp3"
+      }
+    ]
   }
 ];

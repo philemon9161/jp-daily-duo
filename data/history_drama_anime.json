@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-28T14:33:28+08:00",
+  "updatedAt": "2026-12-28T14:45:56+08:00",
   "entries": [
     {
       "date": "2026-12-19",
@@ -32,6 +32,22 @@
         "da-int-01",
         "da-beg-09",
         "da-adv-01"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "week": "2026-W53",
+      "selectionMode": "catalog",
+      "titleZh": "花束般的戀愛：咖啡廳聊電影與興趣",
+      "tierCatalogIds": {
+        "beginner": "da-beg-07",
+        "intermediate": "da-int-10",
+        "advanced": "da-adv-08"
+      },
+      "catalogIds": [
+        "da-int-10",
+        "da-beg-07",
+        "da-adv-08"
       ]
     }
   ]

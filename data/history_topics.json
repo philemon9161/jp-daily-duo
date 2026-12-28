@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-28T14:33:28+08:00",
+  "updatedAt": "2026-12-28T14:45:56+08:00",
   "entries": [
     {
       "date": "2026-12-15",
@@ -253,6 +253,22 @@
       "subTopic": "health",
       "selectionMode": "rss",
       "catalogIds": []
+    },
+    {
+      "date": "2027-01-02",
+      "week": "2026-W53",
+      "categoryCode": "drama_anime",
+      "titleZh": "花束般的戀愛：咖啡廳聊電影與興趣",
+      "subtitleJa": "カフェで映画や本の好みを語り合う、距離が縮まる会話",
+      "titleKey": "カフェで映画や本の好みを語り合う距離が縮まる会話",
+      "urls": [],
+      "subTopic": null,
+      "selectionMode": "catalog",
+      "catalogIds": [
+        "da-int-10",
+        "da-beg-07",
+        "da-adv-08"
+      ]
     }
   ]
 }

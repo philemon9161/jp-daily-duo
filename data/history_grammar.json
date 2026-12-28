@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-28T14:33:28+08:00",
+  "updatedAt": "2026-12-28T14:45:56+08:00",
   "entries": [
     {
       "pattern": "～ことになった",
@@ -1206,6 +1206,87 @@
       "lastDate": "2027-01-01",
       "dates": [
         "2027-01-01"
+      ]
+    },
+    {
+      "pattern": "～い＋名詞",
+      "patternKey": "い＋名詞",
+      "firstDate": "2027-01-02",
+      "lastDate": "2027-01-02",
+      "dates": [
+        "2027-01-02"
+      ]
+    },
+    {
+      "pattern": "とても～",
+      "patternKey": "とても",
+      "firstDate": "2027-01-02",
+      "lastDate": "2027-01-02",
+      "dates": [
+        "2027-01-02"
+      ]
+    },
+    {
+      "pattern": "～へ",
+      "patternKey": "へ",
+      "firstDate": "2027-01-02",
+      "lastDate": "2027-01-02",
+      "dates": [
+        "2027-01-02"
+      ]
+    },
+    {
+      "pattern": "～みたいだ",
+      "patternKey": "みたいだ",
+      "firstDate": "2027-01-02",
+      "lastDate": "2027-01-02",
+      "dates": [
+        "2027-01-02"
+      ]
+    },
+    {
+      "pattern": "～たばかり",
+      "patternKey": "たばかり",
+      "firstDate": "2027-01-02",
+      "lastDate": "2027-01-02",
+      "dates": [
+        "2027-01-02"
+      ]
+    },
+    {
+      "pattern": "～の中で～がいちばん",
+      "patternKey": "の中でがいちばん",
+      "firstDate": "2027-01-02",
+      "lastDate": "2027-01-02",
+      "dates": [
+        "2027-01-02"
+      ]
+    },
+    {
+      "pattern": "お／ご～いたします",
+      "patternKey": "お／ごいたします",
+      "firstDate": "2027-01-02",
+      "lastDate": "2027-01-02",
+      "dates": [
+        "2027-01-02"
+      ]
+    },
+    {
+      "pattern": "～に基づいて",
+      "patternKey": "に基づいて",
+      "firstDate": "2027-01-02",
+      "lastDate": "2027-01-02",
+      "dates": [
+        "2027-01-02"
+      ]
+    },
+    {
+      "pattern": "～上で",
+      "patternKey": "上で",
+      "firstDate": "2027-01-02",
+      "lastDate": "2027-01-02",
+      "dates": [
+        "2027-01-02"
       ]
     }
   ]

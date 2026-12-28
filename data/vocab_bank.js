@@ -13818,5 +13818,979 @@ window.JP_V3_VOCAB = [
       ],
       "audioPath": "data/audio/2027-01-01/adv_example_E05.mp3"
     }
+  },
+  {
+    "id": "v-arubaito",
+    "word": "アルバイト",
+    "reading": "アルバイト",
+    "ruby": "アルバイト",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "打工、兼職",
+    "nuance": "口語常簡稱為「バイト」，常搭配「アルバイトをします（打工）」或「アルバイトで働きます」使用。",
+    "exampleIds": [
+      "E01",
+      "E02",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-02/beg_vocab_v-arubaito.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "毎日、アルバイトで働きます。",
+      "kana": "まいにち、アルバイトではたらきます。",
+      "ruby": "毎日《まいにち》、アルバイトで働《はたら》きます。",
+      "zh": "我每天都會去打工。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-arubaito",
+        "v-hataraku"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-02/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-hataraku",
+    "word": "働く",
+    "reading": "はたらく",
+    "ruby": "働《はたら》く",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "工作、勞動",
+    "nuance": "丁寧體為「働きます」。表示在哪裡工作時，地點後面常接助詞「で」，如「お店で働きます」。",
+    "exampleIds": [
+      "E01"
+    ],
+    "audioPath": "data/audio/2027-01-02/beg_vocab_v-hataraku.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "毎日、アルバイトで働きます。",
+      "kana": "まいにち、アルバイトではたらきます。",
+      "ruby": "毎日《まいにち》、アルバイトで働《はたら》きます。",
+      "zh": "我每天都會去打工。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-arubaito",
+        "v-hataraku"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-02/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-okane",
+    "word": "お金",
+    "reading": "おかね",
+    "ruby": "お金《かね》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "錢、金錢",
+    "nuance": "日常多加上美化語「お」說「お金」。常見搭配有「お金を貯めます（存錢）」、「お金を使います（花錢）」。",
+    "exampleIds": [
+      "E02"
+    ],
+    "audioPath": "data/audio/2027-01-02/beg_vocab_v-okane.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "今日のアルバイトで、お金をもらいました。",
+      "kana": "きょうのアルバイトで、おかねをもらいました。",
+      "ruby": "今日《きょう》のアルバイトで、お金《かね》をもらいました。",
+      "zh": "今天的打工領到了錢。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-arubaito",
+        "v-okane"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-02/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-ganbaru",
+    "word": "頑張る",
+    "reading": "がんばる",
+    "ruby": "頑張《がんば》る",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "加油、努力",
+    "nuance": "自己要努力時說「頑張ります」，鼓勵平輩或朋友加油時常說「頑張ってください」或「頑張ってね」。",
+    "exampleIds": [
+      "E03"
+    ],
+    "audioPath": "data/audio/2027-01-02/beg_vocab_v-ganbaru.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "明日のテストも頑張ります。",
+      "kana": "あしたのテストもがんばります。",
+      "ruby": "明日《あした》のテストも頑張《がんば》ります。",
+      "zh": "明天的考試我也會加油的。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-ganbaru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-02/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-tomodachi",
+    "word": "友達",
+    "reading": "ともだち",
+    "ruby": "友達《ともだち》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "朋友",
+    "nuance": "和朋友一起做某事時常用「友達と～」，如「友達とお店へ行きます」。",
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-02/beg_vocab_v-tomodachi.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "友達と駅の前のお店へ行きます。",
+      "kana": "ともだちとえきのまえのおみせへいきます。",
+      "ruby": "友達《ともだち》と駅《えき》の前《まえ》のお店《みせ》へ行《い》きます。",
+      "zh": "我和朋友要去車站前的店。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-tomodachi"
+      ],
+      "grammarIds": [
+        "g-e-direction"
+      ],
+      "audioPath": "data/audio/2027-01-02/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-ureshii",
+    "word": "うれしい",
+    "reading": "うれしい",
+    "ruby": "うれしい",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "開心的、高興的",
+    "nuance": "多用於收到禮物、獲得稱讚或願望實現等「因某件事而感到欣喜」的瞬間心情。",
+    "exampleIds": [
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-02/beg_vocab_v-ureshii.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "プレゼントをもらって、とてもうれしいです。",
+      "kana": "プレゼントをもらって、とてもうれしいです。",
+      "ruby": "プレゼントをもらって、とてもうれしいです。",
+      "zh": "收到禮物，我非常開心。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-ureshii"
+      ],
+      "grammarIds": [
+        "g-totemo"
+      ],
+      "audioPath": "data/audio/2027-01-02/beg_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-oishii",
+    "word": "おいしい",
+    "reading": "おいしい",
+    "ruby": "おいしい",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "好吃的、美味的",
+    "nuance": "食物與飲品皆可使用，可直接修飾名詞（如「おいしいラーメン」），或在句尾說「おいしいです」。",
+    "exampleIds": [
+      "E06",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-02/beg_vocab_v-oishii.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "このお店のラーメンは、とてもおいしいです。",
+      "kana": "このおみせのラーメンは、とてもおいしいです。",
+      "ruby": "このお店《みせ》のラーメンは、とてもおいしいです。",
+      "zh": "這家店的拉麵非常好吃。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-oishii"
+      ],
+      "grammarIds": [
+        "g-totemo"
+      ],
+      "audioPath": "data/audio/2027-01-02/beg_example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-wakeru",
+    "word": "分ける",
+    "reading": "わける",
+    "ruby": "分《わ》ける",
+    "pos": "動詞（一段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "分享、分開",
+    "nuance": "丁寧體為「分けます」。和朋友平分點心或餐點時，常說「おやつを分けます（分享點心）」。",
+    "exampleIds": [
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-02/beg_vocab_v-wakeru.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E07",
+      "ja": "友達とおいしいケーキを分けます。",
+      "kana": "ともだちとおいしいケーキをわけます。",
+      "ruby": "友達《ともだち》とおいしいケーキを分《わ》けます。",
+      "zh": "我和朋友一起分享好吃的蛋糕。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-tomodachi",
+        "v-oishii",
+        "v-wakeru"
+      ],
+      "grammarIds": [
+        "g-i-adj-noun"
+      ],
+      "audioPath": "data/audio/2027-01-02/beg_example_E07.mp3"
+    }
+  },
+  {
+    "id": "v-eiga",
+    "word": "映画",
+    "reading": "えいが",
+    "ruby": "映画《えいが》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "電影",
+    "nuance": "搭配動詞常用「映画を見る」（看電影）；「映画館（えいがかん）」則是電影院。",
+    "exampleIds": [
+      "E01",
+      "E04"
+    ],
+    "audioPath": "data/audio/2027-01-02/vocab_v-eiga.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "昨日、話題の映画を見たばかりです。",
+      "kana": "きのう、わだいのえいがをみたばかりです。",
+      "ruby": "昨日《きのう》、話題《わだい》の映画《えいが》を見《み》たばかりです。",
+      "zh": "我昨天才剛看完那部話題電影。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-eiga"
+      ],
+      "grammarIds": [
+        "g-ta-bakari"
+      ],
+      "audioPath": "data/audio/2027-01-02/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-shousetsu",
+    "word": "小説",
+    "reading": "しょうせつ",
+    "ruby": "小説《しょうせつ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "小說",
+    "nuance": "泛指文學小說作品，常與「読む」（閱讀）、「書く」（寫作）搭配。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-02/vocab_v-shousetsu.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "この小説は今まで読んだ本の中でいちばん面白かったので、今度貸しますよ。",
+      "kana": "このしょうせつはいままでよんだほんのなかでいちばんおもしろかったので、こんどかしますよ。",
+      "ruby": "この小説《しょうせつ》は今《いま》まで読《よ》んだ本《ほん》の中《なか》でいちばん面白《おもしろ》かったので、今度《こんど》貸《か》しますよ。",
+      "zh": "這本小說是我目前讀過的書裡最有趣的一本，下次借你看喔。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-shousetsu",
+        "v-kasu"
+      ],
+      "grammarIds": [
+        "g-no-naka-de-ichiban"
+      ],
+      "audioPath": "data/audio/2027-01-02/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-shumi",
+    "word": "趣味",
+    "reading": "しゅみ",
+    "ruby": "趣味《しゅみ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "興趣、嗜好",
+    "nuance": "指個人在閒暇時間喜歡從事的嗜好；「趣味が合う」表示興趣相投。",
+    "exampleIds": [
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-02/vocab_v-shumi.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E07",
+      "ja": "カフェでお茶を飲みながら、お互いの趣味を紹介し合いました。",
+      "kana": "カフェでおちゃをのみながら、おたがいのしゅみをしょうかいしあいました。",
+      "ruby": "カフェでお茶《ちゃ》を飲《の》みながら、お互《たが》いの趣味《しゅみ》を紹介《しょうかい》し合《あ》いました。",
+      "zh": "我們在咖啡廳一邊喝茶，一邊互相分享彼此的興趣。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-shumi",
+        "v-shoukai-suru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-02/example_E07.mp3"
+    }
+  },
+  {
+    "id": "v-honya",
+    "word": "本屋",
+    "reading": "ほんや",
+    "ruby": "本屋《ほんや》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "書店",
+    "nuance": "日常口語最常說「本屋（ほんや）」或親切加上「さん」稱「本屋さん」，較正式的書面語為「書店（しょてん）」。",
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-02/vocab_v-honya.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "駅の近くにある小さな本屋は、先月オープンしたばかりです。",
+      "kana": "えきのちかくにあるちいさなほんやは、せんげつオープンしたばかりです。",
+      "ruby": "駅《えき》の近《ちか》くにある小《ちい》さな本屋《ほんや》は、先月《せんげつ》オープンしたばかりです。",
+      "zh": "車站附近那間小書店上個月才剛開幕。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-honya"
+      ],
+      "grammarIds": [
+        "g-ta-bakari"
+      ],
+      "audioPath": "data/audio/2027-01-02/example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-kantoku",
+    "word": "監督",
+    "reading": "かんとく",
+    "ruby": "監督《かんとく》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "導演；教練",
+    "nuance": "在影視語境中指電影導演（映画監督），在運動領域則指球隊總教練。",
+    "exampleIds": [
+      "E04"
+    ],
+    "audioPath": "data/audio/2027-01-02/vocab_v-kantoku.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "あの監督の映画の中で、どれがいちばん好きですか。",
+      "kana": "あのかんとくのえいがのなかで、どれがいちばんすきですか。",
+      "ruby": "あの監督《かんとく》の映画《えいが》の中《なか》で、どれがいちばん好《す》きですか。",
+      "zh": "在那個導演的電影之中，你最喜歡哪一部？",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-kantoku",
+        "v-eiga"
+      ],
+      "grammarIds": [
+        "g-no-naka-de-ichiban"
+      ],
+      "audioPath": "data/audio/2027-01-02/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-kasu",
+    "word": "貸す",
+    "reading": "かす",
+    "ruby": "貸《か》す",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "借出、借給（別人）",
+    "nuance": "與「借りる」（借入）相對；「友達に本を貸す」意為「把書借給朋友」。",
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-02/vocab_v-kasu.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "この小説は今まで読んだ本の中でいちばん面白かったので、今度貸しますよ。",
+      "kana": "このしょうせつはいままでよんだほんのなかでいちばんおもしろかったので、こんどかしますよ。",
+      "ruby": "この小説《しょうせつ》は今《いま》まで読《よ》んだ本《ほん》の中《なか》でいちばん面白《おもしろ》かったので、今度《こんど》貸《か》しますよ。",
+      "zh": "這本小說是我目前讀過的書裡最有趣的一本，下次借你看喔。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-shousetsu",
+        "v-kasu"
+      ],
+      "grammarIds": [
+        "g-no-naka-de-ichiban"
+      ],
+      "audioPath": "data/audio/2027-01-02/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-kigaau",
+    "word": "気が合う",
+    "reading": "きがあう",
+    "ruby": "気《き》が合《あ》う",
+    "pos": "慣用表現",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "投緣、合得來",
+    "nuance": "形容兩個人想法、性格或喜好非常契合，聊天很輕鬆愉快。",
+    "exampleIds": [
+      "E03"
+    ],
+    "audioPath": "data/audio/2027-01-02/vocab_v-kigaau.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "好きな音楽も本も同じで、私たちはずいぶん気が合うみたいですね。",
+      "kana": "すきなおんがくもほんもおなじで、わたしたちはずいぶんきがあうみたいですね。",
+      "ruby": "好《す》きな音楽《おんがく》も本《ほん》も同《おな》じで、私《わたし》たちはずいぶん気《き》が合《あ》うみたいですね。",
+      "zh": "喜歡的音樂和書都一樣，我們看來真的很合得來呢。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-kigaau"
+      ],
+      "grammarIds": [
+        "g-mitai-da"
+      ],
+      "audioPath": "data/audio/2027-01-02/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-shoukai-suru",
+    "word": "紹介する",
+    "reading": "しょうかいする",
+    "ruby": "紹介《しょうかい》する",
+    "pos": "動詞（する）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "介紹、推薦",
+    "nuance": "除了介紹人物，也常用於向朋友推薦喜歡的書、電影或好去處；「紹介し合う」表示互相介紹。",
+    "exampleIds": [
+      "E06",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-02/vocab_v-shoukai-suru.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "友達が紹介してくれた小説は、思っていたよりずっと読みやすいみたいです。",
+      "kana": "ともだちがしょうかいしてくれたしょうせつは、おもっていたよりずっとよみやすいみたいです。",
+      "ruby": "友達《ともだち》が紹介《しょうかい》してくれた小説《しょうせつ》は、思《おも》っていたよりずっと読《よ》みやすいみたいです。",
+      "zh": "朋友推薦我的小說，看起來比想像中容易讀得多。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-shoukai-suru",
+        "v-shousetsu"
+      ],
+      "grammarIds": [
+        "g-mitai-da"
+      ],
+      "audioPath": "data/audio/2027-01-02/example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-shiryou",
+    "word": "資料",
+    "reading": "しりょう",
+    "ruby": "資料《しりょう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "資料、文件",
+    "nuance": "商務簡報與會議必備詞彙，常見搭配為「資料を作成する（製作資料）」、「資料を配布する（發放資料）」、「補足資料（補充資料）」。",
+    "exampleIds": [
+      "E01",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-02/adv_vocab_v-shiryou.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "本日の会議で使う資料を、先ほどメールでお送りいたしました。",
+      "kana": "ほんじつのかいぎでつかうしりょうを、さきほどメールでおおくりいたしました。",
+      "ruby": "本日《ほんじつ》の会議《かいぎ》で使《つか》う資料《しりょう》を、先《さき》ほどメールでお送《おく》りいたしました。",
+      "zh": "今天會議要使用的資料，方才已透過電子郵件寄給您了。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-shiryou"
+      ],
+      "grammarIds": [
+        "g-o-go-itashimasu"
+      ],
+      "audioPath": "data/audio/2027-01-02/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-houkokusuru",
+    "word": "報告する",
+    "reading": "ほうこくする",
+    "ruby": "報告《ほうこく》する",
+    "pos": "サ行變格動詞",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "報告、回報",
+    "nuance": "日本職場「報連相」之首；對上司或與會者正式報告時，常使用謙讓語「ご報告いたします」。",
+    "exampleIds": [
+      "E02"
+    ],
+    "audioPath": "data/audio/2027-01-02/adv_vocab_v-houkokusuru.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "確認できた事実だけを、正確に部長へご報告いたします。",
+      "kana": "かくにんできたじじつだけを、せいかくにぶちょうへごほうこくいたします。",
+      "ruby": "確認《かくにん》できた事実《じじつ》だけを、正確《せいかく》に部長《ぶちょう》へご報告《ほうこく》いたします。",
+      "zh": "我會僅就已確認的事實，準確地向部長報告。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-jijitsu",
+        "v-houkokusuru"
+      ],
+      "grammarIds": [
+        "g-o-go-itashimasu"
+      ],
+      "audioPath": "data/audio/2027-01-02/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-yosan",
+    "word": "予算",
+    "reading": "よさん",
+    "ruby": "予算《よさん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "預算",
+    "nuance": "專案審查與企劃提案的核心詞彙，常見搭配如「予算を組む（編列預算）」、「予算を見積もる（估算預算）」、「予算内に収める（控制在預算內）」。",
+    "exampleIds": [
+      "E03"
+    ],
+    "audioPath": "data/audio/2027-01-02/adv_vocab_v-yosan.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "昨年度の実績に基づいて、今年度の予算を慎重に見積もりました。",
+      "kana": "さくねんどのじっせきにもとづいて、こんねんどのよさんをしんちょうにみつもりました。",
+      "ruby": "昨年度《さくねんど》の実績《じっせき》に基《もと》づいて、今年度《こんねんど》の予算《よさん》を慎重《しんちょう》に見積《みつ》もりました。",
+      "zh": "我們依據去年度的實績，審慎估算了本年度的預算。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-yosan"
+      ],
+      "grammarIds": [
+        "g-ni-motozuite"
+      ],
+      "audioPath": "data/audio/2027-01-02/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-jijitsu",
+    "word": "事実",
+    "reading": "じじつ",
+    "ruby": "事実《じじつ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "事實",
+    "nuance": "在會議攻防中區分臆測與客觀證據時極為實用，常見搭配有「事実確認（確認事實）」、「事実に基づいて（依據事實）」。",
+    "exampleIds": [
+      "E02"
+    ],
+    "audioPath": "data/audio/2027-01-02/adv_vocab_v-jijitsu.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "確認できた事実だけを、正確に部長へご報告いたします。",
+      "kana": "かくにんできたじじつだけを、せいかくにぶちょうへごほうこくいたします。",
+      "ruby": "確認《かくにん》できた事実《じじつ》だけを、正確《せいかく》に部長《ぶちょう》へご報告《ほうこく》いたします。",
+      "zh": "我會僅就已確認的事實，準確地向部長報告。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-jijitsu",
+        "v-houkokusuru"
+      ],
+      "grammarIds": [
+        "g-o-go-itashimasu"
+      ],
+      "audioPath": "data/audio/2027-01-02/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-kentousuru",
+    "word": "検討する",
+    "reading": "けんとうする",
+    "ruby": "検討《けんとう》する",
+    "pos": "サ行變格動詞",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "研議、評估、考量",
+    "nuance": "商務日語最高頻動詞之一，請求對方評估提案時常用「ご検討いただけますでしょうか」，回覆對方時則可說「前向きに検討いたします」。",
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-02/adv_vocab_v-kentousuru.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "すべての条件を比較検討した上で、最適な案を選びたいと思います。",
+      "kana": "すべてのじょうけんをひかくけんとうしたうえで、さいてきなあんをえらびたいとおもいます。",
+      "ruby": "すべての条件《じょうけん》を比較《ひかく》検討《けんとう》した上《うえ》で、最適《さいてき》な案《あん》を選《えら》びたいと思《おも》います。",
+      "zh": "我希望在比較評估所有條件後，再選出最適合的方案。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-kentousuru"
+      ],
+      "grammarIds": [
+        "g-ue-de"
+      ],
+      "audioPath": "data/audio/2027-01-02/adv_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-shouchisuru",
+    "word": "承知する",
+    "reading": "しょうちする",
+    "ruby": "承知《しょうち》する",
+    "pos": "サ行變格動詞",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "了解、知悉（商務敬語）",
+    "nuance": "「承知いたしました」是對上司、客戶或他部門正式回應「明白、收到」的標準商務敬語，比「了解しました」更為鄭重得體。",
+    "exampleIds": [
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-02/adv_vocab_v-shouchisuru.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "ご指摘の内容は承知いたしました。すぐに対応策をまとめます。",
+      "kana": "ごしてきのないようはしょうちいたしました。すぐにたいおうさくをまとめます。",
+      "ruby": "ご指摘《してき》の内容《ないよう》は承知《しょうち》いたしました。すぐに対応策《たいおうさく》をまとめます。",
+      "zh": "您指出的問題我已了解，會立刻整理出因應對策。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-shitekisuru",
+        "v-shouchisuru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-02/adv_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-shitekisuru",
+    "word": "指摘する",
+    "reading": "してきする",
+    "ruby": "指摘《してき》する",
+    "pos": "サ行變格動詞",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "指出、指正",
+    "nuance": "用於客觀點出問題或盲點；回應對方的指教或質疑時，常加上尊敬接頭詞說「ご指摘ありがとうございます」「ご指摘の点」。",
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-02/adv_vocab_v-shitekisuru.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "ご指摘の内容は承知いたしました。すぐに対応策をまとめます。",
+      "kana": "ごしてきのないようはしょうちいたしました。すぐにたいおうさくをまとめます。",
+      "ruby": "ご指摘《してき》の内容《ないよう》は承知《しょうち》いたしました。すぐに対応策《たいおうさく》をまとめます。",
+      "zh": "您指出的問題我已了解，會立刻整理出因應對策。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-shitekisuru",
+        "v-shouchisuru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-02/adv_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-tachiba",
+    "word": "立場",
+    "reading": "たちば",
+    "ruby": "立場《たちば》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "立場、處境",
+    "nuance": "跨部門協調時用來表達各自職責與觀點，常見用法如「～の立場としては（站在……的立場）」、「相手の立場を尊重する（尊重對方立場）」。",
+    "exampleIds": [
+      "E07",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-02/adv_vocab_v-tachiba.mp3",
+    "dates": [
+      "2027-01-02"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E07",
+      "ja": "相手の立場も尊重した上で、もう一度ご検討いただけますでしょうか。",
+      "kana": "あいてのたちばもそんちょうしたうえで、もういちどごけんとういただけますでしょうか。",
+      "ruby": "相手《あいて》の立場《たちば》も尊重《そんちょう》した上《うえ》で、もう一度《いちど》ご検討《けんとう》いただけますでしょうか。",
+      "zh": "在尊重對方立場的前提下，能否請您再重新評估一次？",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-tachiba",
+        "v-kentousuru"
+      ],
+      "grammarIds": [
+        "g-ue-de"
+      ],
+      "audioPath": "data/audio/2027-01-02/adv_example_E07.mp3"
+    }
   }
 ];
