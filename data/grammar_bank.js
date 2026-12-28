@@ -11363,5 +11363,851 @@ window.JP_V3_GRAMMAR = [
         "audioPath": "data/audio/2026-12-29/adv_example_E07.mp3"
       }
     ]
+  },
+  {
+    "id": "g-donna-meishi",
+    "pattern": "どんな＋名詞",
+    "tier": "core",
+    "level": "N5",
+    "connection": "どんな ＋ 名詞",
+    "meaning": "什麼樣的……",
+    "nuance": "接在名詞前面，用來詢問事物的風格、特徵或種類，在聊穿搭或興趣時非常實用。",
+    "patternAudioPath": "data/audio/2026-12-30/beg_grammar_g-donna-meishi_pattern.mp3",
+    "demoJa": "どんな服が好きですか。",
+    "demoKana": "どんなふくがすきですか。",
+    "demoRuby": "どんな服《ふく》が好《す》きですか。",
+    "demoZh": "你喜歡什麼樣的衣服呢？",
+    "demoAudioPath": "data/audio/2026-12-30/beg_grammar_g-donna-meishi_demo.mp3",
+    "contrast": {
+      "target": "どの＋名詞",
+      "difference": "「どんな＋名詞」用來詢問事物的種類、風格或性質（什麼樣的……）；「どの＋名詞」則是在已經限定的三個以上選項中，詢問具體是「哪一個」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "どんなシャツを買いますか。",
+          "kana": "どんなシャツをかいますか。",
+          "ruby": "どんなシャツを買《か》いますか。",
+          "zh": "你要買什麼樣的襯衫呢？",
+          "audioPath": "data/audio/2026-12-30/beg_grammar_g-donna-meishi_cmain1.mp3"
+        },
+        {
+          "ja": "山田さんはどんな人ですか。",
+          "kana": "やまださんはどんなひとですか。",
+          "ruby": "山田《やまだ》さんはどんな人《ひと》ですか。",
+          "zh": "山田先生是什麼樣的人呢？",
+          "audioPath": "data/audio/2026-12-30/beg_grammar_g-donna-meishi_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "どのシャツを買いますか。",
+          "kana": "どのシャツをかいますか。",
+          "ruby": "どのシャツを買《か》いますか。",
+          "zh": "（在這幾件之中）你要買哪一件襯衫呢？",
+          "audioPath": "data/audio/2026-12-30/beg_grammar_g-donna-meishi_ctarget1.mp3"
+        },
+        {
+          "ja": "田中さんの傘はどの傘ですか。",
+          "kana": "たなかさんのかさはどのかさですか。",
+          "ruby": "田中《たなか》さんの傘《かさ》はどの傘《かさ》ですか。",
+          "zh": "田中先生的雨傘是哪一把呢？",
+          "audioPath": "data/audio/2026-12-30/beg_grammar_g-donna-meishi_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "あなたはどんな服が好きですか。",
+        "kana": "あなたはどんなふくがすきですか。",
+        "ruby": "あなたはどんな服《ふく》が好《す》きですか。",
+        "zh": "你喜歡什麼樣的衣服呢？",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-fuku"
+        ],
+        "grammarIds": [
+          "g-donna-meishi"
+        ],
+        "audioPath": "data/audio/2026-12-30/beg_example_E01.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "自分でどんな服を選びますか。",
+        "kana": "じぶんでどんなふくをえらびますか。",
+        "ruby": "自分《じぶん》でどんな服《ふく》を選《えら》びますか。",
+        "zh": "你平常會自己挑選什麼樣的衣服呢？",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-jibun",
+          "v-fuku"
+        ],
+        "grammarIds": [
+          "g-donna-meishi"
+        ],
+        "audioPath": "data/audio/2026-12-30/beg_example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-to-onaji",
+    "pattern": "～と同じです",
+    "tier": "core",
+    "level": "N5",
+    "connection": "名詞 ＋ と同じです",
+    "meaning": "和……一樣",
+    "nuance": "表示兩者相同。在社群留言或聊天中，省略比較對象直接說「私も同じです」（我也一樣），就能自然表達共鳴。",
+    "patternAudioPath": "data/audio/2026-12-30/beg_grammar_g-to-onaji_pattern.mp3",
+    "demoJa": "私もみんなと同じです。",
+    "demoKana": "わたしもみんなとおなじです。",
+    "demoRuby": "私《わたし》もみんなと同《おな》じです。",
+    "demoZh": "我也和大家一樣。",
+    "demoAudioPath": "data/audio/2026-12-30/beg_grammar_g-to-onaji_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "この黒いコートは姉のと同じです。",
+        "kana": "このくろいコートはあねのとおなじです。",
+        "ruby": "この黒《くろ》いコートは姉《あね》のと同《おな》じです。",
+        "zh": "這件黑色大衣和我姊姊的一樣。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-kuroi",
+          "v-onaji"
+        ],
+        "grammarIds": [
+          "g-to-onaji"
+        ],
+        "audioPath": "data/audio/2026-12-30/beg_example_E03.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "その話がよく分かります。私もあなたと同じです。",
+        "kana": "そのはなしがよくわかります。わたしもあなたとおなじです。",
+        "ruby": "その話《はなし》がよく分《わ》かります。私《わたし》もあなたと同《おな》じです。",
+        "zh": "我很能理解那番話。我也和你一樣。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-wakaru",
+          "v-onaji"
+        ],
+        "grammarIds": [
+          "g-to-onaji"
+        ],
+        "audioPath": "data/audio/2026-12-30/beg_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-yo",
+    "pattern": "～よ",
+    "tier": "support",
+    "level": "N5",
+    "connection": "句子（です／ます形等）＋ よ",
+    "meaning": "……喔！（告知、稱讚或鼓勵）",
+    "nuance": "放在句尾，向對方傳達新資訊、提出建議，或在聊天時親切地稱讚與鼓勵對方。",
+    "patternAudioPath": "data/audio/2026-12-30/beg_grammar_g-yo_pattern.mp3",
+    "demoJa": "そのコート、とてもいいですよ。",
+    "demoKana": "そのコート、とてもいいですよ。",
+    "demoRuby": "そのコート、とてもいいですよ。",
+    "demoZh": "那件大衣非常好看喔！",
+    "demoAudioPath": "data/audio/2026-12-30/beg_grammar_g-yo_demo.mp3",
+    "contrast": {
+      "target": "～ね",
+      "difference": "「～よ」用於傳達對方可能不知道的資訊、提醒，或是主動稱讚與鼓勵對方（喔）；「～ね」則用於尋求對方認同，或對雙方已有共識的事情表達共鳴（呢／對吧）。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "この店はとても安いですよ。",
+          "kana": "このみせはとてもやすいですよ。",
+          "ruby": "この店《みせ》はとても安《やす》いですよ。",
+          "zh": "這間店非常便宜喔！",
+          "audioPath": "data/audio/2026-12-30/beg_grammar_g-yo_cmain1.mp3"
+        },
+        {
+          "ja": "今日は少し寒いですよ。",
+          "kana": "きょうはすこしさむいですよ。",
+          "ruby": "今日《きょう》は少《すこ》し寒《さむ》いですよ。",
+          "zh": "今天有點冷喔！（提醒對方）",
+          "audioPath": "data/audio/2026-12-30/beg_grammar_g-yo_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "この店はとても安いですね。",
+          "kana": "このみせはとてもやすいですね。",
+          "ruby": "この店《みせ》はとても安《やす》いですね。",
+          "zh": "這間店真的很便宜呢！（雙方都知道）",
+          "audioPath": "data/audio/2026-12-30/beg_grammar_g-yo_ctarget1.mp3"
+        },
+        {
+          "ja": "今日は少し寒いですね。",
+          "kana": "きょうはすこしさむいですね。",
+          "ruby": "今日《きょう》は少《すこ》し寒《さむ》いですね。",
+          "zh": "今天有點冷呢！（尋求共鳴）",
+          "audioPath": "data/audio/2026-12-30/beg_grammar_g-yo_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "赤いシャツを着ますか。とてもかわいいですよ。",
+        "kana": "あかいシャツをきますか。とてもかわいいですよ。",
+        "ruby": "赤《あか》いシャツを着《き》ますか。とてもかわいいですよ。",
+        "zh": "你要穿紅色襯衫嗎？非常可愛喔！",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-akai",
+          "v-kiru",
+          "v-kawaii"
+        ],
+        "grammarIds": [
+          "g-yo"
+        ],
+        "audioPath": "data/audio/2026-12-30/beg_example_E04.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "今日の赤いスカート、とてもかわいいですよ。",
+        "kana": "きょうのあかいスカート、とてもかわいいですよ。",
+        "ruby": "今日《きょう》の赤《あか》いスカート、とてもかわいいですよ。",
+        "zh": "你今天的紅色裙子非常可愛喔！",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-akai",
+          "v-kawaii"
+        ],
+        "grammarIds": [
+          "g-yo"
+        ],
+        "audioPath": "data/audio/2026-12-30/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-rashii",
+    "pattern": "～らしい",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞／い形容詞普通形、な形容詞詞幹／名詞＋らしい",
+    "meaning": "聽說……、好像……（傳聞／間接推論）",
+    "nuance": "接在普通形後面（な形容詞詞幹與名詞直接加「らしい」），表示根據聽聞或外部資訊得知的「聽說……、好像……」，非常適合在聊天時轉述網路熱議或他人評價。",
+    "patternAudioPath": "data/audio/2026-12-30/grammar_g-rashii_pattern.mp3",
+    "demoJa": "SNSでその漫画が話題になっているらしいよ。",
+    "demoKana": "エスエヌエスでそのまんががわだいになっているらしいよ。",
+    "demoRuby": "SNSでその漫画《まんが》が話題《わだい》になっているらしいよ。",
+    "demoZh": "聽說那部漫畫在社群上成為話題了喔。",
+    "demoAudioPath": "data/audio/2026-12-30/grammar_g-rashii_demo.mp3",
+    "contrast": {
+      "target": "～そうだ（傳聞）",
+      "difference": "「～らしい」常根據聽來的風聲、網路評價或間接線索進行轉述與推論，語氣較客觀且帶一點不確定感；「～そうだ（傳聞）」則是直接轉述某個明確來源（如新聞、天氣預報或當事人親口所說）的情報，通常會搭配「～によると」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "あの店は若い人に人気があるらしいです。",
+          "kana": "あのみせはわかいひとににんきがあるらしいです。",
+          "ruby": "あの店《みせ》は若《わか》い人《ひと》に人気《にんき》があるらしいです。",
+          "zh": "聽說那家店很受年輕人歡迎。",
+          "audioPath": "data/audio/2026-12-30/grammar_g-rashii_cmain1.mp3"
+        },
+        {
+          "ja": "友達の話では、来週から少し寒くなるらしいよ。",
+          "kana": "ともだちのはなしでは、らいしゅうからすこしさむくなるらしいよ。",
+          "ruby": "友達《ともだち》の話《はなし》では、来週《らいしゅう》から少《すこ》し寒《さむ》くなるらしいよ。",
+          "zh": "聽朋友說，下週開始好像會稍微變冷喔。",
+          "audioPath": "data/audio/2026-12-30/grammar_g-rashii_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "天気予報によると、明日は雨が降るそうです。",
+          "kana": "てんきよほうによると、あしたはあめがふるそうです。",
+          "ruby": "天気予報《てんきよほう》によると、明日《あした》は雨《あめ》が降《ふ》るそうです。",
+          "zh": "根據氣象預報，聽說明天會下雨。",
+          "audioPath": "data/audio/2026-12-30/grammar_g-rashii_ctarget1.mp3"
+        },
+        {
+          "ja": "田中さんは来月、大阪へ引っ越すそうです。",
+          "kana": "たなかさんはらいげつ、おおさかへひっこすそうです。",
+          "ruby": "田中《たなか》さんは来月《らいげつ》、大阪《おおさか》へ引《ひ》っ越《こ》すそうです。",
+          "zh": "聽說田中先生下個月要搬去大阪。",
+          "audioPath": "data/audio/2026-12-30/grammar_g-rashii_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "ネットの投稿を見て、勇気をもらった人が多いらしいですよ。",
+        "kana": "ネットのとうこうをみて、ゆうきをもらったひとがおおいらしいですよ。",
+        "ruby": "ネットの投稿《とうこう》を見《み》て、勇気《ゆうき》をもらった人《ひと》が多《おお》いらしいですよ。",
+        "zh": "聽說有很多人看了網路上的貼文後，都獲得了勇氣喔。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-yuuki"
+        ],
+        "grammarIds": [
+          "g-rashii"
+        ],
+        "audioPath": "data/audio/2026-12-30/example_E04.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "最近は、場合によっては明るい色の服を着てもいいらしいです。",
+        "kana": "さいきんは、ばあいによってはあかるいいろのふくをきてもいいらしいです。",
+        "ruby": "最近《さいきん》は、場合《ばあい》によっては明《あか》るい色《いろ》の服《ふく》を着《き》てもいいらしいです。",
+        "zh": "聽說最近視情況而定，也可以穿亮色系的衣服。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-baai",
+          "v-fuku",
+          "v-kiru"
+        ],
+        "grammarIds": [
+          "g-rashii"
+        ],
+        "audioPath": "data/audio/2026-12-30/example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-teshimau",
+    "pattern": "～てしまう",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞て形＋しまう",
+    "meaning": "不小心……、忍不住……；徹底完成",
+    "nuance": "動詞て形接「しまう」，可表示動作「徹底完成」，或表達「不小心就……、總是忍不住……」等帶有後悔、無奈的語氣。口語中常縮略為「～ちゃう／～じゃう」。",
+    "patternAudioPath": "data/audio/2026-12-30/grammar_g-teshimau_pattern.mp3",
+    "demoJa": "つい人の目を気にして、地味な色を選んでしまいます。",
+    "demoKana": "ついひとのめをきにして、じみないろをえらんでしまいます。",
+    "demoRuby": "つい人《ひと》の目《め》を気《き》にして、地味《じみ》な色《いろ》を選《えら》んでしまいます。",
+    "demoZh": "我總是不由自主在意別人的眼光，不小心就挑了低調的顏色。",
+    "demoAudioPath": "data/audio/2026-12-30/grammar_g-teshimau_demo.mp3",
+    "contrast": {
+      "target": "～た（一般過去式）",
+      "difference": "一般過去式「～た」只是客觀陳述已經發生的事實；「～てしまう／～てしまった」除了表示動作徹底完成外，更常帶有「不小心、忍不住、感到遺憾或無奈」的說話者情緒。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "急いでいたので、家に財布を忘れてしまいました。",
+          "kana": "いそいでいたので、いえにさいふをわすれてしまいました。",
+          "ruby": "急《いそ》いでいたので、家《いえ》に財布《さいふ》を忘《わす》れてしまいました。",
+          "zh": "因為當時太趕，不小心把錢包忘在家裡了。",
+          "audioPath": "data/audio/2026-12-30/grammar_g-teshimau_cmain1.mp3"
+        },
+        {
+          "ja": "面白い本だったので、一晩で全部読んでしまいました。",
+          "kana": "おもしろいほんだったので、ひとばんでぜんぶよんでしまいました。",
+          "ruby": "面白《おもしろ》い本《ほん》だったので、一晩《ひとばん》で全部《ぜんぶ》読《よ》んでしまいました。",
+          "zh": "因為這本書太好看了，一個晚上就全部看完了。",
+          "audioPath": "data/audio/2026-12-30/grammar_g-teshimau_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "昨日、友達と一緒に映画を見ました。",
+          "kana": "きのう、ともだちといっしょにえいがをみました。",
+          "ruby": "昨日《きのう》、友達《ともだち》と一緒《いっしょ》に映画《えいが》を見《み》ました。",
+          "zh": "昨天我和朋友一起看了電影。",
+          "audioPath": "data/audio/2026-12-30/grammar_g-teshimau_ctarget1.mp3"
+        },
+        {
+          "ja": "今朝はいつもより早く起きました。",
+          "kana": "けさはいつもよりはやくおきました。",
+          "ruby": "今朝《けさ》はいつもより早《はや》く起《お》きました。",
+          "zh": "今天早上我比平常早起床。",
+          "audioPath": "data/audio/2026-12-30/grammar_g-teshimau_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "私は周りの目を気にして、いつも黒い服を買ってしまいます。",
+        "kana": "わたしはまわりのめをきにして、いつもくろいふくをかってしまいます。",
+        "ruby": "私《わたし》は周《まわ》りの目《め》を気《き》にして、いつも黒《くろ》い服《ふく》を買《か》ってしまいます。",
+        "zh": "我因為在意旁人的眼光，總是忍不住買黑色的衣服。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-mawari",
+          "v-kinisuru",
+          "v-fuku"
+        ],
+        "grammarIds": [
+          "g-teshimau"
+        ],
+        "audioPath": "data/audio/2026-12-30/example_E02.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "周りに合わせようとして、自分に似合わない服を選んでしまいました。",
+        "kana": "まわりにあわせようとして、じぶんににあわないふくをえらんでしまいました。",
+        "ruby": "周《まわ》りに合《あ》わせようとして、自分《じぶん》に似合《にあ》わない服《ふく》を選《えら》んでしまいました。",
+        "zh": "為了配合旁人，不小心選了不適合自己的衣服。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-mawari",
+          "v-niau",
+          "v-fuku"
+        ],
+        "grammarIds": [
+          "g-teshimau"
+        ],
+        "audioPath": "data/audio/2026-12-30/example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-kunaru-ninaru",
+    "pattern": "～くなる／～になる",
+    "tier": "support",
+    "level": "N5",
+    "connection": "い形容詞去い＋くなる／な形容詞詞幹・名詞＋になる",
+    "meaning": "變得……（狀態或性質的自然變化）",
+    "nuance": "表示狀態、性質或心情的自然變化，意為「變得……」。い形容詞去「い」加「くなる」（如「明るくなる」），な形容詞詞幹與名詞直接加「になる」（如「楽になる」）。",
+    "patternAudioPath": "data/audio/2026-12-30/grammar_g-kunaru-ninaru_pattern.mp3",
+    "demoJa": "好きな色の服を着ると、気分が明るくなります。",
+    "demoKana": "すきないろのふくをきると、きぶんがあかるくなります。",
+    "demoRuby": "好《す》きな色《いろ》の服《ふく》を着《き》ると、気分《きぶん》が明《あか》るくなります。",
+    "demoZh": "穿上喜歡顏色的衣服，心情就會開朗起來。",
+    "demoAudioPath": "data/audio/2026-12-30/grammar_g-kunaru-ninaru_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E01",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "好きな服を着ると、気分がとても明るくなります。",
+        "kana": "すきなふくをきると、きぶんがとてもあかるくなります。",
+        "ruby": "好《す》きな服《ふく》を着《き》ると、気分《きぶん》がとても明《あか》るくなります。",
+        "zh": "穿上喜歡的衣服，心情就會變得非常開朗。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-fuku",
+          "v-kiru",
+          "v-kibun"
+        ],
+        "grammarIds": [
+          "g-kunaru-ninaru"
+        ],
+        "audioPath": "data/audio/2026-12-30/example_E01.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "人の目を気にしなくなってから、毎日の気分が楽になりました。",
+        "kana": "ひとのめをきにしなくなってから、まいにちのきぶんがらくになりました。",
+        "ruby": "人《ひと》の目《め》を気《き》にしなくなってから、毎日《まいにち》の気分《きぶん》が楽《らく》になりました。",
+        "zh": "不再在意別人的眼光之後，每天的心情都變得輕鬆多了。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-kinisuru",
+          "v-kibun"
+        ],
+        "grammarIds": [
+          "g-kunaru-ninaru"
+        ],
+        "audioPath": "data/audio/2026-12-30/example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-kara-to-itte",
+    "pattern": "～からといって",
+    "tier": "core",
+    "level": "N3",
+    "connection": "普通形（な形容詞・名詞＋だ）＋からといって",
+    "meaning": "雖說……（但也並不代表……）",
+    "nuance": "先承認前項的理由、條件或常見說法，再於後項加以否定或提出不同觀點，常用於社群討論中委婉反駁刻板印象。後句常搭配「～わけではない」「～必要はない」「～とは限らない」等否定表現。",
+    "patternAudioPath": "data/audio/2026-12-30/adv_grammar_g-kara-to-itte_pattern.mp3",
+    "demoJa": "周りがみんな同じ色を着ているからといって、自分まで合わせる必要はないと思います。",
+    "demoKana": "まわりがみんなおなじいろをきているからといって、じぶんまであわせるひつようはないとおもいます。",
+    "demoRuby": "周《まわ》りがみんな同《おな》じ色《いろ》を着《き》ているからといって、自分《じぶん》まで合《あ》わせる必要《ひつよう》はないと思《おも》います。",
+    "demoZh": "我覺得雖說身邊的人都穿同樣的顏色，但也沒必要連自己都跟著配合。",
+    "demoAudioPath": "data/audio/2026-12-30/adv_grammar_g-kara-to-itte_demo.mp3",
+    "contrast": {
+      "target": "～ても",
+      "difference": "「～からといって」用於先承認前項的理由或前提，再於後項以否定或反問語氣指出「並不能因此就下此結論」，常搭配「～わけではない」「～とは限らない」「～必要はない」，非常適合在討論中打破刻板印象或委婉反駁；「～ても」則單純表示逆接讓步（即使……也……），後項不限否定表達。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "30代になったからといって、地味な色ばかり着る必要はありません。",
+          "kana": "さんじゅうだいになったからといって、じみないろばかりきるひつようはありません。",
+          "ruby": "30代《だい》になったからといって、地味《じみ》な色《いろ》ばかり着《き》る必要《ひつよう》はありません。",
+          "zh": "雖說已經 30 多歲了，但也沒必要老是只穿樸素的顏色。",
+          "audioPath": "data/audio/2026-12-30/adv_grammar_g-kara-to-itte_cmain1.mp3"
+        },
+        {
+          "ja": "流行しているからといって、すべての人に似合うとは限りません。",
+          "kana": "りゅうこうしているからといって、すべてのひとににあうとはかぎりません。",
+          "ruby": "流行《りゅうこう》しているからといって、すべての人《ひと》に似合《にあ》うとは限《かぎ》りません。",
+          "zh": "雖說正在流行，但也未必適合每一個人。",
+          "audioPath": "data/audio/2026-12-30/adv_grammar_g-kara-to-itte_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "少し高くても、長く着られる服を選びたいです。",
+          "kana": "すこしたかくても、ながくきられるふくをえらびたいです。",
+          "ruby": "少《すこ》し高《たか》くても、長《なが》く着《き》られる服《ふく》を選《えら》びたいです。",
+          "zh": "即使稍微貴一點，我也想挑選能穿得長久的衣服。",
+          "audioPath": "data/audio/2026-12-30/adv_grammar_g-kara-to-itte_ctarget1.mp3"
+        },
+        {
+          "ja": "周りに反対されても、自分の好きなスタイルを貫きたいです。",
+          "kana": "まわりにはんたいされても、じぶんのすきなスタイルをつらぬきたいです。",
+          "ruby": "周《まわ》りに反対《はんたい》されても、自分《じぶん》の好《す》きなスタイルを貫《つらぬ》きたいです。",
+          "zh": "就算遭到旁人反對，我也想堅持自己喜歡的風格。",
+          "audioPath": "data/audio/2026-12-30/adv_grammar_g-kara-to-itte_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E03"
+    ],
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "人目を気にするからといって、自分の好きな色をあきらめる必要はないと思います。",
+        "kana": "ひとめをきにするからといって、じぶんのすきないろをあきらめるひつようはないとおもいます。",
+        "ruby": "人目《ひとめ》を気《き》にするからといって、自分《じぶん》の好《す》きな色《いろ》をあきらめる必要《ひつよう》はないと思《おも》います。",
+        "zh": "我覺得雖說會在意他人眼光，但也沒必要因此放棄自己喜歡的顏色。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-hitome",
+          "v-kinisuru"
+        ],
+        "grammarIds": [
+          "g-kara-to-itte"
+        ],
+        "audioPath": "data/audio/2026-12-30/adv_example_E01.mp3"
+      },
+      {
+        "id": "E03",
+        "ja": "派手な色は目立つからといって、最初から避ける必要はありません。試着してみると意外とよく似合うこともあります。",
+        "kana": "はでないろはめだつからといって、さいしょからさけるひつようはありません。しちゃくしてみるといがいとよくにあうこともあります。",
+        "ruby": "派手《はで》な色《いろ》は目立《めだ》つからといって、最初《さいしょ》から避《さ》ける必要《ひつよう》はありません。試着《しちゃく》してみると意外《いがい》とよく似合《にあ》うこともあります。",
+        "zh": "雖說鮮豔的顏色比較顯眼，但也沒必要一開始就排斥。試穿看看，有時會意外地很適合自己。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-medatsu",
+          "v-niau"
+        ],
+        "grammarIds": [
+          "g-kara-to-itte"
+        ],
+        "audioPath": "data/audio/2026-12-30/adv_example_E03.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-to-iu-yori",
+    "pattern": "～というより",
+    "tier": "core",
+    "level": "N3",
+    "connection": "普通形（な形容詞・名詞不加「だ」亦可）＋というより（も）",
+    "meaning": "與其說……不如說……",
+    "nuance": "當覺得前項的說法不夠精準時，用後項來重新定義或補充，語氣委婉自然，適合在對話中細緻表達個人想法與立場。",
+    "patternAudioPath": "data/audio/2026-12-30/adv_grammar_g-to-iu-yori_pattern.mp3",
+    "demoJa": "人目を気にするというより、その場にふさわしいかどうかを考えて服を選んでいます。",
+    "demoKana": "ひとめをきにするというより、そのばにふさわしいかどうかをかんがえてふくをえらんでいます。",
+    "demoRuby": "人目《ひとめ》を気《き》にするというより、その場《ば》にふさわしいかどうかを考《かんが》えて服《ふく》を選《えら》んでいます。",
+    "demoZh": "與其說是在意他人眼光，不如說我是考量是否合乎場合來挑選衣服。",
+    "demoAudioPath": "data/audio/2026-12-30/adv_grammar_g-to-iu-yori_demo.mp3",
+    "contrast": {
+      "target": "～より～のほうが",
+      "difference": "「～というより」用來修正或精準化自己的描述，表示「與其說是 A，不如說更接近 B」，語氣委婉且帶有釐清重點的效果，很常出現在聊天與觀點分享；「～より～のほうが」則是單純比較兩者的程度高低或偏好。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "おしゃれが好きというより、気分を上げるために服を選んでいます。",
+          "kana": "おしゃれがすきというより、きぶんをあげるためにふくをえらんでいます。",
+          "ruby": "おしゃれが好《す》きというより、気分《きぶん》を上《あ》げるために服《ふく》を選《えら》んでいます。",
+          "zh": "與其說我喜歡打扮，不如說是為了讓心情變好而挑選衣服。",
+          "audioPath": "data/audio/2026-12-30/adv_grammar_g-to-iu-yori_cmain1.mp3"
+        },
+        {
+          "ja": "この服は派手というより、上品で明るい印象ですね。",
+          "kana": "このふくははでというより、じょうひんであかるいいんしょうですね。",
+          "ruby": "この服《ふく》は派手《はで》というより、上品《じょうひん》で明《あか》るい印象《いんしょう》ですね。",
+          "zh": "這件衣服與其說花俏，不如說給人優雅又明亮的印象呢。",
+          "audioPath": "data/audio/2026-12-30/adv_grammar_g-to-iu-yori_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "デザインより着心地のほうが大切だと思います。",
+          "kana": "デザインよりきごこちのほうがたいせつだとおもいます。",
+          "ruby": "デザインより着心地《きごこち》のほうが大切《たいせつ》だと思《おも》います。",
+          "zh": "我覺得比起設計感，穿起來的舒適度更重要。",
+          "audioPath": "data/audio/2026-12-30/adv_grammar_g-to-iu-yori_ctarget1.mp3"
+        },
+        {
+          "ja": "ネットで買うより、店で試着したほうが安心です。",
+          "kana": "ネットでかうより、みせでしちゃくしたほうがあんしんです。",
+          "ruby": "ネットで買《か》うより、店《みせ》で試着《しちゃく》したほうが安心《あんしん》です。",
+          "zh": "比起網購，到店裡試穿過比較安心。",
+          "audioPath": "data/audio/2026-12-30/adv_grammar_g-to-iu-yori_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E05"
+    ],
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "以前は個性を出すというより、無難な服装で周囲に合わせることばかり考えていました。",
+        "kana": "いぜんはこせいをだすというより、ぶなんなふくそうでしゅういにあわせることばかりかんがえていました。",
+        "ruby": "以前《いぜん》は個性《こせい》を出《だ》すというより、無難《ぶなん》な服装《ふくそう》で周囲《しゅうい》に合《あ》わせることばかり考《かんが》えていました。",
+        "zh": "以前與其說是展現個性，不如說滿腦子想的都是穿得安全保守、配合身邊的人。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-bunan",
+          "v-fukusou"
+        ],
+        "grammarIds": [
+          "g-to-iu-yori"
+        ],
+        "audioPath": "data/audio/2026-12-30/adv_example_E02.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "他人からの評価を気にするというより、自分が心地よく過ごせるかどうかを大切にしたいです。",
+        "kana": "たにんからのひょうかをきにするというより、じぶんがここちよくすごせるかどうかをたいせつにしたいです。",
+        "ruby": "他人《たにん》からの評価《ひょうか》を気《き》にするというより、自分《じぶん》が心地《ここち》よく過《す》ごせるかどうかを大切《たいせつ》にしたいです。",
+        "zh": "與其說在意別人的評價，不如說我更想重視自己能否感到自在舒適。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-hyouka",
+          "v-kinisuru"
+        ],
+        "grammarIds": [
+          "g-to-iu-yori"
+        ],
+        "audioPath": "data/audio/2026-12-30/adv_example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-rashii-hearsay",
+    "pattern": "～らしい",
+    "tier": "support",
+    "level": "N4",
+    "connection": "動詞・い形容詞普通形／な形容詞語幹・名詞＋らしい",
+    "meaning": "聽說……、好像……（轉述與推斷）",
+    "nuance": "根據網路討論、新聞或旁人耳聞的間接資訊進行轉述與推斷，在聊天中用來分享社群話題時非常自然。注意な形容詞與名詞後直接接「らしい」，不加「だ」。",
+    "patternAudioPath": "data/audio/2026-12-30/adv_grammar_g-rashii-hearsay_pattern.mp3",
+    "demoJa": "最近のSNSでは、年齢にとらわれないファッションを応援する投稿が増えているらしいです。",
+    "demoKana": "さいきんのエスエヌエスでは、ねんれいにとらわれないファッションをおうえんするとうこうがふえているらしいです。",
+    "demoRuby": "最近《さいきん》のSNSでは、年齢《ねんれい》にとらわれないファッションを応援《おうえん》する投稿《とうこう》が増《ふ》えているらしいです。",
+    "demoZh": "聽說最近社群平台上，鼓勵不受年齡拘束的穿搭貼文越來越多了。",
+    "demoAudioPath": "data/audio/2026-12-30/adv_grammar_g-rashii-hearsay_demo.mp3",
+    "contrast": {
+      "target": "～そうだ（傳聞）",
+      "difference": "「～らしい」作為傳聞推量時，表示根據新聞、社群貼文或旁人說法綜合判斷後覺得「聽說似乎是這樣」，語氣較柔和且帶有一點距離感，非常適合轉述網路熱議；「～そうだ（傳聞）」則是較直接客觀地轉述從特定來源聽來的消息，且通常會明示消息來源（如「～によると」）。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "そのブランドは30代を中心に人気が高まっているらしいです。",
+          "kana": "そのブランドはさんじゅうだいをちゅうしんににんきがたかまっているらしいです。",
+          "ruby": "そのブランドは30代《だい》を中心《ちゅうしん》に人気《にんき》が高《たか》まっているらしいです。",
+          "zh": "聽說那個品牌以 30 多歲族群為主，人氣正不斷攀升。",
+          "audioPath": "data/audio/2026-12-30/adv_grammar_g-rashii-hearsay_cmain1.mp3"
+        },
+        {
+          "ja": "あの投稿には、海外からも共感のコメントが届いているらしいよ。",
+          "kana": "あのとうこうには、かいがいからもきょうかんのコメントがとどいているらしいよ。",
+          "ruby": "あの投稿《とうこう》には、海外《かいがい》からも共感《きょうかん》のコメントが届《とど》いているらしいよ。",
+          "zh": "聽說那篇貼文連海外也有網友留言表示很有共鳴喔。",
+          "audioPath": "data/audio/2026-12-30/adv_grammar_g-rashii-hearsay_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "ニュースによると、今年は明るい色のコートがよく売れているそうです。",
+          "kana": "ニュースによると、ことしはあかるいいろのコートがよくうれているそうです。",
+          "ruby": "ニュースによると、今年《ことし》は明《あか》るい色《いろ》のコートがよく売《う》れているそうです。",
+          "zh": "根據新聞報導，今年亮色系大衣賣得很好。",
+          "audioPath": "data/audio/2026-12-30/adv_grammar_g-rashii-hearsay_ctarget1.mp3"
+        },
+        {
+          "ja": "作者の話では、この漫画は実体験をもとに描いたそうです。",
+          "kana": "さくしゃのはなしでは、このまんがはじったいけんをもとにえがいたそうです。",
+          "ruby": "作者《さくしゃ》の話《はなし》では、この漫画《まんが》は実体験《じったいけん》をもとに描《えが》いたそうです。",
+          "zh": "根據作者的說法，這部漫畫是取材自親身經歷畫成的。",
+          "audioPath": "data/audio/2026-12-30/adv_grammar_g-rashii-hearsay_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E04",
+      "E06"
+    ],
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "その投稿を読んで、久しぶりに明るい色の服に挑戦する勇気が出た人が多いらしいです。",
+        "kana": "そのとうこうをよんで、ひさしぶりにあかるいいろのふくにちょうせんするゆうきがでたひとがおおいらしいです。",
+        "ruby": "その投稿《とうこう》を読《よ》んで、久《ひさ》しぶりに明《あか》るい色《いろ》の服《ふく》に挑戦《ちょうせん》する勇気《ゆうき》が出《で》た人《ひと》が多《おお》いらしいです。",
+        "zh": "聽說很多人看了那篇貼文後，都鼓起勇氣再次挑戰許久沒穿的亮色系服裝。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-yuuki"
+        ],
+        "grammarIds": [
+          "g-rashii-hearsay"
+        ],
+        "audioPath": "data/audio/2026-12-30/adv_example_E04.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "ネット上では、仕事の場面ではやはり無難な服装のほうが安心だという声もあるらしいですよ。",
+        "kana": "ネットじょうでは、しごとのばめんではやはりぶなんなふくそうのほうがあんしんだというこえもあるらしいですよ。",
+        "ruby": "ネット上《じょう》では、仕事《しごと》の場面《ばめん》ではやはり無難《ぶなん》な服装《ふくそう》のほうが安心《あんしん》だという声《こえ》もあるらしいですよ。",
+        "zh": "聽說網路上也有人認為，在工作場合果然還是穿得保守穩妥一點比較安心喔。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-bunan",
+          "v-fukusou"
+        ],
+        "grammarIds": [
+          "g-rashii-hearsay"
+        ],
+        "audioPath": "data/audio/2026-12-30/adv_example_E06.mp3"
+      }
+    ]
   }
 ];

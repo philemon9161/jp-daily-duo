@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-27T22:37:25+08:00",
+  "updatedAt": "2026-12-28T14:07:39+08:00",
   "entries": [
     {
       "date": "2026-12-15",
@@ -211,6 +211,20 @@
         "wt-trv-beg-04",
         "wt-trv-adv-04"
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "week": "2026-W53",
+      "categoryCode": "social",
+      "titleZh": "穿給誰看？告別安全牌穿搭引爆共鳴",
+      "subtitleJa": "人目を気にせず、自分が着たい服を選ぶ楽しみ",
+      "titleKey": "人目を気にせず自分が着たい服を選ぶ楽しみ",
+      "urls": [
+        "https://otonanswer.jp/post/420963/"
+      ],
+      "subTopic": null,
+      "selectionMode": "rss",
+      "catalogIds": []
     }
   ]
 }

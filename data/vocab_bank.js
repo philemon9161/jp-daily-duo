@@ -11408,5 +11408,805 @@ window.JP_V3_VOCAB = [
       ],
       "audioPath": "data/audio/2026-12-29/adv_example_E05.mp3"
     }
+  },
+  {
+    "id": "v-fuku",
+    "word": "服",
+    "reading": "ふく",
+    "ruby": "服《ふく》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "衣服、服裝",
+    "nuance": "泛指日常穿著的衣物，搭配「着る」表示「穿衣服」。",
+    "exampleIds": [
+      "E01",
+      "E02",
+      "E05",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-30/beg_vocab_v-fuku.mp3",
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "あなたはどんな服が好きですか。",
+      "kana": "あなたはどんなふくがすきですか。",
+      "ruby": "あなたはどんな服《ふく》が好《す》きですか。",
+      "zh": "你喜歡什麼樣的衣服呢？",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-fuku"
+      ],
+      "grammarIds": [
+        "g-donna-meishi"
+      ],
+      "audioPath": "data/audio/2026-12-30/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-kiru",
+    "word": "着る",
+    "reading": "きる",
+    "ruby": "着《き》る",
+    "pos": "一段動詞",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "穿（衣服）",
+    "nuance": "用於上半身或整套服裝（如襯衫、大衣、洋裝）；下半身或鞋子則用其他動詞。",
+    "exampleIds": [
+      "E02",
+      "E04",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-30/beg_vocab_v-kiru.mp3",
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "私はいつも黒い服を着ます。",
+      "kana": "わたしはいつもくろいふくをきます。",
+      "ruby": "私《わたし》はいつも黒《くろ》い服《ふく》を着《き》ます。",
+      "zh": "我平常都穿黑色的衣服。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-kuroi",
+        "v-fuku",
+        "v-kiru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-30/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-kuroi",
+    "word": "黒い",
+    "reading": "くろい",
+    "ruby": "黒《くろ》い",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "黑色的",
+    "nuance": "最基礎的顏色形容詞之一，可直接修飾名詞（如「黒い服」）。",
+    "exampleIds": [
+      "E02",
+      "E03"
+    ],
+    "audioPath": "data/audio/2026-12-30/beg_vocab_v-kuroi.mp3",
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "私はいつも黒い服を着ます。",
+      "kana": "わたしはいつもくろいふくをきます。",
+      "ruby": "私《わたし》はいつも黒《くろ》い服《ふく》を着《き》ます。",
+      "zh": "我平常都穿黑色的衣服。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-kuroi",
+        "v-fuku",
+        "v-kiru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-30/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-akai",
+    "word": "赤い",
+    "reading": "あかい",
+    "ruby": "赤《あか》い",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "紅色的",
+    "nuance": "常用來形容鮮明亮眼的服飾顏色（如「赤いシャツ」）。",
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-30/beg_vocab_v-akai.mp3",
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "赤いシャツを着ますか。とてもかわいいですよ。",
+      "kana": "あかいシャツをきますか。とてもかわいいですよ。",
+      "ruby": "赤《あか》いシャツを着《き》ますか。とてもかわいいですよ。",
+      "zh": "你要穿紅色襯衫嗎？非常可愛喔！",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-akai",
+        "v-kiru",
+        "v-kawaii"
+      ],
+      "grammarIds": [
+        "g-yo"
+      ],
+      "audioPath": "data/audio/2026-12-30/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-onaji",
+    "word": "同じ",
+    "reading": "おなじ",
+    "ruby": "同《おな》じ",
+    "pos": "連體詞・な形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "相同的、一樣的",
+    "nuance": "直接接名詞時不加「な」（如「同じ服」），句尾說「同じです」。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-30/beg_vocab_v-onaji.mp3",
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "この黒いコートは姉のと同じです。",
+      "kana": "このくろいコートはあねのとおなじです。",
+      "ruby": "この黒《くろ》いコートは姉《あね》のと同《おな》じです。",
+      "zh": "這件黑色大衣和我姊姊的一樣。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-kuroi",
+        "v-onaji"
+      ],
+      "grammarIds": [
+        "g-to-onaji"
+      ],
+      "audioPath": "data/audio/2026-12-30/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-jibun",
+    "word": "自分",
+    "reading": "じぶん",
+    "ruby": "自分《じぶん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "自己",
+    "nuance": "可用「自分で」（自己親手）或「自分の好きな～」（自己喜歡的……）來表達主見。",
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-30/beg_vocab_v-jibun.mp3",
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "自分でどんな服を選びますか。",
+      "kana": "じぶんでどんなふくをえらびますか。",
+      "ruby": "自分《じぶん》でどんな服《ふく》を選《えら》びますか。",
+      "zh": "你平常會自己挑選什麼樣的衣服呢？",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-jibun",
+        "v-fuku"
+      ],
+      "grammarIds": [
+        "g-donna-meishi"
+      ],
+      "audioPath": "data/audio/2026-12-30/beg_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-wakaru",
+    "word": "分かる",
+    "reading": "わかる",
+    "ruby": "分《わ》かる",
+    "pos": "五段動詞",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "理解、懂、有同感",
+    "nuance": "除了「聽懂」，在社群聊天時說「分かります！」也常用來表示「我懂！很有同感」。",
+    "exampleIds": [
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-30/beg_vocab_v-wakaru.mp3",
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E07",
+      "ja": "その話がよく分かります。私もあなたと同じです。",
+      "kana": "そのはなしがよくわかります。わたしもあなたとおなじです。",
+      "ruby": "その話《はなし》がよく分《わ》かります。私《わたし》もあなたと同《おな》じです。",
+      "zh": "我很能理解那番話。我也和你一樣。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-wakaru",
+        "v-onaji"
+      ],
+      "grammarIds": [
+        "g-to-onaji"
+      ],
+      "audioPath": "data/audio/2026-12-30/beg_example_E07.mp3"
+    }
+  },
+  {
+    "id": "v-kawaii",
+    "word": "かわいい",
+    "reading": "かわいい",
+    "ruby": "かわいい",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "可愛的、好看的",
+    "nuance": "日語日常稱讚他人穿搭、飾品或風格時極為常用的讚美語。",
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-30/beg_vocab_v-kawaii.mp3",
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "赤いシャツを着ますか。とてもかわいいですよ。",
+      "kana": "あかいシャツをきますか。とてもかわいいですよ。",
+      "ruby": "赤《あか》いシャツを着《き》ますか。とてもかわいいですよ。",
+      "zh": "你要穿紅色襯衫嗎？非常可愛喔！",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-akai",
+        "v-kiru",
+        "v-kawaii"
+      ],
+      "grammarIds": [
+        "g-yo"
+      ],
+      "audioPath": "data/audio/2026-12-30/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-niau",
+    "word": "似合う",
+    "reading": "にあう",
+    "ruby": "似合《にあ》う",
+    "pos": "動詞（Ⅰ）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "適合、相稱、穿起來好看",
+    "nuance": "稱讚朋友穿搭時非常實用，常說「すごく似合いますね」（超適合你的）。對象用助詞「に」標示。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-30/vocab_v-niau.mp3",
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "そのジャケット、すごく似合いますね。とてもおしゃれです。",
+      "kana": "そのジャケット、すごくにあいますね。とてもおしゃれです。",
+      "ruby": "そのジャケット、すごく似合《にあ》いますね。とてもおしゃれです。",
+      "zh": "那件外套超適合你的呢，非常時尚喔。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-niau"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-30/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-kinisuru",
+    "word": "気にする",
+    "reading": "きにする",
+    "ruby": "気《き》にする",
+    "pos": "慣用表現（Ⅲ）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "在意、掛心、介意",
+    "nuance": "常與「人の目（別人的眼光）」或「周り（周圍）」連用，表示主觀上放在心上並感到擔心。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-30/vocab_v-kinisuru.mp3",
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "私は周りの目を気にして、いつも黒い服を買ってしまいます。",
+      "kana": "わたしはまわりのめをきにして、いつもくろいふくをかってしまいます。",
+      "ruby": "私《わたし》は周《まわ》りの目《め》を気《き》にして、いつも黒《くろ》い服《ふく》を買《か》ってしまいます。",
+      "zh": "我因為在意旁人的眼光，總是忍不住買黑色的衣服。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-mawari",
+        "v-kinisuru",
+        "v-fuku"
+      ],
+      "grammarIds": [
+        "g-teshimau"
+      ],
+      "audioPath": "data/audio/2026-12-30/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-mawari",
+    "word": "周り",
+    "reading": "まわり",
+    "ruby": "周《まわ》り",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "周圍、身邊的人",
+    "nuance": "除了指空間上的四周，也常引申指「周遭的人、旁人」，如「周りの目（旁人的眼光）」。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2026-12-30/vocab_v-mawari.mp3",
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "私は周りの目を気にして、いつも黒い服を買ってしまいます。",
+      "kana": "わたしはまわりのめをきにして、いつもくろいふくをかってしまいます。",
+      "ruby": "私《わたし》は周《まわ》りの目《め》を気《き》にして、いつも黒《くろ》い服《ふく》を買《か》ってしまいます。",
+      "zh": "我因為在意旁人的眼光，總是忍不住買黑色的衣服。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-mawari",
+        "v-kinisuru",
+        "v-fuku"
+      ],
+      "grammarIds": [
+        "g-teshimau"
+      ],
+      "audioPath": "data/audio/2026-12-30/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-yuuki",
+    "word": "勇気",
+    "reading": "ゆうき",
+    "ruby": "勇気《ゆうき》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "勇氣",
+    "nuance": "常用搭配有「勇気が出る（鼓起勇氣）」、「勇気をもらう（獲得勇氣）」，在社群留言中很常見。",
+    "exampleIds": [
+      "E04"
+    ],
+    "audioPath": "data/audio/2026-12-30/vocab_v-yuuki.mp3",
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "ネットの投稿を見て、勇気をもらった人が多いらしいですよ。",
+      "kana": "ネットのとうこうをみて、ゆうきをもらったひとがおおいらしいですよ。",
+      "ruby": "ネットの投稿《とうこう》を見《み》て、勇気《ゆうき》をもらった人《ひと》が多《おお》いらしいですよ。",
+      "zh": "聽說有很多人看了網路上的貼文後，都獲得了勇氣喔。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-yuuki"
+      ],
+      "grammarIds": [
+        "g-rashii"
+      ],
+      "audioPath": "data/audio/2026-12-30/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-kibun",
+    "word": "気分",
+    "reading": "きぶん",
+    "ruby": "気分《きぶん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "心情、情緒、身體感覺",
+    "nuance": "常用於「気分がいい（心情好／身體舒服）」、「気分が明るくなる（心情變開朗）」。",
+    "exampleIds": [
+      "E01",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-30/vocab_v-kibun.mp3",
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "好きな服を着ると、気分がとても明るくなります。",
+      "kana": "すきなふくをきると、きぶんがとてもあかるくなります。",
+      "ruby": "好《す》きな服《ふく》を着《き》ると、気分《きぶん》がとても明《あか》るくなります。",
+      "zh": "穿上喜歡的衣服，心情就會變得非常開朗。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-fuku",
+        "v-kiru",
+        "v-kibun"
+      ],
+      "grammarIds": [
+        "g-kunaru-ninaru"
+      ],
+      "audioPath": "data/audio/2026-12-30/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-baai",
+    "word": "場合",
+    "reading": "ばあい",
+    "ruby": "場合《ばあい》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "場合、情況",
+    "nuance": "討論穿搭禮儀（TPO）時常用，如「仕事の場合（工作場合）」、「場合によっては（視情況而定）」。",
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-30/vocab_v-baai.mp3",
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "仕事や結婚式などの場合は、きれいな服を選びます。",
+      "kana": "しごとやけっこんしきなどのばあいは、きれいなふくをえらびます。",
+      "ruby": "仕事《しごと》や結婚式《けっこんしき》などの場合《ばあい》は、きれいな服《ふく》を選《えら》びます。",
+      "zh": "在工作或婚禮等場合，我會挑選端莊好看的衣服。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-baai",
+        "v-fuku"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2026-12-30/example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-hitome",
+    "word": "人目",
+    "reading": "ひとめ",
+    "ruby": "人目《ひとめ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "他人的眼光、眾人的視線",
+    "nuance": "常與「気にする」「避ける」搭配，如「人目を気にする」（在意別人眼光），是理解日本社會群體意識的關鍵詞。",
+    "exampleIds": [
+      "E01",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-30/adv_vocab_v-hitome.mp3",
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "人目を気にするからといって、自分の好きな色をあきらめる必要はないと思います。",
+      "kana": "ひとめをきにするからといって、じぶんのすきないろをあきらめるひつようはないとおもいます。",
+      "ruby": "人目《ひとめ》を気《き》にするからといって、自分《じぶん》の好《す》きな色《いろ》をあきらめる必要《ひつよう》はないと思《おも》います。",
+      "zh": "我覺得雖說會在意他人眼光，但也沒必要因此放棄自己喜歡的顏色。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-hitome",
+        "v-kinisuru"
+      ],
+      "grammarIds": [
+        "g-kara-to-itte"
+      ],
+      "audioPath": "data/audio/2026-12-30/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-bunan",
+    "word": "無難",
+    "reading": "ぶなん",
+    "ruby": "無難《ぶなん》",
+    "pos": "な形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "安全牌的、保守穩妥的、不易出錯的",
+    "nuance": "形容選擇保險、沒有風險但較缺乏個性的方案或穿搭，如「無難な色」「無難な選択」。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-30/adv_vocab_v-bunan.mp3",
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "以前は個性を出すというより、無難な服装で周囲に合わせることばかり考えていました。",
+      "kana": "いぜんはこせいをだすというより、ぶなんなふくそうでしゅういにあわせることばかりかんがえていました。",
+      "ruby": "以前《いぜん》は個性《こせい》を出《だ》すというより、無難《ぶなん》な服装《ふくそう》で周囲《しゅうい》に合《あ》わせることばかり考《かんが》えていました。",
+      "zh": "以前與其說是展現個性，不如說滿腦子想的都是穿得安全保守、配合身邊的人。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-bunan",
+        "v-fukusou"
+      ],
+      "grammarIds": [
+        "g-to-iu-yori"
+      ],
+      "audioPath": "data/audio/2026-12-30/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-medatsu",
+    "word": "目立つ",
+    "reading": "めだつ",
+    "ruby": "目立《めだ》つ",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "顯眼、引人注目",
+    "nuance": "五段自動詞。可指正面「亮眼突出」，在重視和諧的日本文化語境下也常帶有「太招搖、格格不入」的微妙顧慮。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-30/adv_vocab_v-medatsu.mp3",
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "派手な色は目立つからといって、最初から避ける必要はありません。試着してみると意外とよく似合うこともあります。",
+      "kana": "はでないろはめだつからといって、さいしょからさけるひつようはありません。しちゃくしてみるといがいとよくにあうこともあります。",
+      "ruby": "派手《はで》な色《いろ》は目立《めだ》つからといって、最初《さいしょ》から避《さ》ける必要《ひつよう》はありません。試着《しちゃく》してみると意外《いがい》とよく似合《にあ》うこともあります。",
+      "zh": "雖說鮮豔的顏色比較顯眼，但也沒必要一開始就排斥。試穿看看，有時會意外地很適合自己。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-medatsu",
+        "v-niau"
+      ],
+      "grammarIds": [
+        "g-kara-to-itte"
+      ],
+      "audioPath": "data/audio/2026-12-30/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-hyouka",
+    "word": "評価",
+    "reading": "ひょうか",
+    "ruby": "評価《ひょうか》",
+    "pos": "名詞・サ變動詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "評價",
+    "nuance": "可用於人際、職場或網路評論，如「周囲の評価」（旁人的評價）、「評価が高い」（評價高）。",
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2026-12-30/adv_vocab_v-hyouka.mp3",
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "他人からの評価を気にするというより、自分が心地よく過ごせるかどうかを大切にしたいです。",
+      "kana": "たにんからのひょうかをきにするというより、じぶんがここちよくすごせるかどうかをたいせつにしたいです。",
+      "ruby": "他人《たにん》からの評価《ひょうか》を気《き》にするというより、自分《じぶん》が心地《ここち》よく過《す》ごせるかどうかを大切《たいせつ》にしたいです。",
+      "zh": "與其說在意別人的評價，不如說我更想重視自己能否感到自在舒適。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-hyouka",
+        "v-kinisuru"
+      ],
+      "grammarIds": [
+        "g-to-iu-yori"
+      ],
+      "audioPath": "data/audio/2026-12-30/adv_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-fukusou",
+    "word": "服装",
+    "reading": "ふくそう",
+    "ruby": "服装《ふくそう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "服裝、穿著打扮",
+    "nuance": "比「服」更偏整體穿著與場合規範，常用於「服装に気をつける」「フォーマルな服装」。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2026-12-30/adv_vocab_v-fukusou.mp3",
+    "dates": [
+      "2026-12-30"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "以前は個性を出すというより、無難な服装で周囲に合わせることばかり考えていました。",
+      "kana": "いぜんはこせいをだすというより、ぶなんなふくそうでしゅういにあわせることばかりかんがえていました。",
+      "ruby": "以前《いぜん》は個性《こせい》を出《だ》すというより、無難《ぶなん》な服装《ふくそう》で周囲《しゅうい》に合《あ》わせることばかり考《かんが》えていました。",
+      "zh": "以前與其說是展現個性，不如說滿腦子想的都是穿得安全保守、配合身邊的人。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-bunan",
+        "v-fukusou"
+      ],
+      "grammarIds": [
+        "g-to-iu-yori"
+      ],
+      "audioPath": "data/audio/2026-12-30/adv_example_E02.mp3"
+    }
   }
 ];

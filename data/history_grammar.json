@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-27T22:37:25+08:00",
+  "updatedAt": "2026-12-28T14:07:39+08:00",
   "entries": [
     {
       "pattern": "～ことになった",
@@ -981,6 +981,78 @@
       "lastDate": "2026-12-29",
       "dates": [
         "2026-12-29"
+      ]
+    },
+    {
+      "pattern": "どんな＋名詞",
+      "patternKey": "どんな＋名詞",
+      "firstDate": "2026-12-30",
+      "lastDate": "2026-12-30",
+      "dates": [
+        "2026-12-30"
+      ]
+    },
+    {
+      "pattern": "～と同じです",
+      "patternKey": "と同じです",
+      "firstDate": "2026-12-30",
+      "lastDate": "2026-12-30",
+      "dates": [
+        "2026-12-30"
+      ]
+    },
+    {
+      "pattern": "～よ",
+      "patternKey": "よ",
+      "firstDate": "2026-12-30",
+      "lastDate": "2026-12-30",
+      "dates": [
+        "2026-12-30"
+      ]
+    },
+    {
+      "pattern": "～らしい",
+      "patternKey": "らしい",
+      "firstDate": "2026-12-30",
+      "lastDate": "2026-12-30",
+      "dates": [
+        "2026-12-30"
+      ]
+    },
+    {
+      "pattern": "～てしまう",
+      "patternKey": "てしまう",
+      "firstDate": "2026-12-30",
+      "lastDate": "2026-12-30",
+      "dates": [
+        "2026-12-30"
+      ]
+    },
+    {
+      "pattern": "～くなる／～になる",
+      "patternKey": "くなる／になる",
+      "firstDate": "2026-12-30",
+      "lastDate": "2026-12-30",
+      "dates": [
+        "2026-12-30"
+      ]
+    },
+    {
+      "pattern": "～からといって",
+      "patternKey": "からといって",
+      "firstDate": "2026-12-30",
+      "lastDate": "2026-12-30",
+      "dates": [
+        "2026-12-30"
+      ]
+    },
+    {
+      "pattern": "～というより",
+      "patternKey": "というより",
+      "firstDate": "2026-12-30",
+      "lastDate": "2026-12-30",
+      "dates": [
+        "2026-12-30"
       ]
     }
   ]
