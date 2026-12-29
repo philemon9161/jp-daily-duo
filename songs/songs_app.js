@@ -568,7 +568,7 @@
           '<div class="sync-row">' +
             '<span class="sync-label">動態歌詞對時：</span>' +
             '<label class="btn-secondary btn-sm file-import-btn">' +
-              '<input type="file" id="input-lrc-file" accept=".lrc,.txt,text/plain" hidden>' +
+              '<input type="file" id="input-lrc-file" hidden>' +
               '<span>匯入 .lrc 檔案</span>' +
             '</label>' +
             '<button type="button" id="btn-toggle-lrc-paste" class="btn-ghost btn-sm">' + (state.lrcPasteOpen ? '收合貼上區' : '直接貼上 LRC 文字') + '</button>' +
