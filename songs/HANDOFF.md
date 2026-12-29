@@ -1,7 +1,7 @@
 # 歌謠日語（`songs/`）開發交接文件
 
 > 本文件供新對話快速接續開發與維護「日々日本語・歌謠日語（5～7 天日文歌學習帖）」子模組使用。  
-> 最後更新：2026-12-29｜目前 `main` 分支最新推送 Commit：`07098d6`
+> 最後更新：2026-12-29 18:22｜目前 `main` 分支最新推送：包含 7 天均衡制空白範本與 `faster-whisper` 標準對時 SOP
 
 ---
 
@@ -58,7 +58,7 @@ songs/
   2. **〈シャボン玉〉**（N5，預設 YouTube：`Dtq9JwpxYTg`，備選：`qE2_WRskjB4`、`Laz2F709Jc0`）
   3. **〈仰げば尊し〉**（N3，預設 YouTube：`TN6U4FrzrwA`，備選：`_sEsNJz4uLo`、`9qTSSPgxeJE`）— 已加入「古語 vs 現代日語」專屬文法對照卡（如 `尊し→尊い`、`疾し→早い`、`睦みし→睦んだ`、`別るる→別れる`、`〜ぞなき→〜がない`）。
 * **每日份量**：每個 `learn` 日含 **5～6 個生字、3～4 條文法**，每條皆附日常例句（含 `ruby` 振假名與繁體中文翻譯）。
-* **空白 JSON 範本**：歌曲庫提供「**下載空白 JSON 範本**」按鈕（`jp_song_template.json`），內含 `_aiPromptHint` 提示詞，可直接貼給 AI 將任何日文歌轉成 5～7 天同格式 JSON（每日 5～8 生字、3～5 文法、含例句與 `ttsText`）。
+* **空白 JSON 範本**：歌曲庫提供「**下載空白 JSON 範本**」按鈕（`jp_song_template.json`），內含已升級之 7 天均衡制 `_aiPromptHint` 提示詞（Day 1–5 均分 4～7 句、Day 6 精選 8～10 句、Day 7 全曲挑戰；每日 5～8 生字、3～5 文法、含日常例句與 `ttsText`），可直接貼給免費 AI 網頁版轉換任何日文歌。
 
 ### B. 分日學習教室與單卡翻頁體驗
 * 頂部拆成三步驟分頁（避免手機長捲幕）：**`① 歌詞與播放`** → **`② 單字翻頁`** → **`③ 文法翻頁`**。
@@ -69,7 +69,7 @@ songs/
 * **本機音檔模式（MP3 / M4A）**：使用 `URL.createObjectURL` 僅於記憶體暫播，**徹底 0 廣告**且毫秒級精準單句暫停，可隨時切回 YouTube。
 * **自然日語朗讀**：以 `edge-tts`（`ja-JP-NanamiNeural`）預產 161 個 MP3；歌詞皆以 `ttsText` 假名停頓稿發音（避免古語漢字如「疾し」「年月」誤讀）。本機匯入曲則自動退回最佳化 Web Speech API。
 * **三層對時工具**（全存於 IndexedDB，匯出單曲 JSON 時自動合併寫入）：
-  1. **匯入 `.lrc` 動態歌詞**（支援選檔或直接貼上文字，自動解析 `[mm:ss.xx]` 與間奏空白行）。
+  1. **匯入 `.lrc` 動態歌詞**（支援選檔或直接貼上文字，自動解析 `[mm:ss.xx]` 與間奏空白行；已於 `bd2d03a` 移除 `#input-lrc-file` 的 `accept` 過濾，解決 iPhone／Android／Google Drive 反灰無法點選 `.lrc` 問題）。
   2. **一鍵對齊前奏**（聽到第 1 句開唱點一下自動平移全曲，附 `±0.5s / ±1s` 微調）。
   3. **單句抓秒校準**（開啟後每句出現「設為起點／設為終點」即時抓秒）。
 * **Colab GPU 強制對齊**：3 首示範曲皆已透過 Google Colab 免費 T4 GPU 執行 `stable-ts`（Whisper `medium`）強制對齊並回寫 `songs/songs_data.js` 與 `songs/lrc/*.lrc`（Colab VM 已關閉釋放）。
@@ -103,15 +103,35 @@ uv run python songs/build_songs_audio.py
   * 流程：使用者先放入 `<歌名>.txt`（正確官方歌詞，按樂句斷行）並提供 YouTube 連結、天數與難度；產出 `<歌名>.mp3`、`<歌名>.lrc`、`<歌名>.json` 直接存回該資料夾，跨電腦／手機即可從 Google Drive 匯入網頁學習。
 * **音檔擷取**：
   * Google Colab 資料中心 IP 易被 YouTube 擋下載，建議直接於本機透過既有 `yt-dlp`（`C:\Users\gemini\Documents\gemini\YouTube-to-PDF-A-01\.venv\Scripts\yt-dlp.exe`）＋ `ffmpeg` 擷取 192 kbps MP3（10 秒內完成）。
-* **時間軸對齊策略（已於《bliss》實戰驗證）**：
-  * **預設（抒情曲／中板／一般 J-POP，約 20～45 句）**：免開 Colab，直接於對話中將本機 `<歌名>.mp3` 分 4～5 段（每段約 50～60 秒）平行實聽，逐句校出起唱與尾音結束秒數。對輕聲氣音、長尾音、厚重弦樂伴奏與長間奏的精準度遠勝自動對齊，且省去開機等待時間。
-  * **備用（快節奏搖滾／饒舌／60 句以上長曲）**：先將本機 MP3 上傳至 Colab T4 GPU，以 Demucs（`htdemucs`）分離純人聲＋ `stable-ts`（`large-v3`）產出初稿，再由本處實聽抽檢修補。
+  * **403 避坑指令**：若預設 DASH 格式（如 format `251`）因缺少 deno 出現 `HTTP Error 403`，改指定 HLS 串流 `-f "ba[protocol^=m3u8]/b[protocol^=m3u8]"` 即可秒速下載轉檔：
+    ```powershell
+    & "C:\Users\gemini\Documents\gemini\YouTube-to-PDF-A-01\.venv\Scripts\yt-dlp.exe" -f "ba[protocol^=m3u8]/b[protocol^=m3u8]" -x --audio-format mp3 --audio-quality 192K --no-playlist -o "<out>.%(ext)s" "<YouTube_URL>"
+    ```
+* **時間軸對齊策略（全面優化版，適用於全部歌曲）**：
+  * **統一標準流程（本機 `faster-whisper` 字級時間戳 ＋ 實聽尾音確認）**：無論抒情曲、中板或快節奏歌曲，**一律先跑本機已快取之 `faster-whisper`**（位於 `C:\Users\gemini\Documents\gemini\YouTube-to-PDF-A-01\.venv`，模型已快取於 `C:\Users\gemini\.cache\huggingface\hub`，免安裝、免下載、免開 Colab）擷取逐字時間戳（`word_timestamps=True, beam_size=1, cpu_threads=8, local_files_only=True`，3 分鐘歌曲約 1 分鐘完成），逐句錨定精確起唱秒數（±0.1s），再輔以實聽確認長尾音、輕聲氣音與漏辨識段落，徹底避免純人耳分段估秒產生的整體延遲（0.5～1.0s 漂移）。
+    ```powershell
+    & "C:\Users\gemini\Documents\gemini\YouTube-to-PDF-A-01\.venv\Scripts\python.exe" -c "
+    import json
+    from faster_whisper import WhisperModel
+    model = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=8, local_files_only=True)
+    segs, _ = model.transcribe(r'<mp3_path>', language='ja', word_timestamps=True, beam_size=1, vad_filter=False)
+    words = [{'start': round(w.start,2), 'end': round(w.end,2), 'word': w.word} for s in segs for w in (s.words or [])]
+    open(r'<out_words.json>', 'w', encoding='utf-8').write(json.dumps(words, ensure_ascii=False, indent=2))
+    "
+    ```
+  * **備用（極端重節奏伴奏／人聲被樂器掩蓋時）**：可先以本機快取之 `HTDemucs` 或 Colab T4 GPU 分離純人聲後再跑強制對齊。
   * **避坑提醒**：對動態範圍大的歌曲（如主歌氣音輕、副歌高潮大聲），**切勿使用全曲最高音量（如 99th percentile）作為統一 RMS 靜音裁切門檻**，否則會誤砍輕聲起唱（太晚開始）與漸弱尾音（太早結束）。
 * **課程切分原則（方案 B・每日份量均衡）**：
   * 將全曲歌詞依自然樂段**均分至 Day 1～Day N-1**（例如 7 天課程均分至 Day 1–6，每天約 **4～6 句**），**當天學完當天段落就順手完成該段落慢速跟讀**。
   * **避免**在倒數第二天（`practice`）一次塞入全曲 25～30 句跟讀造成疲勞；可將最後一段終曲副歌搭配前段精選難句（合計約 **8～10 句**）分配給 `practice` 日作為重點精練＋待複習字清點，直到最後一天（`weekly_challenge`）再進行全曲跟唱與綜合挑戰。
 * **更新現有歌曲時間軸提醒**：
   * 重新匯入新版 `<歌名>.json` 後，若先前在網頁點過「匯入 `.lrc`」或手動對時，請於「對時與 .lrc 工具」點一下 **「重設時間軸」**，清除 IndexedDB 舊覆寫以套用新版秒數。
+
+* **已完成個人歌曲與分享文件（存於 Google Drive `jp-thru-songs`，絕不進 Git）**：
+  1. **《bliss》**（milet，《葬送的芙莉蓮》特別片尾曲，YouTube：`xqAJprQyTRU`）— `bliss.json`（7 天均衡制：Day 1–5 均分＋Day 6 精選 10 句＋Day 7 全曲挑戰；30 句實聽精校、32 生字、19 文法）、`bliss.mp3`、`bliss.lrc`。
+  2. **《The Story of Us》**（milet，《葬送的芙莉蓮》第 2 期片尾曲，YouTube：`_1NbGbYG4qg`）— `the_story_of_us.json`（7 天均衡制：50 個自然樂句實聽精校、32 生字、20 文法、Day 6 精選 10 句）、`the_story_of_us.mp3`、`the_story_of_us.lrc`。
+  3. **《勇者》**（YOASOBI，《葬送的芙莉蓮》第 1 期片頭曲，YouTube：`OIBODIPC_8Y`）— `yusha.json`（7 天均衡制：52 句經本機 `faster-whisper` 字級時間戳＋實聽尾音精校、32 生字、20 文法、Day 6 精選 10 句）、`yusha.mp3`、`yusha.lrc`。
+  4. **《歌謠日語_使用操作手冊.pdf》**（3 頁 A4，含 Google Drive 共用資料夾教學、跨裝置完整備份還原、第 3 頁零程式 DIY 自製新歌指南；同步備份於 `jp_daily_duo\歌謠日語_使用操作手冊.pdf`）。
 
 ### 未來新歌自動產製 `.lrc`（Colab／本機腳本指令參考）
 * **方式 1：Google Colab 免費 T4 GPU 強制對齊（最精準，免裝本機大套件）**

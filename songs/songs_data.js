@@ -2087,7 +2087,7 @@
      ------------------------------------------------------------------------ */
   function createBlankTemplate() {
     return {
-      _aiPromptHint: '請幫我把以下日文歌曲轉換成完全符合此 JSON 結構的繁體中文學習檔（不需羅馬拼音）。請將歌詞分配至 5～7 天的 days 中（前幾天為 type: "learn"，倒數第二天為 type: "practice"，最後一天為 type: "weekly_challenge"），每個 learn 日必須提供 5～8 個生字與 3～5 條文法，且每個生字與文法都必須附帶 1～2 句日常日文例句（含 ruby 振假名與 zh 翻譯）。若有特殊漢字讀音請在歌詞加上 ttsText 假名讀法。',
+      _aiPromptHint: '請幫我把以下日文歌曲轉換成完全符合此 JSON 結構的繁體中文學習檔（台灣用語、不需羅馬拼音）。排課請採「7 天均衡制」：Day 1～5 為 type: "learn"（將全曲歌詞依自然樂段均分，每天約 4～7 句，過短的和聲或 Oh 請併入主樂句；每個 learn 日必須提供 5～8 個生字與 3～5 條文法，並為每個生字與文法附帶 1～2 句日常實用日文例句，含 ruby 振假名與 zh 翻譯；文言／書面用法請附現代口語對照）、Day 6 為 type: "practice"（不要塞全曲，僅從全曲精選 8～10 句關鍵難句與副歌做慢速跟讀，vocab 與 grammar 留空陣列）、Day 7 為 type: "weekly_challenge"（targetLineIds 列全曲所有句 ID，vocab 與 grammar 留空陣列）。每句歌詞皆須提供準確的 ruby 振假名、zh 翻譯，以及 ttsText 假名朗讀稿（避免特殊漢字讀音誤讀）。',
       schemaVersion: '1.1',
       id: 'local-my-song-01',
       sourceType: 'local_import',
@@ -2097,8 +2097,8 @@
       artist: '歌手名',
       lyricist: '作詞者',
       composer: '作曲者',
-      difficulty: 'N4',
-      totalDays: 6,
+      difficulty: 'N4-N3',
+      totalDays: 7,
       youtubeVideoId: '填入YouTube網址v=後面的11碼ID（可留空之後再貼）',
       youtubeSearchQuery: '歌名 歌手 公式',
       tags: ['J-POP', '本機匯入'],
