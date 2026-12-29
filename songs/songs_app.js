@@ -257,6 +257,17 @@
         reader.onload = function () {
           try {
             const parsed = JSON.parse(String(reader.result || ''));
+            if (parsed && parsed.backupType === 'jp_songs_full_backup') {
+              global.SongsStore.importFullBackup(parsed).then(function (res) {
+                return loadAllData().then(function () {
+                  showToast('已還原完整備份：' + res.songsImported + ' 首歌、' + res.progressMerged + ' 筆進度、' + res.logsAdded + ' 筆挑戰');
+                  render();
+                });
+              }).catch(function (err) {
+                showToast('備份還原失敗：' + (err && err.message ? err.message : '格式錯誤'));
+              });
+              return;
+            }
             global.SongsStore.saveLocalSong(parsed).then(function (saved) {
               return loadAllData().then(function () {
                 showToast('已匯入《' + saved.title + '》（共 ' + saved.totalDays + ' 天課程）');
@@ -1356,6 +1367,22 @@
         '</div>' +
       '</section>';
 
+    const localSongCount = state.songs.filter(function (s) { return s.sourceType !== 'builtin_pd'; }).length;
+    html +=
+      '<section class="section-block">' +
+        '<h2 class="section-title">雲端備份與跨裝置還原（Google Drive）</h2>' +
+        '<div class="empty-card">' +
+          '<p style="margin-bottom:10px;">一鍵打包目前 <strong>' + localSongCount + ' 首已匯入歌曲</strong>＋全部學習進度、待複習單字與挑戰紀錄成 JSON，存到自己的 Google Drive；換手機或電腦時匯入即可完整還原（智慧合併，不誤刪既有紀錄；MP3 音檔請直接從 Google Drive 載入）。</p>' +
+          '<div class="hero-actions">' +
+            '<button type="button" id="btn-export-backup" class="btn-primary">匯出完整備份（JSON）</button>' +
+            '<label class="btn-secondary file-import-btn">' +
+              '<input type="file" id="import-backup-input" accept=".json,application/json" hidden>' +
+              '<span>匯入完整備份（JSON）</span>' +
+            '</label>' +
+          '</div>' +
+        '</div>' +
+      '</section>';
+
     html += '<section class="section-block"><h2 class="section-title">待複習單字清單（' + reviewItems.length + '）</h2>';
     if (reviewItems.length === 0) {
       html += '<div class="empty-card"><p>目前沒有待複習單字，繼續保持！</p></div>';
@@ -1398,6 +1425,43 @@
     html += '</section>';
 
     root.innerHTML = html;
+
+    const exportBackupBtn = root.querySelector('#btn-export-backup');
+    if (exportBackupBtn) {
+      exportBackupBtn.addEventListener('click', function () {
+        global.SongsStore.downloadFullBackup().then(function (payload) {
+          showToast('已匯出完整備份（' + payload.localSongs.length + ' 首本機歌曲、' + payload.progress.length + ' 筆進度）');
+        }).catch(function () {
+          showToast('匯出備份失敗，請稍後再試。');
+        });
+      });
+    }
+
+    const importBackupInput = root.querySelector('#import-backup-input');
+    if (importBackupInput) {
+      importBackupInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            global.SongsStore.importFullBackup(parsed).then(function (res) {
+              return loadAllData().then(function () {
+                showToast('已還原完整備份：' + res.songsImported + ' 首歌、' + res.progressMerged + ' 筆進度、' + res.logsAdded + ' 筆挑戰');
+                render();
+              });
+            }).catch(function (err) {
+              showToast('備份還原失敗：' + (err && err.message ? err.message : '格式錯誤'));
+            });
+          } catch (_) {
+            showToast('JSON 解析失敗，請確認檔案格式正確。');
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+        e.target.value = '';
+      });
+    }
 
     root.querySelectorAll('[data-tts]').forEach(function (btn) {
       btn.addEventListener('click', function () {

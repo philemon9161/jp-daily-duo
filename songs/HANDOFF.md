@@ -1,0 +1,142 @@
+# 歌謠日語（`songs/`）開發交接文件
+
+> 本文件供新對話快速接續開發與維護「日々日本語・歌謠日語（5～7 天日文歌學習帖）」子模組使用。  
+> 最後更新：2026-12-29｜目前 `main` 分支最新推送 Commit：`07098d6`
+
+---
+
+## 1. 專案總覽與網址
+
+* **定位**：`jp_daily_duo`（日々日本語）下的獨立純 HTML/JS 子網站（比照 `kana/` 架構），承襲和紙藍染教材風格。
+* **GitHub Repo**：`https://github.com/philemon9161/jp-daily-duo`（`main` 分支）
+* **線上測試網址（GitHub Pages）**：
+  * 歌謠日語直達頁：https://philemon9161.github.io/jp-daily-duo/songs/
+  * 日々日本語主站（頂部工具列「歌 ↗」與桌機導覽列「歌謠日語 ↗」皆可進入）：https://philemon9161.github.io/jp-daily-duo/
+* **版權隔離設計**：
+  * GitHub 公開 Repo **僅含程式碼與 3 首公有領域示範曲**（詞曲皆已進入公有領域，音檔為自產神經網路朗讀 MP3，歌曲旋律採 YouTube 官方嵌入）。
+  * 個人有版權之 J-POP / 動漫歌曲透過網頁「**匯入本機歌曲 JSON**」、「**載入本機音檔 (MP3/M4A)**」與「**匯入 `.lrc`**」只存於本機瀏覽器 **IndexedDB**／記憶體，絕不上傳 GitHub。
+  * `.gitignore` 已忽略 `songs/local_songs/` 內的 `*.json`、`*.lrc`、`*.mp3`、`*.m4a`、`*.wav`。
+
+---
+
+## 2. 檔案結構總覽
+
+```text
+songs/
+├── index.html                # 主頁（含 YouTube 相容 CSP、假名／字體切換、桌機與手機四分頁導覽）
+├── songs.css                 # 和紙藍染風格樣式表（含三步驟分頁、單卡滑動翻頁、對時面板）
+├── songs_data.js             # 3 首公有領域示範曲教材資料（含 Colab 強制對齊時間軸）＋ 空白 JSON 範本產生器
+├── songs_audio_manifest.js   # 161 個自然女聲朗讀 MP3 對照表（由 build_songs_audio.py 自動產生）
+├── songs_store.js            # IndexedDB 儲存引擎（songs / progress / challengeLogs）、LRC 解析對時、JSON 匯入匯出
+├── songs_player.js           # 雙軌播放器（本機 MP3/M4A 零廣告模式 ＋ YouTube IFrame 模式）＋ 神經網路 MP3 朗讀
+├── songs_challenge.js        # 每週挑戰引擎（單字配對挑戰計時＋Combo＋錯題回流、例句填空四選一）
+├── songs_app.js              # 主控制器與四視圖（歌曲庫、分日學習教室、每週挑戰、紀錄與複習）
+├── build_songs_audio.py      # edge-tts (ja-JP-NanamiNeural) 批次產製朗讀 MP3 腳本
+├── make_lrc.py               # 本機音檔自動產 .lrc 小工具（支援 whisper 偵測或零套件 ffmpeg 模式）
+├── colab_align_lrc.py        # Google Colab T4 GPU（stable-ts Forced Alignment）一鍵強制對齊腳本
+├── audio/nanami/*.mp3        # 161 個已產製之自然女聲朗讀 MP3（總計約 2.88 MB）
+├── lrc/                      # 3 首示範曲經 Colab GPU 強制對齊後之標準 .lrc 檔
+│   ├── pd-akatombo.lrc
+│   ├── pd-shabondama.lrc
+│   └── pd-aogeba.lrc
+├── local_songs/README.txt    # 本機個人歌曲素材放置區說明（實檔受 .gitignore 保護）
+└── HANDOFF.md                # 本交接文件
+```
+
+另已修改之主站檔案：
+* `index.html`：於頂部工具列與桌機導覽列新增「歌謠日語 ↗」入口連結。
+* `.gitignore`：新增 `songs/local_songs/*.{json,lrc,mp3,m4a,wav}` 忽略規則。
+
+---
+
+## 3. 已完成之核心功能與設計規格
+
+### A. 教材內容與 JSON 規格（`schemaVersion: "1.1"`）
+* **不加羅馬拼音**，全面使用 `<ruby>` 振假名（可一鍵開關）。
+* **內建 3 首公有領域示範曲**（各 5 天課程，前 3 天為 `learn`、Day 4 為 `practice`、Day 5 為 `weekly_challenge`）：
+  1. **〈赤とんぼ〉**（N4，預設 YouTube：`1D-g_3oJ35s`，備選：`Ld4e1dw0bWI`、`UDdCSDOWWXU`）
+  2. **〈シャボン玉〉**（N5，預設 YouTube：`Dtq9JwpxYTg`，備選：`qE2_WRskjB4`、`Laz2F709Jc0`）
+  3. **〈仰げば尊し〉**（N3，預設 YouTube：`TN6U4FrzrwA`，備選：`_sEsNJz4uLo`、`9qTSSPgxeJE`）— 已加入「古語 vs 現代日語」專屬文法對照卡（如 `尊し→尊い`、`疾し→早い`、`睦みし→睦んだ`、`別るる→別れる`、`〜ぞなき→〜がない`）。
+* **每日份量**：每個 `learn` 日含 **5～6 個生字、3～4 條文法**，每條皆附日常例句（含 `ruby` 振假名與繁體中文翻譯）。
+* **空白 JSON 範本**：歌曲庫提供「**下載空白 JSON 範本**」按鈕（`jp_song_template.json`），內含 `_aiPromptHint` 提示詞，可直接貼給 AI 將任何日文歌轉成 5～7 天同格式 JSON（每日 5～8 生字、3～5 文法、含例句與 `ttsText`）。
+
+### B. 分日學習教室與單卡翻頁體驗
+* 頂部拆成三步驟分頁（避免手機長捲幕）：**`① 歌詞與播放`** → **`② 單字翻頁`** → **`③ 文法翻頁`**。
+* 單字卡與文法卡皆採**單卡聚焦＋手機左右滑動（Touch Swipe）翻頁**，附進度條與圓點導覽；單字卡提供 **`閃卡遮罩：ON/OFF`** 自我測驗模式。
+
+### C. 雙軌播放器、自然語音朗讀與三層對時
+* **YouTube 嵌入模式**：已修正換日重繪時 iframe 失效問題；支援 `0.75x / 0.85x / 1.0x / 1.15x` 調速、**`單句自動停：ON/OFF`**（預設 ON，唱完該句自動暫停）、A-B 段落循環、短廣告長度防呆，以及 3 首示範曲各 3 個推薦版本一鍵切換。
+* **本機音檔模式（MP3 / M4A）**：使用 `URL.createObjectURL` 僅於記憶體暫播，**徹底 0 廣告**且毫秒級精準單句暫停，可隨時切回 YouTube。
+* **自然日語朗讀**：以 `edge-tts`（`ja-JP-NanamiNeural`）預產 161 個 MP3；歌詞皆以 `ttsText` 假名停頓稿發音（避免古語漢字如「疾し」「年月」誤讀）。本機匯入曲則自動退回最佳化 Web Speech API。
+* **三層對時工具**（全存於 IndexedDB，匯出單曲 JSON 時自動合併寫入）：
+  1. **匯入 `.lrc` 動態歌詞**（支援選檔或直接貼上文字，自動解析 `[mm:ss.xx]` 與間奏空白行）。
+  2. **一鍵對齊前奏**（聽到第 1 句開唱點一下自動平移全曲，附 `±0.5s / ±1s` 微調）。
+  3. **單句抓秒校準**（開啟後每句出現「設為起點／設為終點」即時抓秒）。
+* **Colab GPU 強制對齊**：3 首示範曲皆已透過 Google Colab 免費 T4 GPU 執行 `stable-ts`（Whisper `medium`）強制對齊並回寫 `songs/songs_data.js` 與 `songs/lrc/*.lrc`（Colab VM 已關閉釋放）。
+
+* **全站完整備份與智慧合併還原**（位於「紀錄與複習」頁）：
+  * `exportFullBackup()` / `downloadFullBackup()`：一鍵打包所有已匯入本機歌曲（`localSongs`）、各曲學習進度（`progress`）與挑戰歷史（`challengeLogs`）為 `jp_songs_backup_YYYYMMDD.json`，供使用者存至個人 Google Drive。
+  * `importFullBackup(raw)`：跨裝置還原時自動智慧合併（聯集已完成天數與單字標記、依時間保留最新對時覆寫、自動去重挑戰紀錄），且在歌曲庫誤選備份檔時亦會自動識別並還原。
+
+---
+
+## 4. 常用指令速查
+
+### 本機預覽與測試
+```powershell
+# 啟動本機預覽伺服器（開啟 http://localhost:8765/songs/）
+uv run python -m http.server 8765
+
+# 執行既有自動化測試（目前 38 項全數通過）
+uv run python -m unittest discover -s tests -v
+```
+
+### 更新內建示範曲朗讀 MP3
+```powershell
+uv run python songs/build_songs_audio.py
+```
+
+### 個人新歌製作標準 SOP（實戰驗證版）
+* **素材與產出存放位置（不進 Git）**：
+  * 使用者 Google Drive 共用資料夾捷徑：`G:\我的雲端硬碟\jp-thru-songs.lnk`
+  * Windows 實際解析路徑：`G:\.shortcut-targets-by-id\1DjP1XgzZMObNnIF3NcrxbFMIHAhPsRt-\jp-thru-songs\`
+  * 流程：使用者先放入 `<歌名>.txt`（正確官方歌詞，按樂句斷行）並提供 YouTube 連結、天數與難度；產出 `<歌名>.mp3`、`<歌名>.lrc`、`<歌名>.json` 直接存回該資料夾，跨電腦／手機即可從 Google Drive 匯入網頁學習。
+* **音檔擷取**：
+  * Google Colab 資料中心 IP 易被 YouTube 擋下載，建議直接於本機透過既有 `yt-dlp`（`C:\Users\gemini\Documents\gemini\YouTube-to-PDF-A-01\.venv\Scripts\yt-dlp.exe`）＋ `ffmpeg` 擷取 192 kbps MP3（10 秒內完成）。
+* **時間軸對齊策略（已於《bliss》實戰驗證）**：
+  * **預設（抒情曲／中板／一般 J-POP，約 20～45 句）**：免開 Colab，直接於對話中將本機 `<歌名>.mp3` 分 4～5 段（每段約 50～60 秒）平行實聽，逐句校出起唱與尾音結束秒數。對輕聲氣音、長尾音、厚重弦樂伴奏與長間奏的精準度遠勝自動對齊，且省去開機等待時間。
+  * **備用（快節奏搖滾／饒舌／60 句以上長曲）**：先將本機 MP3 上傳至 Colab T4 GPU，以 Demucs（`htdemucs`）分離純人聲＋ `stable-ts`（`large-v3`）產出初稿，再由本處實聽抽檢修補。
+  * **避坑提醒**：對動態範圍大的歌曲（如主歌氣音輕、副歌高潮大聲），**切勿使用全曲最高音量（如 99th percentile）作為統一 RMS 靜音裁切門檻**，否則會誤砍輕聲起唱（太晚開始）與漸弱尾音（太早結束）。
+* **課程切分原則（方案 B・每日份量均衡）**：
+  * 將全曲歌詞依自然樂段**均分至 Day 1～Day N-1**（例如 7 天課程均分至 Day 1–6，每天約 **4～6 句**），**當天學完當天段落就順手完成該段落慢速跟讀**。
+  * **避免**在倒數第二天（`practice`）一次塞入全曲 25～30 句跟讀造成疲勞；可將最後一段終曲副歌搭配前段精選難句（合計約 **8～10 句**）分配給 `practice` 日作為重點精練＋待複習字清點，直到最後一天（`weekly_challenge`）再進行全曲跟唱與綜合挑戰。
+* **更新現有歌曲時間軸提醒**：
+  * 重新匯入新版 `<歌名>.json` 後，若先前在網頁點過「匯入 `.lrc`」或手動對時，請於「對時與 .lrc 工具」點一下 **「重設時間軸」**，清除 IndexedDB 舊覆寫以套用新版秒數。
+
+### 未來新歌自動產製 `.lrc`（Colab／本機腳本指令參考）
+* **方式 1：Google Colab 免費 T4 GPU 強制對齊（最精準，免裝本機大套件）**
+  * 使用 `colab-operator` skill，於 Windows PowerShell 透過 WSL2 呼叫：
+    ```powershell
+    wsl -d Ubuntu -- /home/gemini/.local/bin/colab new -s lrc-align --gpu T4
+    wsl -d Ubuntu -- /home/gemini/.local/bin/colab install -s lrc-align stable-ts yt-dlp
+    wsl -d Ubuntu -- /home/gemini/.local/bin/colab upload -s lrc-align /mnt/c/Users/gemini/Documents/gemini/jp_daily_duo/songs/colab_align_lrc.py /content/colab_align_lrc.py
+    # 上傳音檔與歌詞後執行：
+    # python3 /content/colab_align_lrc.py --audio /content/my_song.mp3 --lyrics /content/my_song.txt --out-lrc /content/my_song.lrc
+    # 完成後務必關閉 VM：
+    wsl -d Ubuntu -- /home/gemini/.local/bin/colab stop -s lrc-align
+    ```
+* **方式 2：本機快速產製 `.lrc`**
+  ```powershell
+  uv run python songs/make_lrc.py --audio songs/local_songs/my_song.mp3 --lyrics songs/local_songs/my_song.txt --update-json songs/local_songs/my_song.json
+  ```
+
+---
+
+## 5. 已知注意事項與後續可擴充方向
+
+1. **YouTube Premium 嵌入仍有廣告原因**：Safari ITP 與 Chrome 阻擋第三方 Cookie 會讓 `github.io` 內的 `youtube.com` iframe 無法讀取登入狀態。解法為載入本機音檔（0 廣告），或在電腦 Chrome 針對本站允許第三方 Cookie。
+2. **手機端重設時間軸**：若先前已在手機瀏覽器操作過「前奏對齊」或「單句抓秒」，更新網站後請在「對時與 .lrc 工具」點一下 **「重設時間軸」**，以套用最新 Colab GPU 精準秒數。
+3. **後續可考慮擴充**：
+   * 單句播放結束時增加「+2 秒延播」或「接續播放下一句」快捷按鈕。
+   * 幫 3 首公有領域示範曲透過 `score-to-vocal`（Colab）或鋼琴合成產出無版權完整歌曲 MP3 作為預設零廣告音源。
+   * 針對使用者自選的新日文歌，以「空白 JSON 範本 ＋ Colab `stable-ts` 強制對齊」走一遍完整新歌製作流程。

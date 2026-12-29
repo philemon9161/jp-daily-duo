@@ -404,6 +404,166 @@
     triggerJsonDownload(tpl, 'jp_song_template.json');
   }
 
+  /* ------------------------------------------------------------------------
+     全站完整備份與智慧合併還原（含已匯入歌曲＋學習進度＋挑戰紀錄）
+     ------------------------------------------------------------------------ */
+  function uniqueUnion(arrA, arrB) {
+    const set = {};
+    const out = [];
+    (arrA || []).concat(arrB || []).forEach(function (v) {
+      const k = String(v);
+      if (!set[k]) {
+        set[k] = true;
+        out.push(v);
+      }
+    });
+    return out;
+  }
+
+  function mergeProgressRecords(cur, inc) {
+    const songId = (inc && inc.songId) || (cur && cur.songId);
+    const baseCur = cur ? Object.assign(defaultProgress(songId), cur) : defaultProgress(songId);
+    const baseInc = inc ? Object.assign(defaultProgress(songId), inc) : defaultProgress(songId);
+    const curTs = baseCur.updatedAt || '';
+    const incTs = baseInc.updatedAt || '';
+    const preferInc = !curTs || (incTs && incTs >= curTs);
+
+    const completedDays = uniqueUnion(baseCur.completedDays, baseInc.completedDays)
+      .map(Number)
+      .filter(function (n) { return !isNaN(n) && n > 0; })
+      .sort(function (a, b) { return a - b; });
+
+    return {
+      songId: songId,
+      completedDays: completedDays,
+      knownVocabIds: uniqueUnion(baseCur.knownVocabIds, baseInc.knownVocabIds),
+      reviewVocabIds: uniqueUnion(baseCur.reviewVocabIds, baseInc.reviewVocabIds),
+      completedGrammarIds: uniqueUnion(baseCur.completedGrammarIds, baseInc.completedGrammarIds),
+      checkedTasks: Object.assign({}, baseCur.checkedTasks || {}, baseInc.checkedTasks || {}),
+      customYoutubeId: preferInc
+        ? (baseInc.customYoutubeId || baseCur.customYoutubeId || '')
+        : (baseCur.customYoutubeId || baseInc.customYoutubeId || ''),
+      timeOffsetSec: preferInc
+        ? (Number(baseInc.timeOffsetSec) || 0)
+        : (Number(baseCur.timeOffsetSec) || 0),
+      customTimings: preferInc
+        ? Object.assign({}, baseCur.customTimings || {}, baseInc.customTimings || {})
+        : Object.assign({}, baseInc.customTimings || {}, baseCur.customTimings || {}),
+      updatedAt: (incTs && incTs > curTs) ? incTs : (curTs || new Date().toISOString())
+    };
+  }
+
+  function exportFullBackup() {
+    return Promise.all([
+      getLocalSongs(),
+      getAllProgressMap(),
+      getChallengeLogs()
+    ]).then(function (results) {
+      const localSongs = results[0] || [];
+      const progressMap = results[1] || {};
+      const logs = (results[2] || []).map(function (log) {
+        const copy = Object.assign({}, log);
+        delete copy.id;
+        return copy;
+      });
+      const progressList = Object.keys(progressMap).map(function (k) {
+        return progressMap[k];
+      });
+      return {
+        backupType: 'jp_songs_full_backup',
+        backupVersion: '1.0',
+        exportedAt: new Date().toISOString(),
+        localSongs: localSongs,
+        progress: progressList,
+        challengeLogs: logs
+      };
+    });
+  }
+
+  function downloadFullBackup() {
+    return exportFullBackup().then(function (payload) {
+      const d = new Date();
+      const stamp = d.getFullYear() +
+        String(d.getMonth() + 1).padStart(2, '0') +
+        String(d.getDate()).padStart(2, '0');
+      triggerJsonDownload(payload, 'jp_songs_backup_' + stamp + '.json');
+      return payload;
+    });
+  }
+
+  function importFullBackup(raw) {
+    if (!raw || typeof raw !== 'object' || raw.backupType !== 'jp_songs_full_backup') {
+      return Promise.reject(new Error('這不是有效的「歌謠日語完整備份」JSON 檔案。'));
+    }
+    const incomingSongs = Array.isArray(raw.localSongs) ? raw.localSongs : [];
+    const incomingProgress = Array.isArray(raw.progress) ? raw.progress : [];
+    const incomingLogs = Array.isArray(raw.challengeLogs) ? raw.challengeLogs : [];
+
+    let songsImported = 0;
+    let progressMerged = 0;
+    let logsAdded = 0;
+
+    let chain = Promise.resolve();
+
+    incomingSongs.forEach(function (songObj) {
+      chain = chain.then(function () {
+        return saveLocalSong(songObj).then(function () {
+          songsImported++;
+        });
+      });
+    });
+
+    incomingProgress.forEach(function (progObj) {
+      if (!progObj || !progObj.songId) return;
+      chain = chain.then(function () {
+        return getProgress(progObj.songId).then(function (cur) {
+          const merged = mergeProgressRecords(cur, progObj);
+          return txPromise(STORES.PROGRESS, 'readwrite', function (store) {
+            return store.put(merged);
+          }).then(function () {
+            progressMerged++;
+          });
+        });
+      });
+    });
+
+    chain = chain.then(function () {
+      return getChallengeLogs().then(function (existingLogs) {
+        const seen = {};
+        (existingLogs || []).forEach(function (l) {
+          const fp = [l.mode, l.createdAt, l.accuracy, l.durationSec].join('|');
+          seen[fp] = true;
+        });
+        let logChain = Promise.resolve();
+        incomingLogs.forEach(function (log) {
+          if (!log || typeof log !== 'object') return;
+          const fp = [log.mode, log.createdAt, log.accuracy, log.durationSec].join('|');
+          if (seen[fp]) return;
+          seen[fp] = true;
+          const cleanLog = Object.assign({}, log);
+          delete cleanLog.id;
+          if (!cleanLog.createdAt) cleanLog.createdAt = new Date().toISOString();
+          logChain = logChain.then(function () {
+            return txPromise(STORES.LOGS, 'readwrite', function (store) {
+              return store.add(cleanLog);
+            }).then(function () {
+              logsAdded++;
+            });
+          });
+        });
+        return logChain;
+      });
+    });
+
+    return chain.then(function () {
+      return {
+        songsImported: songsImported,
+        progressMerged: progressMerged,
+        logsAdded: logsAdded
+      };
+    });
+  }
+
   global.SongsStore = {
     extractYouTubeId: extractYouTubeId,
     validateAndNormalizeSong: validateAndNormalizeSong,
@@ -420,6 +580,10 @@
     downloadBlankTemplate: downloadBlankTemplate,
     parseLrc: parseLrc,
     applyLrcToLyrics: applyLrcToLyrics,
-    buildExportSongWithTimings: buildExportSongWithTimings
+    buildExportSongWithTimings: buildExportSongWithTimings,
+    exportFullBackup: exportFullBackup,
+    downloadFullBackup: downloadFullBackup,
+    importFullBackup: importFullBackup,
+    mergeProgressRecords: mergeProgressRecords
   };
 })(window);
