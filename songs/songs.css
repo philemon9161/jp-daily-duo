@@ -479,6 +479,39 @@ body.hide-ruby ruby rt { visibility: hidden; }
   background: var(--indigo-tint);
 }
 
+.lyric-row.is-repeating {
+  border-left: 4px solid var(--indigo);
+}
+
+.lyric-action-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.repeat-mini-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--washi-bg);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.repeat-mini-btn:hover {
+  border-color: var(--indigo);
+  color: var(--indigo);
+}
+.repeat-mini-btn.is-active {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: #fff;
+}
+
 .lyric-time-col { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 74px; }
 .time-jump-btn {
   background: var(--washi-bg);
@@ -751,11 +784,78 @@ body.hide-ruby ruby rt { visibility: hidden; }
 }
 .toast-item.is-fading { opacity: 0; }
 
+/* Floating Mini Player Bar */
+.mini-player-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 44;
+  width: min(760px, calc(100vw - 24px));
+  background: rgba(251, 249, 243, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid var(--indigo);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(34, 48, 72, 0.16);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mini-player-bar[hidden] { display: none; }
+
+.mini-player-status {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--indigo);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-player-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.mini-ctrl-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--washi-paper);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mini-ctrl-btn.is-active {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: #fff;
+}
+.mini-ctrl-btn.is-vermilion {
+  background: var(--vermilion-tint);
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+}
+.mini-ctrl-btn[hidden] { display: none; }
+
 @media (max-width: 680px) {
   .desktop-nav { display: none; }
   .mobile-tabbar { display: flex; }
   .match-board { gap: 8px; }
   .lyric-row { flex-direction: column; }
+  .lyric-action-col { flex-direction: row; width: 100%; }
+  .mini-player-bar {
+    bottom: calc(60px + env(safe-area-inset-bottom));
+    padding: 8px 12px;
+    border-radius: 14px;
+  }
+  .mini-ctrl-btn { padding: 6px 9px; font-size: 12.5px; }
 }
 
 /* Three-Step Study Tabs & Single-Card Pager */

@@ -27,6 +27,11 @@
     showStandardJp: false,
     loopEnabled: false,
     singleLineAutoStop: true,
+    autoScroll: true,
+    repeatingLineId: null,
+    activeLineId: null,
+    userScrollPauseUntil: 0,
+    playerObserver: null,
     syncToolsOpen: false,
     tapSyncMode: false,
     lrcPasteOpen: false,
@@ -168,7 +173,22 @@
     });
   }
 
+  function cleanupStudyObserver() {
+    if (state.playerObserver) {
+      try { state.playerObserver.disconnect(); } catch (_) {}
+      state.playerObserver = null;
+    }
+  }
+
+  function applyDefaultSingleLineForDay(song, dayNum) {
+    const dayObj = song && song.days
+      ? (song.days.find(function (d) { return d.day === dayNum; }) || song.days[0])
+      : null;
+    state.singleLineAutoStop = !(dayObj && dayObj.type === 'weekly_challenge');
+  }
+
   function setTab(tabName) {
+    cleanupStudyObserver();
     if (state.activeChallengeHandle && typeof state.activeChallengeHandle.destroy === 'function') {
       state.activeChallengeHandle.destroy();
       state.activeChallengeHandle = null;
@@ -176,6 +196,8 @@
     if (tabName !== 'study' && global.SongsPlayer) {
       global.SongsPlayer.destroy();
     }
+    state.repeatingLineId = null;
+    state.activeLineId = null;
     state.tab = tabName;
     document.querySelectorAll('[data-tab]').forEach(function (btn) {
       btn.classList.toggle('is-active', btn.getAttribute('data-tab') === tabName);
@@ -194,6 +216,9 @@
     state.grammarIndex = 0;
     state.vocabRevealed = false;
     state.loopEnabled = false;
+    state.repeatingLineId = null;
+    state.activeLineId = null;
+    applyDefaultSingleLineForDay(song, state.currentDay);
     setTab('study');
   }
 
@@ -474,25 +499,92 @@
     root.innerHTML = html;
 
     /* 掛載音訊／YouTube（僅在歌詞分頁） */
+    cleanupStudyObserver();
     if (state.studyStep === 'lyrics') {
       const timings = targetLines.map(function (l) { return getEffectiveLineTiming(l, prog); });
       const firstStart = timings.length > 0 ? timings[0].startSec : 0;
       const lastEnd = timings.length > 0 ? timings[timings.length - 1].endSec : 0;
       const loopObj = state.loopEnabled && lastEnd > firstStart ? { start: firstStart, end: lastEnd } : null;
+
+      const syncMiniBarUi = function (playing) {
+        const statusEl = root.querySelector('#mini-player-status');
+        const playBtn = root.querySelector('#btn-mini-play');
+        const stopRepBtn = root.querySelector('#btn-mini-stop-repeat');
+        const rateBtn = root.querySelector('#btn-mini-rate');
+        const isPlayingNow = typeof playing === 'boolean' ? playing : global.SongsPlayer.isPlaying();
+        if (playBtn) {
+          playBtn.textContent = isPlayingNow ? '❚❚ 暫停' : '▶ 播放';
+          playBtn.classList.toggle('is-active', isPlayingNow);
+        }
+        if (rateBtn) rateBtn.textContent = state.rate + 'x';
+        if (stopRepBtn) stopRepBtn.hidden = !state.repeatingLineId;
+        if (statusEl) {
+          if (state.repeatingLineId) {
+            statusEl.textContent = '↻ 重複 ' + state.repeatingLineId;
+          } else if (state.activeLineId) {
+            statusEl.textContent = (isPlayingNow ? '播放中 ' : '暫停於 ') + state.activeLineId;
+          } else {
+            statusEl.textContent = isPlayingNow ? '播放中' : '準備就緒';
+          }
+        }
+      };
+
       const highlightFn = function (sec) {
+        let matchedRow = null;
+        let matchedId = null;
         root.querySelectorAll('.lyric-row').forEach(function (row) {
+          const lid = row.getAttribute('data-line-id');
           const s = Number(row.getAttribute('data-start'));
           const e = Number(row.getAttribute('data-end'));
-          row.classList.toggle('is-playing', e > s && sec >= s && sec < e);
+          const isHit = (state.repeatingLineId && lid === state.repeatingLineId)
+            ? true
+            : (e > s && sec >= s && sec < e);
+          row.classList.toggle('is-playing', isHit);
+          if (isHit && !matchedRow) {
+            matchedRow = row;
+            matchedId = lid;
+          }
         });
+
+        if (matchedId && matchedId !== state.activeLineId) {
+          state.activeLineId = matchedId;
+          if (state.autoScroll && Date.now() >= state.userScrollPauseUntil && matchedRow) {
+            try {
+              matchedRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } catch (_) {
+              matchedRow.scrollIntoView();
+            }
+          }
+          syncMiniBarUi(true);
+        }
+      };
+
+      const playerOpts = {
+        loopRange: loopObj,
+        onTimeUpdate: highlightFn,
+        onPlayStateChange: syncMiniBarUi
       };
 
       if (localAudio) {
-        global.SongsPlayer.mountLocalAudio('local-audio-host', { loopRange: loopObj, onTimeUpdate: highlightFn });
+        global.SongsPlayer.mountLocalAudio('local-audio-host', playerOpts);
       } else if (ytId) {
-        global.SongsPlayer.mount('yt-player-host', ytId, { loopRange: loopObj, onTimeUpdate: highlightFn });
+        global.SongsPlayer.mount('yt-player-host', ytId, playerOpts);
       } else {
         global.SongsPlayer.destroy();
+      }
+
+      /* 捲動離開主播放器時自動顯示底部懸浮迷你播放條 */
+      const playerCard = root.querySelector('.player-card');
+      const miniBar = root.querySelector('#mini-player-bar');
+      if (playerCard && miniBar && (localAudio || ytId) && typeof global.IntersectionObserver === 'function') {
+        state.playerObserver = new global.IntersectionObserver(function (entries) {
+          const entry = entries[0];
+          const show = Boolean(entry && !entry.isIntersecting && entry.boundingClientRect.top < 0);
+          miniBar.hidden = !show;
+          miniBar.classList.toggle('is-visible', show);
+          if (show) syncMiniBarUi();
+        }, { threshold: 0.05 });
+        state.playerObserver.observe(playerCard);
       }
     } else {
       global.SongsPlayer.destroy();
@@ -620,6 +712,7 @@
         '<div class="section-head-row">' +
           '<h3 class="section-title">本日歌詞對照</h3>' +
           '<div class="inline-toggles">' +
+            '<button type="button" id="btn-toggle-autoscroll" class="chip-btn' + (state.autoScroll ? ' is-active' : '') + '">自動捲動：' + (state.autoScroll ? 'ON' : 'OFF') + '</button>' +
             '<button type="button" id="btn-toggle-zh" class="chip-btn' + (state.showZh ? ' is-active' : '') + '">中文翻譯</button>' +
             '<button type="button" id="btn-toggle-std" class="chip-btn' + (state.showStandardJp ? ' is-active' : '') + '">標準日文對照</button>' +
           '</div>' +
@@ -629,8 +722,9 @@
     targetLines.forEach(function (line, idx) {
       const timing = getEffectiveLineTiming(line, prog);
       const spokenKey = line.ttsText || (Array.isArray(line.ruby) ? line.ruby.map(function (s) { return s.r || s.t; }).join('') : line.text);
+      const isRep = state.repeatingLineId === line.id;
       html +=
-        '<div class="lyric-row" data-line-id="' + escapeHtml(line.id) + '" data-start="' + timing.startSec + '" data-end="' + timing.endSec + '">' +
+        '<div class="lyric-row' + (isRep ? ' is-repeating' : '') + '" data-line-id="' + escapeHtml(line.id) + '" data-start="' + timing.startSec + '" data-end="' + timing.endSec + '">' +
           '<div class="lyric-time-col">' +
             '<button type="button" class="time-jump-btn" data-seek="' + timing.startSec + '" data-end="' + timing.endSec + '" data-speak="' + escapeHtml(spokenKey) + '" title="播這一句（' + formatSec(timing.startSec) + '–' + formatSec(timing.endSec) + '）">' +
               '▶ ' + formatSec(timing.startSec) +
@@ -649,10 +743,28 @@
                 '</div>'
               : '') +
           '</div>' +
-          '<button type="button" class="speak-mini-btn" data-tts="' + escapeHtml(spokenKey) + '" title="自然女聲朗讀此句">朗讀</button>' +
+          '<div class="lyric-action-col">' +
+            '<button type="button" class="speak-mini-btn" data-tts="' + escapeHtml(spokenKey) + '" title="自然女聲朗讀此句">朗讀</button>' +
+            '<button type="button" class="repeat-mini-btn' + (isRep ? ' is-active' : '') + '" data-repeat-id="' + escapeHtml(line.id) + '" data-start="' + timing.startSec + '" data-end="' + timing.endSec + '" title="單句重複播放（每次間隔 0.6 秒換氣）">' +
+              (isRep ? '↻ 重複中' : '↻ 重複') +
+            '</button>' +
+          '</div>' +
         '</div>';
     });
     html += '</div></section>';
+
+    if (localAudio || ytId) {
+      html +=
+        '<div id="mini-player-bar" class="mini-player-bar" hidden>' +
+          '<span id="mini-player-status" class="mini-player-status">準備就緒</span>' +
+          '<div class="mini-player-controls">' +
+            '<button type="button" id="btn-mini-play" class="mini-ctrl-btn">▶ 播放</button>' +
+            '<button type="button" id="btn-mini-back5" class="mini-ctrl-btn" title="倒退 5 秒">-5s</button>' +
+            '<button type="button" id="btn-mini-rate" class="mini-ctrl-btn" title="切換播放速度">' + state.rate + 'x</button>' +
+            '<button type="button" id="btn-mini-stop-repeat" class="mini-ctrl-btn is-vermilion" hidden>取消重複</button>' +
+          '</div>' +
+        '</div>';
+    }
 
     if (hasVocab) {
       html +=
@@ -827,11 +939,16 @@
 
     root.querySelectorAll('.day-pill').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        state.currentDay = Number(btn.getAttribute('data-day'));
+        const nextDay = Number(btn.getAttribute('data-day'));
+        state.currentDay = nextDay;
         state.studyStep = 'lyrics';
         state.vocabIndex = 0;
         state.grammarIndex = 0;
         state.vocabRevealed = false;
+        state.repeatingLineId = null;
+        state.activeLineId = null;
+        global.SongsPlayer.stopLineRepeat();
+        applyDefaultSingleLineForDay(song, nextDay);
         render();
       });
     });
@@ -1078,6 +1195,44 @@
     }
 
     /* 歌詞顯示切換與點擊播放 */
+    const autoScrollBtn = root.querySelector('#btn-toggle-autoscroll');
+    if (autoScrollBtn) {
+      autoScrollBtn.addEventListener('click', function () {
+        state.autoScroll = !state.autoScroll;
+        autoScrollBtn.classList.toggle('is-active', state.autoScroll);
+        autoScrollBtn.textContent = '自動捲動：' + (state.autoScroll ? 'ON' : 'OFF');
+        if (state.autoScroll) {
+          state.userScrollPauseUntil = 0;
+          showToast('已開啟歌詞自動捲動');
+        } else {
+          showToast('已關閉歌詞自動捲動');
+        }
+      });
+    }
+
+    const updateRepeatDomState = function () {
+      root.querySelectorAll('.lyric-row').forEach(function (row) {
+        const lid = row.getAttribute('data-line-id');
+        const active = Boolean(state.repeatingLineId && lid === state.repeatingLineId);
+        row.classList.toggle('is-repeating', active);
+        if (active) row.classList.add('is-playing');
+      });
+      root.querySelectorAll('[data-repeat-id]').forEach(function (btn) {
+        const lid = btn.getAttribute('data-repeat-id');
+        const active = Boolean(state.repeatingLineId && lid === state.repeatingLineId);
+        btn.classList.toggle('is-active', active);
+        btn.textContent = active ? '↻ 重複中' : '↻ 重複';
+      });
+      const stopRepBtn = root.querySelector('#btn-mini-stop-repeat');
+      const statusEl = root.querySelector('#mini-player-status');
+      if (stopRepBtn) stopRepBtn.hidden = !state.repeatingLineId;
+      if (statusEl) {
+        statusEl.textContent = state.repeatingLineId
+          ? ('↻ 重複 ' + state.repeatingLineId)
+          : (state.activeLineId ? ('播放中 ' + state.activeLineId) : '準備就緒');
+      }
+    };
+
     const zhBtn = root.querySelector('#btn-toggle-zh');
     if (zhBtn) zhBtn.addEventListener('click', function () { state.showZh = !state.showZh; render(); });
 
@@ -1086,6 +1241,11 @@
 
     root.querySelectorAll('[data-seek]').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        if (state.repeatingLineId) {
+          state.repeatingLineId = null;
+          global.SongsPlayer.stopLineRepeat();
+          updateRepeatDomState();
+        }
         const sec = Number(btn.getAttribute('data-seek'));
         const end = Number(btn.getAttribute('data-end'));
         const text = btn.getAttribute('data-speak');
@@ -1100,6 +1260,78 @@
         }
       });
     });
+
+    /* 單句重複播放（含 0.6 秒換氣停頓） */
+    root.querySelectorAll('[data-repeat-id]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const lid = btn.getAttribute('data-repeat-id');
+        const sec = Number(btn.getAttribute('data-start'));
+        const end = Number(btn.getAttribute('data-end'));
+        if (state.repeatingLineId === lid) {
+          state.repeatingLineId = null;
+          global.SongsPlayer.stopLineRepeat();
+          global.SongsPlayer.pausePlayback();
+          updateRepeatDomState();
+          showToast('已停止單句重複');
+          return;
+        }
+        const ok = global.SongsPlayer.startLineRepeat(lid, sec, end, 600);
+        if (!ok) {
+          showToast('請先載入本機音檔或確認 YouTube 影片已就緒，再使用單句重複');
+          return;
+        }
+        state.repeatingLineId = lid;
+        state.activeLineId = lid;
+        updateRepeatDomState();
+        showToast('單句重複 ' + lid + '（' + formatSec(sec) + '–' + formatSec(end) + '・間隔 0.6 秒換氣）');
+      });
+    });
+
+    /* 底部迷你播放條事件 */
+    const miniPlayBtn = root.querySelector('#btn-mini-play');
+    if (miniPlayBtn) {
+      miniPlayBtn.addEventListener('click', function () {
+        global.SongsPlayer.togglePlayPause();
+      });
+    }
+
+    const miniBack5Btn = root.querySelector('#btn-mini-back5');
+    if (miniBack5Btn) {
+      miniBack5Btn.addEventListener('click', function () {
+        if (state.repeatingLineId) {
+          state.repeatingLineId = null;
+          global.SongsPlayer.stopLineRepeat();
+          updateRepeatDomState();
+        }
+        global.SongsPlayer.skipBy(-5);
+      });
+    }
+
+    const miniRateBtn = root.querySelector('#btn-mini-rate');
+    if (miniRateBtn) {
+      miniRateBtn.addEventListener('click', function () {
+        const rates = [0.75, 0.85, 1.0, 1.15];
+        const nextIdx = (rates.indexOf(state.rate) + 1) % rates.length;
+        state.rate = rates[nextIdx];
+        global.SongsPlayer.setRate(state.rate);
+        miniRateBtn.textContent = state.rate + 'x';
+        root.querySelectorAll('[data-rate]').forEach(function (b) {
+          b.classList.toggle('is-active', Number(b.getAttribute('data-rate')) === state.rate);
+        });
+        showToast('播放速度：' + state.rate + 'x');
+      });
+    }
+
+    const miniStopRepeatBtn = root.querySelector('#btn-mini-stop-repeat');
+    if (miniStopRepeatBtn) {
+      miniStopRepeatBtn.addEventListener('click', function () {
+        state.repeatingLineId = null;
+        global.SongsPlayer.stopLineRepeat();
+        global.SongsPlayer.pausePlayback();
+        updateRepeatDomState();
+        showToast('已取消單句重複');
+      });
+    }
 
     root.querySelectorAll('[data-tts]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -1519,6 +1751,13 @@
         if (fontBadge) fontBadge.textContent = labels[next];
       });
     }
+
+    /* 使用者手動滑動／滾輪時暫停自動捲動 4 秒，不與手指搶畫面 */
+    const pauseAutoScroll = function () {
+      state.userScrollPauseUntil = Date.now() + 4000;
+    };
+    window.addEventListener('wheel', pauseAutoScroll, { passive: true });
+    window.addEventListener('touchstart', pauseAutoScroll, { passive: true });
 
     loadAllData().then(function () {
       render();

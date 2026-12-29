@@ -21,8 +21,11 @@
   let currentRate = 1.0;
   let loopRange = null;        // { start, end } | null
   let singleLineStopAt = null; // number | null
+  let singleLineRepeat = null; // { id, start, end, gapMs } | null
+  let repeatPauseTimer = null;
   let pollTimer = null;
   let onTimeCallback = null;
+  let onPlayStateCallback = null;
   let pendingAction = null;
 
   // 本機音檔（MP3 / M4A / WAV）狀態
@@ -65,7 +68,48 @@
     }
   }
 
+  function notifyPlayState(playing) {
+    if (typeof onPlayStateCallback === 'function') {
+      try { onPlayStateCallback(Boolean(playing)); } catch (_) {}
+    }
+  }
+
+  function clearRepeatTimer() {
+    if (repeatPauseTimer) {
+      clearTimeout(repeatPauseTimer);
+      repeatPauseTimer = null;
+    }
+  }
+
+  function stopLineRepeat() {
+    clearRepeatTimer();
+    singleLineRepeat = null;
+  }
+
+  function getLineRepeat() {
+    return singleLineRepeat ? Object.assign({}, singleLineRepeat) : null;
+  }
+
   function handlePlaybackTick(t, duration) {
+    // 單句重複播放優先（唱完暫停 0.6s 換氣後自動重播）
+    if (singleLineRepeat && singleLineRepeat.end > singleLineRepeat.start) {
+      if (duration && duration > 0 && duration < singleLineRepeat.end - 2) {
+        return;
+      }
+      if (t >= singleLineRepeat.end) {
+        if (!repeatPauseTimer) {
+          const rep = singleLineRepeat;
+          pausePlayback(true);
+          repeatPauseTimer = setTimeout(function () {
+            repeatPauseTimer = null;
+            if (!singleLineRepeat || singleLineRepeat.id !== rep.id) return;
+            jumpAndPlayInternal(rep.start);
+          }, rep.gapMs || 600);
+        }
+        return;
+      }
+    }
+
     // 廣告防呆：若 YouTube 正在播短廣告（影片長度明顯短於單句終點），不誤觸暫停
     if (singleLineStopAt !== null) {
       if (duration && duration > 0 && duration < singleLineStopAt - 2) {
@@ -124,6 +168,7 @@
 
   function destroyYouTube() {
     stopPolling();
+    stopLineRepeat();
     singleLineStopAt = null;
     pendingAction = null;
     playerReady = false;
@@ -137,6 +182,7 @@
   function destroy() {
     destroyYouTube();
     loopRange = null;
+    onPlayStateCallback = null;
     if (localAudioEl) {
       try { localAudioEl.pause(); } catch (_) {}
       localAudioEl = null;
@@ -167,6 +213,7 @@
     localAudioUrl = '';
     localAudioName = '';
     localAudioSongId = '';
+    stopLineRepeat();
     stopPolling();
   }
 
@@ -179,6 +226,7 @@
   function mountLocalAudio(audioElementId, opts) {
     const options = opts || {};
     onTimeCallback = options.onTimeUpdate || null;
+    onPlayStateCallback = options.onPlayStateChange || null;
     loopRange = options.loopRange || null;
     const el = document.getElementById(audioElementId);
     if (!el || !localAudioUrl) return;
@@ -187,14 +235,23 @@
       el.src = localAudioUrl;
     }
     el.playbackRate = currentRate;
-    el.onplay = function () { startPolling(); };
-    el.onpause = function () { stopPolling(); };
-    el.onended = function () { stopPolling(); singleLineStopAt = null; };
+    el.onplay = function () { startPolling(); notifyPlayState(true); };
+    el.onpause = function () {
+      stopPolling();
+      if (!repeatPauseTimer) notifyPlayState(false);
+    };
+    el.onended = function () {
+      stopPolling();
+      singleLineStopAt = null;
+      stopLineRepeat();
+      notifyPlayState(false);
+    };
   }
 
   function mount(containerId, videoId, opts) {
     const options = opts || {};
     onTimeCallback = options.onTimeUpdate || null;
+    onPlayStateCallback = options.onPlayStateChange || null;
     loopRange = options.loopRange || null;
 
     if (!videoId) {
@@ -236,8 +293,10 @@
           onStateChange: function (e) {
             if (e.data === 1) {
               startPolling();
+              notifyPlayState(true);
             } else {
               stopPolling();
+              if (!repeatPauseTimer) notifyPlayState(false);
             }
           }
         }
@@ -245,7 +304,10 @@
     });
   }
 
-  function pausePlayback() {
+  function pausePlayback(keepRepeat) {
+    if (!keepRepeat) {
+      clearRepeatTimer();
+    }
     if (isLocalAudioActive() && localAudioEl) {
       try { localAudioEl.pause(); } catch (_) {}
       return;
@@ -253,6 +315,101 @@
     if (player && playerReady && typeof player.pauseVideo === 'function') {
       try { player.pauseVideo(); } catch (_) {}
     }
+  }
+
+  function jumpAndPlayInternal(sec) {
+    const s = Math.max(0, Number(sec) || 0);
+    if (isLocalAudioActive() && localAudioEl) {
+      localAudioEl.currentTime = s;
+      localAudioEl.playbackRate = currentRate;
+      const p = localAudioEl.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+      startPolling();
+      notifyPlayState(true);
+      return true;
+    }
+    if (!currentVideoId || !isPlayerAliveInDom()) return false;
+    const run = function () {
+      if (!player || typeof player.seekTo !== 'function') return;
+      player.seekTo(s, true);
+      if (typeof player.playVideo === 'function') {
+        player.playVideo();
+      }
+      startPolling();
+      notifyPlayState(true);
+    };
+    if (playerReady) run();
+    else pendingAction = run;
+    return true;
+  }
+
+  function startLineRepeat(lineId, startSec, endSec, gapMs) {
+    stopAudio();
+    singleLineStopAt = null;
+    clearRepeatTimer();
+    const s = Math.max(0, Number(startSec) || 0);
+    const e = Number(endSec) || 0;
+    if (e <= s) return false;
+    if (!isLocalAudioActive() && (!currentVideoId || !isPlayerAliveInDom())) return false;
+    singleLineRepeat = {
+      id: String(lineId || ''),
+      start: s,
+      end: e,
+      gapMs: typeof gapMs === 'number' ? gapMs : 600
+    };
+    return jumpAndPlayInternal(s);
+  }
+
+  function isPlaying() {
+    if (repeatPauseTimer) return true;
+    if (isLocalAudioActive() && localAudioEl) {
+      return !localAudioEl.paused && !localAudioEl.ended;
+    }
+    if (player && playerReady && isPlayerAliveInDom() && typeof player.getPlayerState === 'function') {
+      return player.getPlayerState() === 1;
+    }
+    return false;
+  }
+
+  function togglePlayPause() {
+    if (isPlaying()) {
+      clearRepeatTimer();
+      pausePlayback();
+      notifyPlayState(false);
+      return false;
+    }
+    if (isLocalAudioActive() && localAudioEl) {
+      localAudioEl.playbackRate = currentRate;
+      const p = localAudioEl.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+      startPolling();
+      notifyPlayState(true);
+      return true;
+    }
+    if (player && playerReady && isPlayerAliveInDom() && typeof player.playVideo === 'function') {
+      player.playVideo();
+      startPolling();
+      notifyPlayState(true);
+      return true;
+    }
+    return false;
+  }
+
+  function skipBy(deltaSec) {
+    const now = getCurrentTime();
+    if (now === null) return false;
+    const next = Math.max(0, now + Number(deltaSec || 0));
+    if (isLocalAudioActive() && localAudioEl) {
+      localAudioEl.currentTime = next;
+      if (typeof onTimeCallback === 'function') onTimeCallback(next);
+      return true;
+    }
+    if (player && playerReady && isPlayerAliveInDom() && typeof player.seekTo === 'function') {
+      player.seekTo(next, true);
+      if (typeof onTimeCallback === 'function') onTimeCallback(next);
+      return true;
+    }
+    return false;
   }
 
   function stopAudio() {
@@ -270,6 +427,7 @@
 
   function seekTo(sec, autoPlay) {
     stopAudio();
+    stopLineRepeat();
     singleLineStopAt = null;
     const s = Math.max(0, Number(sec) || 0);
 
@@ -299,6 +457,7 @@
 
   function playSegment(startSec, endSec) {
     stopAudio();
+    stopLineRepeat();
     const s = Math.max(0, Number(startSec) || 0);
     const e = Number(endSec) || 0;
 
@@ -425,6 +584,13 @@
     destroy: destroy,
     seekTo: seekTo,
     playSegment: playSegment,
+    startLineRepeat: startLineRepeat,
+    stopLineRepeat: stopLineRepeat,
+    getLineRepeat: getLineRepeat,
+    togglePlayPause: togglePlayPause,
+    pausePlayback: pausePlayback,
+    skipBy: skipBy,
+    isPlaying: isPlaying,
     getCurrentTime: getCurrentTime,
     setRate: setRate,
     getRate: getRate,
