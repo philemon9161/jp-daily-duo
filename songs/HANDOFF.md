@@ -1,7 +1,7 @@
 # 歌謠日語（`songs/`）開發交接文件
 
 > 本文件供新對話快速接續開發與維護「日々日本語・歌謠日語（5～7 天日文歌學習帖）」子模組使用。  
-> 最後更新：2026-12-29 18:52｜目前 `main` 分支包含自動捲動、底部迷你播放條、單句重複循環（0.6s 換氣）與 `faster-whisper` 標準對時 SOP
+> 最後更新：2026-12-29 21:25｜目前 `main` 分支包含 `schemaVersion: "1.2"` 逐句手風琴展開解析（所有單字與相關文法）、自動捲動、底部迷你播放條、單句重複循環（0.6s 換氣）與 `faster-whisper` 標準對時 SOP
 
 ---
 
@@ -51,17 +51,24 @@ songs/
 
 ## 3. 已完成之核心功能與設計規格
 
-### A. 教材內容與 JSON 規格（`schemaVersion: "1.1"`）
+### A. 教材內容與 JSON 規格（`schemaVersion: "1.2"`，向下相容 `1.1`）
 * **不加羅馬拼音**，全面使用 `<ruby>` 振假名（可一鍵開關）。
-* **內建 3 首公有領域示範曲**（各 5 天課程，前 3 天為 `learn`、Day 4 為 `practice`、Day 5 為 `weekly_challenge`）：
+* **分層資料設計（逐句全解析 ＋ 每日精選複習）**：
+  * `lyrics[].breakdown: { vocab: [...], grammar: [...] }`：每句歌詞皆附該句完整實詞單字（含讀音、詞性、中文意思、語境／詞形變化說明）與相關文法拆解，供點擊就地展開閱讀；若匯入舊版 `1.1` JSON 則自動依 `lineId` 反查 `days[].vocab` / `grammar` 降級顯示。
+  * `days[].vocab` / `days[].grammar` 維持每日精選份量（每個 `learn` 日 **5～6 個生字、3～4 條文法**，附日常例句與 `<ruby>`），繼續驅動「② 單字翻頁」「③ 文法翻頁」與「每週挑戰」，不撐爆複習量。
+* **內建 3 首公有領域示範曲**（皆已升級 `schemaVersion: "1.2"`，共 30 句全數補齊 `breakdown`；各 5 天課程，前 3 天為 `learn`、Day 4 為 `practice`、Day 5 為 `weekly_challenge`）：
   1. **〈赤とんぼ〉**（N4，預設 YouTube：`1D-g_3oJ35s`，備選：`Ld4e1dw0bWI`、`UDdCSDOWWXU`）
   2. **〈シャボン玉〉**（N5，預設 YouTube：`Dtq9JwpxYTg`，備選：`qE2_WRskjB4`、`Laz2F709Jc0`）
   3. **〈仰げば尊し〉**（N3，預設 YouTube：`TN6U4FrzrwA`，備選：`_sEsNJz4uLo`、`9qTSSPgxeJE`）— 已加入「古語 vs 現代日語」專屬文法對照卡（如 `尊し→尊い`、`疾し→早い`、`睦みし→睦んだ`、`別るる→別れる`、`〜ぞなき→〜がない`）。
 * **每日份量**：每個 `learn` 日含 **5～6 個生字、3～4 條文法**，每條皆附日常例句（含 `ruby` 振假名與繁體中文翻譯）。
-* **空白 JSON 範本**：歌曲庫提供「**下載空白 JSON 範本**」按鈕（`jp_song_template.json`），內含已升級之 7 天均衡制 `_aiPromptHint` 提示詞（Day 1–5 均分 4～7 句、Day 6 精選 8～10 句、Day 7 全曲挑戰；每日 5～8 生字、3～5 文法、含日常例句與 `ttsText`），可直接貼給免費 AI 網頁版轉換任何日文歌。
+* **空白 JSON 範本**：歌曲庫提供「**下載空白 JSON 範本**」按鈕（`jp_song_template.json`），已升級至 `schemaVersion: "1.2"`，內含 7 天均衡制 `_aiPromptHint` 提示詞與 `breakdown` 範例，可直接貼給免費 AI 網頁版轉換任何日文歌。
 
-### B. 分日學習教室與單卡翻頁體驗
+### B. 分日學習教室、句內展開解析與單卡翻頁體驗
 * 頂部拆成三步驟分頁（避免手機長捲幕）：**`① 歌詞與播放`** → **`② 單字翻頁`** → **`③ 文法翻頁`**。
+* **句內手風琴展開解析（Accordion）**：
+  * 每句歌詞下方提供 `▾ 單字與文法解析（N字・M文法）` 展開按鈕（預設全收合、單開手風琴模式，展開時自動抑制自動捲動搶焦點）。
+  * 展開抽屜內僅呈現**單字**（含 `<ruby>` 讀音、詞性、精選標記、中文、變化說明、`唸` 朗讀按鈕、`＋待複習`／`★ 待複習`）與**文法**（標題、中文與說明）；不加羅馬拼音，亦不重複堆疊右側既有的整句「朗讀」與「↻ 重複」。
+  * 展開／收合與切換 `★ 待複習` 皆採**局部 DOM 更新＋背景持久化**，聽歌時操作完全不斷音；從抽屜加入待複習的任何單字會同步收錄進「紀錄與複習」清單及「僅測待複習單字」配對挑戰。
 * 單字卡與文法卡皆採**單卡聚焦＋手機左右滑動（Touch Swipe）翻頁**，附進度條與圓點導覽；單字卡提供 **`閃卡遮罩：ON/OFF`** 自我測驗模式。
 
 ### C. 雙軌播放器、自然語音朗讀與三層對時
@@ -131,10 +138,10 @@ uv run python songs/build_songs_audio.py
 * **更新現有歌曲時間軸提醒**：
   * 重新匯入新版 `<歌名>.json` 後，若先前在網頁點過「匯入 `.lrc`」或手動對時，請於「對時與 .lrc 工具」點一下 **「重設時間軸」**，清除 IndexedDB 舊覆寫以套用新版秒數。
 
-* **已完成個人歌曲與分享文件（存於 Google Drive `jp-thru-songs`，絕不進 Git）**：
-  1. **《bliss》**（milet，《葬送的芙莉蓮》特別片尾曲，YouTube：`xqAJprQyTRU`）— `bliss.json`（7 天均衡制：Day 1–5 均分＋Day 6 精選 10 句＋Day 7 全曲挑戰；30 句實聽精校、32 生字、19 文法）、`bliss.mp3`、`bliss.lrc`。
-  2. **《The Story of Us》**（milet，《葬送的芙莉蓮》第 2 期片尾曲，YouTube：`_1NbGbYG4qg`）— `the_story_of_us.json`（7 天均衡制：50 個自然樂句實聽精校、32 生字、20 文法、Day 6 精選 10 句）、`the_story_of_us.mp3`、`the_story_of_us.lrc`。
-  3. **《勇者》**（YOASOBI，《葬送的芙莉蓮》第 1 期片頭曲，YouTube：`OIBODIPC_8Y`）— `yusha.json`（7 天均衡制：52 句經本機 `faster-whisper` 字級時間戳＋實聽尾音精校、32 生字、20 文法、Day 6 精選 10 句）、`yusha.mp3`、`yusha.lrc`。
+* **已完成個人歌曲與分享文件（存於 Google Drive `jp-thru-songs`，絕不進 Git，3 首皆已升級 `schemaVersion: "1.2"` 全句 `breakdown`）**：
+  1. **《bliss》**（milet，《葬送的芙莉蓮》特別片尾曲，YouTube：`xqAJprQyTRU`）— `bliss.json`（`schema 1.2`、7 天均衡制：30 句實聽精校＋全 30 句單字文法展開解析、32 生字、19 文法）、`bliss.mp3`、`bliss.lrc`。
+  2. **《The Story of Us》**（milet，《葬送的芙莉蓮》第 2 期片尾曲，YouTube：`_1NbGbYG4qg`）— `the_story_of_us.json`（`schema 1.2`、7 天均衡制：50 句實聽精校＋全 50 句單字文法展開解析、32 生字、20 文法）、`the_story_of_us.mp3`、`the_story_of_us.lrc`。
+  3. **《勇者》**（YOASOBI，《葬送的芙莉蓮》第 1 期片頭曲，YouTube：`OIBODIPC_8Y`）— `yusha.json`（`schema 1.2`、7 天均衡制：52 句 `faster-whisper`＋實聽尾音精校＋全 52 句單字文法展開解析、32 生字、20 文法）、`yusha.mp3`、`yusha.lrc`。
   4. **《歌謠日語_使用操作手冊.pdf》**（3 頁 A4，含 Google Drive 共用資料夾教學、跨裝置完整備份還原、第 3 頁零程式 DIY 自製新歌指南；同步備份於 `jp_daily_duo\歌謠日語_使用操作手冊.pdf`）。
 
 ### 未來新歌自動產製 `.lrc`（Colab／本機腳本指令參考）

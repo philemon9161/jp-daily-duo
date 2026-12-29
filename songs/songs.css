@@ -470,13 +470,31 @@ body.hide-ruby ruby rt { visibility: hidden; }
   border-radius: var(--radius-md);
   padding: 14px;
   display: flex;
+  flex-direction: column;
+  gap: 0;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.lyric-row-main {
+  display: flex;
   align-items: flex-start;
   gap: 12px;
+  width: 100%;
+}
+
+.lyric-row.is-expanded {
+  border-color: var(--vermilion);
+  border-left: 4px solid var(--vermilion);
+  background: var(--washi-warm);
 }
 
 .lyric-row.is-playing {
   border-color: var(--indigo);
   background: var(--indigo-tint);
+}
+
+.lyric-row.is-playing.is-expanded {
+  border-left: 4px solid var(--vermilion);
 }
 
 .lyric-row.is-repeating {
@@ -992,4 +1010,193 @@ body.hide-ruby ruby rt { visibility: hidden; }
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 8px;
+}
+
+/* Lyric Inline Breakdown Drawer (Schema 1.2) */
+.lyric-bd-trigger-row {
+  margin-top: 8px;
+}
+
+.breakdown-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--washi-bg);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.breakdown-toggle-btn:hover {
+  border-color: var(--indigo);
+  color: var(--indigo);
+  background: var(--indigo-tint);
+}
+.breakdown-toggle-btn.is-open {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+  background: var(--washi-paper);
+}
+
+.lyric-breakdown-drawer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-strong);
+  display: grid;
+  gap: 14px;
+}
+.lyric-breakdown-drawer[hidden] {
+  display: none;
+}
+
+.bd-section {
+  display: grid;
+  gap: 8px;
+}
+
+.bd-section-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--vermilion);
+}
+
+.bd-vocab-list {
+  display: grid;
+  gap: 0;
+}
+
+.bd-vocab-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px dashed var(--line);
+}
+.bd-vocab-item:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+
+.bd-vocab-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.bd-vocab-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.bd-vocab-word {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.8;
+}
+
+.bd-pos-badge {
+  font-size: 11.5px;
+  padding: 1px 6px;
+}
+
+.bd-featured-badge {
+  font-size: 11px;
+  padding: 1px 6px;
+}
+
+.bd-vocab-meaning {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.bd-vocab-note {
+  margin: 3px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.bd-vocab-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.bd-review-btn {
+  font-size: 12.5px;
+  padding: 4px 9px;
+  white-space: nowrap;
+}
+
+.bd-grammar-list {
+  display: grid;
+  gap: 10px;
+}
+
+.bd-grammar-item {
+  background: var(--washi-paper);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--yamabuki);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.bd-grammar-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.bd-grammar-meaning {
+  font-weight: 600;
+  color: var(--indigo);
+  font-size: 14px;
+}
+
+.bd-grammar-exp {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+
+@media (max-width: 640px) {
+  .lyric-row-main {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .lyric-time-col {
+    flex-direction: row;
+    align-items: center;
+    min-width: 0;
+  }
+  .lyric-action-col {
+    flex-direction: row;
+    margin-left: auto;
+  }
+  .lyric-body {
+    flex: 1 0 100%;
+    order: 3;
+  }
+  .bd-vocab-item {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .bd-vocab-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
 }

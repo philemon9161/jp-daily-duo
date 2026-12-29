@@ -95,18 +95,45 @@
     cleaned.importedAt = new Date().toISOString();
 
     cleaned.lyrics = raw.lyrics.map(function (line, idx) {
-      return {
-        id: String(line.id || ('L' + String(idx + 1).padStart(2, '0'))),
+      const lid = String(line.id || ('L' + String(idx + 1).padStart(2, '0')));
+      const out = {
+        id: lid,
         section: String(line.section || ''),
         day: Number(line.day || 1),
         startSec: Number.isFinite(Number(line.startSec)) ? Number(line.startSec) : 0,
         endSec: Number.isFinite(Number(line.endSec)) ? Number(line.endSec) : 0,
         text: String(line.text || ''),
+        ttsText: line.ttsText ? String(line.ttsText) : '',
         ruby: Array.isArray(line.ruby) ? line.ruby : null,
         zh: String(line.zh || ''),
         standardJp: String(line.standardJp || ''),
         note: String(line.note || '')
       };
+      if (line.breakdown && typeof line.breakdown === 'object') {
+        const bdVocab = Array.isArray(line.breakdown.vocab) ? line.breakdown.vocab.map(function (v, vi) {
+          return {
+            id: String(v.id || (id + '-bd-' + lid + '-' + (vi + 1))),
+            vocabId: v.vocabId ? String(v.vocabId) : '',
+            word: String(v.word || ''),
+            reading: String(v.reading || ''),
+            ruby: Array.isArray(v.ruby) ? v.ruby : null,
+            pos: String(v.pos || ''),
+            meaning: String(v.meaning || ''),
+            note: String(v.note || v.lyricNote || '')
+          };
+        }).filter(function (v) { return Boolean(v.word); }) : [];
+        const bdGrammar = Array.isArray(line.breakdown.grammar) ? line.breakdown.grammar.map(function (g) {
+          return {
+            pattern: String(g.pattern || g.title || ''),
+            meaning: String(g.meaning || ''),
+            explanation: String(g.explanation || g.note || '')
+          };
+        }).filter(function (g) { return Boolean(g.pattern); }) : [];
+        if (bdVocab.length > 0 || bdGrammar.length > 0) {
+          out.breakdown = { vocab: bdVocab, grammar: bdGrammar };
+        }
+      }
+      return out;
     });
 
     cleaned.days = raw.days.map(function (d, idx) {

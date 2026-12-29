@@ -30,6 +30,7 @@
     autoScroll: true,
     repeatingLineId: null,
     activeLineId: null,
+    expandedLineId: null,
     userScrollPauseUntil: 0,
     playerObserver: null,
     syncToolsOpen: false,
@@ -198,6 +199,7 @@
     }
     state.repeatingLineId = null;
     state.activeLineId = null;
+    state.expandedLineId = null;
     state.tab = tabName;
     document.querySelectorAll('[data-tab]').forEach(function (btn) {
       btn.classList.toggle('is-active', btn.getAttribute('data-tab') === tabName);
@@ -218,6 +220,7 @@
     state.loopEnabled = false;
     state.repeatingLineId = null;
     state.activeLineId = null;
+    state.expandedLineId = null;
     applyDefaultSingleLineForDay(song, state.currentDay);
     setTab('study');
   }
@@ -548,7 +551,7 @@
 
         if (matchedId && matchedId !== state.activeLineId) {
           state.activeLineId = matchedId;
-          if (state.autoScroll && Date.now() >= state.userScrollPauseUntil && matchedRow) {
+          if (state.autoScroll && !state.expandedLineId && Date.now() >= state.userScrollPauseUntil && matchedRow) {
             try {
               matchedRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
             } catch (_) {
@@ -723,32 +726,50 @@
       const timing = getEffectiveLineTiming(line, prog);
       const spokenKey = line.ttsText || (Array.isArray(line.ruby) ? line.ruby.map(function (s) { return s.r || s.t; }).join('') : line.text);
       const isRep = state.repeatingLineId === line.id;
+      const bd = getLineBreakdown(song, line);
+      const hasBd = bd.vocab.length > 0 || bd.grammar.length > 0;
+      const isExpanded = hasBd && state.expandedLineId === line.id;
+      const bdLabelParts = [];
+      if (bd.vocab.length > 0) bdLabelParts.push(bd.vocab.length + ' 字');
+      if (bd.grammar.length > 0) bdLabelParts.push(bd.grammar.length + ' 文法');
+      const bdSummary = bdLabelParts.join('・');
+
       html +=
-        '<div class="lyric-row' + (isRep ? ' is-repeating' : '') + '" data-line-id="' + escapeHtml(line.id) + '" data-start="' + timing.startSec + '" data-end="' + timing.endSec + '">' +
-          '<div class="lyric-time-col">' +
-            '<button type="button" class="time-jump-btn" data-seek="' + timing.startSec + '" data-end="' + timing.endSec + '" data-speak="' + escapeHtml(spokenKey) + '" title="播這一句（' + formatSec(timing.startSec) + '–' + formatSec(timing.endSec) + '）">' +
-              '▶ ' + formatSec(timing.startSec) +
-            '</button>' +
-            (line.section ? '<span class="lyric-sec-tag">' + escapeHtml(line.section) + '</span>' : '') +
+        '<div class="lyric-row' + (isRep ? ' is-repeating' : '') + (isExpanded ? ' is-expanded' : '') + '" data-line-id="' + escapeHtml(line.id) + '" data-start="' + timing.startSec + '" data-end="' + timing.endSec + '">' +
+          '<div class="lyric-row-main">' +
+            '<div class="lyric-time-col">' +
+              '<button type="button" class="time-jump-btn" data-seek="' + timing.startSec + '" data-end="' + timing.endSec + '" data-speak="' + escapeHtml(spokenKey) + '" title="播這一句（' + formatSec(timing.startSec) + '–' + formatSec(timing.endSec) + '）">' +
+                '▶ ' + formatSec(timing.startSec) +
+              '</button>' +
+              (line.section ? '<span class="lyric-sec-tag">' + escapeHtml(line.section) + '</span>' : '') +
+            '</div>' +
+            '<div class="lyric-body">' +
+              '<p class="lyric-jp">' + renderRubyHtml(line.ruby, line.text) + '</p>' +
+              (state.showZh && line.zh ? '<p class="lyric-zh">' + escapeHtml(line.zh) + '</p>' : '') +
+              (state.showStandardJp && line.standardJp ? '<p class="lyric-std">日常說法：' + escapeHtml(line.standardJp) + '</p>' : '') +
+              (line.note ? '<p class="lyric-note">' + escapeHtml(line.note) + '</p>' : '') +
+              (hasBd
+                ? '<div class="lyric-bd-trigger-row">' +
+                    '<button type="button" class="breakdown-toggle-btn' + (isExpanded ? ' is-open' : '') + '" data-toggle-bd="' + escapeHtml(line.id) + '" data-bd-summary="' + escapeHtml(bdSummary) + '" aria-expanded="' + (isExpanded ? 'true' : 'false') + '">' +
+                      (isExpanded ? '▴ 收合解析' : ('▾ 單字與文法解析（' + escapeHtml(bdSummary) + '）')) +
+                    '</button>' +
+                  '</div>'
+                : '') +
+              (state.tapSyncMode
+                ? '<div class="tap-sync-row">' +
+                    '<button type="button" class="chip-btn is-vermilion" data-mark-start="' + escapeHtml(line.id) + '" data-prev-id="' + (idx > 0 ? escapeHtml(targetLines[idx - 1].id) : '') + '">設為起點 (' + formatSec(timing.startSec) + ')</button>' +
+                    '<button type="button" class="chip-btn" data-mark-end="' + escapeHtml(line.id) + '">設為終點 (' + formatSec(timing.endSec) + ')</button>' +
+                  '</div>'
+                : '') +
+            '</div>' +
+            '<div class="lyric-action-col">' +
+              '<button type="button" class="speak-mini-btn" data-tts="' + escapeHtml(spokenKey) + '" title="自然女聲朗讀此句">朗讀</button>' +
+              '<button type="button" class="repeat-mini-btn' + (isRep ? ' is-active' : '') + '" data-repeat-id="' + escapeHtml(line.id) + '" data-start="' + timing.startSec + '" data-end="' + timing.endSec + '" title="單句重複播放（每次間隔 0.6 秒換氣）">' +
+                (isRep ? '↻ 重複中' : '↻ 重複') +
+              '</button>' +
+            '</div>' +
           '</div>' +
-          '<div class="lyric-body">' +
-            '<p class="lyric-jp">' + renderRubyHtml(line.ruby, line.text) + '</p>' +
-            (state.showZh && line.zh ? '<p class="lyric-zh">' + escapeHtml(line.zh) + '</p>' : '') +
-            (state.showStandardJp && line.standardJp ? '<p class="lyric-std">日常說法：' + escapeHtml(line.standardJp) + '</p>' : '') +
-            (line.note ? '<p class="lyric-note">' + escapeHtml(line.note) + '</p>' : '') +
-            (state.tapSyncMode
-              ? '<div class="tap-sync-row">' +
-                  '<button type="button" class="chip-btn is-vermilion" data-mark-start="' + escapeHtml(line.id) + '" data-prev-id="' + (idx > 0 ? escapeHtml(targetLines[idx - 1].id) : '') + '">設為起點 (' + formatSec(timing.startSec) + ')</button>' +
-                  '<button type="button" class="chip-btn" data-mark-end="' + escapeHtml(line.id) + '">設為終點 (' + formatSec(timing.endSec) + ')</button>' +
-                '</div>'
-              : '') +
-          '</div>' +
-          '<div class="lyric-action-col">' +
-            '<button type="button" class="speak-mini-btn" data-tts="' + escapeHtml(spokenKey) + '" title="自然女聲朗讀此句">朗讀</button>' +
-            '<button type="button" class="repeat-mini-btn' + (isRep ? ' is-active' : '') + '" data-repeat-id="' + escapeHtml(line.id) + '" data-start="' + timing.startSec + '" data-end="' + timing.endSec + '" title="單句重複播放（每次間隔 0.6 秒換氣）">' +
-              (isRep ? '↻ 重複中' : '↻ 重複') +
-            '</button>' +
-          '</div>' +
+          (hasBd ? renderBreakdownDrawerHtml(bd, prog, isExpanded) : '') +
         '</div>';
     });
     html += '</div></section>';
@@ -921,6 +942,134 @@
     );
   }
 
+  function getLineBreakdown(song, line) {
+    const featuredById = {};
+    const featuredByWord = {};
+    (song.days || []).forEach(function (d) {
+      (d.vocab || []).forEach(function (v) {
+        featuredById[v.id] = v;
+        if (v.word && !featuredByWord[v.word]) featuredByWord[v.word] = v;
+      });
+    });
+
+    if (line.breakdown && typeof line.breakdown === 'object') {
+      const rawV = Array.isArray(line.breakdown.vocab) ? line.breakdown.vocab : [];
+      const rawG = Array.isArray(line.breakdown.grammar) ? line.breakdown.grammar : [];
+      if (rawV.length > 0 || rawG.length > 0) {
+        const vocab = rawV.map(function (v, vi) {
+          const matched = (v.vocabId && featuredById[v.vocabId]) || featuredByWord[v.word] || null;
+          return {
+            id: matched ? matched.id : (v.id || (song.id + '-bd-' + line.id + '-' + (vi + 1))),
+            word: v.word,
+            reading: v.reading || (matched ? matched.reading : ''),
+            ruby: Array.isArray(v.ruby) ? v.ruby : null,
+            pos: v.pos || (matched ? matched.pos : ''),
+            meaning: v.meaning || (matched ? matched.meaning : ''),
+            note: v.note || v.lyricNote || '',
+            isFeatured: Boolean(matched)
+          };
+        });
+        const grammar = rawG.map(function (g) {
+          return {
+            pattern: g.pattern || g.title || '',
+            meaning: g.meaning || '',
+            explanation: g.explanation || g.note || ''
+          };
+        });
+        return { vocab: vocab, grammar: grammar };
+      }
+    }
+
+    const fallbackVocab = [];
+    const fallbackGrammar = [];
+    (song.days || []).forEach(function (d) {
+      (d.vocab || []).forEach(function (v) {
+        if (v.lineId === line.id) {
+          fallbackVocab.push({
+            id: v.id,
+            word: v.word,
+            reading: v.reading || '',
+            ruby: null,
+            pos: v.pos || '',
+            meaning: v.meaning || '',
+            note: v.lyricNote || '',
+            isFeatured: true
+          });
+        }
+      });
+      (d.grammar || []).forEach(function (g) {
+        if (g.lineId === line.id) {
+          fallbackGrammar.push({
+            pattern: g.pattern || '',
+            meaning: g.meaning || '',
+            explanation: g.explanation || ''
+          });
+        }
+      });
+    });
+    return { vocab: fallbackVocab, grammar: fallbackGrammar };
+  }
+
+  function renderBreakdownWordHtml(v) {
+    if (Array.isArray(v.ruby) && v.ruby.length > 0) {
+      return renderRubyHtml(v.ruby, v.word);
+    }
+    if (v.reading && v.reading !== v.word) {
+      return '<ruby>' + escapeHtml(v.word) + '<rt>' + escapeHtml(v.reading) + '</rt></ruby>';
+    }
+    return escapeHtml(v.word);
+  }
+
+  function renderBreakdownDrawerHtml(bd, prog, isExpanded) {
+    const reviewIds = Array.isArray(prog.reviewVocabIds) ? prog.reviewVocabIds : [];
+    let html = '<div class="lyric-breakdown-drawer"' + (isExpanded ? '' : ' hidden') + '>';
+
+    if (bd.vocab.length > 0) {
+      html += '<div class="bd-section"><div class="bd-section-label">單字</div><div class="bd-vocab-list">';
+      bd.vocab.forEach(function (v) {
+        const isReview = reviewIds.indexOf(v.id) >= 0;
+        const ttsTarget = v.reading || v.word;
+        html +=
+          '<div class="bd-vocab-item">' +
+            '<div class="bd-vocab-main">' +
+              '<div class="bd-vocab-head">' +
+                '<span class="bd-vocab-word">' + renderBreakdownWordHtml(v) + '</span>' +
+                (v.pos ? '<span class="badge bd-pos-badge">' + escapeHtml(v.pos) + '</span>' : '') +
+                (v.isFeatured ? '<span class="badge badge-level bd-featured-badge">精選</span>' : '') +
+              '</div>' +
+              '<p class="bd-vocab-meaning">' + escapeHtml(v.meaning) + '</p>' +
+              (v.note ? '<p class="bd-vocab-note">' + escapeHtml(v.note) + '</p>' : '') +
+            '</div>' +
+            '<div class="bd-vocab-actions">' +
+              '<button type="button" class="speak-mini-btn" data-tts="' + escapeHtml(ttsTarget) + '" title="朗讀此單字">唸</button>' +
+              '<button type="button" class="chip-btn bd-review-btn' + (isReview ? ' is-vermilion' : '') + '" data-bd-review="' + escapeHtml(v.id) + '">' +
+                (isReview ? '★ 待複習' : '＋待複習') +
+              '</button>' +
+            '</div>' +
+          '</div>';
+      });
+      html += '</div></div>';
+    }
+
+    if (bd.grammar.length > 0) {
+      html += '<div class="bd-section"><div class="bd-section-label">文法</div><div class="bd-grammar-list">';
+      bd.grammar.forEach(function (g) {
+        html +=
+          '<div class="bd-grammar-item">' +
+            '<div class="bd-grammar-title">' +
+              escapeHtml(g.pattern) +
+              (g.meaning ? '<span class="bd-grammar-meaning">（' + escapeHtml(g.meaning) + '）</span>' : '') +
+            '</div>' +
+            (g.explanation ? '<p class="bd-grammar-exp">' + escapeHtml(g.explanation) + '</p>' : '') +
+          '</div>';
+      });
+      html += '</div></div>';
+    }
+
+    html += '</div>';
+    return html;
+  }
+
   function dayTypeLabel(type) {
     if (type === 'practice') return '跟讀';
     if (type === 'review') return '複習';
@@ -947,6 +1096,7 @@
         state.vocabRevealed = false;
         state.repeatingLineId = null;
         state.activeLineId = null;
+        state.expandedLineId = null;
         global.SongsPlayer.stopLineRepeat();
         applyDefaultSingleLineForDay(song, nextDay);
         render();
@@ -1333,6 +1483,53 @@
       });
     }
 
+    /* 句內單字與文法解析（手風琴單開，局部更新 DOM 不斷音） */
+    root.querySelectorAll('[data-toggle-bd]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const lid = btn.getAttribute('data-toggle-bd');
+        const nextId = state.expandedLineId === lid ? null : lid;
+        state.expandedLineId = nextId;
+        root.querySelectorAll('.lyric-row').forEach(function (row) {
+          const rLid = row.getAttribute('data-line-id');
+          const open = Boolean(nextId && rLid === nextId);
+          row.classList.toggle('is-expanded', open);
+          const drawer = row.querySelector('.lyric-breakdown-drawer');
+          if (drawer) drawer.hidden = !open;
+          const tBtn = row.querySelector('[data-toggle-bd]');
+          if (tBtn) {
+            const summary = tBtn.getAttribute('data-bd-summary') || '';
+            tBtn.classList.toggle('is-open', open);
+            tBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            tBtn.textContent = open ? '▴ 收合解析' : ('▾ 單字與文法解析（' + summary + '）');
+          }
+        });
+      });
+    });
+
+    /* 展開抽屜內的「＋待複習」按鈕（局部更新不斷音） */
+    root.querySelectorAll('[data-bd-review]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const vid = btn.getAttribute('data-bd-review');
+        const prog = getProgress(song.id);
+        const i = prog.reviewVocabIds.indexOf(vid);
+        let added = false;
+        if (i >= 0) {
+          prog.reviewVocabIds.splice(i, 1);
+        } else {
+          prog.reviewVocabIds.push(vid);
+          const ki = prog.knownVocabIds.indexOf(vid);
+          if (ki >= 0) prog.knownVocabIds.splice(ki, 1);
+          added = true;
+        }
+        root.querySelectorAll('[data-bd-review="' + vid + '"]').forEach(function (b) {
+          b.classList.toggle('is-vermilion', added);
+          b.textContent = added ? '★ 待複習' : '＋待複習';
+        });
+        persistProgress(song.id);
+        showToast(added ? '已加入「待複習」單字清單' : '已移出「待複習」單字清單');
+      });
+    });
+
     root.querySelectorAll('[data-tts]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         const text = btn.getAttribute('data-tts');
@@ -1694,6 +1891,53 @@
         e.target.value = '';
       });
     }
+
+    /* 句內單字與文法解析（手風琴單開，局部更新 DOM 不斷音） */
+    root.querySelectorAll('[data-toggle-bd]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const lid = btn.getAttribute('data-toggle-bd');
+        const nextId = state.expandedLineId === lid ? null : lid;
+        state.expandedLineId = nextId;
+        root.querySelectorAll('.lyric-row').forEach(function (row) {
+          const rLid = row.getAttribute('data-line-id');
+          const open = Boolean(nextId && rLid === nextId);
+          row.classList.toggle('is-expanded', open);
+          const drawer = row.querySelector('.lyric-breakdown-drawer');
+          if (drawer) drawer.hidden = !open;
+          const tBtn = row.querySelector('[data-toggle-bd]');
+          if (tBtn) {
+            const summary = tBtn.getAttribute('data-bd-summary') || '';
+            tBtn.classList.toggle('is-open', open);
+            tBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            tBtn.textContent = open ? '▴ 收合解析' : ('▾ 單字與文法解析（' + summary + '）');
+          }
+        });
+      });
+    });
+
+    /* 展開抽屜內的「＋待複習」按鈕（局部更新不斷音） */
+    root.querySelectorAll('[data-bd-review]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const vid = btn.getAttribute('data-bd-review');
+        const prog = getProgress(song.id);
+        const i = prog.reviewVocabIds.indexOf(vid);
+        let added = false;
+        if (i >= 0) {
+          prog.reviewVocabIds.splice(i, 1);
+        } else {
+          prog.reviewVocabIds.push(vid);
+          const ki = prog.knownVocabIds.indexOf(vid);
+          if (ki >= 0) prog.knownVocabIds.splice(ki, 1);
+          added = true;
+        }
+        root.querySelectorAll('[data-bd-review="' + vid + '"]').forEach(function (b) {
+          b.classList.toggle('is-vermilion', added);
+          b.textContent = added ? '★ 待複習' : '＋待複習';
+        });
+        persistProgress(song.id);
+        showToast(added ? '已加入「待複習」單字清單' : '已移出「待複習」單字清單');
+      });
+    });
 
     root.querySelectorAll('[data-tts]').forEach(function (btn) {
       btn.addEventListener('click', function () {

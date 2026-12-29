@@ -29,15 +29,41 @@
 
   function collectVocabPool(songs, progressMap, scope, currentSongId) {
     const pool = [];
+    const seenIds = {};
     songs.forEach(function (song) {
       if (scope === 'current' && song.id !== currentSongId) return;
       const prog = progressMap[song.id] || { reviewVocabIds: [] };
+      const reviewIds = Array.isArray(prog.reviewVocabIds) ? prog.reviewVocabIds : [];
       (song.days || []).forEach(function (d) {
         (d.vocab || []).forEach(function (v) {
-          if (scope === 'review' && prog.reviewVocabIds.indexOf(v.id) < 0) return;
+          if (scope === 'review' && reviewIds.indexOf(v.id) < 0) return;
+          if (seenIds[v.id]) return;
+          seenIds[v.id] = true;
           pool.push(Object.assign({}, v, { songId: song.id, songTitle: song.title }));
         });
       });
+      if (scope === 'review' && reviewIds.length > 0) {
+        (song.lyrics || []).forEach(function (line) {
+          const bdVocab = (line.breakdown && Array.isArray(line.breakdown.vocab)) ? line.breakdown.vocab : [];
+          bdVocab.forEach(function (v, vi) {
+            const vid = v.vocabId || v.id || (song.id + '-bd-' + line.id + '-' + (vi + 1));
+            if (reviewIds.indexOf(vid) < 0 || seenIds[vid]) return;
+            seenIds[vid] = true;
+            pool.push({
+              id: vid,
+              word: v.word,
+              reading: v.reading || '',
+              pos: v.pos || '',
+              meaning: v.meaning || '',
+              lyricNote: v.note || '',
+              lineId: line.id,
+              examples: [],
+              songId: song.id,
+              songTitle: song.title
+            });
+          });
+        });
+      }
     });
     return pool;
   }
