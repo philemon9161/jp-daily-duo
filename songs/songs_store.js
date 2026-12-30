@@ -307,6 +307,7 @@
       completedDays: [],
       knownVocabIds: [],
       reviewVocabIds: [],
+      reviewGrammarIds: [],
       completedGrammarIds: [],
       checkedTasks: {},
       customYoutubeId: '',
@@ -543,6 +544,7 @@
       completedDays: completedDays,
       knownVocabIds: uniqueUnion(baseCur.knownVocabIds, baseInc.knownVocabIds),
       reviewVocabIds: uniqueUnion(baseCur.reviewVocabIds, baseInc.reviewVocabIds),
+      reviewGrammarIds: uniqueUnion(baseCur.reviewGrammarIds, baseInc.reviewGrammarIds),
       completedGrammarIds: uniqueUnion(baseCur.completedGrammarIds, baseInc.completedGrammarIds),
       checkedTasks: Object.assign({}, baseCur.checkedTasks || {}, baseInc.checkedTasks || {}),
       customYoutubeId: preferInc

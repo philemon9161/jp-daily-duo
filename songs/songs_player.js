@@ -36,29 +36,22 @@
   let activeLocalSongId = '';
   let localAudioEl = null;
 
-  // 單詞／例句朗讀音檔與男女音色設定（nanami | keita）
-  const VOICE_STORAGE_KEY = 'jp_songs_tts_voice';
+  // 單詞／例句朗讀音檔與男女音色設定（nanami | keita，依單數日女聲／雙數日男聲自動輪替）
   let currentTtsAudio = null;
-  let currentVoice = readSavedVoice();
+  let currentVoice = 'nanami';
   let activeSongTtsAudio = null; // { nanami: {key: dataUri}, keita: {key: dataUri} } | null
   const ttsAudioCache = {};
   const ttsCacheOrder = [];
   const TTS_CACHE_MAX = 60;
 
-  function readSavedVoice() {
-    try {
-      const v = global.localStorage && global.localStorage.getItem(VOICE_STORAGE_KEY);
-      if (v === 'keita' || v === 'nanami') return v;
-    } catch (_) {}
-    return 'nanami';
-  }
-
   function setVoice(voice) {
     currentVoice = (voice === 'keita') ? 'keita' : 'nanami';
-    try {
-      if (global.localStorage) global.localStorage.setItem(VOICE_STORAGE_KEY, currentVoice);
-    } catch (_) {}
     return currentVoice;
+  }
+
+  function setVoiceForDay(dayNum) {
+    const n = Number(dayNum) || 1;
+    return setVoice(n % 2 === 0 ? 'keita' : 'nanami');
   }
 
   function getVoice() {
@@ -745,6 +738,7 @@
     setLoopRange: setLoopRange,
     setDayEndStop: setDayEndStop,
     setVoice: setVoice,
+    setVoiceForDay: setVoiceForDay,
     getVoice: getVoice,
     setSongTtsAudio: setSongTtsAudio,
     preloadAudioKeys: preloadAudioKeys,

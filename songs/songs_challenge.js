@@ -3,6 +3,7 @@
    每週挑戰引擎：
    1. 單字配對挑戰（Matching Game）：計時、Combo 連擊、錯題自動加入待複習
    2. 例句填空挑戰（Context Quiz）：從單字例句挖空四選一，強化語境記憶
+   3. 文法挑戰（Grammar Quiz）：依文法句型與日常例句四選一，作答後朗讀並顯示接續與解析
    ========================================================================== */
 
 (function (global) {
@@ -504,9 +505,279 @@
     return { destroy: function () {} };
   }
 
+  function renderRubyHtml(rubyArr, fallbackText) {
+    if (!Array.isArray(rubyArr) || rubyArr.length === 0) {
+      return escapeHtml(fallbackText || '');
+    }
+    return rubyArr.map(function (seg) {
+      const t = escapeHtml(seg.t || '');
+      if (seg.r) {
+        return '<ruby>' + t + '<rt>' + escapeHtml(seg.r) + '</rt></ruby>';
+      }
+      return t;
+    }).join('');
+  }
+
+  function collectGrammarPool(songs, progressMap, scope, currentSongId, levelFilter) {
+    const pool = [];
+    const seenIds = {};
+    const seenPatterns = {};
+    const lvl = levelFilter || 'all';
+
+    const pushItem = function (song, g, fallbackId) {
+      const pattern = String(g.pattern || g.title || '').trim();
+      const meaning = String(g.meaning || '').trim();
+      if (!pattern || !meaning) return;
+      const gid = g.id || fallbackId;
+      if (scope === 'review') {
+        const prog = progressMap[song.id] || { reviewGrammarIds: [] };
+        const reviewIds = Array.isArray(prog.reviewGrammarIds) ? prog.reviewGrammarIds : [];
+        if (reviewIds.indexOf(gid) < 0) return;
+      } else if (!matchesLevelFilter(g.jlpt, lvl)) {
+        return;
+      }
+      if (seenIds[gid] || seenPatterns[song.id + '|' + pattern]) return;
+      seenIds[gid] = true;
+      seenPatterns[song.id + '|' + pattern] = true;
+      pool.push({
+        id: gid,
+        pattern: pattern,
+        meaning: meaning,
+        jlpt: g.jlpt || '',
+        connection: g.connection || '',
+        explanation: g.explanation || g.note || '',
+        examples: Array.isArray(g.examples) ? g.examples : [],
+        songId: song.id,
+        songTitle: song.title
+      });
+    };
+
+    songs.forEach(function (song) {
+      if (scope === 'current' && song.id !== currentSongId) return;
+      // 1. 優先收錄每日精選文法（含三級獨立精選，附日常例句與接續解析）
+      (song.days || []).forEach(function (d) {
+        if (lvl !== 'all' && d.grammarByLevel && Array.isArray(d.grammarByLevel[lvl])) {
+          d.grammarByLevel[lvl].forEach(function (g, gi) {
+            pushItem(song, g, song.id + '-g-' + d.day + '-' + lvl + '-' + gi);
+          });
+        }
+        (d.grammar || []).forEach(function (g, gi) {
+          pushItem(song, g, song.id + '-g-' + d.day + '-' + gi);
+        });
+        if (lvl === 'all' && d.grammarByLevel && typeof d.grammarByLevel === 'object') {
+          ['beginner', 'intermediate', 'advanced'].forEach(function (tierKey) {
+            (d.grammarByLevel[tierKey] || []).forEach(function (g, gi) {
+              pushItem(song, g, song.id + '-g-' + d.day + '-' + tierKey + '-' + gi);
+            });
+          });
+        }
+      });
+      // 2. 合併整首歌逐句解析（breakdown.grammar）
+      (song.lyrics || []).forEach(function (line) {
+        const bdGrammar = (line.breakdown && Array.isArray(line.breakdown.grammar)) ? line.breakdown.grammar : [];
+        bdGrammar.forEach(function (g, gi) {
+          pushItem(song, g, song.id + '-bdg-' + line.id + '-' + (gi + 1));
+        });
+      });
+    });
+    return pool;
+  }
+
+  /* ------------------------------------------------------------------------
+     3. 文法挑戰（Grammar Quiz：文法句型＋日常例句四選一，作答後朗讀並顯示接續與解析）
+     ------------------------------------------------------------------------ */
+  function startGrammarQuiz(container, opts) {
+    const pool = opts.pool || [];
+    const fallbackPool = Array.isArray(opts.distractorPool) && opts.distractorPool.length > 0 ? opts.distractorPool : pool;
+    const onFinish = opts.onFinish || function () {};
+    const onWrongGrammar = opts.onWrongGrammar || function () {};
+
+    if (pool.length === 0) {
+      container.innerHTML =
+        '<div class="empty-card">' +
+          '<p>目前範圍內沒有符合條件的文法題目。</p>' +
+          '<p class="muted">請切換為「目前歌曲」、「全部歌曲」或「全部」分級再開始文法挑戰。</p>' +
+        '</div>';
+      return { destroy: function () {} };
+    }
+
+    const withExamples = shuffle(pool.filter(function (g) {
+      return Array.isArray(g.examples) && g.examples.length > 0 && g.examples[0].jp;
+    }));
+    const withoutExamples = shuffle(pool.filter(function (g) {
+      return !(Array.isArray(g.examples) && g.examples.length > 0 && g.examples[0].jp);
+    }));
+    const pickedTargets = withExamples.concat(withoutExamples).slice(0, Math.min(6, pool.length));
+
+    const questions = pickedTargets.map(function (target) {
+      const ex = (Array.isArray(target.examples) && target.examples.length > 0 && target.examples[0].jp)
+        ? target.examples[0]
+        : null;
+      const seenMeanings = {};
+      seenMeanings[target.meaning] = true;
+      const distractors = [];
+      const addFrom = function (list) {
+        shuffle(list).forEach(function (cand) {
+          if (distractors.length >= 3) return;
+          if (!cand || cand.id === target.id || cand.pattern === target.pattern) return;
+          if (!cand.meaning || seenMeanings[cand.meaning]) return;
+          seenMeanings[cand.meaning] = true;
+          distractors.push(cand);
+        });
+      };
+      addFrom(pool);
+      if (distractors.length < 3) addFrom(fallbackPool);
+      const options = shuffle([target].concat(distractors));
+      return {
+        target: target,
+        example: ex,
+        options: options
+      };
+    }).filter(function (q) { return q.options.length >= 2; });
+
+    if (questions.length === 0) {
+      container.innerHTML =
+        '<div class="empty-card">' +
+          '<p>目前範圍內的文法選項不足，無法產生文法測驗。</p>' +
+          '<p class="muted">請切換為「全部歌曲」進行文法挑戰。</p>' +
+        '</div>';
+      return { destroy: function () {} };
+    }
+
+    let idx = 0;
+    let score = 0;
+    let answered = false;
+    let wrongIds = [];
+    const startTime = Date.now();
+
+    function renderQuestion() {
+      const q = questions[idx];
+      answered = false;
+      let html =
+        '<div class="challenge-hud">' +
+          '<span>文法挑戰：<strong>' + (idx + 1) + ' / ' + questions.length + '</strong></span>' +
+          '<span>目前答對：<strong>' + score + '</strong></span>' +
+        '</div>' +
+        '<div class="quiz-card">' +
+          '<div class="quiz-grammar-meta">' +
+            (q.target.jlpt ? '<span class="badge badge-level">' + escapeHtml(q.target.jlpt) + '</span>' : '') +
+            '<span class="badge">' + escapeHtml(q.target.songTitle) + '</span>' +
+          '</div>' +
+          '<p class="quiz-prompt-jp">' + escapeHtml(q.target.pattern) + '</p>' +
+          (q.example
+            ? '<div class="quiz-grammar-example">' +
+                '<p class="quiz-grammar-ex-jp">' + renderRubyHtml(q.example.ruby, q.example.jp) + '</p>' +
+                '<button type="button" class="speak-mini-btn" id="btn-grammar-q-tts">朗讀例句</button>' +
+              '</div>'
+            : '') +
+          '<p class="quiz-prompt-zh">請選出此文法句型的正確意思與用法：</p>' +
+          '<div class="quiz-options quiz-options-grammar">';
+
+      q.options.forEach(function (opt) {
+        html +=
+          '<button type="button" class="quiz-opt-btn quiz-opt-grammar" data-id="' + escapeHtml(opt.id) + '">' +
+            '<span class="quiz-opt-meaning">' + escapeHtml(opt.meaning) + '</span>' +
+          '</button>';
+      });
+
+      html += '</div><div id="quiz-feedback" class="quiz-feedback is-hidden"></div></div>';
+      container.innerHTML = html;
+
+      const ttsBtn = container.querySelector('#btn-grammar-q-tts');
+      if (ttsBtn && q.example) {
+        ttsBtn.addEventListener('click', function () {
+          if (global.SongsPlayer) global.SongsPlayer.speakJa(q.example.jp, 0.95);
+        });
+      }
+
+      container.querySelectorAll('.quiz-opt-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (answered) return;
+          answered = true;
+          const chosenId = btn.getAttribute('data-id');
+          const isCorrect = chosenId === q.target.id;
+
+          container.querySelectorAll('.quiz-opt-btn').forEach(function (b) {
+            const bid = b.getAttribute('data-id');
+            b.disabled = true;
+            if (bid === q.target.id) b.classList.add('is-correct');
+            else if (bid === chosenId) b.classList.add('is-wrong');
+          });
+
+          if (isCorrect) {
+            score++;
+          } else {
+            wrongIds.push(q.target.id);
+            onWrongGrammar(q.target);
+          }
+
+          if (q.example && global.SongsPlayer) {
+            global.SongsPlayer.speakJa(q.example.jp, 0.95);
+          }
+
+          const fb = container.querySelector('#quiz-feedback');
+          if (fb) {
+            fb.classList.remove('is-hidden');
+            fb.innerHTML =
+              '<p><strong>' + (isCorrect ? '答對了！' : '正確答案：' + escapeHtml(q.target.pattern) + ' — ' + escapeHtml(q.target.meaning)) + '</strong></p>' +
+              (q.target.connection
+                ? '<p class="bd-grammar-conn grammar-conn-box"><span class="bd-conn-label">接續</span>' + escapeHtml(q.target.connection) + '</p>'
+                : '') +
+              (q.target.explanation ? '<p class="quiz-grammar-exp">' + escapeHtml(q.target.explanation) + '</p>' : '') +
+              (q.example && q.example.zh ? '<p class="muted">例句中譯：' + escapeHtml(q.example.zh) + '</p>' : '') +
+              '<button type="button" id="btn-next-q" class="btn-primary">' +
+                (idx + 1 < questions.length ? '下一題' : '查看成績') +
+              '</button>';
+            fb.querySelector('#btn-next-q').addEventListener('click', function () {
+              idx++;
+              if (idx < questions.length) renderQuestion();
+              else finishQuiz();
+            });
+          }
+        });
+      });
+    }
+
+    function finishQuiz() {
+      const durationSec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
+      const accuracy = Math.round((score / questions.length) * 100);
+      container.innerHTML =
+        '<div class="result-sheet">' +
+          '<div class="result-stamp">済</div>' +
+          '<h3>文法挑戰完成！</h3>' +
+          '<div class="result-metrics">' +
+            '<div><span class="metric-label">正確率</span><strong class="metric-val">' + accuracy + '%</strong></div>' +
+            '<div><span class="metric-label">答對題數</span><strong class="metric-val">' + score + ' / ' + questions.length + '</strong></div>' +
+            '<div><span class="metric-label">耗時</span><strong class="metric-val">' + durationSec + ' 秒</strong></div>' +
+          '</div>' +
+          (wrongIds.length > 0
+            ? '<p class="result-note">有 ' + wrongIds.length + ' 條文法已自動加入「待複習」，下次可選擇「僅測待複習文法」加強。</p>'
+            : '<p class="result-note">全對過關！所有文法句型與語境都掌握得非常準確。</p>') +
+          '<button type="button" id="btn-replay-quiz" class="btn-primary">再測驗一次</button>' +
+        '</div>';
+
+      const btn = container.querySelector('#btn-replay-quiz');
+      if (btn) btn.addEventListener('click', function () { startGrammarQuiz(container, opts); });
+
+      onFinish({
+        mode: 'grammar_quiz',
+        scope: opts.scope || 'all',
+        totalPairs: questions.length,
+        accuracy: accuracy,
+        durationSec: durationSec,
+        wrongGrammarIds: wrongIds
+      });
+    }
+
+    renderQuestion();
+    return { destroy: function () {} };
+  }
+
   global.SongsChallenge = {
     collectVocabPool: collectVocabPool,
+    collectGrammarPool: collectGrammarPool,
     startMatchingGame: startMatchingGame,
-    startContextQuiz: startContextQuiz
+    startContextQuiz: startContextQuiz,
+    startGrammarQuiz: startGrammarQuiz
   };
 })(window);

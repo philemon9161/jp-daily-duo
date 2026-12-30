@@ -692,6 +692,23 @@ body.hide-ruby ruby rt { visibility: hidden; }
 .quiz-opt-btn.is-wrong { border-color: var(--vermilion); background: var(--vermilion-tint); color: var(--vermilion); }
 .quiz-opt-word { font-size: 19px; font-weight: 700; }
 .quiz-opt-read { font-size: 13px; color: var(--ink-muted); }
+.quiz-grammar-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.quiz-grammar-example {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  margin: 8px 0 12px;
+  background: var(--washi-bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.quiz-grammar-ex-jp { margin: 0; font-size: 17px; line-height: 1.8; }
+.quiz-options-grammar { grid-template-columns: 1fr; }
+.quiz-opt-grammar { text-align: left; align-items: flex-start; padding: 12px 14px; }
+.quiz-opt-meaning { font-size: 16px; font-weight: 600; line-height: 1.5; }
+.quiz-grammar-exp { margin: 6px 0; font-size: 14.5px; color: var(--ink-secondary); line-height: 1.65; }
 .quiz-feedback { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
 
 .result-sheet {

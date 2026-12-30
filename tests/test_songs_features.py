@@ -13,10 +13,10 @@ SONGS_DIR = PROJECT_ROOT / "songs"
 
 
 class TestSongsFeatures(unittest.TestCase):
-    def test_index_html_has_voice_toggle_and_data_media_csp(self) -> None:
+    def test_index_html_has_no_voice_toggle_and_keeps_data_media_csp(self) -> None:
         html = (SONGS_DIR / "index.html").read_text(encoding="utf-8")
-        self.assertIn('id="toggle-voice-btn"', html)
-        self.assertIn('id="voice-state-badge"', html)
+        self.assertNotIn('id="toggle-voice-btn"', html)
+        self.assertNotIn('id="voice-state-badge"', html)
         self.assertIn("media-src 'self' blob: data:", html)
 
     def test_dual_voice_manifest_and_audio_files_exist(self) -> None:
@@ -58,7 +58,7 @@ class TestSongsFeatures(unittest.TestCase):
 
     def test_player_app_and_store_wire_new_features(self) -> None:
         player_js = (SONGS_DIR / "songs_player.js").read_text(encoding="utf-8")
-        for sym in ("setVoice:", "getVoice:", "setSongTtsAudio:", "setDayEndStop:", "dayEndStopAt", "preservesPitch"):
+        for sym in ("setVoice:", "setVoiceForDay:", "getVoice:", "setSongTtsAudio:", "setDayEndStop:", "dayEndStopAt", "preservesPitch"):
             self.assertIn(sym, player_js, msg=f"Missing {sym} in songs_player.js")
 
         app_js = (SONGS_DIR / "songs_app.js").read_text(encoding="utf-8")
@@ -69,17 +69,29 @@ class TestSongsFeatures(unittest.TestCase):
             "中級 (N5–N4)",
             "高級 (N4–N3/N2)",
             "setDayEndStop",
+            "setVoiceForDay",
+            "循環本日段落：",
+            "isChallengeDay",
+            "openSongChallenge",
+            'data-cmode="grammar"',
+            "文法挑戰",
             "已載入 MP3",
             "已匯入 .lrc",
             "lrcMeta",
-            "toggle-voice-btn",
         ):
             self.assertIn(sym, app_js, msg=f"Missing {sym} in songs_app.js")
+        self.assertNotIn("toggle-voice-btn", app_js)
+        self.assertNotIn("btn-toggle-single", app_js)
+
+        challenge_js = (SONGS_DIR / "songs_challenge.js").read_text(encoding="utf-8")
+        for sym in ("collectGrammarPool", "startGrammarQuiz", "grammar_quiz"):
+            self.assertIn(sym, challenge_js, msg=f"Missing {sym} in songs_challenge.js")
 
         store_js = (SONGS_DIR / "songs_store.js").read_text(encoding="utf-8")
         for sym in (
             "cleaned.ttsAudio",
             "lrcMeta:",
+            "reviewGrammarIds:",
             "jlpt: String(v.jlpt",
             "AUDIO_FILES: 'audioFiles'",
             "saveLocalAudio:",
