@@ -77,7 +77,9 @@ songs/
 ### C. 雙軌播放器、自然語音朗讀與三層對時
 * **YouTube 嵌入模式**：已修正換日重繪時 iframe 失效問題；支援 `0.75x / 0.85x / 1.0x / 1.15x` 調速、**`循環本日段落：ON/OFF`**（重複播放本日第 1 句至最後 1 句）、短廣告長度防呆，以及 3 首示範曲各 3 個推薦版本一鍵切換（已移除「單句自動停」按鈕，單句精練由每句右側 `↻ 重複` 負責）。
 * **Day 7（挑戰日）直跳挑戰**：點選 `weekly_challenge` 日（如 Day 7 或示範曲 Day 5）或從前一日點「前往 Day N 挑戰 →」時，直接進入「每週挑戰」分頁並鎖定目前歌曲，不再列出全曲歌詞；完成本曲任一挑戰後自動為該挑戰日蓋上「済」印章。
-* **本機音檔模式（MP3 / M4A，IndexedDB 持久化）**：使用 IndexedDB `audioFiles` 儲存區依 `songId` 獨立保存本機 MP3 `Blob`，**重新進入網站或切換歌曲回到原課程皆自動還原**、徹底 0 廣告且毫秒級精準單句暫停，可隨時點「移除並切回 YouTube」釋放空間。
+* **本機音檔模式（MP3 / M4A，IndexedDB 持久化）**：使用 IndexedDB `audioFiles` 儲存區依 `songId` 獨立保存本機 MP3 `Blob`，**重新進入網站或切換歌曲回到原課程皆自動還原**、徹底 0 廣告。載入本機 MP3 後播放器自動切換為**極簡 2 列緊湊模式**（倍速＋`⚙ 音檔與對時` 折疊抽屜＋`<audio>` 播放條），大幅節省畫面空間；「循環本日段落」開關移至「本日歌詞對照」工具列。
+* **Day 1～Day 7 免滑動緊湊格狀切換**：`.day-stepper` 採響應式 Grid 排列（手機版 4 欄 × 2 排、桌機單排均分），免橫向滑動即可一眼點選所有天數；跟讀日（`type === 'practice'`）維持全曲完整歌詞播放。
+* **LRC 選檔智慧過濾**：電腦版自動加上 `accept=".lrc"` 限定顯示 `.lrc` 檔，手機版（iOS／Android）維持不設限避免反灰無法選檔。
 * **跟唱與練句增強功能**：
   * **歌詞自動捲動（`自動捲動：ON/OFF`）**：唱到新一句時平滑置中跟隨；偵測到使用者手動滑動／滾輪時自動暫停跟隨 4 秒，不與手指搶畫面。
   * **單句重複播放（每句 `↻ 重複` 按鈕）**：點擊即可無限重播該句，每次播完加入 **0.6 秒換氣小停頓**再跳回起點，點同一按鈕、點他句或按取消即可停止。
@@ -152,7 +154,8 @@ uv run python songs/build_songs_audio.py
   1. **《bliss》**（milet，《葬送的芙莉蓮》特別片尾曲，YouTube：`xqAJprQyTRU`）— `bliss.json`（`schema 1.3`、7 天均衡制：30 句深度解析＋三級精選日常例句＋單聲日別輪替 TTS，2.72 MB）、`bliss.mp3`、`bliss.lrc`。
   2. **《The Story of Us》**（milet，《葬送的芙莉蓮》第 2 期片尾曲，YouTube：`_1NbGbYG4qg`）— `the_story_of_us.json`（`schema 1.3`、7 天均衡制：50 句深度解析＋三級精選日常例句＋單聲日別輪替 TTS，3.59 MB）、`the_story_of_us.mp3`、`the_story_of_us.lrc`。
   3. **《勇者》**（YOASOBI，《葬送的芙莉蓮》第 1 期片頭曲，YouTube：`OIBODIPC_8Y`）— `yusha.json`（`schema 1.3`、7 天均衡制：52 句深度解析＋三級精選日常例句＋單聲日別輪替 TTS，4.73 MB）、`yusha.mp3`、`yusha.lrc`。
-  4. **《歌謠日語_使用操作手冊.pdf》**（3 頁 A4，含 Google Drive 共用資料夾教學、跨裝置完整備份還原、第 3 頁零程式 DIY 自製新歌指南；同步備份於 `jp_daily_duo\歌謠日語_使用操作手冊.pdf`）。
+  4. **《安けさは川のごとく》**（聖歌 466 番，〈It Is Well with My Soul〉日文版，YouTube：`EES3XCb51AU`）— `yasukesa_wa_kawa_no_gotoku.json`（`schema 1.3`、6 天制：Day 1–4 分節精讀＋Day 5 全曲跟讀 26 句＋Day 6 綜合挑戰，含文語↔現代語對照與三級精選日常例句＋單聲日別輪替 TTS，1.99 MB）、`yasukesa_wa_kawa_no_gotoku.mp3`、`yasukesa_wa_kawa_no_gotoku.lrc`、`yasukesa_wa_kawa_no_gotoku.txt`。
+  5. **《歌謠日語_新手操作手冊_v2.pdf》**（3 頁 A4，同步最新 Schema 1.3、MP3 持久化、文法挑戰與 Day 7 直跳功能；同步備份於 `jp_daily_duo\歌謠日語_新手操作手冊_v2.pdf`）。
 
 ### 未來新歌自動產製 `.lrc`（Colab／本機腳本指令參考）
 * **方式 1：Google Colab 免費 T4 GPU 強制對齊（最精準，免裝本機大套件）**

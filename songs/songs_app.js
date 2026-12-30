@@ -81,6 +81,14 @@
     challengeShowReading: true
   };
 
+  function isMobileDevice() {
+    try {
+      return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+    } catch (_) {
+      return false;
+    }
+  }
+
   function escapeHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -504,9 +512,11 @@
       global.SongsPlayer.setVoiceForDay(dayObj.day);
     }
 
-    const targetLines = (dayObj.targetLineIds && dayObj.targetLineIds.length > 0)
-      ? song.lyrics.filter(function (l) { return dayObj.targetLineIds.indexOf(l.id) >= 0; })
-      : song.lyrics;
+    const targetLines = (dayObj.type === 'practice')
+      ? song.lyrics
+      : ((dayObj.targetLineIds && dayObj.targetLineIds.length > 0)
+          ? song.lyrics.filter(function (l) { return dayObj.targetLineIds.indexOf(l.id) >= 0; })
+          : song.lyrics);
 
     const rawHasVocab = (dayObj.vocab && dayObj.vocab.length > 0) ||
       Boolean(dayObj.vocabByLevel && (
@@ -713,87 +723,105 @@
   function renderLyricsStepHtml(song, dayObj, prog, targetLines, ytId, localAudio, hasVocab, hasGrammar) {
     const searchUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(song.youtubeSearchQuery || (song.title + ' ' + song.artist));
     const offsetSec = Number(prog.timeOffsetSec) || 0;
+    const lrcMeta = prog && prog.lrcMeta ? prog.lrcMeta : null;
+    const lrcAcceptAttr = isMobileDevice() ? '' : ' accept=".lrc"';
 
-    let html =
-      '<section class="player-card">' +
-        '<div class="player-top-bar">' +
-          '<span class="player-label">' + (localAudio ? '本機音檔模式（0 廣告・毫秒精準）' : 'YouTube 嵌入與時間軸控制') + '</span>' +
-          '<div class="speed-group" role="group" aria-label="播放速度與控制">' +
-            [0.75, 0.85, 1.0, 1.15].map(function (r) {
-              return '<button type="button" class="chip-btn' + (state.rate === r ? ' is-active' : '') + '" data-rate="' + r + '">' + r + 'x</button>';
-            }).join('') +
-            '<button type="button" id="btn-toggle-loop" class="chip-btn' + (state.loopEnabled ? ' is-active' : '') + '">循環本日段落：' + (state.loopEnabled ? 'ON' : 'OFF') + '</button>' +
-          '</div>' +
-        '</div>';
+    const speedButtonsHtml = [0.75, 0.85, 1.0, 1.15].map(function (r) {
+      return '<button type="button" class="chip-btn' + (state.rate === r ? ' is-active' : '') + '" data-rate="' + r + '">' + r + 'x</button>';
+    }).join('');
+
+    let html = '<section class="player-card' + (localAudio ? ' is-local-compact' : '') + '">';
 
     if (localAudio) {
       html +=
-        '<div class="local-audio-box">' +
-          '<div class="local-audio-head">' +
-            '<span class="badge badge-pd">本機零廣告音檔（已記住）</span>' +
-            '<span class="local-audio-name">' + escapeHtml(localAudio.name) + '</span>' +
-            '<button type="button" id="btn-clear-local-audio" class="btn-ghost">移除並切回 YouTube</button>' +
-          '</div>' +
+        '<div class="player-top-bar player-compact-bar">' +
+          '<div class="speed-group" role="group" aria-label="播放速度">' + speedButtonsHtml + '</div>' +
+          '<button type="button" id="btn-toggle-sync-tools" class="chip-btn' + (state.syncToolsOpen ? ' is-active' : (state.tapSyncMode ? ' is-vermilion' : '')) + '">' +
+            '⚙ 音檔與對時' + (offsetSec !== 0 ? '（' + formatOffset(offsetSec) + '）' : '') +
+          '</button>' +
+        '</div>' +
+        '<div class="local-audio-compact">' +
+          '<div class="local-audio-caption" title="' + escapeHtml(localAudio.name) + '">✓ 已載入 MP3：' + escapeHtml(localAudio.name) + (lrcMeta ? '・✓ 已匯入 .lrc（' + lrcMeta.matchedCount + ' 句）' : '') + '</div>' +
           '<audio id="local-audio-host" class="local-audio-el" controls preload="metadata"></audio>' +
         '</div>';
-    } else if (ytId) {
-      html += '<div class="yt-frame-wrap"><div id="yt-player-host"></div></div>';
     } else {
       html +=
-        '<div class="yt-placeholder">' +
-          '<p>尚未綁定 YouTube 影片，可載入本機 MP3/M4A 音檔（0 廣告），或貼上 YouTube 網址。</p>' +
+        '<div class="player-top-bar">' +
+          '<span class="player-label">YouTube 嵌入與時間軸控制</span>' +
+          '<div class="speed-group" role="group" aria-label="播放速度">' + speedButtonsHtml + '</div>' +
+        '</div>';
+
+      if (ytId) {
+        html += '<div class="yt-frame-wrap"><div id="yt-player-host"></div></div>';
+      } else {
+        html +=
+          '<div class="yt-placeholder">' +
+            '<p>尚未綁定 YouTube 影片，可載入本機 MP3/M4A 音檔（0 廣告），或貼上 YouTube 網址。</p>' +
+          '</div>';
+      }
+
+      html +=
+        '<div class="audio-utility-row">' +
+          '<label class="chip-btn file-chip-btn" title="選擇本機 MP3/M4A 音檔，自動記住、完全零廣告">' +
+            '<input type="file" id="input-local-audio" accept="audio/*" hidden>' +
+            '<span>載入本機音檔 (MP3/M4A)</span>' +
+          '</label>' +
+          '<button type="button" id="btn-toggle-sync-tools" class="chip-btn' + (state.syncToolsOpen ? ' is-active' : (lrcMeta ? ' is-matcha' : '')) + '">' +
+            (lrcMeta
+              ? ('✓ 已匯入 .lrc（' + lrcMeta.matchedCount + ' 句）' + (offsetSec !== 0 ? '・' + formatOffset(offsetSec) : ''))
+              : ('對時與 .lrc 工具' + (offsetSec !== 0 ? '（' + formatOffset(offsetSec) + '）' : ''))) +
+          '</button>' +
+          '<button type="button" id="btn-toggle-tap-sync" class="chip-btn' + (state.tapSyncMode ? ' is-vermilion' : '') + '">' +
+            '單句抓秒校準：' + (state.tapSyncMode ? 'ON' : 'OFF') +
+          '</button>' +
         '</div>';
     }
 
-    /* 音檔與對時快捷列 */
-    const lrcMeta = prog && prog.lrcMeta ? prog.lrcMeta : null;
-    html +=
-      '<div class="audio-utility-row">' +
-        '<label class="chip-btn file-chip-btn' + (localAudio ? ' is-matcha' : '') + '" title="' + (localAudio ? '已載入本機音檔，點擊可更換' : '選擇本機 MP3/M4A 音檔，只存記憶體暫播、完全零廣告') + '">' +
-          '<input type="file" id="input-local-audio" accept="audio/*" hidden>' +
-          '<span>' + (localAudio ? ('✓ 已載入 MP3：' + escapeHtml(localAudio.name)) : '載入本機音檔 (MP3/M4A)') + '</span>' +
-        '</label>' +
-        '<button type="button" id="btn-toggle-sync-tools" class="chip-btn' + (state.syncToolsOpen ? ' is-active' : (lrcMeta ? ' is-matcha' : '')) + '">' +
-          (lrcMeta
-            ? ('✓ 已匯入 .lrc（' + lrcMeta.matchedCount + ' 句）' + (offsetSec !== 0 ? '・' + formatOffset(offsetSec) : ''))
-            : ('對時與 .lrc 工具' + (offsetSec !== 0 ? '（' + formatOffset(offsetSec) + '）' : ''))) +
-        '</button>' +
-        '<button type="button" id="btn-toggle-tap-sync" class="chip-btn' + (state.tapSyncMode ? ' is-vermilion' : '') + '">' +
-          '單句抓秒校準：' + (state.tapSyncMode ? 'ON' : 'OFF') +
-        '</button>' +
-      '</div>';
-
-    /* 展開式：前奏對齊 ＋ LRC 匯入 ＋ YouTube 綁定 */
+    /* 展開式：音檔管理（本機模式）＋ 前奏對齊 ＋ LRC 匯入 */
     if (state.syncToolsOpen) {
-      html +=
-        '<div class="sync-panel">' +
+      html += '<div class="sync-panel">';
+      if (localAudio) {
+        html +=
           '<div class="sync-row">' +
-            '<span class="sync-label">前奏對齊（目前偏移 <strong>' + formatOffset(offsetSec) + '</strong>）：</span>' +
-            '<button type="button" id="btn-align-intro" class="btn-primary btn-sm">現在唱到第 1 句！</button>' +
-            '<button type="button" class="chip-btn" data-offset-delta="-1">-1s</button>' +
-            '<button type="button" class="chip-btn" data-offset-delta="-0.5">-0.5s</button>' +
-            '<button type="button" class="chip-btn" data-offset-delta="0.5">+0.5s</button>' +
-            '<button type="button" class="chip-btn" data-offset-delta="1">+1s</button>' +
-            '<button type="button" id="btn-reset-timings" class="btn-ghost btn-sm">重設時間軸</button>' +
-          '</div>' +
-          '<div class="sync-row">' +
-            '<span class="sync-label">動態歌詞對時：</span>' +
-            (lrcMeta
-              ? '<span class="status-loaded-pill">✓ 已匯入：' + escapeHtml(lrcMeta.fileName || '.lrc') + '（' + lrcMeta.matchedCount + ' 句）</span>'
-              : '') +
-            '<label class="btn-secondary btn-sm file-import-btn">' +
-              '<input type="file" id="input-lrc-file" hidden>' +
-              '<span>' + (lrcMeta ? '重新匯入 .lrc 檔案' : '匯入 .lrc 檔案') + '</span>' +
+            '<span class="sync-label">本機音檔：</span>' +
+            '<label class="chip-btn file-chip-btn is-matcha">' +
+              '<input type="file" id="input-local-audio" accept="audio/*" hidden>' +
+              '<span>更換 MP3/M4A</span>' +
             '</label>' +
-            '<button type="button" id="btn-toggle-lrc-paste" class="btn-ghost btn-sm">' + (state.lrcPasteOpen ? '收合貼上區' : '直接貼上 LRC 文字') + '</button>' +
-          '</div>' +
-          (state.lrcPasteOpen
-            ? '<div class="lrc-paste-box">' +
-                '<textarea id="lrc-paste-textarea" class="lrc-textarea" rows="5" placeholder="貼上標準 LRC 內容，例如：\n[00:14.20]夕焼け小焼けの赤とんぼ\n[00:22.80]負われて見たのはいつの日か"></textarea>' +
-                '<button type="button" id="btn-apply-lrc-paste" class="btn-primary btn-sm">套用 LRC 時間軸</button>' +
-              '</div>'
+            '<button type="button" id="btn-clear-local-audio" class="btn-ghost btn-sm">移除並切回 YouTube</button>' +
+            '<button type="button" id="btn-toggle-tap-sync" class="chip-btn' + (state.tapSyncMode ? ' is-vermilion' : '') + '">' +
+              '單句抓秒校準：' + (state.tapSyncMode ? 'ON' : 'OFF') +
+            '</button>' +
+          '</div>';
+      }
+      html +=
+        '<div class="sync-row">' +
+          '<span class="sync-label">前奏對齊（目前偏移 <strong>' + formatOffset(offsetSec) + '</strong>）：</span>' +
+          '<button type="button" id="btn-align-intro" class="btn-primary btn-sm">現在唱到第 1 句！</button>' +
+          '<button type="button" class="chip-btn" data-offset-delta="-1">-1s</button>' +
+          '<button type="button" class="chip-btn" data-offset-delta="-0.5">-0.5s</button>' +
+          '<button type="button" class="chip-btn" data-offset-delta="0.5">+0.5s</button>' +
+          '<button type="button" class="chip-btn" data-offset-delta="1">+1s</button>' +
+          '<button type="button" id="btn-reset-timings" class="btn-ghost btn-sm">重設時間軸</button>' +
+        '</div>' +
+        '<div class="sync-row">' +
+          '<span class="sync-label">動態歌詞對時：</span>' +
+          (lrcMeta
+            ? '<span class="status-loaded-pill">✓ 已匯入：' + escapeHtml(lrcMeta.fileName || '.lrc') + '（' + lrcMeta.matchedCount + ' 句）</span>'
             : '') +
-        '</div>';
+          '<label class="btn-secondary btn-sm file-import-btn">' +
+            '<input type="file" id="input-lrc-file"' + lrcAcceptAttr + ' hidden>' +
+            '<span>' + (lrcMeta ? '重新匯入 .lrc 檔案' : '匯入 .lrc 檔案') + '</span>' +
+          '</label>' +
+          '<button type="button" id="btn-toggle-lrc-paste" class="btn-ghost btn-sm">' + (state.lrcPasteOpen ? '收合貼上區' : '直接貼上 LRC 文字') + '</button>' +
+        '</div>' +
+        (state.lrcPasteOpen
+          ? '<div class="lrc-paste-box">' +
+              '<textarea id="lrc-paste-textarea" class="lrc-textarea" rows="5" placeholder="貼上標準 LRC 內容，例如：\n[00:14.20]夕焼け小焼けの赤とんぼ\n[00:22.80]負われて見たのはいつの日か"></textarea>' +
+              '<button type="button" id="btn-apply-lrc-paste" class="btn-primary btn-sm">套用 LRC 時間軸</button>' +
+            '</div>'
+          : '') +
+      '</div>';
     }
 
     if (!localAudio) {
@@ -832,8 +860,9 @@
     html +=
       '<section class="section-block">' +
         '<div class="section-head-row">' +
-          '<h3 class="section-title">本日歌詞對照</h3>' +
+          '<h3 class="section-title">' + (dayObj.type === 'practice' ? '全曲歌詞對照' : '本日歌詞對照') + '</h3>' +
           '<div class="inline-toggles">' +
+            '<button type="button" id="btn-toggle-loop" class="chip-btn' + (state.loopEnabled ? ' is-active' : '') + '">循環本日段落：' + (state.loopEnabled ? 'ON' : 'OFF') + '</button>' +
             '<button type="button" id="btn-toggle-autoscroll" class="chip-btn' + (state.autoScroll ? ' is-active' : '') + '">自動捲動：' + (state.autoScroll ? 'ON' : 'OFF') + '</button>' +
             '<button type="button" id="btn-toggle-zh" class="chip-btn' + (state.showZh ? ' is-active' : '') + '">中文翻譯</button>' +
             '<button type="button" id="btn-toggle-std" class="chip-btn' + (state.showStandardJp ? ' is-active' : '') + '">標準日文對照</button>' +

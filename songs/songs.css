@@ -374,30 +374,40 @@ body.hide-ruby ruby rt { visibility: hidden; }
 
 /* Day Stepper */
 .day-stepper {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 6px;
-  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
 }
 
 .day-pill {
-  flex: 1 0 auto;
-  min-width: 96px;
-  padding: 8px 12px;
+  min-width: 0;
+  padding: 7px 6px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   background: var(--washi-paper);
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
+  gap: 1px;
   cursor: pointer;
 }
 
 .day-pill.is-active { border-color: var(--indigo); background: var(--indigo); color: #fff; }
 .day-pill.is-done:not(.is-active) { border-color: var(--matcha); background: var(--matcha-tint); color: var(--matcha); }
-.day-pill-num { font-weight: 700; font-size: 14.5px; }
-.day-pill-tag { font-size: 12px; opacity: 0.9; }
+.day-pill-num { font-weight: 700; font-size: 13.5px; line-height: 1.2; }
+.day-pill-tag { font-size: 11.5px; opacity: 0.9; line-height: 1.2; }
+
+@media (max-width: 640px) {
+  .day-stepper {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+  .day-pill { padding: 6px 4px; }
+  .day-pill-num { font-size: 12.5px; }
+  .day-pill-tag { font-size: 10.5px; }
+}
 
 /* YouTube Player Card */
 .player-card {
@@ -989,7 +999,28 @@ body.hide-ruby ruby rt { visibility: hidden; }
   margin-bottom: 8px;
 }
 .local-audio-name { font-size: 14px; font-weight: 600; flex: 1; min-width: 120px; word-break: break-all; }
-.local-audio-el { width: 100%; display: block; }
+.player-card.is-local-compact {
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+.player-compact-bar {
+  margin-bottom: 6px;
+  gap: 6px;
+}
+.local-audio-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.local-audio-caption {
+  font-size: 12.5px;
+  color: var(--matcha);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.local-audio-el { width: 100%; height: 38px; display: block; }
 
 .audio-utility-row {
   display: flex;
