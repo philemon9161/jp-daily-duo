@@ -1113,6 +1113,47 @@ body.hide-ruby ruby rt { visibility: hidden; }
   padding: 1px 6px;
 }
 
+.bd-jlpt-badge {
+  font-size: 11px;
+  padding: 1px 6px;
+  font-weight: 700;
+}
+
+.bd-grammar-conn {
+  margin: 4px 0 6px;
+  font-size: 13.5px;
+  color: var(--indigo);
+  background: var(--indigo-tint);
+  padding: 4px 8px;
+  border-radius: 4px;
+  line-height: 1.5;
+}
+
+.bd-conn-label {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--indigo);
+  border-radius: 3px;
+  padding: 1px 5px;
+  margin-right: 6px;
+}
+
+.grammar-conn-box {
+  margin: 6px 0 10px;
+}
+
+.challenge-batch-pill {
+  background: var(--indigo-tint);
+  color: var(--indigo);
+  border: 1px solid var(--indigo);
+  border-radius: 999px;
+  padding: 1px 9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .bd-vocab-meaning {
   margin: 0;
   font-size: 15px;

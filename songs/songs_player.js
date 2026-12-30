@@ -31,10 +31,9 @@
   let onPlayStateCallback = null;
   let pendingAction = null;
 
-  // 本機音檔（MP3 / M4A / WAV）狀態
-  let localAudioUrl = '';
-  let localAudioName = '';
-  let localAudioSongId = '';
+  // 本機音檔（MP3 / M4A / WAV）狀態（依 songId 獨立快取，切換歌曲不互蓋）
+  const localAudioMap = {}; // { [songId]: { url, name, size } }
+  let activeLocalSongId = '';
   let localAudioEl = null;
 
   // 單詞／例句朗讀音檔與男女音色設定（nanami | keita）
@@ -42,6 +41,9 @@
   let currentTtsAudio = null;
   let currentVoice = readSavedVoice();
   let activeSongTtsAudio = null; // { nanami: {key: dataUri}, keita: {key: dataUri} } | null
+  const ttsAudioCache = {};
+  const ttsCacheOrder = [];
+  const TTS_CACHE_MAX = 60;
 
   function readSavedVoice() {
     try {
@@ -218,7 +220,8 @@
   }
 
   function isLocalAudioActive() {
-    return Boolean(localAudioUrl && localAudioEl && document.body.contains(localAudioEl));
+    const entry = activeLocalSongId ? localAudioMap[activeLocalSongId] : null;
+    return Boolean(entry && entry.url && localAudioEl && document.body.contains(localAudioEl));
   }
 
   function destroyYouTube() {
@@ -245,37 +248,48 @@
   }
 
   /* ------------------------------------------------------------------------
-     本機音檔（MP3/M4A）載入與掛載
+     本機音檔（MP3/M4A）載入與掛載（每首歌獨立快取，支援從 IndexedDB 還原）
      ------------------------------------------------------------------------ */
-  function setLocalAudioFile(file, songId) {
-    if (localAudioUrl) {
-      try { URL.revokeObjectURL(localAudioUrl); } catch (_) {}
+  function setLocalAudioFile(fileOrBlob, songId, fileNameOverride) {
+    const sid = String(songId || '_default');
+    const prev = localAudioMap[sid];
+    if (prev && prev.url) {
+      try { URL.revokeObjectURL(prev.url); } catch (_) {}
     }
-    localAudioUrl = URL.createObjectURL(file);
-    localAudioName = file.name || '本機音檔';
-    localAudioSongId = songId || '';
+    const url = URL.createObjectURL(fileOrBlob);
+    localAudioMap[sid] = {
+      url: url,
+      name: String(fileNameOverride || (fileOrBlob && fileOrBlob.name) || '本機音檔'),
+      size: Number((fileOrBlob && fileOrBlob.size) || 0)
+    };
+    activeLocalSongId = sid;
     destroyYouTube();
+    return localAudioMap[sid];
   }
 
-  function clearLocalAudio() {
-    if (localAudioEl) {
+  function clearLocalAudio(songId) {
+    const sid = String(songId || activeLocalSongId || '');
+    if (localAudioEl && (!songId || sid === activeLocalSongId)) {
       try { localAudioEl.pause(); } catch (_) {}
       localAudioEl = null;
     }
-    if (localAudioUrl) {
-      try { URL.revokeObjectURL(localAudioUrl); } catch (_) {}
+    if (sid && localAudioMap[sid]) {
+      if (localAudioMap[sid].url) {
+        try { URL.revokeObjectURL(localAudioMap[sid].url); } catch (_) {}
+      }
+      delete localAudioMap[sid];
     }
-    localAudioUrl = '';
-    localAudioName = '';
-    localAudioSongId = '';
+    if (sid === activeLocalSongId) {
+      activeLocalSongId = '';
+    }
     stopLineRepeat();
     stopPolling();
   }
 
   function getLocalAudioInfo(songId) {
-    if (!localAudioUrl) return null;
-    if (songId && localAudioSongId && localAudioSongId !== songId) return null;
-    return { url: localAudioUrl, name: localAudioName };
+    const sid = String(songId || activeLocalSongId || '');
+    if (!sid || !localAudioMap[sid]) return null;
+    return localAudioMap[sid];
   }
 
   function mountLocalAudio(audioElementId, opts) {
@@ -283,11 +297,14 @@
     onTimeCallback = options.onTimeUpdate || null;
     onPlayStateCallback = options.onPlayStateChange || null;
     loopRange = options.loopRange || null;
+    const sid = String(options.songId || activeLocalSongId || '');
+    const entry = sid ? localAudioMap[sid] : null;
     const el = document.getElementById(audioElementId);
-    if (!el || !localAudioUrl) return;
+    if (!el || !entry || !entry.url) return;
+    activeLocalSongId = sid;
     localAudioEl = el;
-    if (el.getAttribute('src') !== localAudioUrl) {
-      el.src = localAudioUrl;
+    if (el.getAttribute('src') !== entry.url) {
+      el.src = entry.url;
     }
     el.playbackRate = currentRate;
     el.onplay = function () { startPolling(); notifyPlayState(true); };
@@ -624,6 +641,43 @@
     return '';
   }
 
+  function getCachedAudio(src) {
+    if (!src) return null;
+    if (ttsAudioCache[src]) return ttsAudioCache[src];
+    try {
+      const audio = new Audio(src);
+      audio.preload = 'auto';
+      if ('preservesPitch' in audio) audio.preservesPitch = true;
+      if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = true;
+      if ('mozPreservesPitch' in audio) audio.mozPreservesPitch = true;
+      ttsAudioCache[src] = audio;
+      ttsCacheOrder.push(src);
+      while (ttsCacheOrder.length > TTS_CACHE_MAX) {
+        const oldSrc = ttsCacheOrder.shift();
+        if (oldSrc && oldSrc !== src && ttsAudioCache[oldSrc] !== currentTtsAudio) {
+          delete ttsAudioCache[oldSrc];
+        }
+      }
+      return audio;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function preloadAudioKeys(keys) {
+    if (!Array.isArray(keys)) return;
+    keys.forEach(function (k) {
+      const trimmed = String(k || '').trim();
+      if (!trimmed) return;
+      const src = resolveTtsAudioSrc(trimmed);
+      if (!src || ttsAudioCache[src]) return;
+      const audio = getCachedAudio(src);
+      if (audio && typeof audio.load === 'function') {
+        try { audio.load(); } catch (_) {}
+      }
+    });
+  }
+
   function speakJa(text, rateOverride) {
     if (!text) return false;
     stopAudio();
@@ -633,7 +687,8 @@
 
     if (src) {
       try {
-        const audio = new Audio(src);
+        const audio = getCachedAudio(src) || new Audio(src);
+        try { audio.currentTime = 0; } catch (_) {}
         audio.playbackRate = Math.min(1.5, Math.max(0.6, rate));
         if ('preservesPitch' in audio) audio.preservesPitch = true;
         if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = true;
@@ -692,6 +747,7 @@
     setVoice: setVoice,
     getVoice: getVoice,
     setSongTtsAudio: setSongTtsAudio,
+    preloadAudioKeys: preloadAudioKeys,
     speakJa: speakJa,
     stopAudio: stopAudio
   };

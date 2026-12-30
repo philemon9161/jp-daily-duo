@@ -1,7 +1,7 @@
 # 歌謠日語（`songs/`）開發交接文件
 
 > 本文件供新對話快速接續開發與維護「日々日本語・歌謠日語（5～7 天日文歌學習帖）」子模組使用。  
-> 最後更新：2026-12-30｜包含男女雙聲自然朗讀（Nanami / Keita，含個人歌曲 JSON 內嵌語音）、每日單字文法分級（全部／初 N5／中 N5–N4／高 N4–N3・N2，從當天歌詞全解析挑選）、連續播放本日結束自動停止、MP3／LRC 已載入常駐狀態顯示
+> 最後更新：2026-12-30（Schema 1.3）｜包含 IndexedDB 本機 MP3 跨頁／重開持久化、方案 B 三級獨立精選＋全新日常例句、單字配對整首歌詞庫 15 組（分 3 批×5 組）零延遲與預載發音、句內解析 JLPT N 級徽章＋接續與深度文法分析、個人歌曲單聲日別輪替男女聲（單數日女聲／雙數日男聲）與 Gemini Hydrogen 教材規格 `PROMPT_HYDROGEN.md`
 
 ---
 
@@ -32,7 +32,8 @@ songs/
 ├── songs_challenge.js        # 每週挑戰引擎（單字配對挑戰計時＋Combo＋錯題回流、例句填空四選一）
 ├── songs_app.js              # 主控制器與四視圖（歌曲庫、分日學習教室、每週挑戰、紀錄與複習）
 ├── build_songs_audio.py      # edge-tts (Nanami 女聲 + Keita 男聲) 批次產製示範曲朗讀 MP3 腳本
-├── embed_song_tts.py         # 為個人歌曲 JSON 內嵌 Nanami + Keita 雙聲道輕量 MP3（24kbps mono base64）
+├── embed_song_tts.py         # 為個人歌曲 JSON 內嵌輕量 MP3（預設 --mode mixed-day 單數日女聲／雙數日男聲，24kbps mono）
+├── PROMPT_HYDROGEN.md        # Gemini Hydrogen 歌曲教材生成與升級標準規範（Schema 1.3）
 ├── make_lrc.py               # 本機音檔自動產 .lrc 小工具（支援 whisper 偵測或零套件 ffmpeg 模式）
 ├── colab_align_lrc.py        # Google Colab T4 GPU（stable-ts Forced Alignment）一鍵強制對齊腳本
 ├── audio/nanami/*.mp3        # 內建示範曲自然女聲朗讀 MP3（274 個）
@@ -53,12 +54,12 @@ songs/
 
 ## 3. 已完成之核心功能與設計規格
 
-### A. 教材內容與 JSON 規格（`schemaVersion: "1.2"`，向下相容 `1.1`）
+### A. 教材內容與 JSON 規格（`schemaVersion: "1.3"`，向下相容 `1.2` / `1.1`）
 * **不加羅馬拼音**，全面使用 `<ruby>` 振假名（可一鍵開關）。
-* **分層資料設計（逐句全解析 ＋ 每日精選複習）**：
-  * `lyrics[].breakdown: { vocab: [...], grammar: [...] }`：每句歌詞皆附該句完整實詞單字（含讀音、詞性、中文意思、語境／詞形變化說明）與相關文法拆解，供點擊就地展開閱讀；若匯入舊版 `1.1` JSON 則自動依 `lineId` 反查 `days[].vocab` / `grammar` 降級顯示。
-  * `days[].vocab` / `days[].grammar` 維持每日精選份量（每個 `learn` 日 **5～6 個生字、3～4 條文法**，附日常例句與 `<ruby>`），繼續驅動「② 單字翻頁」「③ 文法翻頁」與「每週挑戰」，不撐爆複習量。
-* **內建 3 首公有領域示範曲**（皆已升級 `schemaVersion: "1.2"`，共 30 句全數補齊 `breakdown`；各 5 天課程，前 3 天為 `learn`、Day 4 為 `practice`、Day 5 為 `weekly_challenge`）：
+* **分層資料設計（逐句全解析 ＋ 方案 B 三級獨立精選）**：
+  * `lyrics[].breakdown: { vocab: [...], grammar: [...] }`：每句歌詞皆附該句完整實詞單字（含讀音、詞性、**JLPT N 級徽章**、中文意思、語境／詞形變化說明）與深度文法拆解（含 **JLPT N 級徽章**、**`connection` 接續方式**與 60～130 字詳細解析）。
+  * `days[].vocab` / `days[].grammar` 維持每日預設精選（5～6 個生字、2～3 條文法），並新增 **`days[].vocabByLevel` / `days[].grammarByLevel`**（`beginner` / `intermediate` / `advanced` 三級各自彈性 3～6 字、2～3 文法），**每張卡片皆附獨立日常例句（嚴禁使用歌詞原句）**與 `<ruby>`。
+* **內建 3 首公有領域示範曲**（皆已由 Gemini Hydrogen 升級至 `schemaVersion: "1.3"`，含完整三級精選＋全新日常例句與深度文法分析；各 5 天課程）：
   1. **〈赤とんぼ〉**（N4，預設 YouTube：`1D-g_3oJ35s`，備選：`Ld4e1dw0bWI`、`UDdCSDOWWXU`）
   2. **〈シャボン玉〉**（N5，預設 YouTube：`Dtq9JwpxYTg`，備選：`qE2_WRskjB4`、`Laz2F709Jc0`）
   3. **〈仰げば尊し〉**（N3，預設 YouTube：`TN6U4FrzrwA`，備選：`_sEsNJz4uLo`、`9qTSSPgxeJE`）— 已加入「古語 vs 現代日語」專屬文法對照卡（如 `尊し→尊い`、`疾し→早い`、`睦みし→睦んだ`、`別るる→別れる`、`〜ぞなき→〜がない`）。
@@ -75,13 +76,14 @@ songs/
 
 ### C. 雙軌播放器、自然語音朗讀與三層對時
 * **YouTube 嵌入模式**：已修正換日重繪時 iframe 失效問題；支援 `0.75x / 0.85x / 1.0x / 1.15x` 調速、**`單句自動停：ON/OFF`**（Day 1–6 預設 ON，進入 Day 7 全曲跟唱自動切為 OFF 順暢連播）、A-B 段落循環、短廣告長度防呆，以及 3 首示範曲各 3 個推薦版本一鍵切換。
-* **本機音檔模式（MP3 / M4A）**：使用 `URL.createObjectURL` 僅於記憶體暫播，**徹底 0 廣告**且毫秒級精準單句暫停，可隨時切回 YouTube。
+* **本機音檔模式（MP3 / M4A，IndexedDB 持久化）**：使用 IndexedDB `audioFiles` 儲存區依 `songId` 獨立保存本機 MP3 `Blob`，**重新進入網站或切換歌曲回到原課程皆自動還原**、徹底 0 廣告且毫秒級精準單句暫停，可隨時點「移除並切回 YouTube」釋放空間。
 * **跟唱與練句增強功能**：
   * **歌詞自動捲動（`自動捲動：ON/OFF`）**：唱到新一句時平滑置中跟隨；偵測到使用者手動滑動／滾輪時自動暫停跟隨 4 秒，不與手指搶畫面。
   * **單句重複播放（每句 `↻ 重複` 按鈕）**：點擊即可無限重播該句，每次播完加入 **0.6 秒換氣小停頓**再跳回起點，點同一按鈕、點他句或按取消即可停止。
   * **底部懸浮迷你播放條**：向下捲動離開主播放器時自動浮出（手機版停於底部導覽列正上方不遮擋），提供「播放／暫停」、「-5s 倒退」、倍速切換與「取消重複」快捷操作。
-* **自然男女聲日語朗讀**：頂部工具列新增 `声 女/男` 切換鈕（記於 `localStorage`），以 `edge-tts`（`ja-JP-NanamiNeural` 女聲 ＋ `ja-JP-KeitaNeural` 男聲）預產 3 首示範曲共 274×2 個 MP3（含 `breakdown` 單字），並保留音調（`preservesPitch`）；個人歌曲可透過 `songs/embed_song_tts.py` 將雙聲輕量 MP3（24kbps mono）直接內嵌進 `<歌名>.json` 的 `ttsAudio` 欄位，匯入 JSON 一次到位免另匯語音包；無內嵌語音時退回依男女聲挑選的最佳化 Web Speech API。
-* **每日單字與文法分級**：支援 `全部`、`初級 (N5)`、`中級 (N5–N4)`、`高級 (N4–N3/N2)` 切換（同步套用於每週挑戰），切換程度時自動從**當天歌詞所有 `breakdown` 單字與文法**中依 `jlpt` 標籤動態挑選，確保各程度皆有對應卡片與原句對照。
+* **自然男女聲日語朗讀與個人曲單聲日別輪替**：頂部工具列提供 `声 女/男` 切換鈕（記於 `localStorage`），以 `edge-tts`（`ja-JP-NanamiNeural` 女聲 ＋ `ja-JP-KeitaNeural` 男聲）預產 3 首示範曲雙聲 MP3，並保留音調（`preservesPitch`）；個人歌曲透過 `songs/embed_song_tts.py --mode mixed-day`（預設）採**單數日女聲 Nanami、雙數日男聲 Keita** 單聲輪替內嵌（24kbps mono，體積減半、升級方案 B 後仍壓在 3.5～4.8 MB）；無內嵌語音時退回最佳化 Web Speech API。
+* **每日單字與文法分級（方案 B）**：支援 `全部`、`初級 (N5)`、`中級 (N5–N4)`、`高級 (N4–N3/N2)` 切換，優先讀取該級獨立精選池（`vocabByLevel`／`grammarByLevel`，彈性 3～6 字、2～3 文法，張張皆附獨立日常例句，不再從 `breakdown` 撈無例句詞條或歌詞原句）。
+* **每週單字配對挑戰**：涵蓋整首歌曲所有單字（合併每日精選與逐句 `breakdown.vocab` 去重），每輪 **15 組（分 3 批 × 每次顯示 5 組）** 免捲動；開局預載 15 支音檔快取並改為**局部 DOM 更新**，點擊反應與發音零延遲、答錯閃紅縮短至 220ms。
 * **連續播放本日結束自動停止**：當 `單句自動停：OFF` 且 `A-B 循環：OFF` 時，播完本日最後一句（`+0.3s` 尾音緩衝）自動暫停並提示；手動拉動進度條超過本日終點則不干擾。
 * **MP3 / LRC 狀態常駐顯示**：載入本機 MP3 後按鈕變為抹茶綠 `✓ 已載入 MP3：<檔名>`；匯入 `.lrc` 後將 `lrcMeta` 存進 IndexedDB，外層按鈕與對時面板內皆常駐顯示 `✓ 已匯入 .lrc（N 句）`。
 * **三層對時工具**（全存於 IndexedDB，匯出單曲 JSON 時自動合併寫入）：
@@ -143,10 +145,10 @@ uv run python songs/build_songs_audio.py
 * **更新現有歌曲時間軸提醒**：
   * 重新匯入新版 `<歌名>.json` 後，若先前在網頁點過「匯入 `.lrc`」或手動對時，請於「對時與 .lrc 工具」點一下 **「重設時間軸」**，清除 IndexedDB 舊覆寫以套用新版秒數。
 
-* **已完成個人歌曲與分享文件（存於 Google Drive `jp-thru-songs`，絕不進 Git，3 首皆已升級 `schemaVersion: "1.2"` 全句 `breakdown`）**：
-  1. **《bliss》**（milet，《葬送的芙莉蓮》特別片尾曲，YouTube：`xqAJprQyTRU`）— `bliss.json`（`schema 1.2`、7 天均衡制：30 句實聽精校＋全 30 句單字文法展開解析、32 生字、19 文法）、`bliss.mp3`、`bliss.lrc`。
-  2. **《The Story of Us》**（milet，《葬送的芙莉蓮》第 2 期片尾曲，YouTube：`_1NbGbYG4qg`）— `the_story_of_us.json`（`schema 1.2`、7 天均衡制：50 句實聽精校＋全 50 句單字文法展開解析、32 生字、20 文法）、`the_story_of_us.mp3`、`the_story_of_us.lrc`。
-  3. **《勇者》**（YOASOBI，《葬送的芙莉蓮》第 1 期片頭曲，YouTube：`OIBODIPC_8Y`）— `yusha.json`（`schema 1.2`、7 天均衡制：52 句 `faster-whisper`＋實聽尾音精校＋全 52 句單字文法展開解析、32 生字、20 文法）、`yusha.mp3`、`yusha.lrc`。
+* **已完成個人歌曲與分享文件（存於 Google Drive `jp-thru-songs`，絕不進 Git，3 首皆已由 Gemini Hydrogen 升級 `schemaVersion: "1.3"` 三級精選＋深度文法＋單聲日別輪替 TTS，原 `v1.2` 已保留為 `*.v12.bak.json`）**：
+  1. **《bliss》**（milet，《葬送的芙莉蓮》特別片尾曲，YouTube：`xqAJprQyTRU`）— `bliss.json`（`schema 1.3`、7 天均衡制：30 句深度解析＋三級精選日常例句＋單聲日別輪替 TTS，2.72 MB）、`bliss.mp3`、`bliss.lrc`。
+  2. **《The Story of Us》**（milet，《葬送的芙莉蓮》第 2 期片尾曲，YouTube：`_1NbGbYG4qg`）— `the_story_of_us.json`（`schema 1.3`、7 天均衡制：50 句深度解析＋三級精選日常例句＋單聲日別輪替 TTS，3.59 MB）、`the_story_of_us.mp3`、`the_story_of_us.lrc`。
+  3. **《勇者》**（YOASOBI，《葬送的芙莉蓮》第 1 期片頭曲，YouTube：`OIBODIPC_8Y`）— `yusha.json`（`schema 1.3`、7 天均衡制：52 句深度解析＋三級精選日常例句＋單聲日別輪替 TTS，4.73 MB）、`yusha.mp3`、`yusha.lrc`。
   4. **《歌謠日語_使用操作手冊.pdf》**（3 頁 A4，含 Google Drive 共用資料夾教學、跨裝置完整備份還原、第 3 頁零程式 DIY 自製新歌指南；同步備份於 `jp_daily_duo\歌謠日語_使用操作手冊.pdf`）。
 
 ### 未來新歌自動產製 `.lrc`（Colab／本機腳本指令參考）

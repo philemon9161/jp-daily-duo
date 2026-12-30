@@ -42,55 +42,67 @@
     const seenIds = {};
     const seenWords = {};
     const lvl = levelFilter || 'all';
+
+    const pushItem = function (song, v, fallbackId, lineId) {
+      const vid = v.vocabId || v.id || fallbackId;
+      if (scope === 'review') {
+        const prog = progressMap[song.id] || { reviewVocabIds: [] };
+        const reviewIds = Array.isArray(prog.reviewVocabIds) ? prog.reviewVocabIds : [];
+        if (reviewIds.indexOf(vid) < 0) return;
+      } else if (!matchesLevelFilter(v.jlpt, lvl)) {
+        return;
+      }
+      if (seenIds[vid] || (v.word && seenWords[song.id + '|' + v.word])) return;
+      seenIds[vid] = true;
+      if (v.word) seenWords[song.id + '|' + v.word] = true;
+      pool.push({
+        id: vid,
+        word: v.word,
+        reading: v.reading || '',
+        pos: v.pos || '',
+        jlpt: v.jlpt || '',
+        meaning: v.meaning || '',
+        lyricNote: v.lyricNote || v.note || '',
+        lineId: v.lineId || lineId || '',
+        examples: Array.isArray(v.examples) ? v.examples : [],
+        songId: song.id,
+        songTitle: song.title
+      });
+    };
+
     songs.forEach(function (song) {
       if (scope === 'current' && song.id !== currentSongId) return;
-      const prog = progressMap[song.id] || { reviewVocabIds: [] };
-      const reviewIds = Array.isArray(prog.reviewVocabIds) ? prog.reviewVocabIds : [];
+      // 1. 優先收錄每日精選單字（含三級獨立精選，附日常例句供例句填空測驗使用）
       (song.days || []).forEach(function (d) {
-        (d.vocab || []).forEach(function (v) {
-          if (scope === 'review' && reviewIds.indexOf(v.id) < 0) return;
-          if (scope !== 'review' && !matchesLevelFilter(v.jlpt, lvl)) return;
-          if (seenIds[v.id]) return;
-          seenIds[v.id] = true;
-          if (v.word) seenWords[song.id + '|' + v.word] = true;
-          pool.push(Object.assign({}, v, { songId: song.id, songTitle: song.title }));
+        if (lvl !== 'all' && d.vocabByLevel && Array.isArray(d.vocabByLevel[lvl])) {
+          d.vocabByLevel[lvl].forEach(function (v, vi) {
+            pushItem(song, v, song.id + '-v-' + d.day + '-' + lvl + '-' + vi, v.lineId);
+          });
+        }
+        (d.vocab || []).forEach(function (v, vi) {
+          pushItem(song, v, song.id + '-v-' + d.day + '-' + vi, v.lineId);
         });
-      });
-      if ((scope === 'review' && reviewIds.length > 0) || (scope !== 'review' && lvl !== 'all')) {
-        (song.lyrics || []).forEach(function (line) {
-          const bdVocab = (line.breakdown && Array.isArray(line.breakdown.vocab)) ? line.breakdown.vocab : [];
-          bdVocab.forEach(function (v, vi) {
-            const vid = v.vocabId || v.id || (song.id + '-bd-' + line.id + '-' + (vi + 1));
-            if (scope === 'review') {
-              if (reviewIds.indexOf(vid) < 0 || seenIds[vid]) return;
-            } else {
-              if (!matchesLevelFilter(v.jlpt, lvl)) return;
-              if (seenIds[vid] || (v.word && seenWords[song.id + '|' + v.word])) return;
-            }
-            seenIds[vid] = true;
-            if (v.word) seenWords[song.id + '|' + v.word] = true;
-            pool.push({
-              id: vid,
-              word: v.word,
-              reading: v.reading || '',
-              pos: v.pos || '',
-              jlpt: v.jlpt || '',
-              meaning: v.meaning || '',
-              lyricNote: v.note || '',
-              lineId: line.id,
-              examples: [],
-              songId: song.id,
-              songTitle: song.title
+        if (lvl === 'all' && d.vocabByLevel && typeof d.vocabByLevel === 'object') {
+          ['beginner', 'intermediate', 'advanced'].forEach(function (tierKey) {
+            (d.vocabByLevel[tierKey] || []).forEach(function (v, vi) {
+              pushItem(song, v, song.id + '-v-' + d.day + '-' + tierKey + '-' + vi, v.lineId);
             });
           });
+        }
+      });
+      // 2. 合併整首歌歌詞解析（breakdown.vocab）全部單字，維持整首歌詞庫
+      (song.lyrics || []).forEach(function (line) {
+        const bdVocab = (line.breakdown && Array.isArray(line.breakdown.vocab)) ? line.breakdown.vocab : [];
+        bdVocab.forEach(function (v, vi) {
+          pushItem(song, v, song.id + '-bd-' + line.id + '-' + (vi + 1), line.id);
         });
-      }
+      });
     });
     return pool;
   }
 
   /* ------------------------------------------------------------------------
-     1. 單字配對挑戰（Matching Game）
+     1. 單字配對挑戰（Matching Game：每輪 15 組、分 3 批 × 每批 5 組、局部更新零延遲）
      ------------------------------------------------------------------------ */
   function startMatchingGame(container, opts) {
     const pool = opts.pool || [];
@@ -107,14 +119,24 @@
       return { destroy: function () {} };
     }
 
-    const roundSize = Math.min(6, pool.length);
+    const roundSize = Math.min(15, pool.length);
+    const batchSize = 5;
     const items = shuffle(pool).slice(0, roundSize);
-    const leftCards = shuffle(items);
-    const rightCards = shuffle(items);
+    const batches = [];
+    for (let i = 0; i < items.length; i += batchSize) {
+      batches.push(items.slice(i, i + batchSize));
+    }
 
+    // 開局立即在背景預載本輪 15 個單字的音檔，點擊時 0ms 發音
+    if (global.SongsPlayer && typeof global.SongsPlayer.preloadAudioKeys === 'function') {
+      global.SongsPlayer.preloadAudioKeys(items.map(function (x) { return x.reading || x.word; }));
+    }
+
+    let batchIdx = 0;
     let selectedLeft = null;
     let selectedRight = null;
-    let matchedIds = {};
+    let matchedInBatch = {};
+    let totalMatched = 0;
     let attempts = 0;
     let correctCount = 0;
     let combo = 0;
@@ -122,28 +144,44 @@
     let wrongIds = {};
     let startTime = Date.now();
     let timerId = null;
+    let batchAdvanceTimer = null;
 
-    function render() {
+    function updateHud() {
+      const progEl = container.querySelector('#match-progress');
+      const comboEl = container.querySelector('#match-combo');
+      const batchEl = container.querySelector('#match-batch-label');
+      if (progEl) progEl.textContent = totalMatched + ' / ' + roundSize;
+      if (comboEl) comboEl.textContent = String(combo);
+      if (batchEl) batchEl.textContent = '第 ' + (batchIdx + 1) + ' / ' + batches.length + ' 批';
+    }
+
+    function renderBatch() {
+      const currentItems = batches[batchIdx] || [];
+      const leftCards = shuffle(currentItems);
+      const rightCards = shuffle(currentItems);
+      const itemMap = {};
+      currentItems.forEach(function (it) { itemMap[it.id] = it; });
+
+      selectedLeft = null;
+      selectedRight = null;
+      matchedInBatch = {};
+
       const elapsedSec = Math.floor((Date.now() - startTime) / 1000);
-      const matchedTotal = Object.keys(matchedIds).length;
-
       let html =
         '<div class="challenge-hud">' +
-          '<span>配對進度：<strong>' + matchedTotal + ' / ' + roundSize + '</strong></span>' +
-          '<span>連擊 Combo：<strong>' + combo + '</strong></span>' +
+          '<span>配對進度：<strong id="match-progress">' + totalMatched + ' / ' + roundSize + '</strong></span>' +
+          (batches.length > 1
+            ? '<span class="challenge-batch-pill" id="match-batch-label">第 ' + (batchIdx + 1) + ' / ' + batches.length + ' 批</span>'
+            : '') +
+          '<span>連擊 Combo：<strong id="match-combo">' + combo + '</strong></span>' +
           '<span>耗時：<strong id="match-timer">' + elapsedSec + 's</strong></span>' +
         '</div>' +
         '<div class="match-board">' +
           '<div class="match-col" aria-label="日文單字">';
 
       leftCards.forEach(function (item) {
-        const isMatched = Boolean(matchedIds[item.id]);
-        const isSelected = selectedLeft === item.id;
         html +=
-          '<button type="button" class="match-card' +
-            (isMatched ? ' is-matched' : '') +
-            (isSelected ? ' is-selected' : '') +
-          '" data-side="left" data-id="' + escapeHtml(item.id) + '"' + (isMatched ? ' disabled' : '') + '>' +
+          '<button type="button" class="match-card" data-side="left" data-id="' + escapeHtml(item.id) + '">' +
             '<span class="match-word">' + escapeHtml(item.word) + '</span>' +
             (showReading && item.reading ? '<span class="match-reading">' + escapeHtml(item.reading) + '</span>' : '') +
           '</button>';
@@ -152,13 +190,8 @@
       html += '</div><div class="match-col" aria-label="中文意思">';
 
       rightCards.forEach(function (item) {
-        const isMatched = Boolean(matchedIds[item.id]);
-        const isSelected = selectedRight === item.id;
         html +=
-          '<button type="button" class="match-card match-card-zh' +
-            (isMatched ? ' is-matched' : '') +
-            (isSelected ? ' is-selected' : '') +
-          '" data-side="right" data-id="' + escapeHtml(item.id) + '"' + (isMatched ? ' disabled' : '') + '>' +
+          '<button type="button" class="match-card match-card-zh" data-side="right" data-id="' + escapeHtml(item.id) + '">' +
             '<span>' + escapeHtml(item.meaning) + '</span>' +
             '<span class="match-song-tag">' + escapeHtml(item.songTitle) + '</span>' +
           '</button>';
@@ -167,53 +200,104 @@
       html += '</div></div>';
       container.innerHTML = html;
 
+      const leftEls = {};
+      const rightEls = {};
       container.querySelectorAll('.match-card').forEach(function (btn) {
+        const side = btn.getAttribute('data-side');
+        const id = btn.getAttribute('data-id');
+        if (side === 'left') leftEls[id] = btn;
+        else rightEls[id] = btn;
+
         btn.addEventListener('click', function () {
-          const side = btn.getAttribute('data-side');
-          const id = btn.getAttribute('data-id');
-          if (matchedIds[id]) return;
+          if (matchedInBatch[id]) return;
 
           if (side === 'left') {
-            selectedLeft = (selectedLeft === id) ? null : id;
-            const found = items.find(function (x) { return x.id === id; });
-            if (found && selectedLeft && global.SongsPlayer) {
+            if (selectedLeft === id) {
+              btn.classList.remove('is-selected');
+              selectedLeft = null;
+              return;
+            }
+            const found = itemMap[id];
+            if (found && global.SongsPlayer) {
               global.SongsPlayer.speakJa(found.reading || found.word, 1.0);
             }
+            if (selectedLeft && leftEls[selectedLeft]) {
+              leftEls[selectedLeft].classList.remove('is-selected');
+            }
+            selectedLeft = id;
+            btn.classList.add('is-selected');
           } else {
-            selectedRight = (selectedRight === id) ? null : id;
+            if (selectedRight === id) {
+              btn.classList.remove('is-selected');
+              selectedRight = null;
+              return;
+            }
+            if (selectedRight && rightEls[selectedRight]) {
+              rightEls[selectedRight].classList.remove('is-selected');
+            }
+            selectedRight = id;
+            btn.classList.add('is-selected');
           }
 
           if (selectedLeft && selectedRight) {
             attempts++;
-            if (selectedLeft === selectedRight) {
-              matchedIds[selectedLeft] = true;
+            const lid = selectedLeft;
+            const rid = selectedRight;
+            const lBtn = leftEls[lid];
+            const rBtn = rightEls[rid];
+            selectedLeft = null;
+            selectedRight = null;
+
+            if (lid === rid) {
+              matchedInBatch[lid] = true;
+              totalMatched++;
               correctCount++;
               combo++;
               if (combo > maxCombo) maxCombo = combo;
-              selectedLeft = null;
-              selectedRight = null;
-              if (Object.keys(matchedIds).length === roundSize) {
-                finishGame();
-                return;
+              if (lBtn) {
+                lBtn.classList.remove('is-selected', 'is-wrong');
+                lBtn.classList.add('is-matched');
+                lBtn.disabled = true;
               }
-              render();
+              if (rBtn) {
+                rBtn.classList.remove('is-selected', 'is-wrong');
+                rBtn.classList.add('is-matched');
+                rBtn.disabled = true;
+              }
+              updateHud();
+
+              if (Object.keys(matchedInBatch).length === currentItems.length) {
+                if (batchIdx + 1 < batches.length) {
+                  batchIdx++;
+                  batchAdvanceTimer = setTimeout(function () {
+                    batchAdvanceTimer = null;
+                    renderBatch();
+                  }, 180);
+                } else {
+                  finishGame();
+                }
+              }
             } else {
               combo = 0;
-              const wrongItem = items.find(function (x) { return x.id === selectedLeft; });
+              updateHud();
+              const wrongItem = itemMap[lid];
               if (wrongItem) {
                 wrongIds[wrongItem.id] = true;
                 onWrongVocab(wrongItem);
               }
-              const leftEl = container.querySelector('.match-card[data-side="left"][data-id="' + CSS.escape(selectedLeft) + '"]');
-              const rightEl = container.querySelector('.match-card[data-side="right"][data-id="' + CSS.escape(selectedRight) + '"]');
-              if (leftEl) leftEl.classList.add('is-wrong');
-              if (rightEl) rightEl.classList.add('is-wrong');
-              selectedLeft = null;
-              selectedRight = null;
-              setTimeout(render, 420);
+              if (lBtn) {
+                lBtn.classList.remove('is-selected');
+                lBtn.classList.add('is-wrong');
+              }
+              if (rBtn) {
+                rBtn.classList.remove('is-selected');
+                rBtn.classList.add('is-wrong');
+              }
+              setTimeout(function () {
+                if (lBtn) lBtn.classList.remove('is-wrong');
+                if (rBtn) rBtn.classList.remove('is-wrong');
+              }, 220);
             }
-          } else {
-            render();
           }
         });
       });
@@ -221,6 +305,7 @@
 
     function finishGame() {
       if (timerId) clearInterval(timerId);
+      if (batchAdvanceTimer) clearTimeout(batchAdvanceTimer);
       const durationSec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
       const accuracy = attempts > 0 ? Math.round((correctCount / attempts) * 100) : 100;
       const wrongList = Object.keys(wrongIds);
@@ -230,6 +315,7 @@
           '<div class="result-stamp">済</div>' +
           '<h3>單字配對挑戰完成！</h3>' +
           '<div class="result-metrics">' +
+            '<div><span class="metric-label">配對組數</span><strong class="metric-val">' + roundSize + ' 組</strong></div>' +
             '<div><span class="metric-label">正確率</span><strong class="metric-val">' + accuracy + '%</strong></div>' +
             '<div><span class="metric-label">耗時</span><strong class="metric-val">' + durationSec + ' 秒</strong></div>' +
             '<div><span class="metric-label">最高連擊</span><strong class="metric-val">' + maxCombo + '</strong></div>' +
@@ -263,11 +349,12 @@
       if (el) el.textContent = Math.floor((Date.now() - startTime) / 1000) + 's';
     }, 1000);
 
-    render();
+    renderBatch();
 
     return {
       destroy: function () {
         if (timerId) clearInterval(timerId);
+        if (batchAdvanceTimer) clearTimeout(batchAdvanceTimer);
       }
     };
   }

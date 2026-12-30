@@ -10,11 +10,12 @@
   'use strict';
 
   const DB_NAME = 'jp_song_learner_db';
-  const DB_VERSION = 1;
+  const DB_VERSION = 2;
   const STORES = {
     SONGS: 'songs',
     PROGRESS: 'progress',
-    LOGS: 'challengeLogs'
+    LOGS: 'challengeLogs',
+    AUDIO_FILES: 'audioFiles'
   };
 
   let dbPromise = null;
@@ -38,6 +39,9 @@
         if (!db.objectStoreNames.contains(STORES.LOGS)) {
           const logStore = db.createObjectStore(STORES.LOGS, { keyPath: 'id', autoIncrement: true });
           logStore.createIndex('createdAt', 'createdAt', { unique: false });
+        }
+        if (!db.objectStoreNames.contains(STORES.AUDIO_FILES)) {
+          db.createObjectStore(STORES.AUDIO_FILES, { keyPath: 'songId' });
         }
       };
       req.onsuccess = function () { resolve(req.result); };
@@ -128,6 +132,7 @@
             pattern: String(g.pattern || g.title || ''),
             jlpt: String(g.jlpt || ''),
             meaning: String(g.meaning || ''),
+            connection: String(g.connection || ''),
             explanation: String(g.explanation || g.note || '')
           };
         }).filter(function (g) { return Boolean(g.pattern); }) : [];
@@ -138,44 +143,75 @@
       return out;
     });
 
+    const normalizeVocabList = function (list, prefix) {
+      return Array.isArray(list) ? list.map(function (v, vi) {
+        return {
+          id: String(v.id || (prefix + '-' + vi)),
+          word: String(v.word || ''),
+          reading: String(v.reading || ''),
+          pos: String(v.pos || ''),
+          meaning: String(v.meaning || ''),
+          jlpt: String(v.jlpt || ''),
+          lineId: String(v.lineId || ''),
+          lyricNote: String(v.lyricNote || ''),
+          examples: Array.isArray(v.examples) ? v.examples : []
+        };
+      }) : [];
+    };
+
+    const normalizeGrammarList = function (list, prefix) {
+      return Array.isArray(list) ? list.map(function (g, gi) {
+        return {
+          id: String(g.id || (prefix + '-' + gi)),
+          pattern: String(g.pattern || ''),
+          meaning: String(g.meaning || ''),
+          jlpt: String(g.jlpt || ''),
+          connection: String(g.connection || ''),
+          lineId: String(g.lineId || ''),
+          explanation: String(g.explanation || ''),
+          examples: Array.isArray(g.examples) ? g.examples : []
+        };
+      }) : [];
+    };
+
     cleaned.days = raw.days.map(function (d, idx) {
       const dayNum = Number(d.day || (idx + 1));
-      return {
+      const dayOut = {
         day: dayNum,
         title: String(d.title || ('Day ' + dayNum)),
         type: ['learn', 'practice', 'review', 'weekly_challenge'].indexOf(d.type) >= 0 ? d.type : 'learn',
         targetLineIds: Array.isArray(d.targetLineIds) ? d.targetLineIds.map(String) : [],
-        vocab: Array.isArray(d.vocab) ? d.vocab.map(function (v, vi) {
-          return {
-            id: String(v.id || (id + '-v-' + dayNum + '-' + vi)),
-            word: String(v.word || ''),
-            reading: String(v.reading || ''),
-            pos: String(v.pos || ''),
-            meaning: String(v.meaning || ''),
-            jlpt: String(v.jlpt || ''),
-            lineId: String(v.lineId || ''),
-            lyricNote: String(v.lyricNote || ''),
-            examples: Array.isArray(v.examples) ? v.examples : []
-          };
-        }) : [],
-        grammar: Array.isArray(d.grammar) ? d.grammar.map(function (g, gi) {
-          return {
-            id: String(g.id || (id + '-g-' + dayNum + '-' + gi)),
-            pattern: String(g.pattern || ''),
-            meaning: String(g.meaning || ''),
-            jlpt: String(g.jlpt || ''),
-            lineId: String(g.lineId || ''),
-            explanation: String(g.explanation || ''),
-            examples: Array.isArray(g.examples) ? g.examples : []
-          };
-        }) : [],
+        vocab: normalizeVocabList(d.vocab, id + '-v-' + dayNum),
+        grammar: normalizeGrammarList(d.grammar, id + '-g-' + dayNum),
         tasks: Array.isArray(d.tasks) ? d.tasks.map(String) : []
       };
+      if (d.vocabByLevel && typeof d.vocabByLevel === 'object') {
+        const vbl = {};
+        ['beginner', 'intermediate', 'advanced'].forEach(function (lvl) {
+          if (Array.isArray(d.vocabByLevel[lvl])) {
+            vbl[lvl] = normalizeVocabList(d.vocabByLevel[lvl], id + '-v-' + dayNum + '-' + lvl);
+          }
+        });
+        if (Object.keys(vbl).length > 0) dayOut.vocabByLevel = vbl;
+      }
+      if (d.grammarByLevel && typeof d.grammarByLevel === 'object') {
+        const gbl = {};
+        ['beginner', 'intermediate', 'advanced'].forEach(function (lvl) {
+          if (Array.isArray(d.grammarByLevel[lvl])) {
+            gbl[lvl] = normalizeGrammarList(d.grammarByLevel[lvl], id + '-g-' + dayNum + '-' + lvl);
+          }
+        });
+        if (Object.keys(gbl).length > 0) dayOut.grammarByLevel = gbl;
+      }
+      return dayOut;
     });
 
     cleaned.totalDays = cleaned.days.length;
     if (raw.ttsAudio && typeof raw.ttsAudio === 'object') {
       cleaned.ttsAudio = raw.ttsAudio;
+    }
+    if (raw.ttsVoiceMode) {
+      cleaned.ttsVoiceMode = String(raw.ttsVoiceMode);
     }
     return cleaned;
   }
@@ -226,7 +262,43 @@
   function deleteLocalSong(songId) {
     return txPromise(STORES.SONGS, 'readwrite', function (store) {
       return store.delete(songId);
+    }).then(function () {
+      return deleteLocalAudio(songId).catch(function () {});
     });
+  }
+
+  /* ------------------------------------------------------------------------
+     本機音檔（MP3/M4A）IndexedDB 持久化（依 songId 獨立保存，換歌與重開不遺失）
+     ------------------------------------------------------------------------ */
+  function saveLocalAudio(songId, file) {
+    if (!songId || !file) return Promise.resolve(null);
+    const record = {
+      songId: String(songId),
+      name: String(file.name || '本機音檔'),
+      size: Number(file.size || 0),
+      type: String(file.type || 'audio/mpeg'),
+      blob: file,
+      updatedAt: new Date().toISOString()
+    };
+    return txPromise(STORES.AUDIO_FILES, 'readwrite', function (store) {
+      return store.put(record);
+    }).then(function () { return record; });
+  }
+
+  function getLocalAudio(songId) {
+    if (!songId) return Promise.resolve(null);
+    return txPromise(STORES.AUDIO_FILES, 'readonly', function (store) {
+      return store.get(String(songId));
+    }).then(function (res) {
+      return (res && res.blob) ? res : null;
+    }).catch(function () { return null; });
+  }
+
+  function deleteLocalAudio(songId) {
+    if (!songId) return Promise.resolve();
+    return txPromise(STORES.AUDIO_FILES, 'readwrite', function (store) {
+      return store.delete(String(songId));
+    }).catch(function () {});
   }
 
   function defaultProgress(songId) {
@@ -607,6 +679,9 @@
     getAllSongs: getAllSongs,
     saveLocalSong: saveLocalSong,
     deleteLocalSong: deleteLocalSong,
+    saveLocalAudio: saveLocalAudio,
+    getLocalAudio: getLocalAudio,
+    deleteLocalAudio: deleteLocalAudio,
     getProgress: getProgress,
     getAllProgressMap: getAllProgressMap,
     saveProgress: saveProgress,

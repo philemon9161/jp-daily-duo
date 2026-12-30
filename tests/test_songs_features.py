@@ -77,8 +77,85 @@ class TestSongsFeatures(unittest.TestCase):
             self.assertIn(sym, app_js, msg=f"Missing {sym} in songs_app.js")
 
         store_js = (SONGS_DIR / "songs_store.js").read_text(encoding="utf-8")
-        for sym in ("cleaned.ttsAudio", "lrcMeta:", "jlpt: String(v.jlpt"):
+        for sym in (
+            "cleaned.ttsAudio",
+            "lrcMeta:",
+            "jlpt: String(v.jlpt",
+            "AUDIO_FILES: 'audioFiles'",
+            "saveLocalAudio:",
+            "getLocalAudio:",
+            "deleteLocalAudio:",
+            "vocabByLevel",
+            "grammarByLevel",
+            "connection: String(g.connection",
+        ):
             self.assertIn(sym, store_js, msg=f"Missing {sym} in songs_store.js")
+
+    def test_v13_matching_challenge_and_breakdown_upgrades(self) -> None:
+        challenge_js = (SONGS_DIR / "songs_challenge.js").read_text(encoding="utf-8")
+        for sym in (
+            "Math.min(15, pool.length)",
+            "const batchSize = 5",
+            "preloadAudioKeys",
+            "renderBatch",
+            "vocabByLevel",
+            "220",
+        ):
+            self.assertIn(sym, challenge_js, msg=f"Missing {sym} in songs_challenge.js")
+
+        player_js = (SONGS_DIR / "songs_player.js").read_text(encoding="utf-8")
+        for sym in ("localAudioMap", "preloadAudioKeys:", "getCachedAudio"):
+            self.assertIn(sym, player_js, msg=f"Missing {sym} in songs_player.js")
+
+        app_js = (SONGS_DIR / "songs_app.js").read_text(encoding="utf-8")
+        for sym in (
+            "ensureLocalAudioRestored",
+            "vocabByLevel",
+            "grammarByLevel",
+            "bd-jlpt-badge",
+            "bd-grammar-conn",
+            "接續",
+        ):
+            self.assertIn(sym, app_js, msg=f"Missing {sym} in songs_app.js")
+
+        data_js = (SONGS_DIR / "songs_data.js").read_text(encoding="utf-8")
+        for sym in ("schemaVersion: '1.3'", "vocabByLevel:", "grammarByLevel:", "connection:"):
+            self.assertIn(sym, data_js, msg=f"Missing {sym} in songs_data.js")
+
+    def test_embed_song_tts_mixed_day_mode(self) -> None:
+        from songs.embed_song_tts import collect_song_spoken_keys_by_voice
+
+        sample_song = {
+            "lyrics": [
+                {"id": "L01", "day": 1, "ttsText": "あさ", "breakdown": {"vocab": [{"word": "朝", "reading": "あさ"}]}},
+                {"id": "L02", "day": 2, "ttsText": "よる", "breakdown": {"vocab": [{"word": "夜", "reading": "よる"}]}},
+            ],
+            "days": [
+                {
+                    "day": 1,
+                    "vocab": [],
+                    "grammar": [],
+                    "vocabByLevel": {
+                        "beginner": [{"word": "朝", "reading": "あさ", "examples": [{"jp": "朝ごはんです。"}]}]
+                    },
+                },
+                {
+                    "day": 2,
+                    "vocab": [],
+                    "grammar": [],
+                    "grammarByLevel": {
+                        "intermediate": [{"pattern": "〜て", "examples": [{"jp": "夜に歩きます。"}]}]
+                    },
+                },
+            ],
+        }
+        mixed = collect_song_spoken_keys_by_voice(sample_song, mode="mixed-day")
+        self.assertIn("あさ", mixed["nanami"])
+        self.assertIn("朝ごはんです。", mixed["nanami"])
+        self.assertNotIn("朝ごはんです。", mixed["keita"])
+        self.assertIn("よる", mixed["keita"])
+        self.assertIn("夜に歩きます。", mixed["keita"])
+        self.assertNotIn("夜に歩きます。", mixed["nanami"])
 
 
 if __name__ == "__main__":
