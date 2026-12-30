@@ -118,6 +118,7 @@
             reading: String(v.reading || ''),
             ruby: Array.isArray(v.ruby) ? v.ruby : null,
             pos: String(v.pos || ''),
+            jlpt: String(v.jlpt || ''),
             meaning: String(v.meaning || ''),
             note: String(v.note || v.lyricNote || '')
           };
@@ -125,6 +126,7 @@
         const bdGrammar = Array.isArray(line.breakdown.grammar) ? line.breakdown.grammar.map(function (g) {
           return {
             pattern: String(g.pattern || g.title || ''),
+            jlpt: String(g.jlpt || ''),
             meaning: String(g.meaning || ''),
             explanation: String(g.explanation || g.note || '')
           };
@@ -172,6 +174,9 @@
     });
 
     cleaned.totalDays = cleaned.days.length;
+    if (raw.ttsAudio && typeof raw.ttsAudio === 'object') {
+      cleaned.ttsAudio = raw.ttsAudio;
+    }
     return cleaned;
   }
 
@@ -235,6 +240,7 @@
       customYoutubeId: '',
       timeOffsetSec: 0,
       customTimings: {},
+      lrcMeta: null,
       updatedAt: null
     };
   }
@@ -476,6 +482,9 @@
       customTimings: preferInc
         ? Object.assign({}, baseCur.customTimings || {}, baseInc.customTimings || {})
         : Object.assign({}, baseInc.customTimings || {}, baseCur.customTimings || {}),
+      lrcMeta: preferInc
+        ? (baseInc.lrcMeta || baseCur.lrcMeta || null)
+        : (baseCur.lrcMeta || baseInc.lrcMeta || null),
       updatedAt: (incTs && incTs > curTs) ? incTs : (curTs || new Date().toISOString())
     };
   }

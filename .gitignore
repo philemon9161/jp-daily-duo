@@ -17,6 +17,7 @@ songs/local_songs/*.lrc
 songs/local_songs/*.mp3
 songs/local_songs/*.m4a
 songs/local_songs/*.wav
+songs/.tts_cache/
 
 # OS & editor
 .DS_Store

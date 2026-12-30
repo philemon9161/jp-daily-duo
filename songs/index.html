@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' blob: data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="theme-color" content="#1F4E79">
   <title>日々日本語｜歌謠日語・5～7 天日文歌學習帖</title>
   <meta name="description" content="用日文歌學日文：內建 3 首公有領域日本經典歌曲、YouTube 官方影片時間軸跳轉與調速、本機 JSON 匯入與 IndexedDB 儲存、每日單字文法與例句卡片、每週單字配對挑戰。">
@@ -22,6 +22,11 @@
         </button>
 
         <div class="header-controls" aria-label="閱讀快捷工具">
+          <button type="button" id="toggle-voice-btn" class="tool-btn is-on" title="切換日語朗讀音色（女聲 Nanami / 男聲 Keita）">
+            <span class="tool-label">声</span>
+            <span id="voice-state-badge" class="tool-state">女</span>
+          </button>
+
           <button type="button" id="toggle-ruby-btn" class="tool-btn is-on" aria-pressed="true" title="開關漢字振假名">
             <span class="tool-label">仮名</span>
             <span id="ruby-state-badge" class="tool-state">ON</span>

@@ -27,9 +27,21 @@
       .replace(/"/g, '&quot;');
   }
 
-  function collectVocabPool(songs, progressMap, scope, currentSongId) {
+  function matchesLevelFilter(jlptStr, levelFilter) {
+    if (!levelFilter || levelFilter === 'all') return true;
+    const raw = String(jlptStr || '').toUpperCase();
+    if (!raw) return false;
+    if (levelFilter === 'beginner') return raw.indexOf('N5') >= 0;
+    if (levelFilter === 'intermediate') return raw.indexOf('N5') >= 0 || raw.indexOf('N4') >= 0;
+    if (levelFilter === 'advanced') return raw.indexOf('N4') >= 0 || raw.indexOf('N3') >= 0 || raw.indexOf('N2') >= 0 || raw.indexOf('古') >= 0;
+    return true;
+  }
+
+  function collectVocabPool(songs, progressMap, scope, currentSongId, levelFilter) {
     const pool = [];
     const seenIds = {};
+    const seenWords = {};
+    const lvl = levelFilter || 'all';
     songs.forEach(function (song) {
       if (scope === 'current' && song.id !== currentSongId) return;
       const prog = progressMap[song.id] || { reviewVocabIds: [] };
@@ -37,23 +49,32 @@
       (song.days || []).forEach(function (d) {
         (d.vocab || []).forEach(function (v) {
           if (scope === 'review' && reviewIds.indexOf(v.id) < 0) return;
+          if (scope !== 'review' && !matchesLevelFilter(v.jlpt, lvl)) return;
           if (seenIds[v.id]) return;
           seenIds[v.id] = true;
+          if (v.word) seenWords[song.id + '|' + v.word] = true;
           pool.push(Object.assign({}, v, { songId: song.id, songTitle: song.title }));
         });
       });
-      if (scope === 'review' && reviewIds.length > 0) {
+      if ((scope === 'review' && reviewIds.length > 0) || (scope !== 'review' && lvl !== 'all')) {
         (song.lyrics || []).forEach(function (line) {
           const bdVocab = (line.breakdown && Array.isArray(line.breakdown.vocab)) ? line.breakdown.vocab : [];
           bdVocab.forEach(function (v, vi) {
             const vid = v.vocabId || v.id || (song.id + '-bd-' + line.id + '-' + (vi + 1));
-            if (reviewIds.indexOf(vid) < 0 || seenIds[vid]) return;
+            if (scope === 'review') {
+              if (reviewIds.indexOf(vid) < 0 || seenIds[vid]) return;
+            } else {
+              if (!matchesLevelFilter(v.jlpt, lvl)) return;
+              if (seenIds[vid] || (v.word && seenWords[song.id + '|' + v.word])) return;
+            }
             seenIds[vid] = true;
+            if (v.word) seenWords[song.id + '|' + v.word] = true;
             pool.push({
               id: vid,
               word: v.word,
               reading: v.reading || '',
               pos: v.pos || '',
+              jlpt: v.jlpt || '',
               meaning: v.meaning || '',
               lyricNote: v.note || '',
               lineId: line.id,

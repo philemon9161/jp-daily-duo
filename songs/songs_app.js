@@ -10,6 +10,43 @@
 (function (global) {
   'use strict';
 
+  const LEVEL_STORAGE_KEY = 'jp_songs_level_filter';
+  const LEVEL_OPTIONS = [
+    { key: 'all', label: '全部' },
+    { key: 'beginner', label: '初級 (N5)' },
+    { key: 'intermediate', label: '中級 (N5–N4)' },
+    { key: 'advanced', label: '高級 (N4–N3/N2)' }
+  ];
+
+  function readSavedLevel() {
+    try {
+      const v = global.localStorage && global.localStorage.getItem(LEVEL_STORAGE_KEY);
+      if (v === 'all' || v === 'beginner' || v === 'intermediate' || v === 'advanced') return v;
+    } catch (_) {}
+    return 'all';
+  }
+
+  function saveLevel(lvl) {
+    try {
+      if (global.localStorage) global.localStorage.setItem(LEVEL_STORAGE_KEY, lvl);
+    } catch (_) {}
+  }
+
+  function matchesLevelFilter(jlptStr, levelFilter) {
+    if (!levelFilter || levelFilter === 'all') return true;
+    const raw = String(jlptStr || '').toUpperCase();
+    if (!raw) return false;
+    if (levelFilter === 'beginner') return raw.indexOf('N5') >= 0;
+    if (levelFilter === 'intermediate') return raw.indexOf('N5') >= 0 || raw.indexOf('N4') >= 0;
+    if (levelFilter === 'advanced') return raw.indexOf('N4') >= 0 || raw.indexOf('N3') >= 0 || raw.indexOf('N2') >= 0 || raw.indexOf('古') >= 0;
+    return true;
+  }
+
+  function getLevelLabel(levelKey) {
+    const found = LEVEL_OPTIONS.find(function (o) { return o.key === levelKey; });
+    return found ? found.label : '全部';
+  }
+
   const state = {
     tab: 'library',
     songs: [],
@@ -18,6 +55,7 @@
     currentSongId: 'pd-akatombo',
     currentDay: 1,
     studyStep: 'lyrics', // 'lyrics' | 'vocab' | 'grammar'
+    levelFilter: readSavedLevel(),
     vocabIndex: 0,
     grammarIndex: 0,
     vocabFlashcardMode: false,
@@ -93,7 +131,8 @@
         checkedTasks: {},
         customYoutubeId: '',
         timeOffsetSec: 0,
-        customTimings: {}
+        customTimings: {},
+        lrcMeta: null
       };
     }
     return state.progressMap[songId];
@@ -418,17 +457,24 @@
     const ytId = getEffectiveYoutubeId(song);
     const localAudio = global.SongsPlayer.getLocalAudioInfo(song.id);
 
-    const vocabList = dayObj.vocab || [];
-    const grammarList = dayObj.grammar || [];
-    const hasVocab = vocabList.length > 0;
-    const hasGrammar = grammarList.length > 0;
-
-    if (state.studyStep === 'vocab' && !hasVocab) state.studyStep = 'lyrics';
-    if (state.studyStep === 'grammar' && !hasGrammar) state.studyStep = 'lyrics';
+    global.SongsPlayer.setSongTtsAudio(song.ttsAudio || null);
 
     const targetLines = (dayObj.targetLineIds && dayObj.targetLineIds.length > 0)
       ? song.lyrics.filter(function (l) { return dayObj.targetLineIds.indexOf(l.id) >= 0; })
       : song.lyrics;
+
+    const rawHasVocab = (dayObj.vocab && dayObj.vocab.length > 0) ||
+      targetLines.some(function (l) { return l.breakdown && Array.isArray(l.breakdown.vocab) && l.breakdown.vocab.length > 0; });
+    const rawHasGrammar = (dayObj.grammar && dayObj.grammar.length > 0) ||
+      targetLines.some(function (l) { return l.breakdown && Array.isArray(l.breakdown.grammar) && l.breakdown.grammar.length > 0; });
+
+    const vocabList = getDayFilteredVocab(song, dayObj, targetLines, state.levelFilter);
+    const grammarList = getDayFilteredGrammar(song, dayObj, targetLines, state.levelFilter);
+    const hasVocab = rawHasVocab;
+    const hasGrammar = rawHasGrammar;
+
+    if (state.studyStep === 'vocab' && !hasVocab) state.studyStep = 'lyrics';
+    if (state.studyStep === 'grammar' && !hasGrammar) state.studyStep = 'lyrics';
 
     let html =
       '<div class="study-header">' +
@@ -468,14 +514,16 @@
 
     /* 三步驟子分頁（聚焦免長捲幕） */
     if (hasVocab || hasGrammar) {
+      const vTabCount = vocabList.length > 0 ? (Math.min(state.vocabIndex, vocabList.length - 1) + 1) + '/' + vocabList.length : '0';
+      const gTabCount = grammarList.length > 0 ? (Math.min(state.grammarIndex, grammarList.length - 1) + 1) + '/' + grammarList.length : '0';
       html +=
         '<div class="step-tabs" role="tablist" aria-label="本日學習步驟">' +
           '<button type="button" class="step-tab' + (state.studyStep === 'lyrics' ? ' is-active' : '') + '" data-step="lyrics">① 歌詞與播放</button>' +
           (hasVocab
-            ? '<button type="button" class="step-tab' + (state.studyStep === 'vocab' ? ' is-active' : '') + '" data-step="vocab">② 單字翻頁 (' + (state.vocabIndex + 1) + '/' + vocabList.length + ')</button>'
+            ? '<button type="button" class="step-tab' + (state.studyStep === 'vocab' ? ' is-active' : '') + '" data-step="vocab">② 單字翻頁 (' + vTabCount + ')</button>'
             : '') +
           (hasGrammar
-            ? '<button type="button" class="step-tab' + (state.studyStep === 'grammar' ? ' is-active' : '') + '" data-step="grammar">③ 文法翻頁 (' + (state.grammarIndex + 1) + '/' + grammarList.length + ')</button>'
+            ? '<button type="button" class="step-tab' + (state.studyStep === 'grammar' ? ' is-active' : '') + '" data-step="grammar">③ 文法翻頁 (' + gTabCount + ')</button>'
             : '') +
         '</div>';
     }
@@ -576,6 +624,12 @@
         global.SongsPlayer.destroy();
       }
 
+      /* 連續播放時，播完本日最後一句自動停止（未開啟 A-B 循環時生效） */
+      const dayStopSec = (!state.loopEnabled && lastEnd > 0) ? (lastEnd + 0.3) : null;
+      global.SongsPlayer.setDayEndStop(dayStopSec, function () {
+        showToast('本日（Day ' + dayObj.day + '）歌詞已播完，已自動暫停');
+      });
+
       /* 捲動離開主播放器時自動顯示底部懸浮迷你播放條 */
       const playerCard = root.querySelector('.player-card');
       const miniBar = root.querySelector('#mini-player-bar');
@@ -633,14 +687,17 @@
     }
 
     /* 音檔與對時快捷列 */
+    const lrcMeta = prog && prog.lrcMeta ? prog.lrcMeta : null;
     html +=
       '<div class="audio-utility-row">' +
-        '<label class="chip-btn file-chip-btn" title="選擇本機 MP3/M4A 音檔，只存記憶體暫播、完全零廣告">' +
+        '<label class="chip-btn file-chip-btn' + (localAudio ? ' is-matcha' : '') + '" title="' + (localAudio ? '已載入本機音檔，點擊可更換' : '選擇本機 MP3/M4A 音檔，只存記憶體暫播、完全零廣告') + '">' +
           '<input type="file" id="input-local-audio" accept="audio/*" hidden>' +
-          '<span>載入本機音檔 (MP3/M4A)</span>' +
+          '<span>' + (localAudio ? ('✓ 已載入 MP3：' + escapeHtml(localAudio.name)) : '載入本機音檔 (MP3/M4A)') + '</span>' +
         '</label>' +
-        '<button type="button" id="btn-toggle-sync-tools" class="chip-btn' + (state.syncToolsOpen ? ' is-active' : '') + '">' +
-          '對時與 .lrc 工具' + (offsetSec !== 0 ? '（' + formatOffset(offsetSec) + '）' : '') +
+        '<button type="button" id="btn-toggle-sync-tools" class="chip-btn' + (state.syncToolsOpen ? ' is-active' : (lrcMeta ? ' is-matcha' : '')) + '">' +
+          (lrcMeta
+            ? ('✓ 已匯入 .lrc（' + lrcMeta.matchedCount + ' 句）' + (offsetSec !== 0 ? '・' + formatOffset(offsetSec) : ''))
+            : ('對時與 .lrc 工具' + (offsetSec !== 0 ? '（' + formatOffset(offsetSec) + '）' : ''))) +
         '</button>' +
         '<button type="button" id="btn-toggle-tap-sync" class="chip-btn' + (state.tapSyncMode ? ' is-vermilion' : '') + '">' +
           '單句抓秒校準：' + (state.tapSyncMode ? 'ON' : 'OFF') +
@@ -662,9 +719,12 @@
           '</div>' +
           '<div class="sync-row">' +
             '<span class="sync-label">動態歌詞對時：</span>' +
+            (lrcMeta
+              ? '<span class="status-loaded-pill">✓ 已匯入：' + escapeHtml(lrcMeta.fileName || '.lrc') + '（' + lrcMeta.matchedCount + ' 句）</span>'
+              : '') +
             '<label class="btn-secondary btn-sm file-import-btn">' +
               '<input type="file" id="input-lrc-file" hidden>' +
-              '<span>匯入 .lrc 檔案</span>' +
+              '<span>' + (lrcMeta ? '重新匯入 .lrc 檔案' : '匯入 .lrc 檔案') + '</span>' +
             '</label>' +
             '<button type="button" id="btn-toggle-lrc-paste" class="btn-ghost btn-sm">' + (state.lrcPasteOpen ? '收合貼上區' : '直接貼上 LRC 文字') + '</button>' +
           '</div>' +
@@ -811,10 +871,147 @@
   }
 
   /* ------------------------------------------------------------------------
+     每日分級篩選（從當天歌詞所有單字／文法依程度挑選）
+     ------------------------------------------------------------------------ */
+  function getDayFilteredVocab(song, dayObj, targetLines, levelFilter) {
+    const baseList = Array.isArray(dayObj.vocab) ? dayObj.vocab : [];
+    if (!levelFilter || levelFilter === 'all') {
+      return baseList.slice();
+    }
+    const result = [];
+    const seenIds = {};
+    const seenWords = {};
+
+    baseList.forEach(function (v) {
+      if (!matchesLevelFilter(v.jlpt, levelFilter)) return;
+      if (seenIds[v.id]) return;
+      seenIds[v.id] = true;
+      if (v.word) seenWords[v.word] = true;
+      result.push(v);
+    });
+
+    (targetLines || []).forEach(function (line) {
+      const bdVocab = (line.breakdown && Array.isArray(line.breakdown.vocab)) ? line.breakdown.vocab : [];
+      const spokenLine = line.ttsText || (Array.isArray(line.ruby) ? line.ruby.map(function (s) { return s.r || s.t; }).join('') : line.text);
+      bdVocab.forEach(function (v, vi) {
+        if (!matchesLevelFilter(v.jlpt, levelFilter)) return;
+        const vid = v.vocabId || v.id || (song.id + '-bd-' + line.id + '-' + (vi + 1));
+        if (seenIds[vid] || (v.word && seenWords[v.word])) return;
+        seenIds[vid] = true;
+        if (v.word) seenWords[v.word] = true;
+        result.push({
+          id: vid,
+          word: v.word,
+          reading: v.reading || '',
+          pos: v.pos || '',
+          jlpt: v.jlpt || '',
+          meaning: v.meaning || '',
+          lyricNote: v.note || '',
+          lineId: line.id,
+          examples: [],
+          sourceLyric: {
+            text: line.text,
+            ruby: line.ruby,
+            zh: line.zh,
+            ttsText: spokenLine
+          }
+        });
+      });
+    });
+
+    return result;
+  }
+
+  function getDayFilteredGrammar(song, dayObj, targetLines, levelFilter) {
+    const baseList = Array.isArray(dayObj.grammar) ? dayObj.grammar : [];
+    if (!levelFilter || levelFilter === 'all') {
+      return baseList.slice();
+    }
+    const result = [];
+    const seenIds = {};
+    const seenPatterns = {};
+
+    baseList.forEach(function (g) {
+      if (!matchesLevelFilter(g.jlpt, levelFilter)) return;
+      if (seenIds[g.id]) return;
+      seenIds[g.id] = true;
+      if (g.pattern) seenPatterns[g.pattern] = true;
+      result.push(g);
+    });
+
+    (targetLines || []).forEach(function (line) {
+      const bdGrammar = (line.breakdown && Array.isArray(line.breakdown.grammar)) ? line.breakdown.grammar : [];
+      const spokenLine = line.ttsText || (Array.isArray(line.ruby) ? line.ruby.map(function (s) { return s.r || s.t; }).join('') : line.text);
+      bdGrammar.forEach(function (g, gi) {
+        if (!matchesLevelFilter(g.jlpt, levelFilter)) return;
+        const gid = song.id + '-bdg-' + line.id + '-' + (gi + 1);
+        if (seenIds[gid] || (g.pattern && seenPatterns[g.pattern])) return;
+        seenIds[gid] = true;
+        if (g.pattern) seenPatterns[g.pattern] = true;
+        result.push({
+          id: gid,
+          pattern: g.pattern || '',
+          meaning: g.meaning || '',
+          jlpt: g.jlpt || '',
+          lineId: line.id,
+          explanation: g.explanation || '',
+          examples: [],
+          sourceLyric: {
+            text: line.text,
+            ruby: line.ruby,
+            zh: line.zh,
+            ttsText: spokenLine
+          }
+        });
+      });
+    });
+
+    return result;
+  }
+
+  function renderLevelFilterBarHtml(activeLevel) {
+    return (
+      '<div class="level-filter-bar" role="group" aria-label="學習程度分級">' +
+        '<span class="level-filter-label">分級程度：</span>' +
+        LEVEL_OPTIONS.map(function (opt) {
+          return '<button type="button" class="chip-btn' + (activeLevel === opt.key ? ' is-active' : '') + '" data-level-filter="' + opt.key + '">' + opt.label + '</button>';
+        }).join('') +
+      '</div>'
+    );
+  }
+
+  function renderSourceLyricQuoteHtml(sourceLyric) {
+    if (!sourceLyric || !sourceLyric.text) return '';
+    return (
+      '<div class="source-lyric-quote">' +
+        '<div class="source-lyric-label">出自本日歌詞</div>' +
+        '<div class="example-row">' +
+          '<div class="example-text">' +
+            '<p class="example-jp">' + renderRubyHtml(sourceLyric.ruby, sourceLyric.text) + '</p>' +
+            (sourceLyric.zh ? '<p class="example-zh">' + escapeHtml(sourceLyric.zh) + '</p>' : '') +
+          '</div>' +
+          '<button type="button" class="speak-mini-btn" data-tts="' + escapeHtml(sourceLyric.ttsText || sourceLyric.text) + '">朗讀</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  /* ------------------------------------------------------------------------
      單字單卡翻頁視圖（免長捲幕＋左右滑動＋閃卡遮罩）
      ------------------------------------------------------------------------ */
   function renderVocabPagerHtml(vocabList, prog, hasGrammar) {
     const total = vocabList.length;
+    if (total === 0) {
+      return (
+        '<section class="pager-section">' +
+          renderLevelFilterBarHtml(state.levelFilter) +
+          '<div class="empty-card">' +
+            '<p>本日歌詞在「<strong>' + escapeHtml(getLevelLabel(state.levelFilter)) + '</strong>」程度下沒有符合的單字卡。</p>' +
+            '<button type="button" class="btn-secondary" data-level-filter="all">切換為「全部」顯示本日單字</button>' +
+          '</div>' +
+        '</section>'
+      );
+    }
     const idx = Math.min(Math.max(0, state.vocabIndex), total - 1);
     state.vocabIndex = idx;
     const v = vocabList[idx];
@@ -825,6 +1022,7 @@
 
     return (
       '<section class="pager-section">' +
+        renderLevelFilterBarHtml(state.levelFilter) +
         '<div class="pager-topbar">' +
           '<span class="pager-counter">本日單字卡：<strong>' + (idx + 1) + ' / ' + total + '</strong></span>' +
           '<button type="button" id="btn-toggle-flashcard" class="chip-btn' + (state.vocabFlashcardMode ? ' is-active' : '') + '">' +
@@ -857,7 +1055,8 @@
               '</div>'
             : '<p class="vocab-meaning">' + escapeHtml(v.meaning) + '</p>' +
               (v.lyricNote ? '<p class="lyric-note">' + escapeHtml(v.lyricNote) + '</p>' : '') +
-              renderExamplesBlock(v.examples)) +
+              renderExamplesBlock(v.examples) +
+              ((!v.examples || v.examples.length === 0) ? renderSourceLyricQuoteHtml(v.sourceLyric) : '')) +
           '<div class="card-footer-actions">' +
             '<button type="button" class="chip-btn' + (isKnown ? ' is-matcha' : '') + '" data-vocab-known="' + escapeHtml(v.id) + '">' + (isKnown ? '✓ 已熟記' : '標記已熟記') + '</button>' +
             '<button type="button" class="chip-btn' + (isReview ? ' is-vermilion' : '') + '" data-vocab-review="' + escapeHtml(v.id) + '">' + (isReview ? '★ 待複習' : '加入待複習') + '</button>' +
@@ -881,6 +1080,17 @@
      ------------------------------------------------------------------------ */
   function renderGrammarPagerHtml(grammarList, prog, dayObj, isDayDone) {
     const total = grammarList.length;
+    if (total === 0) {
+      return (
+        '<section class="pager-section">' +
+          renderLevelFilterBarHtml(state.levelFilter) +
+          '<div class="empty-card">' +
+            '<p>本日歌詞在「<strong>' + escapeHtml(getLevelLabel(state.levelFilter)) + '</strong>」程度下沒有符合的文法卡。</p>' +
+            '<button type="button" class="btn-secondary" data-level-filter="all">切換為「全部」顯示本日文法</button>' +
+          '</div>' +
+        '</section>'
+      );
+    }
     const idx = Math.min(Math.max(0, state.grammarIndex), total - 1);
     state.grammarIndex = idx;
     const g = grammarList[idx];
@@ -889,6 +1099,7 @@
 
     return (
       '<section class="pager-section">' +
+        renderLevelFilterBarHtml(state.levelFilter) +
         '<div class="pager-topbar">' +
           '<span class="pager-counter">本日文法卡：<strong>' + (idx + 1) + ' / ' + total + '</strong></span>' +
           (g.jlpt ? '<span class="badge badge-level">' + escapeHtml(g.jlpt) + '</span>' : '') +
@@ -907,6 +1118,7 @@
           '<p class="vocab-meaning">' + escapeHtml(g.meaning) + '</p>' +
           (g.explanation ? '<p class="grammar-exp">' + escapeHtml(g.explanation) + '</p>' : '') +
           renderExamplesBlock(g.examples) +
+          ((!g.examples || g.examples.length === 0) ? renderSourceLyricQuoteHtml(g.sourceLyric) : '') +
           '<div class="card-footer-actions">' +
             '<button type="button" class="chip-btn' + (isDone ? ' is-matcha' : '') + '" data-grammar-done="' + escapeHtml(g.id) + '">' + (isDone ? '✓ 我理解了' : '標記已理解') + '</button>' +
           '</div>' +
@@ -1112,6 +1324,20 @@
       });
     });
 
+    root.querySelectorAll('[data-level-filter]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const nextLevel = btn.getAttribute('data-level-filter') || 'all';
+        if (state.levelFilter === nextLevel) return;
+        state.levelFilter = nextLevel;
+        saveLevel(nextLevel);
+        state.vocabIndex = 0;
+        state.grammarIndex = 0;
+        state.vocabRevealed = false;
+        showToast('分級程度：' + getLevelLabel(nextLevel));
+        render();
+      });
+    });
+
     /* 播放速度與開關 */
     root.querySelectorAll('[data-rate]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -1138,6 +1364,9 @@
         const firstStart = timings.length > 0 ? timings[0].startSec : 0;
         const lastEnd = timings.length > 0 ? timings[timings.length - 1].endSec : 0;
         global.SongsPlayer.setLoopRange(state.loopEnabled && lastEnd > firstStart ? { start: firstStart, end: lastEnd } : null);
+        global.SongsPlayer.setDayEndStop(!state.loopEnabled && lastEnd > 0 ? (lastEnd + 0.3) : null, function () {
+          showToast('本日（Day ' + dayObj.day + '）歌詞已播完，已自動暫停');
+        });
         render();
       });
     }
@@ -1212,6 +1441,7 @@
         const prog = getProgress(song.id);
         prog.timeOffsetSec = 0;
         prog.customTimings = {};
+        prog.lrcMeta = null;
         persistProgress(song.id).then(function () {
           showToast('已重設為預設時間軸');
           render();
@@ -1220,15 +1450,21 @@
     }
 
     /* 匯入 .lrc 檔案或貼上文字 */
-    const applyLrcText = function (rawText) {
+    const applyLrcText = function (rawText, fileName, source) {
       try {
         const res = global.SongsStore.applyLrcToLyrics(rawText, song.lyrics || []);
         const prog = getProgress(song.id);
         prog.customTimings = Object.assign({}, prog.customTimings || {}, res.timings);
         prog.timeOffsetSec = 0;
+        prog.lrcMeta = {
+          fileName: fileName || '貼上 LRC 文字',
+          matchedCount: res.matchedCount,
+          source: source || 'paste',
+          importedAt: new Date().toISOString()
+        };
         persistProgress(song.id).then(function () {
           state.lrcPasteOpen = false;
-          showToast('LRC 對時完成！已更新 ' + res.matchedCount + ' 句時間戳（' + (res.mode === 'text' ? '文字比對' : '依序對應') + '）');
+          showToast('✓ 已匯入 LRC：' + (fileName || '貼上文字') + '（更新 ' + res.matchedCount + ' 句）');
           render();
         });
       } catch (err) {
@@ -1242,7 +1478,7 @@
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = function () { applyLrcText(String(reader.result || '')); };
+        reader.onload = function () { applyLrcText(String(reader.result || ''), file.name, 'file'); };
         reader.readAsText(file, 'utf-8');
         lrcFileInput.value = '';
       });
@@ -1255,7 +1491,7 @@
     if (applyLrcPasteBtn) {
       applyLrcPasteBtn.addEventListener('click', function () {
         const ta = root.querySelector('#lrc-paste-textarea');
-        if (ta) applyLrcText(ta.value);
+        if (ta) applyLrcText(ta.value, '貼上 LRC 文字', 'paste');
       });
     }
 
@@ -1688,7 +1924,15 @@
      ------------------------------------------------------------------------ */
   function renderChallenge(root) {
     const curSong = getSongById(state.currentSongId);
-    const pool = global.SongsChallenge.collectVocabPool(state.songs, state.progressMap, state.challengeScope, state.currentSongId);
+    const mergedTts = { nanami: {}, keita: {} };
+    state.songs.forEach(function (s) {
+      if (s && s.ttsAudio) {
+        if (s.ttsAudio.nanami) Object.assign(mergedTts.nanami, s.ttsAudio.nanami);
+        if (s.ttsAudio.keita) Object.assign(mergedTts.keita, s.ttsAudio.keita);
+      }
+    });
+    global.SongsPlayer.setSongTtsAudio(mergedTts);
+    const pool = global.SongsChallenge.collectVocabPool(state.songs, state.progressMap, state.challengeScope, state.currentSongId, state.levelFilter);
 
     root.innerHTML =
       '<section class="section-block">' +
@@ -1706,9 +1950,15 @@
             '<button type="button" class="chip-btn' + (state.challengeScope === 'current' ? ' is-active' : '') + '" data-cscope="current">目前歌曲：' + escapeHtml(curSong ? curSong.title : '') + '</button>' +
             '<button type="button" class="chip-btn' + (state.challengeScope === 'review' ? ' is-active' : '') + '" data-cscope="review">僅測待複習單字</button>' +
           '</div>' +
+          '<div class="control-group">' +
+            '<span class="control-label">分級程度</span>' +
+            LEVEL_OPTIONS.map(function (opt) {
+              return '<button type="button" class="chip-btn' + (state.levelFilter === opt.key ? ' is-active' : '') + '" data-clevel="' + opt.key + '">' + opt.label + '</button>';
+            }).join('') +
+          '</div>' +
           (state.challengeMode === 'matching'
             ? '<div class="control-group">' +
-                '<span class="control-label">難度</span>' +
+                '<span class="control-label">輔助</span>' +
                 '<button type="button" id="btn-toggle-creading" class="chip-btn' + (state.challengeShowReading ? ' is-active' : '') + '">顯示假名：' + (state.challengeShowReading ? 'ON' : 'OFF') + '</button>' +
               '</div>'
             : '') +
@@ -1726,6 +1976,15 @@
     root.querySelectorAll('[data-cscope]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.challengeScope = btn.getAttribute('data-cscope');
+        renderChallenge(root);
+      });
+    });
+
+    root.querySelectorAll('[data-clevel]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const nextLevel = btn.getAttribute('data-clevel') || 'all';
+        state.levelFilter = nextLevel;
+        saveLevel(nextLevel);
         renderChallenge(root);
       });
     });
@@ -1827,7 +2086,7 @@
               ' <span class="badge">' + escapeHtml(item.songTitle) + '</span>' +
             '</div>' +
             '<div class="review-row-actions">' +
-              '<button type="button" class="speak-mini-btn" data-tts="' + escapeHtml(item.reading || item.word) + '">發音</button>' +
+              '<button type="button" class="speak-mini-btn" data-tts="' + escapeHtml(item.reading || item.word) + '" data-tts-song="' + escapeHtml(item.songId) + '">發音</button>' +
               '<button type="button" class="chip-btn" data-clear-review="' + escapeHtml(item.id) + '" data-song-id="' + escapeHtml(item.songId) + '">移出複習</button>' +
             '</div>' +
           '</div>';
@@ -1941,6 +2200,11 @@
 
     root.querySelectorAll('[data-tts]').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        const sid = btn.getAttribute('data-tts-song');
+        if (sid) {
+          const s = getSongById(sid);
+          global.SongsPlayer.setSongTtsAudio(s && s.ttsAudio ? s.ttsAudio : null);
+        }
         global.SongsPlayer.speakJa(btn.getAttribute('data-tts'), state.rate);
       });
     });
@@ -1969,6 +2233,22 @@
 
     const brandBtn = document.getElementById('songs-brand-btn');
     if (brandBtn) brandBtn.addEventListener('click', function () { setTab('library'); });
+
+    const voiceBtn = document.getElementById('toggle-voice-btn');
+    const voiceBadge = document.getElementById('voice-state-badge');
+    if (voiceBtn && global.SongsPlayer) {
+      const syncVoiceUi = function (v) {
+        if (voiceBadge) voiceBadge.textContent = v === 'keita' ? '男' : '女';
+        voiceBtn.setAttribute('aria-label', v === 'keita' ? '目前為男聲 Keita，點擊切換女聲' : '目前為女聲 Nanami，點擊切換男聲');
+      };
+      syncVoiceUi(global.SongsPlayer.getVoice());
+      voiceBtn.addEventListener('click', function () {
+        const next = global.SongsPlayer.getVoice() === 'keita' ? 'nanami' : 'keita';
+        global.SongsPlayer.setVoice(next);
+        syncVoiceUi(next);
+        showToast(next === 'keita' ? '朗讀音色：男聲（Keita）' : '朗讀音色：女聲（Nanami）');
+      });
+    }
 
     const rubyBtn = document.getElementById('toggle-ruby-btn');
     const rubyBadge = document.getElementById('ruby-state-badge');

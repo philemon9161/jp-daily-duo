@@ -1,7 +1,7 @@
 # 歌謠日語（`songs/`）開發交接文件
 
 > 本文件供新對話快速接續開發與維護「日々日本語・歌謠日語（5～7 天日文歌學習帖）」子模組使用。  
-> 最後更新：2026-12-29 21:25｜目前 `main` 分支包含 `schemaVersion: "1.2"` 逐句手風琴展開解析（所有單字與相關文法）、自動捲動、底部迷你播放條、單句重複循環（0.6s 換氣）與 `faster-whisper` 標準對時 SOP
+> 最後更新：2026-12-30｜包含男女雙聲自然朗讀（Nanami / Keita，含個人歌曲 JSON 內嵌語音）、每日單字文法分級（全部／初 N5／中 N5–N4／高 N4–N3・N2，從當天歌詞全解析挑選）、連續播放本日結束自動停止、MP3／LRC 已載入常駐狀態顯示
 
 ---
 
@@ -31,10 +31,12 @@ songs/
 ├── songs_player.js           # 雙軌播放器（本機 MP3/M4A 零廣告模式 ＋ YouTube IFrame 模式）＋ 神經網路 MP3 朗讀
 ├── songs_challenge.js        # 每週挑戰引擎（單字配對挑戰計時＋Combo＋錯題回流、例句填空四選一）
 ├── songs_app.js              # 主控制器與四視圖（歌曲庫、分日學習教室、每週挑戰、紀錄與複習）
-├── build_songs_audio.py      # edge-tts (ja-JP-NanamiNeural) 批次產製朗讀 MP3 腳本
+├── build_songs_audio.py      # edge-tts (Nanami 女聲 + Keita 男聲) 批次產製示範曲朗讀 MP3 腳本
+├── embed_song_tts.py         # 為個人歌曲 JSON 內嵌 Nanami + Keita 雙聲道輕量 MP3（24kbps mono base64）
 ├── make_lrc.py               # 本機音檔自動產 .lrc 小工具（支援 whisper 偵測或零套件 ffmpeg 模式）
 ├── colab_align_lrc.py        # Google Colab T4 GPU（stable-ts Forced Alignment）一鍵強制對齊腳本
-├── audio/nanami/*.mp3        # 161 個已產製之自然女聲朗讀 MP3（總計約 2.88 MB）
+├── audio/nanami/*.mp3        # 內建示範曲自然女聲朗讀 MP3（274 個）
+├── audio/keita/*.mp3         # 內建示範曲自然男聲朗讀 MP3（274 個）
 ├── lrc/                      # 3 首示範曲經 Colab GPU 強制對齊後之標準 .lrc 檔
 │   ├── pd-akatombo.lrc
 │   ├── pd-shabondama.lrc
@@ -78,7 +80,10 @@ songs/
   * **歌詞自動捲動（`自動捲動：ON/OFF`）**：唱到新一句時平滑置中跟隨；偵測到使用者手動滑動／滾輪時自動暫停跟隨 4 秒，不與手指搶畫面。
   * **單句重複播放（每句 `↻ 重複` 按鈕）**：點擊即可無限重播該句，每次播完加入 **0.6 秒換氣小停頓**再跳回起點，點同一按鈕、點他句或按取消即可停止。
   * **底部懸浮迷你播放條**：向下捲動離開主播放器時自動浮出（手機版停於底部導覽列正上方不遮擋），提供「播放／暫停」、「-5s 倒退」、倍速切換與「取消重複」快捷操作。
-* **自然日語朗讀**：以 `edge-tts`（`ja-JP-NanamiNeural`）預產 161 個 MP3；歌詞皆以 `ttsText` 假名停頓稿發音（避免古語漢字如「疾し」「年月」誤讀）。本機匯入曲則自動退回最佳化 Web Speech API。
+* **自然男女聲日語朗讀**：頂部工具列新增 `声 女/男` 切換鈕（記於 `localStorage`），以 `edge-tts`（`ja-JP-NanamiNeural` 女聲 ＋ `ja-JP-KeitaNeural` 男聲）預產 3 首示範曲共 274×2 個 MP3（含 `breakdown` 單字），並保留音調（`preservesPitch`）；個人歌曲可透過 `songs/embed_song_tts.py` 將雙聲輕量 MP3（24kbps mono）直接內嵌進 `<歌名>.json` 的 `ttsAudio` 欄位，匯入 JSON 一次到位免另匯語音包；無內嵌語音時退回依男女聲挑選的最佳化 Web Speech API。
+* **每日單字與文法分級**：支援 `全部`、`初級 (N5)`、`中級 (N5–N4)`、`高級 (N4–N3/N2)` 切換（同步套用於每週挑戰），切換程度時自動從**當天歌詞所有 `breakdown` 單字與文法**中依 `jlpt` 標籤動態挑選，確保各程度皆有對應卡片與原句對照。
+* **連續播放本日結束自動停止**：當 `單句自動停：OFF` 且 `A-B 循環：OFF` 時，播完本日最後一句（`+0.3s` 尾音緩衝）自動暫停並提示；手動拉動進度條超過本日終點則不干擾。
+* **MP3 / LRC 狀態常駐顯示**：載入本機 MP3 後按鈕變為抹茶綠 `✓ 已載入 MP3：<檔名>`；匯入 `.lrc` 後將 `lrcMeta` 存進 IndexedDB，外層按鈕與對時面板內皆常駐顯示 `✓ 已匯入 .lrc（N 句）`。
 * **三層對時工具**（全存於 IndexedDB，匯出單曲 JSON 時自動合併寫入）：
   1. **匯入 `.lrc` 動態歌詞**（支援選檔或直接貼上文字，自動解析 `[mm:ss.xx]` 與間奏空白行；已於 `bd2d03a` 移除 `#input-lrc-file` 的 `accept` 過濾，解決 iPhone／Android／Google Drive 反灰無法點選 `.lrc` 問題）。
   2. **一鍵對齊前奏**（聽到第 1 句開唱點一下自動平移全曲，附 `±0.5s / ±1s` 微調）。
@@ -111,7 +116,7 @@ uv run python songs/build_songs_audio.py
 * **素材與產出存放位置（不進 Git）**：
   * 使用者 Google Drive 共用資料夾捷徑：`G:\我的雲端硬碟\jp-thru-songs.lnk`
   * Windows 實際解析路徑：`G:\.shortcut-targets-by-id\1DjP1XgzZMObNnIF3NcrxbFMIHAhPsRt-\jp-thru-songs\`
-  * 流程：使用者先放入 `<歌名>.txt`（正確官方歌詞，按樂句斷行）並提供 YouTube 連結、天數與難度；產出 `<歌名>.mp3`、`<歌名>.lrc`、`<歌名>.json` 直接存回該資料夾，跨電腦／手機即可從 Google Drive 匯入網頁學習。
+  * 流程：每首歌各自建立獨立子資料夾 `<歌名>/`（如 `bliss/`、`the_story_of_us/`、`yusha/`）；使用者先放入 `<歌名>.txt`（正確官方歌詞，按樂句斷行）並提供 YouTube 連結、天數與難度；產出 `<歌名>.mp3`、`<歌名>.lrc`、`<歌名>.json` 直接存回該歌子資料夾，跨電腦／手機即可從 Google Drive 匯入網頁學習。
 * **音檔擷取**：
   * Google Colab 資料中心 IP 易被 YouTube 擋下載，建議直接於本機透過既有 `yt-dlp`（`C:\Users\gemini\Documents\gemini\YouTube-to-PDF-A-01\.venv\Scripts\yt-dlp.exe`）＋ `ffmpeg` 擷取 192 kbps MP3（10 秒內完成）。
   * **403 避坑指令**：若預設 DASH 格式（如 format `251`）因缺少 deno 出現 `HTTP Error 403`，改指定 HLS 串流 `-f "ba[protocol^=m3u8]/b[protocol^=m3u8]"` 即可秒速下載轉檔：

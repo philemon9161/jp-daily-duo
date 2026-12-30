@@ -52,12 +52,12 @@
           note: '「小焼け」是接在「夕焼け」後的韻律詞，用來加強傍晚餘暉的氛圍。',
           breakdown: {
             vocab: [
-              { word: '夕焼け', reading: 'ゆうやけ', pos: '名詞', meaning: '晚霞、夕陽餘暉', note: '黃昏時天空被夕陽染紅的景象' },
-              { word: '小焼け', reading: 'こやけ', pos: '名詞', meaning: '晚霞餘暉（韻律強調詞）', note: '常接在「夕焼け」之後加強傍晚氣氛' },
-              { word: '赤とんぼ', reading: 'あかとんぼ', pos: '名詞', meaning: '紅蜻蜓', note: '日本秋季代表昆蟲' }
+              { word: '夕焼け', reading: 'ゆうやけ', pos: '名詞', jlpt: 'N4', meaning: '晚霞、夕陽餘暉', note: '黃昏時天空被夕陽染紅的景象' },
+              { word: '小焼け', reading: 'こやけ', pos: '名詞', jlpt: 'N3', meaning: '晚霞餘暉（韻律強調詞）', note: '常接在「夕焼け」之後加強傍晚氣氛' },
+              { word: '赤とんぼ', reading: 'あかとんぼ', pos: '名詞', jlpt: 'N4', meaning: '紅蜻蜓', note: '日本秋季代表昆蟲' }
             ],
             grammar: [
-              { pattern: '名詞＋の＋名詞', meaning: '……的……', explanation: '用助詞「の」連接名詞，表示「晚霞滿天之中的紅蜻蜓」。' }
+              { pattern: '名詞＋の＋名詞', jlpt: 'N5', meaning: '……的……', explanation: '用助詞「の」連接名詞，表示「晚霞滿天之中的紅蜻蜓」。' }
             ]
           }
         },
@@ -79,15 +79,15 @@
           note: '「負う」為書面語「背負」，現代日常口語背小孩常說「おんぶする」。',
           breakdown: {
             vocab: [
-              { word: '負う', reading: 'おう', pos: '五段動詞', meaning: '背負、承擔', note: '歌詞為被動形「負われて（被背在背上）」，現代口語常說「おんぶされる」' },
-              { word: '見る', reading: 'みる', pos: '一段動詞', meaning: '看、看見', note: '歌詞用過去式「見た」' },
-              { word: 'いつ', reading: 'いつ', pos: '疑問詞', meaning: '什麼時候', note: '搭配「いつの日か」表示「哪一天呢」' },
-              { word: '日', reading: 'ひ', pos: '名詞', meaning: '日子、那天', note: '這裡指遙遠記憶中的某一天' }
+              { word: '負う', reading: 'おう', pos: '五段動詞', jlpt: 'N3', meaning: '背負、承擔', note: '歌詞為被動形「負われて（被背在背上）」，現代口語常說「おんぶされる」' },
+              { word: '見る', reading: 'みる', pos: '一段動詞', jlpt: 'N5', meaning: '看、看見', note: '歌詞用過去式「見た」' },
+              { word: 'いつ', reading: 'いつ', pos: '疑問詞', jlpt: 'N5', meaning: '什麼時候', note: '搭配「いつの日か」表示「哪一天呢」' },
+              { word: '日', reading: 'ひ', pos: '名詞', jlpt: 'N5', meaning: '日子、那天', note: '這裡指遙遠記憶中的某一天' }
             ],
             grammar: [
-              { pattern: '動詞受身形（〜られる／〜われる）', meaning: '被……', explanation: '「負う」變為被動形「負われる」，て形「負われて」表示「被背著」。' },
-              { pattern: '〜たのは', meaning: '……的事情是……', explanation: '過去式動詞＋「の」名詞化，再以「は」提示主題，強調「看見的那件事」。' },
-              { pattern: '疑問詞＋か', meaning: '（感嘆／不確定）……呢？', explanation: '「いつの日か」帶有懷念與自問自答的語氣。' }
+              { pattern: '動詞受身形（〜られる／〜われる）', jlpt: 'N4', meaning: '被……', explanation: '「負う」變為被動形「負われる」，て形「負われて」表示「被背著」。' },
+              { pattern: '〜たのは', jlpt: 'N4', meaning: '……的事情是……', explanation: '過去式動詞＋「の」名詞化，再以「は」提示主題，強調「看見的那件事」。' },
+              { pattern: '疑問詞＋か', jlpt: 'N5', meaning: '（感嘆／不確定）……呢？', explanation: '「いつの日か」帶有懷念與自問自答的語氣。' }
             ]
           }
         },
@@ -110,14 +110,14 @@
           note: '連續使用三個「の」由大到小層層限定範圍（山 → 畑 → 桑 → 実）。',
           breakdown: {
             vocab: [
-              { word: '山', reading: 'やま', pos: '名詞', meaning: '山' },
-              { word: '畑', reading: 'はたけ', pos: '名詞', meaning: '旱田、農田', note: '相對於水田「田んぼ」，指種植蔬果或桑樹的田地' },
-              { word: '桑', reading: 'くわ', pos: '名詞', meaning: '桑樹' },
-              { word: '実', reading: 'み', pos: '名詞', meaning: '果實', note: '「桑の実」即桑椹' }
+              { word: '山', reading: 'やま', pos: '名詞', jlpt: 'N5', meaning: '山' },
+              { word: '畑', reading: 'はたけ', pos: '名詞', jlpt: 'N4', meaning: '旱田、農田', note: '相對於水田「田んぼ」，指種植蔬果或桑樹的田地' },
+              { word: '桑', reading: 'くわ', pos: '名詞', jlpt: 'N3', meaning: '桑樹' },
+              { word: '実', reading: 'み', pos: '名詞', jlpt: 'N4', meaning: '果實', note: '「桑の実」即桑椹' }
             ],
             grammar: [
-              { pattern: '連續助詞「の」', meaning: '由大到小層層限定', explanation: '「山の畑の桑の実」依序縮小範圍：山 → 農田 → 桑樹 → 果實。' },
-              { pattern: '名詞＋を', meaning: '提示動作受詞', explanation: '「を」標示動作對象，承接下一句的動詞「摘んだ（摘取）」。' }
+              { pattern: '連續助詞「の」', jlpt: 'N5', meaning: '由大到小層層限定', explanation: '「山の畑の桑の実」依序縮小範圍：山 → 農田 → 桑樹 → 果實。' },
+              { pattern: '名詞＋を', jlpt: 'N5', meaning: '提示動作受詞', explanation: '「を」標示動作對象，承接下一句的動詞「摘んだ（摘取）」。' }
             ]
           }
         },
@@ -138,13 +138,13 @@
           note: '「摘んだは」是書面／歌詞省略「の」的寫法，現代口語為「摘んだのは」。',
           breakdown: {
             vocab: [
-              { word: '小籠', reading: 'こかご', pos: '名詞', meaning: '小竹籃、小提籃', note: '現代日語常寫作「小さいかご」' },
-              { word: '摘む', reading: 'つむ', pos: '五段動詞', meaning: '摘取、採摘', note: '歌詞用過去式「摘んだ」（む結尾撥音便）' },
-              { word: 'まぼろし', reading: 'まぼろし', pos: '名詞', meaning: '幻影、虛幻的夢', note: '漢字寫作「幻」' }
+              { word: '小籠', reading: 'こかご', pos: '名詞', jlpt: 'N3', meaning: '小竹籃、小提籃', note: '現代日語常寫作「小さいかご」' },
+              { word: '摘む', reading: 'つむ', pos: '五段動詞', jlpt: 'N3', meaning: '摘取、採摘', note: '歌詞用過去式「摘んだ」（む結尾撥音便）' },
+              { word: 'まぼろし', reading: 'まぼろし', pos: '名詞', jlpt: 'N3', meaning: '幻影、虛幻的夢', note: '漢字寫作「幻」' }
             ],
             grammar: [
-              { pattern: '〜たは（省略「の」）', meaning: '……的事情（書面／歌詞用法）', explanation: '「摘んだは」相當於現代口語「摘んだのは」，歌詞中常省略形式名詞「の」。' },
-              { pattern: '名詞＋に（歸著點）', meaning: '裝進……裡', explanation: '「小籠に摘んだ」表示將桑椹摘下來放進小竹籃裡。' }
+              { pattern: '〜たは（省略「の」）', jlpt: 'N3', meaning: '……的事情（書面／歌詞用法）', explanation: '「摘んだは」相當於現代口語「摘んだのは」，歌詞中常省略形式名詞「の」。' },
+              { pattern: '名詞＋に（歸著點）', jlpt: 'N5', meaning: '裝進……裡', explanation: '「小籠に摘んだ」表示將桑椹摘下來放進小竹籃裡。' }
             ]
           }
         },
@@ -166,14 +166,14 @@
           note: '「ねえや」是舊時對家中年輕女傭或保姆姊姊的親切稱呼。',
           breakdown: {
             vocab: [
-              { word: '十五', reading: 'じゅうご', pos: '名詞', meaning: '十五（歲）', note: '歌詞省略「歳」' },
-              { word: 'ねえや', reading: 'ねえや', pos: '名詞', meaning: '（舊時）保姆姊姊、年輕女傭', note: '帶有親切回憶的稱呼' },
-              { word: '嫁', reading: 'よめ', pos: '名詞', meaning: '新娘、媳婦', note: '「嫁に行く」意為「出嫁」' },
-              { word: '行く', reading: 'いく', pos: '五段動詞', meaning: '去', note: '歌詞用ます形連用中止「行き」' }
+              { word: '十五', reading: 'じゅうご', pos: '名詞', jlpt: 'N5', meaning: '十五（歲）', note: '歌詞省略「歳」' },
+              { word: 'ねえや', reading: 'ねえや', pos: '名詞', jlpt: 'N3', meaning: '（舊時）保姆姊姊、年輕女傭', note: '帶有親切回憶的稱呼' },
+              { word: '嫁', reading: 'よめ', pos: '名詞', jlpt: 'N4', meaning: '新娘、媳婦', note: '「嫁に行く」意為「出嫁」' },
+              { word: '行く', reading: 'いく', pos: '五段動詞', jlpt: 'N5', meaning: '去', note: '歌詞用ます形連用中止「行き」' }
             ],
             grammar: [
-              { pattern: '年齡＋で', meaning: '在……歲時', explanation: '「十五で」表示事件發生的年齡點，相當於「十五歳で」。' },
-              { pattern: '動詞ます形連用中止', meaning: '……然後……', explanation: '「行き」是書面與歌詞常用的中止形，功能類似て形「行って」，語氣更簡潔優雅。' }
+              { pattern: '年齡＋で', jlpt: 'N5', meaning: '在……歲時', explanation: '「十五で」表示事件發生的年齡點，相當於「十五歳で」。' },
+              { pattern: '動詞ます形連用中止', jlpt: 'N3', meaning: '……然後……', explanation: '「行き」是書面與歌詞常用的中止形，功能類似て形「行って」，語氣更簡潔優雅。' }
             ]
           }
         },
@@ -194,14 +194,14 @@
           note: '「〜はてる」接在動詞ます形後，表示「徹底地、完全地〜」。',
           breakdown: {
             vocab: [
-              { word: 'お里', reading: 'おさと', pos: '名詞', meaning: '故鄉、娘家', note: '「里」加美化語「お」，指ねえや的故鄉或娘家' },
-              { word: 'たより', reading: 'たより', pos: '名詞', meaning: '音訊、書信', note: '漢字寫作「便り」' },
-              { word: '絶える', reading: 'たえる', pos: '一段動詞', meaning: '斷絕、中斷', note: '歌詞接複合動詞「絶えはてた」' },
-              { word: 'はてる', reading: 'はてる', pos: '接尾動詞', meaning: '完全……、徹底……', note: '漢字寫作「果てる」，歌詞用過去式「はてた」' }
+              { word: 'お里', reading: 'おさと', pos: '名詞', jlpt: 'N4', meaning: '故鄉、娘家', note: '「里」加美化語「お」，指ねえや的故鄉或娘家' },
+              { word: 'たより', reading: 'たより', pos: '名詞', jlpt: 'N4', meaning: '音訊、書信', note: '漢字寫作「便り」' },
+              { word: '絶える', reading: 'たえる', pos: '一段動詞', jlpt: 'N3', meaning: '斷絕、中斷', note: '歌詞接複合動詞「絶えはてた」' },
+              { word: 'はてる', reading: 'はてる', pos: '接尾動詞', jlpt: 'N3', meaning: '完全……、徹底……', note: '漢字寫作「果てる」，歌詞用過去式「はてた」' }
             ],
             grammar: [
-              { pattern: '動詞ます形＋はてる', meaning: '徹底地、完全地……', explanation: '「絶えはてた」強調音訊徹底斷絕、再無任何消息，帶有深沉的失落感。' },
-              { pattern: '助詞「も」', meaning: '連……也……', explanation: '「たよりも」強調不只人離開了，連書信往來也斷了。' }
+              { pattern: '動詞ます形＋はてる', jlpt: 'N3', meaning: '徹底地、完全地……', explanation: '「絶えはてた」強調音訊徹底斷絕、再無任何消息，帶有深沉的失落感。' },
+              { pattern: '助詞「も」', jlpt: 'N5', meaning: '連……也……', explanation: '「たよりも」強調不只人離開了，連書信往來也斷了。' }
             ]
           }
         },
@@ -223,12 +223,12 @@
           note: '回到開頭的黃昏場景，首尾呼應。',
           breakdown: {
             vocab: [
-              { word: '夕焼け', reading: 'ゆうやけ', pos: '名詞', meaning: '晚霞、夕陽餘暉' },
-              { word: '小焼け', reading: 'こやけ', pos: '名詞', meaning: '晚霞餘暉（韻律詞）' },
-              { word: '赤とんぼ', reading: 'あかとんぼ', pos: '名詞', meaning: '紅蜻蜓' }
+              { word: '夕焼け', reading: 'ゆうやけ', pos: '名詞', jlpt: 'N4', meaning: '晚霞、夕陽餘暉' },
+              { word: '小焼け', reading: 'こやけ', pos: '名詞', jlpt: 'N3', meaning: '晚霞餘暉（韻律詞）' },
+              { word: '赤とんぼ', reading: 'あかとんぼ', pos: '名詞', jlpt: 'N4', meaning: '紅蜻蜓' }
             ],
             grammar: [
-              { pattern: '名詞＋の＋名詞（首尾呼應）', meaning: '……的……', explanation: '重複第 1 句，將回憶拉回眼前的黃昏景色。' }
+              { pattern: '名詞＋の＋名詞（首尾呼應）', jlpt: 'N5', meaning: '……的……', explanation: '重複第 1 句，將回憶拉回眼前的黃昏景色。' }
             ]
           }
         },
@@ -250,13 +250,13 @@
           note: '歌詞使用倒裝句，把「とまっているよ」提前，營造發現蜻蜓的生動感。',
           breakdown: {
             vocab: [
-              { word: 'とまる', reading: 'とまる', pos: '五段動詞', meaning: '停歇、停下來', note: '漢字寫作「止まる／留まる」，歌詞用「とまっている」' },
-              { word: '竿', reading: 'さお', pos: '名詞', meaning: '竹竿、長竿' },
-              { word: '先', reading: 'さき', pos: '名詞', meaning: '尖端、頂端', note: '「竿の先」指竹竿的尖端' }
+              { word: 'とまる', reading: 'とまる', pos: '五段動詞', jlpt: 'N5', meaning: '停歇、停下來', note: '漢字寫作「止まる／留まる」，歌詞用「とまっている」' },
+              { word: '竿', reading: 'さお', pos: '名詞', jlpt: 'N3', meaning: '竹竿、長竿' },
+              { word: '先', reading: 'さき', pos: '名詞', jlpt: 'N5', meaning: '尖端、頂端', note: '「竿の先」指竹竿的尖端' }
             ],
             grammar: [
-              { pattern: '〜ている（結果狀態）', meaning: '正停在……', explanation: '瞬間動詞「とまる」接「ている」表示動作完成後的持續狀態。' },
-              { pattern: '終助詞「よ」＋倒裝句', meaning: '……喔！（提醒、生動發現）', explanation: '把「とまっているよ」提前到「竿の先」之前，營造突然看見紅蜻蜓的生動感。' }
+              { pattern: '〜ている（結果狀態）', jlpt: 'N5', meaning: '正停在……', explanation: '瞬間動詞「とまる」接「ている」表示動作完成後的持續狀態。' },
+              { pattern: '終助詞「よ」＋倒裝句', jlpt: 'N5', meaning: '……喔！（提醒、生動發現）', explanation: '把「とまっているよ」提前到「竿の先」之前，營造突然看見紅蜻蜓的生動感。' }
             ]
           }
         }
@@ -815,12 +815,12 @@
           note: '歌詞中省略了主格助詞「が」，簡潔有力。',
           breakdown: {
             vocab: [
-              { word: 'シャボン玉', reading: 'シャボンだま', pos: '名詞', meaning: '肥皂泡', note: '「シャボン」源自葡萄牙語 sabão（肥皂）' },
-              { word: '飛ぶ', reading: 'とぶ', pos: '五段動詞', meaning: '飛、飄飛', note: '歌詞用過去式「飛んだ」' }
+              { word: 'シャボン玉', reading: 'シャボンだま', pos: '名詞', jlpt: 'N4', meaning: '肥皂泡', note: '「シャボン」源自葡萄牙語 sabão（肥皂）' },
+              { word: '飛ぶ', reading: 'とぶ', pos: '五段動詞', jlpt: 'N5', meaning: '飛、飄飛', note: '歌詞用過去式「飛んだ」' }
             ],
             grammar: [
-              { pattern: '五段動詞「ぶ」的た形音便', meaning: '……了（過去式）', explanation: '語尾為「ぶ・む・ぬ」的五段動詞變た形時撥音便為「んだ」（飛ぶ → 飛んだ）。' },
-              { pattern: '省略助詞「が」', meaning: '簡潔節奏表現', explanation: '童謠與歌詞常省略主語助詞「が」，原句為「シャボン玉が飛んだ」。' }
+              { pattern: '五段動詞「ぶ」的た形音便', jlpt: 'N5', meaning: '……了（過去式）', explanation: '語尾為「ぶ・む・ぬ」的五段動詞變た形時撥音便為「んだ」（飛ぶ → 飛んだ）。' },
+              { pattern: '省略助詞「が」', jlpt: 'N5', meaning: '簡潔節奏表現', explanation: '童謠與歌詞常省略主語助詞「が」，原句為「シャボン玉が飛んだ」。' }
             ]
           }
         },
@@ -838,11 +838,11 @@
           note: '「まで」標示移動到達的終點或極限。',
           breakdown: {
             vocab: [
-              { word: '屋根', reading: 'やね', pos: '名詞', meaning: '屋頂' },
-              { word: '飛ぶ', reading: 'とぶ', pos: '五段動詞', meaning: '飛', note: '歌詞用過去式「飛んだ」' }
+              { word: '屋根', reading: 'やね', pos: '名詞', jlpt: 'N4', meaning: '屋頂' },
+              { word: '飛ぶ', reading: 'とぶ', pos: '五段動詞', jlpt: 'N5', meaning: '飛', note: '歌詞用過去式「飛んだ」' }
             ],
             grammar: [
-              { pattern: '名詞＋まで', meaning: '到達……、直到……', explanation: '「屋根まで」表示動作到達的空間終點，意為「飛到屋頂那麼高」。' }
+              { pattern: '名詞＋まで', jlpt: 'N5', meaning: '到達……、直到……', explanation: '「屋根まで」表示動作到達的空間終點，意為「飛到屋頂那麼高」。' }
             ]
           }
         },
@@ -860,11 +860,11 @@
           note: '五段動詞「飛ぶ」的て形為撥音便「飛んで」。',
           breakdown: {
             vocab: [
-              { word: '屋根', reading: 'やね', pos: '名詞', meaning: '屋頂' },
-              { word: '飛ぶ', reading: 'とぶ', pos: '五段動詞', meaning: '飛', note: '歌詞用て形「飛んで」承接下一句' }
+              { word: '屋根', reading: 'やね', pos: '名詞', jlpt: 'N4', meaning: '屋頂' },
+              { word: '飛ぶ', reading: 'とぶ', pos: '五段動詞', jlpt: 'N5', meaning: '飛', note: '歌詞用て形「飛んで」承接下一句' }
             ],
             grammar: [
-              { pattern: '動詞て形（動作接續）', meaning: '……之後（接著……）', explanation: '「飛んで」連接下一句「こわれて消えた」，表示飛到屋頂後隨即破掉。' }
+              { pattern: '動詞て形（動作接續）', jlpt: 'N5', meaning: '……之後（接著……）', explanation: '「飛んで」連接下一句「こわれて消えた」，表示飛到屋頂後隨即破掉。' }
             ]
           }
         },
@@ -882,11 +882,11 @@
           note: '「こわれる」為自動詞「壞掉、破掉」，接「消える」表示連續發生的變化。',
           breakdown: {
             vocab: [
-              { word: 'こわれる', reading: 'こわれる', pos: '一段動詞', meaning: '破掉、壞掉', note: '漢字寫作「壊れる」（自動詞），歌詞用て形「こわれて」' },
-              { word: '消える', reading: 'きえる', pos: '一段動詞', meaning: '消失、不見', note: '自動詞，歌詞用過去式「消えた」' }
+              { word: 'こわれる', reading: 'こわれる', pos: '一段動詞', jlpt: 'N4', meaning: '破掉、壞掉', note: '漢字寫作「壊れる」（自動詞），歌詞用て形「こわれて」' },
+              { word: '消える', reading: 'きえる', pos: '一段動詞', jlpt: 'N5', meaning: '消失、不見', note: '自動詞，歌詞用過去式「消えた」' }
             ],
             grammar: [
-              { pattern: '自動詞て形＋自動詞', meaning: '自然發生的連續變化', explanation: '「こわれて消えた」連用兩個自動詞，描寫肥皂泡自然破裂並消失的瞬間。' }
+              { pattern: '自動詞て形＋自動詞', jlpt: 'N5', meaning: '自然發生的連續變化', explanation: '「こわれて消えた」連用兩個自動詞，描寫肥皂泡自然破裂並消失的瞬間。' }
             ]
           }
         },
@@ -904,11 +904,11 @@
           note: '',
           breakdown: {
             vocab: [
-              { word: 'シャボン玉', reading: 'シャボンだま', pos: '名詞', meaning: '肥皂泡' },
-              { word: '消える', reading: 'きえる', pos: '一段動詞', meaning: '消失', note: '一段動詞直接去「る」加「た」變成「消えた」' }
+              { word: 'シャボン玉', reading: 'シャボンだま', pos: '名詞', jlpt: 'N4', meaning: '肥皂泡' },
+              { word: '消える', reading: 'きえる', pos: '一段動詞', jlpt: 'N5', meaning: '消失', note: '一段動詞直接去「る」加「た」變成「消えた」' }
             ],
             grammar: [
-              { pattern: '一段動詞た形＋省略助詞「が」', meaning: '……消失了', explanation: '完整說法為「シャボン玉が消えた」，省略「が」讓旋律更輕快。' }
+              { pattern: '一段動詞た形＋省略助詞「が」', jlpt: 'N5', meaning: '……消失了', explanation: '完整說法為「シャボン玉が消えた」，省略「が」讓旋律更輕快。' }
             ]
           }
         },
@@ -926,11 +926,11 @@
           note: '「〜ずに」是「〜ないで」較簡練的說法，表示「沒有做前項就做後項」。',
           breakdown: {
             vocab: [
-              { word: '飛ぶ', reading: 'とぶ', pos: '五段動詞', meaning: '飛', note: '歌詞接否定「ずに」成為「飛ばずに」' },
-              { word: '消える', reading: 'きえる', pos: '一段動詞', meaning: '消失', note: '過去式「消えた」' }
+              { word: '飛ぶ', reading: 'とぶ', pos: '五段動詞', jlpt: 'N5', meaning: '飛', note: '歌詞接否定「ずに」成為「飛ばずに」' },
+              { word: '消える', reading: 'きえる', pos: '一段動詞', jlpt: 'N5', meaning: '消失', note: '過去式「消えた」' }
             ],
             grammar: [
-              { pattern: '動詞ない形去ない＋ずに', meaning: '沒有做……就……', explanation: '相當於「〜ないで」的書面／優雅說法。「飛ばずに消えた」意為「還沒飛起來就消失了」。' }
+              { pattern: '動詞ない形去ない＋ずに', jlpt: 'N3', meaning: '沒有做……就……', explanation: '相當於「〜ないで」的書面／優雅說法。「飛ばずに消えた」意為「還沒飛起來就消失了」。' }
             ]
           }
         },
@@ -948,11 +948,11 @@
           note: '',
           breakdown: {
             vocab: [
-              { word: '生まれる', reading: 'うまれる', pos: '一段動詞', meaning: '誕生、出生', note: '歌詞用て形「生まれて」' },
-              { word: 'すぐ', reading: 'すぐ', pos: '副詞', meaning: '馬上、立刻', note: '歌詞加「に」成為「すぐに」' }
+              { word: '生まれる', reading: 'うまれる', pos: '一段動詞', jlpt: 'N5', meaning: '誕生、出生', note: '歌詞用て形「生まれて」' },
+              { word: 'すぐ', reading: 'すぐ', pos: '副詞', jlpt: 'N5', meaning: '馬上、立刻', note: '歌詞加「に」成為「すぐに」' }
             ],
             grammar: [
-              { pattern: '動詞て形＋すぐに', meaning: '一……就馬上……', explanation: '「生まれてすぐに」表示剛吹出來沒多久，緊接著發生下一句的破裂。' }
+              { pattern: '動詞て形＋すぐに', jlpt: 'N5', meaning: '一……就馬上……', explanation: '「生まれてすぐに」表示剛吹出來沒多久，緊接著發生下一句的破裂。' }
             ]
           }
         },
@@ -970,11 +970,11 @@
           note: '',
           breakdown: {
             vocab: [
-              { word: 'こわれる', reading: 'こわれる', pos: '一段動詞', meaning: '破掉、壞掉', note: 'て形「こわれて」' },
-              { word: '消える', reading: 'きえる', pos: '一段動詞', meaning: '消失', note: '過去式「消えた」' }
+              { word: 'こわれる', reading: 'こわれる', pos: '一段動詞', jlpt: 'N4', meaning: '破掉、壞掉', note: 'て形「こわれて」' },
+              { word: '消える', reading: 'きえる', pos: '一段動詞', jlpt: 'N5', meaning: '消失', note: '過去式「消えた」' }
             ],
             grammar: [
-              { pattern: '動詞て形接續（反覆強調）', meaning: '破掉而消失了', explanation: '重複第 4 句，強化泡泡短暫易碎的印象。' }
+              { pattern: '動詞て形接續（反覆強調）', jlpt: 'N5', meaning: '破掉而消失了', explanation: '重複第 4 句，強化泡泡短暫易碎的印象。' }
             ]
           }
         },
@@ -992,11 +992,11 @@
           note: '動詞辭書形＋「な」為禁止形，在歌詞中是對大自然祈求的語氣。',
           breakdown: {
             vocab: [
-              { word: '風', reading: 'かぜ', pos: '名詞', meaning: '風', note: '重複呼喚「風、風」帶有童趣與懇求感' },
-              { word: '吹く', reading: 'ふく', pos: '五段動詞', meaning: '吹（風）', note: '歌詞接禁止助詞「な」成為「吹くな」' }
+              { word: '風', reading: 'かぜ', pos: '名詞', jlpt: 'N5', meaning: '風', note: '重複呼喚「風、風」帶有童趣與懇求感' },
+              { word: '吹く', reading: 'ふく', pos: '五段動詞', jlpt: 'N5', meaning: '吹（風）', note: '歌詞接禁止助詞「な」成為「吹くな」' }
             ],
             grammar: [
-              { pattern: '動詞辭書形＋な', meaning: '不要……！（禁止形）', explanation: '直接接在辭書形後表示強烈禁止，「吹くな」即「別吹呀」。' }
+              { pattern: '動詞辭書形＋な', jlpt: 'N4', meaning: '不要……！（禁止形）', explanation: '直接接在辭書形後表示強烈禁止，「吹くな」即「別吹呀」。' }
             ]
           }
         },
@@ -1014,11 +1014,11 @@
           note: '「飛ばそ」是意志形「飛ばそう」省略長音「う」的口語寫法。',
           breakdown: {
             vocab: [
-              { word: 'シャボン玉', reading: 'シャボンだま', pos: '名詞', meaning: '肥皂泡' },
-              { word: '飛ばす', reading: 'とばす', pos: '五段動詞', meaning: '使……飛、放飛', note: '「飛ぶ」的對應他動詞；歌詞「飛ばそ」是意志形「飛ばそう」的口語縮略' }
+              { word: 'シャボン玉', reading: 'シャボンだま', pos: '名詞', jlpt: 'N4', meaning: '肥皂泡' },
+              { word: '飛ばす', reading: 'とばす', pos: '五段動詞', jlpt: 'N4', meaning: '使……飛、放飛', note: '「飛ぶ」的對應他動詞；歌詞「飛ばそ」是意志形「飛ばそう」的口語縮略' }
             ],
             grammar: [
-              { pattern: '動詞意志形口語縮略（〜おう → 〜お）', meaning: '一起……吧！', explanation: '「飛ばそう」縮短長音唸成「飛ばそ」，口語感十足且貼合童謠拍子。' }
+              { pattern: '動詞意志形口語縮略（〜おう → 〜お）', jlpt: 'N4', meaning: '一起……吧！', explanation: '「飛ばそう」縮短長音唸成「飛ばそ」，口語感十足且貼合童謠拍子。' }
             ]
           }
         }
@@ -1544,15 +1544,15 @@
           note: '「尊し」是文語形容詞終止形，現代日語為「尊い（とうとい）」。',
           breakdown: {
             vocab: [
-              { word: '仰ぐ', reading: 'あおぐ', pos: '五段動詞', meaning: '仰望、敬仰', note: '歌詞用假定形「仰げば（一仰望思念）」' },
-              { word: '尊し', reading: 'とうとし', pos: '古語形容詞', meaning: '崇高、可貴', note: '現代日語為「尊い（とうとい）」' },
-              { word: '我が', reading: 'わが', pos: '連體詞', meaning: '我的、我們的', note: '莊重書面語，相當於「私の」' },
-              { word: '師', reading: 'し', pos: '名詞', meaning: '恩師、老師' },
-              { word: '恩', reading: 'おん', pos: '名詞', meaning: '恩情、恩惠' }
+              { word: '仰ぐ', reading: 'あおぐ', pos: '五段動詞', jlpt: 'N3', meaning: '仰望、敬仰', note: '歌詞用假定形「仰げば（一仰望思念）」' },
+              { word: '尊し', reading: 'とうとし', pos: '古語形容詞', jlpt: 'N2', meaning: '崇高、可貴', note: '現代日語為「尊い（とうとい）」' },
+              { word: '我が', reading: 'わが', pos: '連體詞', jlpt: 'N3', meaning: '我的、我們的', note: '莊重書面語，相當於「私の」' },
+              { word: '師', reading: 'し', pos: '名詞', jlpt: 'N3', meaning: '恩師、老師' },
+              { word: '恩', reading: 'おん', pos: '名詞', jlpt: 'N3', meaning: '恩情、恩惠' }
             ],
             grammar: [
-              { pattern: '動詞假定形＋ば', meaning: '一……就……／回想起來……', explanation: '「仰げば」表示「每當仰望恩師時，就深感其恩情崇高」。' },
-              { pattern: '古語形容詞終止形「〜し」', meaning: '相當於現代形容詞「〜い」', explanation: '文語形容詞以「し」結尾，「尊し」即現代日語「尊い」。' }
+              { pattern: '動詞假定形＋ば', jlpt: 'N4', meaning: '一……就……／回想起來……', explanation: '「仰げば」表示「每當仰望恩師時，就深感其恩情崇高」。' },
+              { pattern: '古語形容詞終止形「〜し」', jlpt: 'N2', meaning: '相當於現代形容詞「〜い」', explanation: '文語形容詞以「し」結尾，「尊し」即現代日語「尊い」。' }
             ]
           }
         },
@@ -1574,13 +1574,13 @@
           note: '「教えの庭」比喻學校校園；「幾年（いくとせ）」意為好幾年。',
           breakdown: {
             vocab: [
-              { word: '教え', reading: 'おしえ', pos: '名詞', meaning: '教誨、教導', note: '由動詞「教える」轉名詞' },
-              { word: '庭', reading: 'にわ', pos: '名詞', meaning: '庭園、場所', note: '「教えの庭」是學校、校園的雅稱' },
-              { word: 'もはや', reading: 'もはや', pos: '副詞', meaning: '已經、轉眼間', note: '書面語，相當於「もう」' },
-              { word: '幾年', reading: 'いくとせ', pos: '名詞', meaning: '好幾年、數年', note: '「とせ」為古語「年」，現代口語說「何年」' }
+              { word: '教え', reading: 'おしえ', pos: '名詞', jlpt: 'N3', meaning: '教誨、教導', note: '由動詞「教える」轉名詞' },
+              { word: '庭', reading: 'にわ', pos: '名詞', jlpt: 'N5', meaning: '庭園、場所', note: '「教えの庭」是學校、校園的雅稱' },
+              { word: 'もはや', reading: 'もはや', pos: '副詞', jlpt: 'N3', meaning: '已經、轉眼間', note: '書面語，相當於「もう」' },
+              { word: '幾年', reading: 'いくとせ', pos: '名詞', jlpt: 'N2', meaning: '好幾年、數年', note: '「とせ」為古語「年」，現代口語說「何年」' }
             ],
             grammar: [
-              { pattern: '體言止（以名詞結尾）', meaning: '留下餘韻的簡潔修辭', explanation: '句尾停在名詞「幾年」，省略「過了（過ぎたか）」，讓感嘆更有詩意。' }
+              { pattern: '體言止（以名詞結尾）', jlpt: 'N3', meaning: '留下餘韻的簡潔修辭', explanation: '句尾停在名詞「幾年」，省略「過了（過ぎたか）」，讓感嘆更有詩意。' }
             ]
           }
         },
@@ -1602,14 +1602,14 @@
           note: '「いと」是古語「非常（とても）」；「疾し（とし）」意為「早い（迅速）」。',
           breakdown: {
             vocab: [
-              { word: '思う', reading: 'おもう', pos: '五段動詞', meaning: '思考、回想', note: '歌詞用假定形「思えば（回想起來）」' },
-              { word: 'いと', reading: 'いと', pos: '古語副詞', meaning: '非常、極其', note: '相當於現代日語的「とても」' },
-              { word: '疾し', reading: 'とし', pos: '古語形容詞', meaning: '飛快、迅速', note: '現代日語為「早い（はやい）」' },
-              { word: '年月', reading: 'としつき', pos: '名詞', meaning: '歲月、光陰', note: '這裡採訓讀「としつき」，不讀「ねんげつ」' }
+              { word: '思う', reading: 'おもう', pos: '五段動詞', jlpt: 'N5', meaning: '思考、回想', note: '歌詞用假定形「思えば（回想起來）」' },
+              { word: 'いと', reading: 'いと', pos: '古語副詞', jlpt: 'N2', meaning: '非常、極其', note: '相當於現代日語的「とても」' },
+              { word: '疾し', reading: 'とし', pos: '古語形容詞', jlpt: 'N2', meaning: '飛快、迅速', note: '現代日語為「早い（はやい）」' },
+              { word: '年月', reading: 'としつき', pos: '名詞', jlpt: 'N3', meaning: '歲月、光陰', note: '這裡採訓讀「としつき」，不讀「ねんげつ」' }
             ],
             grammar: [
-              { pattern: '古語副詞「いと」＋「〜し」', meaning: '非常……', explanation: '「いと疾し」意為「非常飛快（とても早い）」。' },
-              { pattern: '倒裝句', meaning: '強調感嘆語氣', explanation: '把述語「いと疾し」放在主語「この年月」之前，突顯時光飛逝之感。' }
+              { pattern: '古語副詞「いと」＋「〜し」', jlpt: 'N2', meaning: '非常……', explanation: '「いと疾し」意為「非常飛快（とても早い）」。' },
+              { pattern: '倒裝句', jlpt: 'N3', meaning: '強調感嘆語氣', explanation: '把述語「いと疾し」放在主語「この年月」之前，突顯時光飛逝之感。' }
             ]
           }
         },
@@ -1630,13 +1630,13 @@
           note: '「こそ〜め」為古語係結用法，強調「正是現在要道別」。',
           breakdown: {
             vocab: [
-              { word: '今', reading: 'いま', pos: '名詞', meaning: '現在、此刻' },
-              { word: '別れる', reading: 'わかれる', pos: '一段動詞', meaning: '分別、道別', note: '歌詞為古語未然形＋「め」成為「別れめ」' },
-              { word: 'いざ', reading: 'いざ', pos: '感嘆詞', meaning: '來吧、那麼（下定決心）', note: '書面／古語用語' },
-              { word: 'さらば', reading: 'さらば', pos: '感嘆詞', meaning: '再見、珍重道別', note: '古語離別語，相當於「さようなら」' }
+              { word: '今', reading: 'いま', pos: '名詞', jlpt: 'N5', meaning: '現在、此刻' },
+              { word: '別れる', reading: 'わかれる', pos: '一段動詞', jlpt: 'N4', meaning: '分別、道別', note: '歌詞為古語未然形＋「め」成為「別れめ」' },
+              { word: 'いざ', reading: 'いざ', pos: '感嘆詞', jlpt: 'N2', meaning: '來吧、那麼（下定決心）', note: '書面／古語用語' },
+              { word: 'さらば', reading: 'さらば', pos: '感嘆詞', jlpt: 'N2', meaning: '再見、珍重道別', note: '古語離別語，相當於「さようなら」' }
             ],
             grammar: [
-              { pattern: '〜こそ〜め（古語係り結び）', meaning: '正是……的時候吧', explanation: '強調助詞「こそ」呼應古語意志助動詞「む」的已然形「め」，「今こそ別れめ」意為「此刻正是離別之時」。' }
+              { pattern: '〜こそ〜め（古語係り結び）', jlpt: 'N2', meaning: '正是……的時候吧', explanation: '強調助詞「こそ」呼應古語意志助動詞「む」的已然形「め」，「今こそ別れめ」意為「此刻正是離別之時」。' }
             ]
           }
         },
@@ -1659,13 +1659,13 @@
           note: '「睦みし」的「し」為古語過去助動詞「き」的連體形（現代語為「た」）。',
           breakdown: {
             vocab: [
-              { word: '互いに', reading: 'たがいに', pos: '副詞', meaning: '彼此、互相' },
-              { word: '睦む', reading: 'むつむ', pos: '五段動詞', meaning: '和睦相處、親近', note: '歌詞為古語過去式「睦みし（曾和睦相處的）」' },
-              { word: '日頃', reading: 'ひごろ', pos: '名詞', meaning: '平日、平素' },
-              { word: '恩', reading: 'おん', pos: '名詞', meaning: '恩情' }
+              { word: '互いに', reading: 'たがいに', pos: '副詞', jlpt: 'N3', meaning: '彼此、互相' },
+              { word: '睦む', reading: 'むつむ', pos: '五段動詞', jlpt: 'N2', meaning: '和睦相處、親近', note: '歌詞為古語過去式「睦みし（曾和睦相處的）」' },
+              { word: '日頃', reading: 'ひごろ', pos: '名詞', jlpt: 'N3', meaning: '平日、平素' },
+              { word: '恩', reading: 'おん', pos: '名詞', jlpt: 'N3', meaning: '恩情' }
             ],
             grammar: [
-              { pattern: '動詞連用形＋し（古語過去助動詞）', meaning: '曾經……的（修飾名詞）', explanation: '「し」為古語過去助動詞「き」的連體形；「睦みし」相當於現代日語「睦んだ」。' }
+              { pattern: '動詞連用形＋し（古語過去助動詞）', jlpt: 'N2', meaning: '曾經……的（修飾名詞）', explanation: '「し」為古語過去助動詞「き」的連體形；「睦みし」相當於現代日語「睦んだ」。' }
             ]
           }
         },
@@ -1687,14 +1687,14 @@
           note: '「やよ」是古語呼喚語氣詞，意近「さあ、どうか」。',
           breakdown: {
             vocab: [
-              { word: '別るる', reading: 'わかるる', pos: '古語動詞', meaning: '分別', note: '現代日語為「別れる」，這裡採古語連體形修飾「後」' },
-              { word: '後', reading: 'のち', pos: '名詞', meaning: '之後、以後', note: '書面讀音為「のち」' },
-              { word: 'やよ', reading: 'やよ', pos: '古語感嘆詞', meaning: '喂、啊（鄭重呼喚提醒）' },
-              { word: '忘る', reading: 'わする', pos: '古語動詞', meaning: '忘記', note: '現代日語為「忘れる」；「忘るな」即「千萬別忘記」' }
+              { word: '別るる', reading: 'わかるる', pos: '古語動詞', jlpt: 'N2', meaning: '分別', note: '現代日語為「別れる」，這裡採古語連體形修飾「後」' },
+              { word: '後', reading: 'のち', pos: '名詞', jlpt: 'N5', meaning: '之後、以後', note: '書面讀音為「のち」' },
+              { word: 'やよ', reading: 'やよ', pos: '古語感嘆詞', jlpt: 'N2', meaning: '喂、啊（鄭重呼喚提醒）' },
+              { word: '忘る', reading: 'わする', pos: '古語動詞', jlpt: 'N2', meaning: '忘記', note: '現代日語為「忘れる」；「忘るな」即「千萬別忘記」' }
             ],
             grammar: [
-              { pattern: '古語動詞終止形＋な', meaning: '千萬不要……', explanation: '「忘るな」相當於現代日語「忘れるな」，語氣懇切莊重。' },
-              { pattern: '〜後にも', meaning: '即使在……之後也', explanation: '「別るる後にも」表示就算畢業分道揚鑣之後，也不要忘記這份情誼。' }
+              { pattern: '古語動詞終止形＋な', jlpt: 'N2', meaning: '千萬不要……', explanation: '「忘るな」相當於現代日語「忘れるな」，語氣懇切莊重。' },
+              { pattern: '〜後にも', jlpt: 'N3', meaning: '即使在……之後也', explanation: '「別るる後にも」表示就算畢業分道揚鑣之後，也不要忘記這份情誼。' }
             ]
           }
         },
@@ -1718,15 +1718,15 @@
           note: '「励めよ」為命令形加語氣助詞「よ」，勉勵畢業生向前邁進。',
           breakdown: {
             vocab: [
-              { word: '身', reading: 'み', pos: '名詞', meaning: '自身、立身處世' },
-              { word: '立てる', reading: 'たてる', pos: '一段動詞', meaning: '建立、立身', note: '歌詞用連用中止「立て」' },
-              { word: '名', reading: 'な', pos: '名詞', meaning: '名聲、美名' },
-              { word: '上げる', reading: 'あげる', pos: '一段動詞', meaning: '揚起、提升', note: '歌詞用連用中止「上げ」' },
-              { word: '励む', reading: 'はげむ', pos: '五段動詞', meaning: '努力、奮發', note: '歌詞為命令形「励めよ（努力吧）」' }
+              { word: '身', reading: 'み', pos: '名詞', jlpt: 'N3', meaning: '自身、立身處世' },
+              { word: '立てる', reading: 'たてる', pos: '一段動詞', jlpt: 'N4', meaning: '建立、立身', note: '歌詞用連用中止「立て」' },
+              { word: '名', reading: 'な', pos: '名詞', jlpt: 'N5', meaning: '名聲、美名' },
+              { word: '上げる', reading: 'あげる', pos: '一段動詞', jlpt: 'N4', meaning: '揚起、提升', note: '歌詞用連用中止「上げ」' },
+              { word: '励む', reading: 'はげむ', pos: '五段動詞', jlpt: 'N3', meaning: '努力、奮發', note: '歌詞為命令形「励めよ（努力吧）」' }
             ],
             grammar: [
-              { pattern: '慣用句「身を立て名を上げる」', meaning: '立身成業、揚名於世', explanation: '鼓勵畢業生在社會上有所成就、不負所學。' },
-              { pattern: '命令形＋よ', meaning: '……吧！（勉勵命令）', explanation: '五段動詞命令形「励め」加「よ」加強勸勉語氣。' }
+              { pattern: '慣用句「身を立て名を上げる」', jlpt: 'N2', meaning: '立身成業、揚名於世', explanation: '鼓勵畢業生在社會上有所成就、不負所學。' },
+              { pattern: '命令形＋よ', jlpt: 'N4', meaning: '……吧！（勉勵命令）', explanation: '五段動詞命令形「励め」加「よ」加強勸勉語氣。' }
             ]
           }
         },
@@ -1747,13 +1747,13 @@
           note: '',
           breakdown: {
             vocab: [
-              { word: '今', reading: 'いま', pos: '名詞', meaning: '現在、此刻' },
-              { word: '別れる', reading: 'わかれる', pos: '一段動詞', meaning: '分別', note: '古語「別れめ」' },
-              { word: 'いざ', reading: 'いざ', pos: '感嘆詞', meaning: '來吧、那麼' },
-              { word: 'さらば', reading: 'さらば', pos: '感嘆詞', meaning: '再見、珍重' }
+              { word: '今', reading: 'いま', pos: '名詞', jlpt: 'N5', meaning: '現在、此刻' },
+              { word: '別れる', reading: 'わかれる', pos: '一段動詞', jlpt: 'N4', meaning: '分別', note: '古語「別れめ」' },
+              { word: 'いざ', reading: 'いざ', pos: '感嘆詞', jlpt: 'N2', meaning: '來吧、那麼' },
+              { word: 'さらば', reading: 'さらば', pos: '感嘆詞', jlpt: 'N2', meaning: '再見、珍重' }
             ],
             grammar: [
-              { pattern: '〜こそ〜め（副歌重複）', meaning: '此刻正是離別之時', explanation: '重複第 1 段結尾，呼應畢業離別的核心主題。' }
+              { pattern: '〜こそ〜め（副歌重複）', jlpt: 'N2', meaning: '此刻正是離別之時', explanation: '重複第 1 段結尾，呼應畢業離別的核心主題。' }
             ]
           }
         },
@@ -1776,13 +1776,13 @@
           note: '「学びの窓」為校園與教室的雅稱。',
           breakdown: {
             vocab: [
-              { word: '朝夕', reading: 'あさゆう', pos: '名詞', meaning: '朝夕、早晚' },
-              { word: '馴れる', reading: 'なれる', pos: '一段動詞', meaning: '熟悉、習慣', note: '現代多寫作「慣れる」；歌詞「馴れにし」意為「曾經朝夕相伴熟悉的」' },
-              { word: '学び', reading: 'まなび', pos: '名詞', meaning: '學習、求學' },
-              { word: '窓', reading: 'まど', pos: '名詞', meaning: '窗戶', note: '「学びの窓」為教室、校園的雅稱' }
+              { word: '朝夕', reading: 'あさゆう', pos: '名詞', jlpt: 'N3', meaning: '朝夕、早晚' },
+              { word: '馴れる', reading: 'なれる', pos: '一段動詞', jlpt: 'N4', meaning: '熟悉、習慣', note: '現代多寫作「慣れる」；歌詞「馴れにし」意為「曾經朝夕相伴熟悉的」' },
+              { word: '学び', reading: 'まなび', pos: '名詞', jlpt: 'N3', meaning: '學習、求學' },
+              { word: '窓', reading: 'まど', pos: '名詞', jlpt: 'N5', meaning: '窗戶', note: '「学びの窓」為教室、校園的雅稱' }
             ],
             grammar: [
-              { pattern: '動詞連用形＋にし（古語完了＋過去）', meaning: '已經……的、曾經……的', explanation: '「に」（完了助動詞「ぬ」連用形）＋「し」（過去助動詞「き」連體形），「馴れにし」相當於現代「慣れ親しんだ」。' }
+              { pattern: '動詞連用形＋にし（古語完了＋過去）', jlpt: 'N2', meaning: '已經……的、曾經……的', explanation: '「に」（完了助動詞「ぬ」連用形）＋「し」（過去助動詞「き」連體形），「馴れにし」相當於現代「慣れ親しんだ」。' }
             ]
           }
         },
@@ -1805,14 +1805,14 @@
           note: '典出漢文「蛍雪の功（囊螢映雪）」，象徵勤學不倦。',
           breakdown: {
             vocab: [
-              { word: '蛍', reading: 'ほたる', pos: '名詞', meaning: '螢火蟲' },
-              { word: '灯火', reading: 'ともしび', pos: '名詞', meaning: '燈火、微光', note: '比喻清苦卻堅定的求學之光' },
-              { word: '積む', reading: 'つむ', pos: '五段動詞', meaning: '堆積、累積', note: '修飾後方的「白雪」' },
-              { word: '白雪', reading: 'しらゆき', pos: '名詞', meaning: '白雪' }
+              { word: '蛍', reading: 'ほたる', pos: '名詞', jlpt: 'N3', meaning: '螢火蟲' },
+              { word: '灯火', reading: 'ともしび', pos: '名詞', jlpt: 'N3', meaning: '燈火、微光', note: '比喻清苦卻堅定的求學之光' },
+              { word: '積む', reading: 'つむ', pos: '五段動詞', jlpt: 'N3', meaning: '堆積、累積', note: '修飾後方的「白雪」' },
+              { word: '白雪', reading: 'しらゆき', pos: '名詞', jlpt: 'N4', meaning: '白雪' }
             ],
             grammar: [
-              { pattern: '典故「蛍雪の功（囊螢映雪）」', meaning: '刻苦向學的歲月', explanation: '引用晉代車胤囊螢、孫康映雪讀書的典故，比喻多年勤奮苦讀。' },
-              { pattern: '動詞辭書形＋名詞', meaning: '……的……', explanation: '「積む白雪」意為「堆積的白雪」。' }
+              { pattern: '典故「蛍雪の功（囊螢映雪）」', jlpt: 'N2', meaning: '刻苦向學的歲月', explanation: '引用晉代車胤囊螢、孫康映雪讀書的典故，比喻多年勤奮苦讀。' },
+              { pattern: '動詞辭書形＋名詞', jlpt: 'N5', meaning: '……的……', explanation: '「積む白雪」意為「堆積的白雪」。' }
             ]
           }
         },
@@ -1834,14 +1834,14 @@
           note: '「間ぞなき」＝「間がない（沒有空隙／一刻也無法忘懷）」。',
           breakdown: {
             vocab: [
-              { word: '忘るる', reading: 'わするる', pos: '古語動詞', meaning: '忘記', note: '古語連體形，相當於現代「忘れる」' },
-              { word: '間', reading: 'ま', pos: '名詞', meaning: '空隙、片刻', note: '「忘るる間」指「忘懷的片刻」' },
-              { word: 'なき', reading: 'なき', pos: '古語形容詞', meaning: '沒有', note: '「なし（ない）」的連體形' },
-              { word: 'ゆく', reading: 'ゆく', pos: '五段動詞', meaning: '流逝、前去', note: '「ゆく年月」意為「流逝的歲月」' },
-              { word: '年月', reading: 'としつき', pos: '名詞', meaning: '歲月、光陰' }
+              { word: '忘るる', reading: 'わするる', pos: '古語動詞', jlpt: 'N2', meaning: '忘記', note: '古語連體形，相當於現代「忘れる」' },
+              { word: '間', reading: 'ま', pos: '名詞', jlpt: 'N4', meaning: '空隙、片刻', note: '「忘るる間」指「忘懷的片刻」' },
+              { word: 'なき', reading: 'なき', pos: '古語形容詞', jlpt: 'N2', meaning: '沒有', note: '「なし（ない）」的連體形' },
+              { word: 'ゆく', reading: 'ゆく', pos: '五段動詞', jlpt: 'N3', meaning: '流逝、前去', note: '「ゆく年月」意為「流逝的歲月」' },
+              { word: '年月', reading: 'としつき', pos: '名詞', jlpt: 'N3', meaning: '歲月、光陰' }
             ],
             grammar: [
-              { pattern: '〜ぞなき（古語係り結び）', meaning: '完全沒有……（相當於「〜がない」）', explanation: '強調助詞「ぞ」呼應形容詞連體形「なき」，「忘るる間ぞなき」意為「一刻也未曾忘懷」。' }
+              { pattern: '〜ぞなき（古語係り結び）', jlpt: 'N2', meaning: '完全沒有……（相當於「〜がない」）', explanation: '強調助詞「ぞ」呼應形容詞連體形「なき」，「忘るる間ぞなき」意為「一刻也未曾忘懷」。' }
             ]
           }
         },
@@ -1862,13 +1862,13 @@
           note: '',
           breakdown: {
             vocab: [
-              { word: '今', reading: 'いま', pos: '名詞', meaning: '現在、此刻' },
-              { word: '別れる', reading: 'わかれる', pos: '一段動詞', meaning: '分別', note: '古語「別れめ」' },
-              { word: 'いざ', reading: 'いざ', pos: '感嘆詞', meaning: '來吧、那麼' },
-              { word: 'さらば', reading: 'さらば', pos: '感嘆詞', meaning: '再見、珍重' }
+              { word: '今', reading: 'いま', pos: '名詞', jlpt: 'N5', meaning: '現在、此刻' },
+              { word: '別れる', reading: 'わかれる', pos: '一段動詞', jlpt: 'N4', meaning: '分別', note: '古語「別れめ」' },
+              { word: 'いざ', reading: 'いざ', pos: '感嘆詞', jlpt: 'N2', meaning: '來吧、那麼' },
+              { word: 'さらば', reading: 'さらば', pos: '感嘆詞', jlpt: 'N2', meaning: '再見、珍重' }
             ],
             grammar: [
-              { pattern: '〜こそ〜め（終曲收尾）', meaning: '此刻正是離別之時，珍重再見吧', explanation: '全曲以莊重不捨的道別作結。' }
+              { pattern: '〜こそ〜め（終曲收尾）', jlpt: 'N2', meaning: '此刻正是離別之時，珍重再見吧', explanation: '全曲以莊重不捨的道別作結。' }
             ]
           }
         }
@@ -2447,12 +2447,12 @@
           note: '（選填）補充說明歌詞語氣或文化背景',
           breakdown: {
             vocab: [
-              { word: '日本語', reading: 'にほんご', pos: '名詞', meaning: '日語' },
-              { word: '歌詞', reading: 'かし', pos: '名詞', meaning: '歌詞' },
-              { word: '入れる', reading: 'いれる', pos: '一段動詞', meaning: '放入、填入' }
+              { word: '日本語', reading: 'にほんご', pos: '名詞', jlpt: 'N5', meaning: '日語' },
+              { word: '歌詞', reading: 'かし', pos: '名詞', jlpt: 'N3', meaning: '歌詞' },
+              { word: '入れる', reading: 'いれる', pos: '一段動詞', jlpt: 'N5', meaning: '放入、填入' }
             ],
             grammar: [
-              { pattern: '名詞＋を＋動詞', meaning: '提示動作受詞', explanation: '「歌詞を入れる」意為「填入歌詞」。' }
+              { pattern: '名詞＋を＋動詞', jlpt: 'N5', meaning: '提示動作受詞', explanation: '「歌詞を入れる」意為「填入歌詞」。' }
             ]
           }
         }

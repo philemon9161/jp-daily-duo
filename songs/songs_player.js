@@ -22,6 +22,9 @@
   let loopRange = null;        // { start, end } | null
   let singleLineStopAt = null; // number | null
   let singleLineRepeat = null; // { id, start, end, gapMs } | null
+  let dayEndStopAt = null;     // number | null（連續播放時本日結束自動停止點）
+  let dayEndArmed = false;     // 是否正在監控本日結束點（從本日範圍內開始播時啟用）
+  let onDayEndCallback = null;
   let repeatPauseTimer = null;
   let pollTimer = null;
   let onTimeCallback = null;
@@ -34,8 +37,42 @@
   let localAudioSongId = '';
   let localAudioEl = null;
 
-  // 單詞／例句朗讀音檔
+  // 單詞／例句朗讀音檔與男女音色設定（nanami | keita）
+  const VOICE_STORAGE_KEY = 'jp_songs_tts_voice';
   let currentTtsAudio = null;
+  let currentVoice = readSavedVoice();
+  let activeSongTtsAudio = null; // { nanami: {key: dataUri}, keita: {key: dataUri} } | null
+
+  function readSavedVoice() {
+    try {
+      const v = global.localStorage && global.localStorage.getItem(VOICE_STORAGE_KEY);
+      if (v === 'keita' || v === 'nanami') return v;
+    } catch (_) {}
+    return 'nanami';
+  }
+
+  function setVoice(voice) {
+    currentVoice = (voice === 'keita') ? 'keita' : 'nanami';
+    try {
+      if (global.localStorage) global.localStorage.setItem(VOICE_STORAGE_KEY, currentVoice);
+    } catch (_) {}
+    return currentVoice;
+  }
+
+  function getVoice() {
+    return currentVoice;
+  }
+
+  function setSongTtsAudio(ttsAudioObj) {
+    activeSongTtsAudio = (ttsAudioObj && typeof ttsAudioObj === 'object') ? ttsAudioObj : null;
+  }
+
+  function setDayEndStop(endSec, onStop) {
+    const val = Number(endSec);
+    dayEndStopAt = (Number.isFinite(val) && val > 0) ? val : null;
+    onDayEndCallback = typeof onStop === 'function' ? onStop : null;
+    dayEndArmed = false;
+  }
 
   function loadYouTubeAPI(cb) {
     if (ytApiReady && global.YT && global.YT.Player) {
@@ -129,6 +166,24 @@
         try { player.seekTo(loopRange.start, true); } catch (_) {}
       }
       return;
+    }
+
+    // 連續播放時，播完本日最後一句自動暫停（未開單句停、未開 A-B 循環）
+    if (dayEndStopAt !== null && singleLineStopAt === null && !singleLineRepeat && !loopRange) {
+      if (duration && duration > 0 && duration < dayEndStopAt - 2) {
+        return;
+      }
+      if (t < dayEndStopAt - 0.15) {
+        dayEndArmed = true;
+      } else if (dayEndArmed && t >= dayEndStopAt) {
+        dayEndArmed = false;
+        pausePlayback();
+        notifyPlayState(false);
+        if (typeof onDayEndCallback === 'function') {
+          try { onDayEndCallback(); } catch (_) {}
+        }
+        return;
+      }
     }
 
     if (typeof onTimeCallback === 'function') {
@@ -430,6 +485,11 @@
     stopLineRepeat();
     singleLineStopAt = null;
     const s = Math.max(0, Number(sec) || 0);
+    if (dayEndStopAt !== null && s < dayEndStopAt - 0.15) {
+      dayEndArmed = true;
+    } else {
+      dayEndArmed = false;
+    }
 
     if (isLocalAudioActive() && localAudioEl) {
       localAudioEl.currentTime = s;
@@ -515,16 +575,21 @@
   }
 
   /* ------------------------------------------------------------------------
-     日語朗讀：優先播放預產神經網路 MP3（ja-JP-NanamiNeural）
+     日語朗讀：優先順序
+     1. 個人歌曲內嵌語音（song.ttsAudio[voice][key]）
+     2. 內建示範曲雙語音 MP3（SONGS_AUDIO_VOICES[voice][key]）
+     3. 最佳化 Web Speech API（依男女聲挑選對應日語語音）
      ------------------------------------------------------------------------ */
-  function pickBestJaVoice() {
+  function pickBestJaVoice(voicePref) {
     if (!global.speechSynthesis || !global.speechSynthesis.getVoices) return null;
     const voices = global.speechSynthesis.getVoices() || [];
     const jaVoices = voices.filter(function (v) {
       return v.lang && v.lang.toLowerCase().indexOf('ja') === 0;
     });
     if (jaVoices.length === 0) return null;
-    const preferred = ['nanami', 'google 日本語', 'kyoko', 'otoya', 'haruka', 'o-ren'];
+    const preferred = voicePref === 'keita'
+      ? ['keita', 'otoya', 'ichiro', 'hattori', 'daichi', 'google 日本語']
+      : ['nanami', 'kyoko', 'haruka', 'ayumi', 'o-ren', 'google 日本語'];
     for (let i = 0; i < preferred.length; i++) {
       const hit = jaVoices.find(function (v) {
         return (v.name || '').toLowerCase().indexOf(preferred[i]) >= 0;
@@ -534,17 +599,45 @@
     return jaVoices[0];
   }
 
+  function resolveTtsAudioSrc(key) {
+    const altVoice = currentVoice === 'keita' ? 'nanami' : 'keita';
+
+    if (activeSongTtsAudio) {
+      const primaryMap = activeSongTtsAudio[currentVoice];
+      if (primaryMap && primaryMap[key]) return primaryMap[key];
+      const altMap = activeSongTtsAudio[altVoice];
+      if (altMap && altMap[key]) return altMap[key];
+    }
+
+    const voicesMap = global.SONGS_AUDIO_VOICES || null;
+    if (voicesMap) {
+      if (voicesMap[currentVoice] && voicesMap[currentVoice][key]) {
+        return voicesMap[currentVoice][key];
+      }
+      if (voicesMap[altVoice] && voicesMap[altVoice][key]) {
+        return voicesMap[altVoice][key];
+      }
+    }
+
+    const legacyManifest = global.SONGS_AUDIO_MANIFEST || {};
+    if (legacyManifest[key]) return legacyManifest[key];
+    return '';
+  }
+
   function speakJa(text, rateOverride) {
     if (!text) return false;
     stopAudio();
     const key = String(text).trim();
     const rate = Number(rateOverride || currentRate || 1.0);
-    const manifest = global.SONGS_AUDIO_MANIFEST || {};
+    const src = resolveTtsAudioSrc(key);
 
-    if (manifest[key]) {
+    if (src) {
       try {
-        const audio = new Audio(manifest[key]);
+        const audio = new Audio(src);
         audio.playbackRate = Math.min(1.5, Math.max(0.6, rate));
+        if ('preservesPitch' in audio) audio.preservesPitch = true;
+        if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = true;
+        if ('mozPreservesPitch' in audio) audio.mozPreservesPitch = true;
         currentTtsAudio = audio;
         const p = audio.play();
         if (p && typeof p.catch === 'function') {
@@ -566,7 +659,7 @@
       const utter = new SpeechSynthesisUtterance(String(text));
       utter.lang = 'ja-JP';
       utter.rate = Math.min(1.3, Math.max(0.65, Number(rate) || 1.0));
-      const voice = pickBestJaVoice();
+      const voice = pickBestJaVoice(currentVoice);
       if (voice) utter.voice = voice;
       global.speechSynthesis.speak(utter);
       return true;
@@ -595,6 +688,10 @@
     setRate: setRate,
     getRate: getRate,
     setLoopRange: setLoopRange,
+    setDayEndStop: setDayEndStop,
+    setVoice: setVoice,
+    getVoice: getVoice,
+    setSongTtsAudio: setSongTtsAudio,
     speakJa: speakJa,
     stopAudio: stopAudio
   };

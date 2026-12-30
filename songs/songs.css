@@ -1200,3 +1200,63 @@ body.hide-ruby ruby rt { visibility: hidden; }
     justify-content: flex-end;
   }
 }
+
+/* Level Filter Bar & Status Badges */
+.level-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  background: var(--washi-warm);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.level-filter-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-right: 4px;
+}
+
+.status-loaded-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: var(--matcha-tint);
+  color: var(--matcha);
+  border: 1px solid var(--matcha);
+}
+
+.file-chip-btn.is-matcha {
+  max-width: 100%;
+}
+.file-chip-btn.is-matcha span {
+  display: inline-block;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.source-lyric-quote {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--washi-bg);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--indigo);
+  border-radius: var(--radius-sm);
+}
+.source-lyric-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--indigo);
+  margin-bottom: 4px;
+}
