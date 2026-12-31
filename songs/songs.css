@@ -1349,3 +1349,90 @@ body.hide-ruby ruby rt { visibility: hidden; }
   color: var(--indigo);
   margin-bottom: 4px;
 }
+
+/* 本機 MP3 即時升降 KEY 控制列與變調播放條 */
+.pitch-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pitch-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-right: 2px;
+}
+
+.pitch-step-btn {
+  min-width: 30px;
+  padding: 5px 8px;
+  font-weight: 700;
+  text-align: center;
+}
+.pitch-step-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pitch-val-btn {
+  min-width: 60px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.pitch-audio-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--washi-bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.pitch-audio-bar[hidden] {
+  display: none;
+}
+
+.pitch-play-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--indigo);
+  background: var(--indigo);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.pitch-play-btn.is-active {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+}
+
+.pitch-seek-slider {
+  flex: 1 1 auto;
+  min-width: 80px;
+  accent-color: var(--indigo);
+  cursor: pointer;
+}
+
+.pitch-time-label {
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pitch-decoding-hint {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--yamabuki);
+  white-space: nowrap;
+}

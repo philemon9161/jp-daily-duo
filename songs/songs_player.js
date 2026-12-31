@@ -32,9 +32,130 @@
   let pendingAction = null;
 
   // 本機音檔（MP3 / M4A / WAV）狀態（依 songId 獨立快取，切換歌曲不互蓋）
-  const localAudioMap = {}; // { [songId]: { url, name, size } }
+  const localAudioMap = {}; // { [songId]: { url, name, size, blob, decodedBuffer, decodePromise } }
   let activeLocalSongId = '';
   let localAudioEl = null;
+
+  // 本機音檔即時升降 KEY（變調不變速，semitones === 0 時維持原生 <audio> 零負擔旁路）
+  let currentPitchSemitones = 0;
+  let pitchAudioCtx = null;
+  let pitchSession = null;
+  let pitchSessionSongId = '';
+  let pitchDecoding = false;
+  let onPitchStateCallback = null;
+
+  function clampPitch(val) {
+    if (global.SongsPitchEngine && typeof global.SongsPitchEngine.clampSemitones === 'function') {
+      return global.SongsPitchEngine.clampSemitones(val);
+    }
+    const n = Math.round(Number(val) || 0);
+    return Math.max(-6, Math.min(6, n));
+  }
+
+  function getPitchAudioContext() {
+    if (pitchAudioCtx) return pitchAudioCtx;
+    const Ctx = global.AudioContext || global.webkitAudioContext;
+    if (!Ctx) return null;
+    pitchAudioCtx = new Ctx();
+    return pitchAudioCtx;
+  }
+
+  function notifyPitchState() {
+    if (typeof onPitchStateCallback === 'function') {
+      try {
+        onPitchStateCallback({
+          semitones: currentPitchSemitones,
+          decoding: pitchDecoding,
+          active: isPitchShiftActive()
+        });
+      } catch (_) {}
+    }
+  }
+
+  function destroyPitchSession() {
+    if (pitchSession) {
+      try { pitchSession.destroy(); } catch (_) {}
+      pitchSession = null;
+    }
+    pitchSessionSongId = '';
+  }
+
+  function isPitchShiftActive() {
+    return Boolean(
+      currentPitchSemitones !== 0 &&
+      isLocalAudioActive() &&
+      pitchSession &&
+      pitchSessionSongId === activeLocalSongId
+    );
+  }
+
+  function ensurePitchSession(songId) {
+    const sid = String(songId || activeLocalSongId || '');
+    const entry = sid ? localAudioMap[sid] : null;
+    if (!entry || !entry.blob || !global.SongsPitchEngine) {
+      return Promise.resolve(null);
+    }
+    if (pitchSession && pitchSessionSongId === sid) {
+      return Promise.resolve(pitchSession);
+    }
+    const ctx = getPitchAudioContext();
+    if (!ctx) return Promise.resolve(null);
+
+    const buildFromBuffer = function (audioBuffer) {
+      if (sid !== activeLocalSongId || currentPitchSemitones === 0) return null;
+      destroyPitchSession();
+      pitchSession = global.SongsPitchEngine.createSession(ctx, audioBuffer, {
+        semitones: currentPitchSemitones,
+        tempo: currentRate,
+        onEnded: function () {
+          stopPolling();
+          singleLineStopAt = null;
+          stopLineRepeat();
+          notifyPlayState(false);
+        }
+      });
+      pitchSessionSongId = sid;
+      return pitchSession;
+    };
+
+    if (entry.decodedBuffer) {
+      return Promise.resolve(buildFromBuffer(entry.decodedBuffer));
+    }
+
+    if (!entry.decodePromise) {
+      pitchDecoding = true;
+      notifyPitchState();
+      const readBuf = typeof entry.blob.arrayBuffer === 'function'
+        ? entry.blob.arrayBuffer()
+        : new Promise(function (resolve, reject) {
+            const reader = new FileReader();
+            reader.onload = function () { resolve(reader.result); };
+            reader.onerror = function () { reject(reader.error); };
+            reader.readAsArrayBuffer(entry.blob);
+          });
+      entry.decodePromise = readBuf.then(function (arrBuf) {
+        return new Promise(function (resolve, reject) {
+          const p = ctx.decodeAudioData(arrBuf.slice(0), resolve, reject);
+          if (p && typeof p.then === 'function') p.then(resolve, reject);
+        });
+      }).then(function (decoded) {
+        entry.decodedBuffer = decoded;
+        entry.decodePromise = null;
+        pitchDecoding = false;
+        notifyPitchState();
+        return decoded;
+      }).catch(function (err) {
+        entry.decodePromise = null;
+        pitchDecoding = false;
+        notifyPitchState();
+        throw err;
+      });
+    }
+
+    return entry.decodePromise.then(function (decoded) {
+      return buildFromBuffer(decoded);
+    });
+  }
 
   // 單詞／例句朗讀音檔與男女音色設定（nanami | keita，依單數日女聲／雙數日男聲自動輪替）
   let currentTtsAudio = null;
@@ -155,7 +276,9 @@
     }
 
     if (loopRange && loopRange.end > loopRange.start && t >= loopRange.end) {
-      if (isLocalAudioActive() && localAudioEl) {
+      if (isPitchShiftActive()) {
+        pitchSession.seek(loopRange.start);
+      } else if (isLocalAudioActive() && localAudioEl) {
         localAudioEl.currentTime = loopRange.start;
       } else if (player && playerReady) {
         try { player.seekTo(loopRange.start, true); } catch (_) {}
@@ -182,13 +305,18 @@
     }
 
     if (typeof onTimeCallback === 'function') {
-      onTimeCallback(t);
+      onTimeCallback(t, duration);
     }
   }
 
   function startPolling() {
     stopPolling();
     pollTimer = setInterval(function () {
+      if (isPitchShiftActive()) {
+        if (!pitchSession.isPlaying()) return;
+        handlePlaybackTick(pitchSession.getCurrentTime(), pitchSession.getDuration());
+        return;
+      }
       if (isLocalAudioActive() && localAudioEl) {
         if (localAudioEl.paused) return;
         handlePlaybackTick(localAudioEl.currentTime || 0, localAudioEl.duration || 0);
@@ -232,8 +360,10 @@
 
   function destroy() {
     destroyYouTube();
+    destroyPitchSession();
     loopRange = null;
     onPlayStateCallback = null;
+    onPitchStateCallback = null;
     if (localAudioEl) {
       try { localAudioEl.pause(); } catch (_) {}
       localAudioEl = null;
@@ -249,11 +379,17 @@
     if (prev && prev.url) {
       try { URL.revokeObjectURL(prev.url); } catch (_) {}
     }
+    if (pitchSessionSongId === sid) {
+      destroyPitchSession();
+    }
     const url = URL.createObjectURL(fileOrBlob);
     localAudioMap[sid] = {
       url: url,
       name: String(fileNameOverride || (fileOrBlob && fileOrBlob.name) || '本機音檔'),
-      size: Number((fileOrBlob && fileOrBlob.size) || 0)
+      size: Number((fileOrBlob && fileOrBlob.size) || 0),
+      blob: fileOrBlob,
+      decodedBuffer: null,
+      decodePromise: null
     };
     activeLocalSongId = sid;
     destroyYouTube();
@@ -262,6 +398,9 @@
 
   function clearLocalAudio(songId) {
     const sid = String(songId || activeLocalSongId || '');
+    if (pitchSessionSongId === sid || !songId) {
+      destroyPitchSession();
+    }
     if (localAudioEl && (!songId || sid === activeLocalSongId)) {
       try { localAudioEl.pause(); } catch (_) {}
       localAudioEl = null;
@@ -289,11 +428,15 @@
     const options = opts || {};
     onTimeCallback = options.onTimeUpdate || null;
     onPlayStateCallback = options.onPlayStateChange || null;
+    onPitchStateCallback = options.onPitchStateChange || null;
     loopRange = options.loopRange || null;
     const sid = String(options.songId || activeLocalSongId || '');
     const entry = sid ? localAudioMap[sid] : null;
     const el = document.getElementById(audioElementId);
     if (!el || !entry || !entry.url) return;
+    if (pitchSessionSongId && pitchSessionSongId !== sid) {
+      destroyPitchSession();
+    }
     activeLocalSongId = sid;
     localAudioEl = el;
     if (el.getAttribute('src') !== entry.url) {
@@ -311,6 +454,24 @@
       stopLineRepeat();
       notifyPlayState(false);
     };
+
+    const initialPitch = typeof options.pitchSemitones === 'number'
+      ? clampPitch(options.pitchSemitones)
+      : currentPitchSemitones;
+    currentPitchSemitones = initialPitch;
+    if (currentPitchSemitones !== 0) {
+      ensurePitchSession(sid).then(function () {
+        notifyPitchState();
+        if (typeof onTimeCallback === 'function' && pitchSession) {
+          onTimeCallback(pitchSession.getCurrentTime(), pitchSession.getDuration());
+        }
+      }).catch(function () {
+        currentPitchSemitones = 0;
+        notifyPitchState();
+      });
+    } else {
+      notifyPitchState();
+    }
   }
 
   function mount(containerId, videoId, opts) {
@@ -373,6 +534,11 @@
     if (!keepRepeat) {
       clearRepeatTimer();
     }
+    if (isPitchShiftActive()) {
+      try { pitchSession.pause(); } catch (_) {}
+      stopPolling();
+      return;
+    }
     if (isLocalAudioActive() && localAudioEl) {
       try { localAudioEl.pause(); } catch (_) {}
       return;
@@ -384,6 +550,24 @@
 
   function jumpAndPlayInternal(sec) {
     const s = Math.max(0, Number(sec) || 0);
+    if (isLocalAudioActive() && currentPitchSemitones !== 0) {
+      if (isPitchShiftActive()) {
+        pitchSession.setTempo(currentRate);
+        pitchSession.play(s);
+        startPolling();
+        notifyPlayState(true);
+        return true;
+      }
+      ensurePitchSession(activeLocalSongId).then(function (sess) {
+        if (!sess) return;
+        sess.setTempo(currentRate);
+        sess.play(s);
+        startPolling();
+        notifyPlayState(true);
+        notifyPitchState();
+      }).catch(function () {});
+      return true;
+    }
     if (isLocalAudioActive() && localAudioEl) {
       localAudioEl.currentTime = s;
       localAudioEl.playbackRate = currentRate;
@@ -427,6 +611,9 @@
 
   function isPlaying() {
     if (repeatPauseTimer) return true;
+    if (isPitchShiftActive()) {
+      return pitchSession.isPlaying();
+    }
     if (isLocalAudioActive() && localAudioEl) {
       return !localAudioEl.paused && !localAudioEl.ended;
     }
@@ -442,6 +629,25 @@
       pausePlayback();
       notifyPlayState(false);
       return false;
+    }
+    if (isLocalAudioActive() && currentPitchSemitones !== 0) {
+      if (isPitchShiftActive()) {
+        pitchSession.setTempo(currentRate);
+        pitchSession.play();
+        startPolling();
+        notifyPlayState(true);
+        return true;
+      }
+      const startFrom = (localAudioEl && Number.isFinite(localAudioEl.currentTime)) ? localAudioEl.currentTime : 0;
+      ensurePitchSession(activeLocalSongId).then(function (sess) {
+        if (!sess) return;
+        sess.setTempo(currentRate);
+        sess.play(startFrom);
+        startPolling();
+        notifyPlayState(true);
+        notifyPitchState();
+      }).catch(function () {});
+      return true;
     }
     if (isLocalAudioActive() && localAudioEl) {
       localAudioEl.playbackRate = currentRate;
@@ -464,14 +670,19 @@
     const now = getCurrentTime();
     if (now === null) return false;
     const next = Math.max(0, now + Number(deltaSec || 0));
+    if (isPitchShiftActive()) {
+      pitchSession.seek(next);
+      if (typeof onTimeCallback === 'function') onTimeCallback(next, pitchSession.getDuration());
+      return true;
+    }
     if (isLocalAudioActive() && localAudioEl) {
       localAudioEl.currentTime = next;
-      if (typeof onTimeCallback === 'function') onTimeCallback(next);
+      if (typeof onTimeCallback === 'function') onTimeCallback(next, localAudioEl.duration || 0);
       return true;
     }
     if (player && playerReady && isPlayerAliveInDom() && typeof player.seekTo === 'function') {
       player.seekTo(next, true);
-      if (typeof onTimeCallback === 'function') onTimeCallback(next);
+      if (typeof onTimeCallback === 'function') onTimeCallback(next, 0);
       return true;
     }
     return false;
@@ -499,6 +710,33 @@
       dayEndArmed = true;
     } else {
       dayEndArmed = false;
+    }
+
+    if (isLocalAudioActive() && currentPitchSemitones !== 0) {
+      if (isPitchShiftActive()) {
+        pitchSession.seek(s);
+        if (autoPlay !== false) {
+          pitchSession.setTempo(currentRate);
+          pitchSession.play(s);
+          startPolling();
+          notifyPlayState(true);
+        } else if (typeof onTimeCallback === 'function') {
+          onTimeCallback(s, pitchSession.getDuration());
+        }
+        return true;
+      }
+      ensurePitchSession(activeLocalSongId).then(function (sess) {
+        if (!sess) return;
+        sess.seek(s);
+        if (autoPlay !== false) {
+          sess.setTempo(currentRate);
+          sess.play(s);
+          startPolling();
+          notifyPlayState(true);
+        }
+        notifyPitchState();
+      }).catch(function () {});
+      return true;
     }
 
     if (isLocalAudioActive() && localAudioEl) {
@@ -531,6 +769,26 @@
     const s = Math.max(0, Number(startSec) || 0);
     const e = Number(endSec) || 0;
 
+    if (isLocalAudioActive() && currentPitchSemitones !== 0) {
+      singleLineStopAt = e > s ? e : null;
+      if (isPitchShiftActive()) {
+        pitchSession.setTempo(currentRate);
+        pitchSession.play(s);
+        startPolling();
+        notifyPlayState(true);
+        return true;
+      }
+      ensurePitchSession(activeLocalSongId).then(function (sess) {
+        if (!sess) return;
+        sess.setTempo(currentRate);
+        sess.play(s);
+        startPolling();
+        notifyPlayState(true);
+        notifyPitchState();
+      }).catch(function () {});
+      return true;
+    }
+
     if (isLocalAudioActive() && localAudioEl) {
       singleLineStopAt = e > s ? e : null;
       localAudioEl.currentTime = s;
@@ -557,6 +815,9 @@
   }
 
   function getCurrentTime() {
+    if (isPitchShiftActive()) {
+      return Math.round(pitchSession.getCurrentTime() * 10) / 10;
+    }
     if (isLocalAudioActive() && localAudioEl) {
       return Math.round((localAudioEl.currentTime || 0) * 10) / 10;
     }
@@ -566,8 +827,107 @@
     return null;
   }
 
+  function getDuration() {
+    if (isPitchShiftActive()) {
+      return pitchSession.getDuration() || 0;
+    }
+    if (isLocalAudioActive() && localAudioEl && Number.isFinite(localAudioEl.duration)) {
+      return localAudioEl.duration;
+    }
+    return 0;
+  }
+
+  function setPitchSemitones(semitones) {
+    const next = clampPitch(semitones);
+    const prev = currentPitchSemitones;
+    if (next === prev && (next === 0 || isPitchShiftActive())) {
+      return Promise.resolve(next);
+    }
+
+    const wasPlaying = isPlaying();
+    const curSec = getCurrentTime() || 0;
+    currentPitchSemitones = next;
+
+    if (!isLocalAudioActive()) {
+      notifyPitchState();
+      return Promise.resolve(next);
+    }
+
+    // 切回原調（0 半音）：關閉變調引擎，恢復原生 <audio> 零耗電播放
+    if (next === 0) {
+      destroyPitchSession();
+      stopPolling();
+      if (localAudioEl) {
+        try { localAudioEl.currentTime = curSec; } catch (_) {}
+        localAudioEl.playbackRate = currentRate;
+        if (wasPlaying) {
+          const p = localAudioEl.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+          startPolling();
+          notifyPlayState(true);
+        } else {
+          notifyPlayState(false);
+        }
+      }
+      notifyPitchState();
+      return Promise.resolve(0);
+    }
+
+    // 已在變調模式中：直接即時改半音，零中斷
+    if (isPitchShiftActive()) {
+      pitchSession.setSemitones(next);
+      notifyPitchState();
+      return Promise.resolve(next);
+    }
+
+    // 從原調切入變調模式：先暫停原生 <audio>，解碼並無縫接手
+    if (localAudioEl && !localAudioEl.paused) {
+      try { localAudioEl.pause(); } catch (_) {}
+    }
+    stopPolling();
+    notifyPitchState();
+
+    return ensurePitchSession(activeLocalSongId).then(function (sess) {
+      if (!sess) {
+        currentPitchSemitones = 0;
+        notifyPitchState();
+        return 0;
+      }
+      sess.setSemitones(currentPitchSemitones);
+      sess.setTempo(currentRate);
+      sess.seek(curSec);
+      if (wasPlaying) {
+        sess.play(curSec);
+        startPolling();
+        notifyPlayState(true);
+      } else {
+        notifyPlayState(false);
+      }
+      notifyPitchState();
+      if (typeof onTimeCallback === 'function') {
+        onTimeCallback(curSec, sess.getDuration());
+      }
+      return currentPitchSemitones;
+    }).catch(function () {
+      currentPitchSemitones = 0;
+      notifyPitchState();
+      return 0;
+    });
+  }
+
+  function getPitchSemitones() {
+    return currentPitchSemitones;
+  }
+
+  function isPitchDecoding() {
+    return pitchDecoding;
+  }
+
   function setRate(rate) {
     currentRate = Number(rate) || 1.0;
+    if (isPitchShiftActive()) {
+      pitchSession.setTempo(currentRate);
+    }
     if (isLocalAudioActive() && localAudioEl) {
       localAudioEl.playbackRate = currentRate;
     }
@@ -733,6 +1093,10 @@
     skipBy: skipBy,
     isPlaying: isPlaying,
     getCurrentTime: getCurrentTime,
+    getDuration: getDuration,
+    setPitchSemitones: setPitchSemitones,
+    getPitchSemitones: getPitchSemitones,
+    isPitchDecoding: isPitchDecoding,
     setRate: setRate,
     getRate: getRate,
     setLoopRange: setLoopRange,

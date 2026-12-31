@@ -312,6 +312,7 @@
       checkedTasks: {},
       customYoutubeId: '',
       timeOffsetSec: 0,
+      pitchSemitones: 0,
       customTimings: {},
       lrcMeta: null,
       updatedAt: null
@@ -553,6 +554,9 @@
       timeOffsetSec: preferInc
         ? (Number(baseInc.timeOffsetSec) || 0)
         : (Number(baseCur.timeOffsetSec) || 0),
+      pitchSemitones: preferInc
+        ? (Number(baseInc.pitchSemitones) || 0)
+        : (Number(baseCur.pitchSemitones) || 0),
       customTimings: preferInc
         ? Object.assign({}, baseCur.customTimings || {}, baseInc.customTimings || {})
         : Object.assign({}, baseInc.customTimings || {}, baseCur.customTimings || {}),

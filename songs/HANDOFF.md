@@ -1,7 +1,7 @@
 # 歌謠日語（`songs/`）開發交接文件
 
 > 本文件供新對話快速接續開發與維護「日々日本語・歌謠日語（5～7 天日文歌學習帖）」子模組使用。  
-> 最後更新：2026-12-30（Schema 1.3）｜包含 IndexedDB 本機 MP3 跨頁／重開持久化、方案 B 三級獨立精選＋全新日常例句、單字配對整首歌詞庫 15 組（分 3 批×5 組）零延遲與預載發音、句內解析 JLPT N 級徽章＋接續與深度文法分析、個人歌曲單聲日別輪替男女聲（單數日女聲／雙數日男聲）與 Gemini Hydrogen 教材規格 `PROMPT_HYDROGEN.md`
+> 最後更新：2026-12-31 19:15（Schema 1.3）｜已包含：本機 MP3 即時自由升降 KEY（`-6`～`+6` 半音變調不變速＋可抽換式 `SongsPitchEngine` 模組）、「循環本日段落」與「標準日語對照」預設 ON、IndexedDB 本機 MP3 持久化＋極簡 2 列播放器與 `⚙ 音檔與對時` 收折、Day 1–7 免滑動格狀切換、電腦版 `.lrc` 選檔過濾、單雙數日男女聲自動輪替、Day N 挑戰直跳＋自動蓋印、**文法挑戰（含待複習文法）**、跟讀日（`practice`）全曲播放、方案 B 三級獨立精選＋日常例句、以及已完成 5 首個人歌曲與新版新手操作手冊 PDF。
 
 ---
 
@@ -27,8 +27,9 @@ songs/
 ├── songs.css                 # 和紙藍染風格樣式表（含三步驟分頁、單卡滑動翻頁、對時面板）
 ├── songs_data.js             # 3 首公有領域示範曲教材資料（含 Colab 強制對齊時間軸）＋ 空白 JSON 範本產生器
 ├── songs_audio_manifest.js   # 161 個自然女聲朗讀 MP3 對照表（由 build_songs_audio.py 自動產生）
-├── songs_store.js            # IndexedDB 儲存引擎（songs / progress / challengeLogs）、LRC 解析對時、JSON 匯入匯出
-├── songs_player.js           # 雙軌播放器（本機 MP3/M4A 零廣告模式 ＋ YouTube IFrame 模式）＋ 神經網路 MP3 朗讀
+├── songs_store.js            # IndexedDB 儲存引擎（songs / progress / challengeLogs / audioFiles）、LRC 解析對時、JSON 匯入匯出
+├── songs_pitch_engine.js     # 可抽換式即時變調引擎（預設 WSOLA / SoundTouch 同源演算法，支援 registerAdapter 升級 WASM）
+├── songs_player.js           # 雙軌播放器（本機 MP3/M4A 零廣告模式＋即時升降 KEY ＋ YouTube IFrame 模式）＋ 神經網路 MP3 朗讀
 ├── songs_challenge.js        # 每週挑戰引擎（單字配對挑戰計時＋Combo＋錯題回流、例句填空四選一、文法情境四選一）
 ├── songs_app.js              # 主控制器與四視圖（歌曲庫、分日學習教室、每週挑戰、紀錄與複習）
 ├── build_songs_audio.py      # edge-tts (Nanami 女聲 + Keita 男聲) 批次產製示範曲朗讀 MP3 腳本
@@ -77,7 +78,9 @@ songs/
 ### C. 雙軌播放器、自然語音朗讀與三層對時
 * **YouTube 嵌入模式**：已修正換日重繪時 iframe 失效問題；支援 `0.75x / 0.85x / 1.0x / 1.15x` 調速、**`循環本日段落：ON/OFF`**（重複播放本日第 1 句至最後 1 句）、短廣告長度防呆，以及 3 首示範曲各 3 個推薦版本一鍵切換（已移除「單句自動停」按鈕，單句精練由每句右側 `↻ 重複` 負責）。
 * **Day 7（挑戰日）直跳挑戰**：點選 `weekly_challenge` 日（如 Day 7 或示範曲 Day 5）或從前一日點「前往 Day N 挑戰 →」時，直接進入「每週挑戰」分頁並鎖定目前歌曲，不再列出全曲歌詞；完成本曲任一挑戰後自動為該挑戰日蓋上「済」印章。
-* **本機音檔模式（MP3 / M4A，IndexedDB 持久化）**：使用 IndexedDB `audioFiles` 儲存區依 `songId` 獨立保存本機 MP3 `Blob`，**重新進入網站或切換歌曲回到原課程皆自動還原**、徹底 0 廣告。載入本機 MP3 後播放器自動切換為**極簡 2 列緊湊模式**（倍速＋`⚙ 音檔與對時` 折疊抽屜＋`<audio>` 播放條），大幅節省畫面空間；「循環本日段落」開關移至「本日歌詞對照」工具列。
+* **本機音檔模式（MP3 / M4A，IndexedDB 持久化＋即時自由升降 KEY）**：使用 IndexedDB `audioFiles` 儲存區依 `songId` 獨立保存本機 MP3 `Blob`，**重新進入網站或切換歌曲回到原課程皆自動還原**、徹底 0 廣告。載入本機 MP3 後播放器自動切換為**極簡 2 列緊湊模式**（倍速＋`KEY − 原調 ＋` 升降半音控制＋`⚙ 音檔與對時` 折疊抽屜＋播放條）：
+  * **變調不變速（`-6`～`+6` 半音）**：由獨立模組 `songs_pitch_engine.js`（預設 WSOLA / SoundTouch 同源演算法）驅動，保留 `registerAdapter` / `setActiveAdapter` 介面供日後無縫升級 WASM 引擎；原調（`0`）時走原生 `<audio>` 零耗電旁路，非原調時自動解碼並無縫切換變調播放條，每曲最後使用之 KEY 存於 IndexedDB `progress.pitchSemitones`。
+  * **預設開關**：「循環本日段落」與「標準日文對照」皆預設為 **ON**；倍速與升降 KEY 切換皆採局部 DOM 更新、播放不中斷。
 * **Day 1～Day 7 免滑動緊湊格狀切換**：`.day-stepper` 採響應式 Grid 排列（手機版 4 欄 × 2 排、桌機單排均分），免橫向滑動即可一眼點選所有天數；跟讀日（`type === 'practice'`）維持全曲完整歌詞播放。
 * **LRC 選檔智慧過濾**：電腦版自動加上 `accept=".lrc"` 限定顯示 `.lrc` 檔，手機版（iOS／Android）維持不設限避免反灰無法選檔。
 * **跟唱與練句增強功能**：
@@ -144,18 +147,20 @@ uv run python songs/build_songs_audio.py
     ```
   * **備用（極端重節奏伴奏／人聲被樂器掩蓋時）**：可先以本機快取之 `HTDemucs` 或 Colab T4 GPU 分離純人聲後再跑強制對齊。
   * **避坑提醒**：對動態範圍大的歌曲（如主歌氣音輕、副歌高潮大聲），**切勿使用全曲最高音量（如 99th percentile）作為統一 RMS 靜音裁切門檻**，否則會誤砍輕聲起唱（太晚開始）與漸弱尾音（太早結束）。
-* **課程切分原則（方案 B・每日份量均衡）**：
-  * 將全曲歌詞依自然樂段**均分至 Day 1～Day N-1**（例如 7 天課程均分至 Day 1–6，每天約 **4～6 句**），**當天學完當天段落就順手完成該段落慢速跟讀**。
-  * **避免**在倒數第二天（`practice`）一次塞入全曲 25～30 句跟讀造成疲勞；可將最後一段終曲副歌搭配前段精選難句（合計約 **8～10 句**）分配給 `practice` 日作為重點精練＋待複習字清點，直到最後一天（`weekly_challenge`）再進行全曲跟唱與綜合挑戰。
+* **課程切分原則（最新共識：分節精讀 → 全曲跟讀 → 直跳綜合挑戰）**：
+  * **Day 1 ～ Day N-2（`learn` 分節精讀）**：依自然樂段均分全曲歌詞（例如 3 節歌排 5 天、4 節歌排 6 天、長篇 J-POP 排 7 天），每天精學該段歌詞、三級單字與文法。
+  * **倒數第 2 天（`practice` 全曲跟讀）**：**一律安排全曲完整歌詞**（所有 `lyrics` ID），讓學習者從頭到尾完整跟唱並清點待複習單字（網頁端亦已針對 `type === 'practice'` 自動顯示全曲）。
+  * **最後一天（`weekly_challenge` 每週挑戰）**：點選直接跳轉「每週挑戰」畫面並鎖定本曲，完成任一挑戰（單字配對／例句填空／文法挑戰）即自動蓋上「済」印章。
 * **更新現有歌曲時間軸提醒**：
   * 重新匯入新版 `<歌名>.json` 後，若先前在網頁點過「匯入 `.lrc`」或手動對時，請於「對時與 .lrc 工具」點一下 **「重設時間軸」**，清除 IndexedDB 舊覆寫以套用新版秒數。
 
-* **已完成個人歌曲與分享文件（存於 Google Drive `jp-thru-songs`，絕不進 Git，3 首皆已由 Gemini Hydrogen 升級 `schemaVersion: "1.3"` 三級精選＋深度文法＋單聲日別輪替 TTS，原 `v1.2` 已保留為 `*.v12.bak.json`）**：
-  1. **《bliss》**（milet，《葬送的芙莉蓮》特別片尾曲，YouTube：`xqAJprQyTRU`）— `bliss.json`（`schema 1.3`、7 天均衡制：30 句深度解析＋三級精選日常例句＋單聲日別輪替 TTS，2.72 MB）、`bliss.mp3`、`bliss.lrc`。
-  2. **《The Story of Us》**（milet，《葬送的芙莉蓮》第 2 期片尾曲，YouTube：`_1NbGbYG4qg`）— `the_story_of_us.json`（`schema 1.3`、7 天均衡制：50 句深度解析＋三級精選日常例句＋單聲日別輪替 TTS，3.59 MB）、`the_story_of_us.mp3`、`the_story_of_us.lrc`。
-  3. **《勇者》**（YOASOBI，《葬送的芙莉蓮》第 1 期片頭曲，YouTube：`OIBODIPC_8Y`）— `yusha.json`（`schema 1.3`、7 天均衡制：52 句深度解析＋三級精選日常例句＋單聲日別輪替 TTS，4.73 MB）、`yusha.mp3`、`yusha.lrc`。
+* **已完成個人歌曲與分享文件（存於 Google Drive `jp-thru-songs`，絕不進 Git，5 首皆為 `schemaVersion: "1.3"` 三級精選＋深度文法＋單聲日別輪替 TTS＋完整全曲跟讀日）**：
+  1. **《bliss》**（milet，《葬送的芙莉蓮》特別片尾曲，YouTube：`xqAJprQyTRU`）— `bliss.json`（7 天制：Day 1–5 分段精讀＋Day 6 全曲跟讀 30 句＋Day 7 挑戰，2.72 MB）、`bliss.mp3`、`bliss.lrc`。
+  2. **《The Story of Us》**（milet，《葬送的芙莉蓮》第 2 期片尾曲，YouTube：`_1NbGbYG4qg`）— `the_story_of_us.json`（7 天制：Day 1–5 分段精讀＋Day 6 全曲跟讀 50 句＋Day 7 挑戰，3.59 MB）、`the_story_of_us.mp3`、`the_story_of_us.lrc`。
+  3. **《勇者》**（YOASOBI，《葬送的芙莉蓮》第 1 期片頭曲，YouTube：`OIBODIPC_8Y`）— `yusha.json`（7 天制：Day 1–5 分段精讀＋Day 6 全曲跟讀 52 句＋Day 7 挑戰，4.73 MB）、`yusha.mp3`、`yusha.lrc`。
   4. **《安けさは川のごとく》**（聖歌 466 番，〈It Is Well with My Soul〉日文版，YouTube：`EES3XCb51AU`）— `yasukesa_wa_kawa_no_gotoku.json`（`schema 1.3`、6 天制：Day 1–4 分節精讀＋Day 5 全曲跟讀 26 句＋Day 6 綜合挑戰，含文語↔現代語對照與三級精選日常例句＋單聲日別輪替 TTS，1.99 MB）、`yasukesa_wa_kawa_no_gotoku.mp3`、`yasukesa_wa_kawa_no_gotoku.lrc`、`yasukesa_wa_kawa_no_gotoku.txt`。
-  5. **《歌謠日語_新手操作手冊_v2.pdf》**（3 頁 A4，同步最新 Schema 1.3、MP3 持久化、文法挑戰與 Day 7 直跳功能；同步備份於 `jp_daily_duo\歌謠日語_新手操作手冊_v2.pdf`）。
+  5. **《人生の海の嵐に》**（聖歌 499 番，〈The Haven of Rest〉日文版，YouTube：`nKaZskw8LmE`，存於 `さんびか\人生の海の嵐に\`）— `jinsei_no_umi_no_arashi_ni.json`（`schema 1.3`、5 天制：Day 1–3 分節精讀＋Day 4 全曲跟讀 28 句＋Day 5 綜合挑戰，含文語↔現代語對照與三級精選日常例句＋單聲日別輪替 TTS，1.61 MB）、`jinsei_no_umi_no_arashi_ni.mp3`、`jinsei_no_umi_no_arashi_ni.lrc`、`jinsei_no_umi_no_arashi_ni.txt`。
+  6. **《歌謠日語_新手操作手冊_v2.pdf》**（3 頁 A4，同步最新 Schema 1.3、MP3 持久化、文法挑戰與 Day 7 直跳功能；同步備份於 `jp_daily_duo\歌謠日語_新手操作手冊_v2.pdf`）。
 
 ### 未來新歌自動產製 `.lrc`（Colab／本機腳本指令參考）
 * **方式 1：Google Colab 免費 T4 GPU 強制對齊（最精準，免裝本機大套件）**

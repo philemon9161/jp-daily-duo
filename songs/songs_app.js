@@ -62,8 +62,8 @@
     vocabRevealed: false,
     showRuby: true,
     showZh: true,
-    showStandardJp: false,
-    loopEnabled: false,
+    showStandardJp: true,
+    loopEnabled: true,
     autoScroll: true,
     repeatingLineId: null,
     activeLineId: null,
@@ -139,6 +139,7 @@
         checkedTasks: {},
         customYoutubeId: '',
         timeOffsetSec: 0,
+        pitchSemitones: 0,
         customTimings: {},
         lrcMeta: null
       };
@@ -181,6 +182,12 @@
     const v = Math.round((Number(sec) || 0) * 10) / 10;
     if (v === 0) return '0s';
     return (v > 0 ? '+' : '') + v + 's';
+  }
+
+  function formatPitchLabel(semitones) {
+    const n = Math.round(Number(semitones) || 0);
+    if (n === 0) return '原調';
+    return (n > 0 ? '+' : '') + n + ' KEY';
   }
 
   function attachSwipe(el, onLeft, onRight) {
@@ -298,7 +305,7 @@
     state.vocabIndex = 0;
     state.grammarIndex = 0;
     state.vocabRevealed = false;
-    state.loopEnabled = false;
+    state.loopEnabled = true;
     state.repeatingLineId = null;
     state.activeLineId = null;
     state.expandedLineId = null;
@@ -626,15 +633,66 @@
       const lastEnd = timings.length > 0 ? timings[timings.length - 1].endSec : 0;
       const loopObj = state.loopEnabled && lastEnd > firstStart ? { start: firstStart, end: lastEnd } : null;
 
+      const syncPitchTransportUi = function (info) {
+        const st = info || {
+          semitones: global.SongsPlayer.getPitchSemitones(),
+          decoding: global.SongsPlayer.isPitchDecoding()
+        };
+        const semitones = Math.round(Number(st.semitones) || 0);
+        const decoding = Boolean(st.decoding);
+        const audioEl = root.querySelector('#local-audio-host');
+        const pitchBar = root.querySelector('#pitch-audio-bar');
+        const resetBtn = root.querySelector('#btn-pitch-reset');
+        const decHint = root.querySelector('#pitch-decoding-hint');
+        const downBtn = root.querySelector('[data-pitch-delta="-1"]');
+        const upBtn = root.querySelector('[data-pitch-delta="1"]');
+        const minSemi = global.SongsPitchEngine ? global.SongsPitchEngine.MIN_SEMITONES : -6;
+        const maxSemi = global.SongsPitchEngine ? global.SongsPitchEngine.MAX_SEMITONES : 6;
+
+        if (resetBtn) {
+          resetBtn.textContent = formatPitchLabel(semitones);
+          resetBtn.classList.toggle('is-active', semitones !== 0);
+        }
+        if (downBtn) downBtn.disabled = semitones <= minSemi;
+        if (upBtn) upBtn.disabled = semitones >= maxSemi;
+        if (audioEl) audioEl.hidden = semitones !== 0;
+        if (pitchBar) pitchBar.hidden = semitones === 0;
+        if (decHint) {
+          decHint.hidden = !decoding;
+          if (decoding) decHint.textContent = '音訊變調準備中…';
+        }
+      };
+
+      const syncPitchProgressUi = function (sec, dur) {
+        const slider = root.querySelector('#pitch-seek-slider');
+        const timeEl = root.querySelector('#pitch-time-label');
+        const total = (typeof dur === 'number' && dur > 0) ? dur : global.SongsPlayer.getDuration();
+        if (slider && !slider.dataset.dragging) {
+          if (total > 0) {
+            slider.max = String(Math.floor(total * 10) / 10);
+            slider.value = String(Math.max(0, Math.min(total, sec || 0)));
+          }
+        }
+        if (timeEl) {
+          timeEl.textContent = formatSec(sec || 0) + ' / ' + formatSec(total || 0);
+        }
+      };
+
       const syncMiniBarUi = function (playing) {
         const statusEl = root.querySelector('#mini-player-status');
         const playBtn = root.querySelector('#btn-mini-play');
+        const pitchPlayBtn = root.querySelector('#btn-pitch-play');
         const stopRepBtn = root.querySelector('#btn-mini-stop-repeat');
         const rateBtn = root.querySelector('#btn-mini-rate');
         const isPlayingNow = typeof playing === 'boolean' ? playing : global.SongsPlayer.isPlaying();
         if (playBtn) {
           playBtn.textContent = isPlayingNow ? '❚❚ 暫停' : '▶ 播放';
           playBtn.classList.toggle('is-active', isPlayingNow);
+        }
+        if (pitchPlayBtn) {
+          pitchPlayBtn.textContent = isPlayingNow ? '❚❚' : '▶';
+          pitchPlayBtn.setAttribute('aria-label', isPlayingNow ? '暫停' : '播放');
+          pitchPlayBtn.classList.toggle('is-active', isPlayingNow);
         }
         if (rateBtn) rateBtn.textContent = state.rate + 'x';
         if (stopRepBtn) stopRepBtn.hidden = !state.repeatingLineId;
@@ -649,7 +707,8 @@
         }
       };
 
-      const highlightFn = function (sec) {
+      const highlightFn = function (sec, dur) {
+        syncPitchProgressUi(sec, dur);
         let matchedRow = null;
         let matchedId = null;
         root.querySelectorAll('.lyric-row').forEach(function (row) {
@@ -682,12 +741,15 @@
       const playerOpts = {
         songId: song.id,
         loopRange: loopObj,
+        pitchSemitones: Number(prog.pitchSemitones) || 0,
         onTimeUpdate: highlightFn,
-        onPlayStateChange: syncMiniBarUi
+        onPlayStateChange: syncMiniBarUi,
+        onPitchStateChange: syncPitchTransportUi
       };
 
       if (localAudio) {
         global.SongsPlayer.mountLocalAudio('local-audio-host', playerOpts);
+        syncPitchTransportUi({ semitones: Number(prog.pitchSemitones) || 0, decoding: global.SongsPlayer.isPitchDecoding() });
       } else if (ytId) {
         global.SongsPlayer.mount('yt-player-host', ytId, playerOpts);
       } else {
@@ -733,16 +795,29 @@
     let html = '<section class="player-card' + (localAudio ? ' is-local-compact' : '') + '">';
 
     if (localAudio) {
+      const pitchVal = Math.round(Number(prog.pitchSemitones) || 0);
       html +=
         '<div class="player-top-bar player-compact-bar">' +
           '<div class="speed-group" role="group" aria-label="播放速度">' + speedButtonsHtml + '</div>' +
+          '<div class="pitch-group" role="group" aria-label="升降 KEY 調音">' +
+            '<span class="pitch-label">KEY</span>' +
+            '<button type="button" class="chip-btn pitch-step-btn" data-pitch-delta="-1" title="降 1 個半音"' + (pitchVal <= -6 ? ' disabled' : '') + '>−</button>' +
+            '<button type="button" id="btn-pitch-reset" class="chip-btn pitch-val-btn' + (pitchVal !== 0 ? ' is-active' : '') + '" title="點擊恢復原調">' + formatPitchLabel(pitchVal) + '</button>' +
+            '<button type="button" class="chip-btn pitch-step-btn" data-pitch-delta="1" title="升 1 個半音"' + (pitchVal >= 6 ? ' disabled' : '') + '>＋</button>' +
+          '</div>' +
           '<button type="button" id="btn-toggle-sync-tools" class="chip-btn' + (state.syncToolsOpen ? ' is-active' : (state.tapSyncMode ? ' is-vermilion' : '')) + '">' +
             '⚙ 音檔與對時' + (offsetSec !== 0 ? '（' + formatOffset(offsetSec) + '）' : '') +
           '</button>' +
         '</div>' +
         '<div class="local-audio-compact">' +
           '<div class="local-audio-caption" title="' + escapeHtml(localAudio.name) + '">✓ 已載入 MP3：' + escapeHtml(localAudio.name) + (lrcMeta ? '・✓ 已匯入 .lrc（' + lrcMeta.matchedCount + ' 句）' : '') + '</div>' +
-          '<audio id="local-audio-host" class="local-audio-el" controls preload="metadata"></audio>' +
+          '<audio id="local-audio-host" class="local-audio-el" controls preload="metadata"' + (pitchVal !== 0 ? ' hidden' : '') + '></audio>' +
+          '<div id="pitch-audio-bar" class="pitch-audio-bar"' + (pitchVal === 0 ? ' hidden' : '') + '>' +
+            '<button type="button" id="btn-pitch-play" class="pitch-play-btn" aria-label="播放">▶</button>' +
+            '<input type="range" id="pitch-seek-slider" class="pitch-seek-slider" min="0" max="100" step="0.1" value="0" aria-label="音檔播放進度">' +
+            '<span id="pitch-time-label" class="pitch-time-label">0:00 / 0:00</span>' +
+            '<span id="pitch-decoding-hint" class="pitch-decoding-hint" hidden>音訊變調準備中…</span>' +
+          '</div>' +
         '</div>';
     } else {
       html +=
@@ -1367,14 +1442,74 @@
       });
     });
 
-    /* 播放速度與循環本日段落開關 */
+    /* 播放速度、本機 MP3 升降 KEY 與循環本日段落開關 */
     root.querySelectorAll('[data-rate]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.rate = Number(btn.getAttribute('data-rate'));
         global.SongsPlayer.setRate(state.rate);
-        render();
+        root.querySelectorAll('[data-rate]').forEach(function (b) {
+          b.classList.toggle('is-active', Number(b.getAttribute('data-rate')) === state.rate);
+        });
+        const miniRateBtn = root.querySelector('#btn-mini-rate');
+        if (miniRateBtn) miniRateBtn.textContent = state.rate + 'x';
       });
     });
+
+    const applyPitchChange = function (nextPitch) {
+      const clamped = global.SongsPitchEngine
+        ? global.SongsPitchEngine.clampSemitones(nextPitch)
+        : Math.max(-6, Math.min(6, Math.round(Number(nextPitch) || 0)));
+      const prog = getProgress(song.id);
+      if (prog.pitchSemitones === clamped && global.SongsPlayer.getPitchSemitones() === clamped) return;
+      prog.pitchSemitones = clamped;
+      persistProgress(song.id);
+      global.SongsPlayer.setPitchSemitones(clamped).then(function (actual) {
+        if (actual !== clamped) {
+          prog.pitchSemitones = actual;
+          persistProgress(song.id);
+          showToast('音訊變調初始化失敗，已切回原調');
+        }
+      });
+    };
+
+    root.querySelectorAll('[data-pitch-delta]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const delta = Number(btn.getAttribute('data-pitch-delta')) || 0;
+        const cur = Number(getProgress(song.id).pitchSemitones) || 0;
+        applyPitchChange(cur + delta);
+      });
+    });
+
+    const pitchResetBtn = root.querySelector('#btn-pitch-reset');
+    if (pitchResetBtn) {
+      pitchResetBtn.addEventListener('click', function () {
+        applyPitchChange(0);
+      });
+    }
+
+    const pitchPlayBtn = root.querySelector('#btn-pitch-play');
+    if (pitchPlayBtn) {
+      pitchPlayBtn.addEventListener('click', function () {
+        global.SongsPlayer.togglePlayPause();
+      });
+    }
+
+    const pitchSlider = root.querySelector('#pitch-seek-slider');
+    if (pitchSlider) {
+      pitchSlider.addEventListener('pointerdown', function () { pitchSlider.dataset.dragging = '1'; });
+      pitchSlider.addEventListener('pointerup', function () { delete pitchSlider.dataset.dragging; });
+      pitchSlider.addEventListener('input', function () {
+        const sec = Number(pitchSlider.value) || 0;
+        const timeEl = root.querySelector('#pitch-time-label');
+        if (timeEl) timeEl.textContent = formatSec(sec) + ' / ' + formatSec(global.SongsPlayer.getDuration());
+      });
+      pitchSlider.addEventListener('change', function () {
+        delete pitchSlider.dataset.dragging;
+        const sec = Number(pitchSlider.value) || 0;
+        const wasPlaying = global.SongsPlayer.isPlaying();
+        global.SongsPlayer.seekTo(sec, wasPlaying);
+      });
+    }
 
     const loopBtn = root.querySelector('#btn-toggle-loop');
     if (loopBtn) {

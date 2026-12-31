@@ -174,6 +174,55 @@ class TestSongsFeatures(unittest.TestCase):
         self.assertIn("夜に歩きます。", mixed["keita"])
         self.assertNotIn("夜に歩きます。", mixed["nanami"])
 
+    def test_default_toggles_and_modular_pitch_engine(self) -> None:
+        html = (SONGS_DIR / "index.html").read_text(encoding="utf-8")
+        engine_pos = html.find('<script src="songs_pitch_engine.js"></script>')
+        player_pos = html.find('<script src="songs_player.js"></script>')
+        self.assertGreater(engine_pos, 0, msg="songs_pitch_engine.js script tag missing in index.html")
+        self.assertGreater(player_pos, engine_pos, msg="songs_pitch_engine.js must load before songs_player.js")
+
+        engine_js = (SONGS_DIR / "songs_pitch_engine.js").read_text(encoding="utf-8")
+        for sym in (
+            "SongsPitchEngine",
+            "wsola-soundtouch",
+            "registerAdapter:",
+            "setActiveAdapter:",
+            "createSession:",
+            "MIN_SEMITONES",
+            "MAX_SEMITONES",
+            "clampSemitones:",
+        ):
+            self.assertIn(sym, engine_js, msg=f"Missing {sym} in songs_pitch_engine.js")
+
+        player_js = (SONGS_DIR / "songs_player.js").read_text(encoding="utf-8")
+        for sym in (
+            "setPitchSemitones:",
+            "getPitchSemitones:",
+            "isPitchDecoding:",
+            "getDuration:",
+            "ensurePitchSession",
+            "isPitchShiftActive",
+        ):
+            self.assertIn(sym, player_js, msg=f"Missing {sym} in songs_player.js")
+
+        store_js = (SONGS_DIR / "songs_store.js").read_text(encoding="utf-8")
+        self.assertIn("pitchSemitones: 0", store_js)
+        self.assertIn("baseInc.pitchSemitones", store_js)
+
+        app_js = (SONGS_DIR / "songs_app.js").read_text(encoding="utf-8")
+        self.assertIn("showStandardJp: true,", app_js)
+        self.assertIn("loopEnabled: true,", app_js)
+        self.assertIn("state.loopEnabled = true;", app_js)
+        self.assertNotIn("state.loopEnabled = false;", app_js)
+        for sym in (
+            "data-pitch-delta",
+            "btn-pitch-reset",
+            "pitch-audio-bar",
+            "pitch-seek-slider",
+            "syncPitchTransportUi",
+        ):
+            self.assertIn(sym, app_js, msg=f"Missing {sym} in songs_app.js")
+
 
 if __name__ == "__main__":
     unittest.main()
