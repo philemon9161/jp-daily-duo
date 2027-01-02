@@ -3158,7 +3158,8 @@ window.JP_V3_GRAMMAR = [
       "E06"
     ],
     "dates": [
-      "2026-12-19"
+      "2026-12-19",
+      "2027-01-03"
     ],
     "difficulties": [
       "advanced"
@@ -5275,7 +5276,8 @@ window.JP_V3_GRAMMAR = [
       "E07"
     ],
     "dates": [
-      "2026-12-22"
+      "2026-12-22",
+      "2027-01-03"
     ],
     "difficulties": [
       "advanced"
@@ -9899,10 +9901,12 @@ window.JP_V3_GRAMMAR = [
       "E08"
     ],
     "dates": [
-      "2026-12-28"
+      "2026-12-28",
+      "2027-01-03"
     ],
     "difficulties": [
-      "intermediate"
+      "intermediate",
+      "beginner"
     ],
     "categoryCode": "life",
     "categoryName": "生活消費",
@@ -10845,7 +10849,8 @@ window.JP_V3_GRAMMAR = [
       "E05"
     ],
     "dates": [
-      "2026-12-29"
+      "2026-12-29",
+      "2027-01-03"
     ],
     "difficulties": [
       "intermediate"
@@ -12669,7 +12674,8 @@ window.JP_V3_GRAMMAR = [
       "E07"
     ],
     "dates": [
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-03"
     ],
     "difficulties": [
       "intermediate"
@@ -14414,10 +14420,12 @@ window.JP_V3_GRAMMAR = [
       "E04"
     ],
     "dates": [
-      "2027-01-02"
+      "2027-01-02",
+      "2027-01-03"
     ],
     "difficulties": [
-      "intermediate"
+      "intermediate",
+      "beginner"
     ],
     "categoryCode": "drama_anime",
     "categoryName": "日劇動漫",
@@ -14776,6 +14784,286 @@ window.JP_V3_GRAMMAR = [
           "g-ue-de"
         ],
         "audioPath": "data/audio/2027-01-02/adv_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-te-wa-ikemasen",
+    "pattern": "～てはいけません",
+    "tier": "core",
+    "level": "N5",
+    "connection": "動詞て形 ＋ はいけません",
+    "meaning": "不可以……、禁止……",
+    "nuance": "用於說明規定、禁止事項，或提醒對方在身體不適時不可勉強做某事。",
+    "patternAudioPath": "data/audio/2027-01-03/beg_grammar_g-te-wa-ikemasen_pattern.mp3",
+    "demoJa": "腰が痛いときは、ずっと座ってはいけません。",
+    "demoKana": "こしがいたいときは、ずっとすわってはいけません。",
+    "demoRuby": "腰《こし》が痛《いた》いときは、ずっと座《すわ》ってはいけません。",
+    "demoZh": "腰痛的時候，不可以一直坐著。",
+    "demoAudioPath": "data/audio/2027-01-03/beg_grammar_g-te-wa-ikemasen_demo.mp3",
+    "contrast": {
+      "target": "～なくてもいいです",
+      "difference": "「～てはいけません」表示禁止或「不可以做某事」；「～なくてもいいです」則表示「不必、不需要做某事」，兩者在語意上完全不同，使用時需注意區分。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "ここで写真を撮ってはいけません。",
+          "kana": "ここでしゃしんをとってはいけません。",
+          "ruby": "ここで写真《しゃしん》を撮《と》ってはいけません。",
+          "zh": "在這裡不可以拍照。",
+          "audioPath": "data/audio/2027-01-03/beg_grammar_g-te-wa-ikemasen_cmain1.mp3"
+        },
+        {
+          "ja": "腰が痛いときは、重い荷物を持ってはいけません。",
+          "kana": "こしがいたいときは、おもいにもつをもってはいけません。",
+          "ruby": "腰《こし》が痛《いた》いときは、重《おも》い荷物《にもつ》を持《も》ってはいけません。",
+          "zh": "腰痛的時候，不可以提重行李。",
+          "audioPath": "data/audio/2027-01-03/beg_grammar_g-te-wa-ikemasen_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "明日は日曜日ですから、早く起きなくてもいいです。",
+          "kana": "あしたはにちようびですから、はやくおきなくてもいいです。",
+          "ruby": "明日《あした》は日曜日《にちようび》ですから、早《はや》く起《お》きなくてもいいです。",
+          "zh": "明天是星期天，所以不必早起。",
+          "audioPath": "data/audio/2027-01-03/beg_grammar_g-te-wa-ikemasen_ctarget1.mp3"
+        },
+        {
+          "ja": "荷物を送りましたから、空港まで持って行かなくてもいいです。",
+          "kana": "にもつをおくりましたから、くうこうまでもっていかなくてもいいです。",
+          "ruby": "荷物《にもつ》を送《おく》りましたから、空港《くうこう》まで持《も》って行《い》かなくてもいいです。",
+          "zh": "因為已經把行李寄出了，所以不必提到機場。",
+          "audioPath": "data/audio/2027-01-03/beg_grammar_g-te-wa-ikemasen_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E05",
+      "E07"
+    ],
+    "dates": [
+      "2027-01-03"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "腰が痛いですから、たくさん歩いてはいけません。",
+        "kana": "こしがいたいですから、たくさんあるいてはいけません。",
+        "ruby": "腰《こし》が痛《いた》いですから、たくさん歩《ある》いてはいけません。",
+        "zh": "因為腰會痛，不可以走太多路。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-itai"
+        ],
+        "grammarIds": [
+          "g-te-wa-ikemasen"
+        ],
+        "audioPath": "data/audio/2027-01-03/beg_example_E05.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "ずっと座ってはいけませんから、ときどき休みます。",
+        "kana": "ずっとすわってはいけませんから、ときどきやすみます。",
+        "ruby": "ずっと座《すわ》ってはいけませんから、ときどき休《やす》みます。",
+        "zh": "因為不可以一直坐著，所以我偶爾會休息一下。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-yasumu"
+        ],
+        "grammarIds": [
+          "g-te-wa-ikemasen"
+        ],
+        "audioPath": "data/audio/2027-01-03/beg_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-tabakari",
+    "pattern": "～たばかり",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞た形 ＋ ばかり（だ／です）",
+    "meaning": "剛……不久",
+    "nuance": "表示某個動作對說話者而言「才剛完成不久」，常用於分享剛看完的作品、剛買的物品或剛抵達某地的新鮮經驗。",
+    "patternAudioPath": "data/audio/2027-01-03/grammar_g-tabakari_pattern.mp3",
+    "demoJa": "この映画は先週見たばかりですが、もう一度見たいです。",
+    "demoKana": "このえいがはせんしゅうみたばかりですが、もういちどみたいです。",
+    "demoRuby": "この映画《えいが》は先週《せんしゅう》見《み》たばかりですが、もう一度《いちど》見《み》たいです。",
+    "demoZh": "這部電影上週才剛看過，但我還想再看一次。",
+    "demoAudioPath": "data/audio/2027-01-03/grammar_g-tabakari_demo.mp3",
+    "contrast": {
+      "target": "～たところ",
+      "difference": "「～たばかり」著重說話者的「主觀感受」，覺得動作發生沒多久（即使過了幾天或幾個月也能用），且可加上「の」修飾名詞；「～たところ」則強調「客觀時間上就在剛剛（幾秒或幾分鐘前）」完成，常與「今」「ちょうど」「さっき」連用。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "新しいスニーカーを買ったばかりなので、雨の日は履きません。",
+          "kana": "あたらしいスニーカーをかったばかりなので、あめのひははきません。",
+          "ruby": "新《あたら》しいスニーカーを買《か》ったばかりなので、雨《あめ》の日《ひ》は履《は》きません。",
+          "zh": "因為這雙新球鞋才剛買不久，所以下雨天不穿。",
+          "audioPath": "data/audio/2027-01-03/grammar_g-tabakari_cmain1.mp3"
+        },
+        {
+          "ja": "日本へ来たばかりのころ、居酒屋の注文方法がよく分かりませんでした。",
+          "kana": "にほんへきたばかりのころ、いざかやのちゅうもんほうほうがよくわかりませんでした。",
+          "ruby": "日本《にほん》へ来《き》たばかりのころ、居酒屋《いざかや》の注文《ちゅうもん》方法《ほうほう》がよく分《わ》かりませんでした。",
+          "zh": "剛來日本的時候，不太清楚居酒屋的點餐方式。",
+          "audioPath": "data/audio/2027-01-03/grammar_g-tabakari_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "今ちょうどホテルのフロントで荷物を送ったところです。",
+          "kana": "いまちょうどホテルのフロントでにもつをおくったところです。",
+          "ruby": "今《いま》ちょうどホテルのフロントで荷物《にもつ》を送《おく》ったところです。",
+          "zh": "我現在才剛在飯店櫃檯把行李寄出去。",
+          "audioPath": "data/audio/2027-01-03/grammar_g-tabakari_ctarget1.mp3"
+        },
+        {
+          "ja": "さっきカフェに着いたところなので、これから飲み物を頼みます。",
+          "kana": "さっきカフェについたところなので、これからのみものをたのみます。",
+          "ruby": "さっきカフェに着《つ》いたところなので、これから飲《の》み物《もの》を頼《たの》みます。",
+          "zh": "因為剛才才剛到咖啡廳，接下來要點飲料了。",
+          "audioPath": "data/audio/2027-01-03/grammar_g-tabakari_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E06",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-03"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "linkedExamples": [
+      {
+        "id": "E06",
+        "ja": "この小説は先週買ったばかりですが、もう最後まで読んでしまいました。",
+        "kana": "このしょうせつはせんしゅうかったばかりですが、もうさいごまでよんでしまいました。",
+        "ruby": "この小説《しょうせつ》は先週《せんしゅう》買《か》ったばかりですが、もう最後《さいご》まで読《よ》んでしまいました。",
+        "zh": "這本小說雖然上週才剛買，但我已經一口氣看完了。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-shousetsu"
+        ],
+        "grammarIds": [
+          "g-tabakari"
+        ],
+        "audioPath": "data/audio/2027-01-03/example_E06.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "日本に来たばかりの友達と、初めて居酒屋で「お通し」を食べました。",
+        "kana": "にほんにきたばかりのともだちと、はじめていざかやで「おとおし」をたべました。",
+        "ruby": "日本《にほん》に来《き》たばかりの友達《ともだち》と、初《はじ》めて居酒屋《いざかや》で「お通《とお》し」を食《た》べました。",
+        "zh": "我和剛來到日本的朋友，第一次在居酒屋吃了「お通し」開胃小菜。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-izakaya"
+        ],
+        "grammarIds": [
+          "g-tabakari"
+        ],
+        "audioPath": "data/audio/2027-01-03/example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ba-hodo",
+    "pattern": "～ば～ほど",
+    "tier": "support",
+    "level": "N3",
+    "connection": "動詞ば形 + 動詞辭書形 + ほど；い形容詞ければ + い形容詞辭書形 + ほど；な形容詞なら + な形容詞な + ほど",
+    "meaning": "越……越……（條件遞進）",
+    "nuance": "表示程度隨條件遞增的「越……越……」。前後常重複同一個動詞或形容詞，用來細膩描寫體驗、感受或習慣改善帶來的累積變化。",
+    "patternAudioPath": "data/audio/2027-01-03/adv_grammar_g-ba-hodo_pattern.mp3",
+    "demoJa": "旅の思い出は語り合えば語り合うほど、鮮やかによみがえる。",
+    "demoKana": "たびのおもいではかたりあえばかたりあうほど、あざやかによみがえる。",
+    "demoRuby": "旅《たび》の思《おも》い出《で》は語《かた》り合《あ》えば語《かた》り合《あ》うほど、鮮《あざ》やかによみがえる。",
+    "demoZh": "旅行的回憶越是彼此分享，就越會鮮明地湧上心頭。",
+    "demoAudioPath": "data/audio/2027-01-03/adv_grammar_g-ba-hodo_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E01",
+      "E07",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-03"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "年末年始の一週間を振り返れば振り返るほど、充実した時間だったと感じる。",
+        "kana": "ねんまつねんしのいっしゅうかんをふりかえればふりかえるほど、じゅうじつしたじかんだったとかんじる。",
+        "ruby": "年末年始《ねんまつねんし》の一週間《いっしゅうかん》を振《ふ》り返《かえ》れば振《ふ》り返《かえ》るほど、充実《じゅうじつ》した時間《じかん》だったと感《かん》じる。",
+        "zh": "越是回顧跨年這一週，越覺得過得十分充實。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-furikaeru"
+        ],
+        "grammarIds": [
+          "g-ba-hodo"
+        ],
+        "audioPath": "data/audio/2027-01-03/adv_example_E01.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "その小説は読めば読むほど登場人物の悩みに共感するので、友人にも薦めたくなった。",
+        "kana": "そのしょうせつはよめばよむほどとうじょうじんぶつのなやみにきょうかんするので、ゆうじんにもすすめたくなった。",
+        "ruby": "その小説《しょうせつ》は読《よ》めば読《よ》むほど登場人物《とうじょうじんぶつ》の悩《なや》みに共感《きょうかん》するので、友人《ゆうじん》にも薦《すす》めたくなった。",
+        "zh": "那本小說越讀越能對登場人物的煩惱產生共鳴，讓我忍不住也想推薦給朋友。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-kyoukansuru"
+        ],
+        "grammarIds": [
+          "g-ba-hodo"
+        ],
+        "audioPath": "data/audio/2027-01-03/adv_example_E07.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "生活習慣を見直せば見直すほど、毎日の疲れがたまりにくくなると実感している。",
+        "kana": "せいかつしゅうかんをみなおせばみなおすほど、まいにちのつかれがたまりにくくなるとじっかんしている。",
+        "ruby": "生活習慣《せいかつしゅうかん》を見直《みなお》せば見直《みなお》すほど、毎日《まいにち》の疲《つか》れがたまりにくくなると実感《じっかん》している。",
+        "zh": "我深切體會到，越是重新檢視並調整生活習慣，每天就越不容易累積疲勞。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-minaosu"
+        ],
+        "grammarIds": [
+          "g-ba-hodo"
+        ],
+        "audioPath": "data/audio/2027-01-03/adv_example_E08.mp3"
       }
     ]
   }

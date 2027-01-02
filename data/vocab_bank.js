@@ -3344,10 +3344,12 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-19/vocab_v-chuumon.mp3",
     "dates": [
-      "2026-12-19"
+      "2026-12-19",
+      "2027-01-03"
     ],
     "difficulties": [
-      "intermediate"
+      "intermediate",
+      "beginner"
     ],
     "categoryCode": "drama_anime",
     "categoryName": "日劇動漫",
@@ -4426,7 +4428,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-21/vocab_v-haru.mp3",
     "dates": [
-      "2026-12-21"
+      "2026-12-21",
+      "2027-01-03"
     ],
     "difficulties": [
       "intermediate"
@@ -7704,10 +7707,12 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-25/beg_vocab_v-okuru.mp3",
     "dates": [
-      "2026-12-25"
+      "2026-12-25",
+      "2027-01-03"
     ],
     "difficulties": [
-      "beginner"
+      "beginner",
+      "intermediate"
     ],
     "categoryCode": "med_tech",
     "categoryName": "醫療科技",
@@ -9730,7 +9735,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-28/beg_vocab_v-izakaya.mp3",
     "dates": [
-      "2026-12-28"
+      "2026-12-28",
+      "2027-01-03"
     ],
     "difficulties": [
       "beginner",
@@ -10757,7 +10763,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-29/vocab_v-nimotsu.mp3",
     "dates": [
-      "2026-12-29"
+      "2026-12-29",
+      "2027-01-03"
     ],
     "difficulties": [
       "intermediate"
@@ -11804,7 +11811,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-30/vocab_v-kinisuru.mp3",
     "dates": [
-      "2026-12-30"
+      "2026-12-30",
+      "2027-01-03"
     ],
     "difficulties": [
       "intermediate",
@@ -13046,7 +13054,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2027-01-01/beg_vocab_v-koshi.mp3",
     "dates": [
-      "2027-01-01"
+      "2027-01-01",
+      "2027-01-03"
     ],
     "difficulties": [
       "beginner",
@@ -13090,7 +13099,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2027-01-01/beg_vocab_v-itai.mp3",
     "dates": [
-      "2027-01-01"
+      "2027-01-01",
+      "2027-01-03"
     ],
     "difficulties": [
       "beginner",
@@ -13256,7 +13266,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2027-01-01/beg_vocab_v-kusuri.mp3",
     "dates": [
-      "2027-01-01"
+      "2027-01-01",
+      "2027-01-03"
     ],
     "difficulties": [
       "beginner"
@@ -13549,7 +13560,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2027-01-01/adv_vocab_v-shisei.mp3",
     "dates": [
-      "2027-01-01"
+      "2027-01-01",
+      "2027-01-03"
     ],
     "difficulties": [
       "advanced"
@@ -14156,10 +14168,12 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2027-01-02/vocab_v-eiga.mp3",
     "dates": [
-      "2027-01-02"
+      "2027-01-02",
+      "2027-01-03"
     ],
     "difficulties": [
-      "intermediate"
+      "intermediate",
+      "beginner"
     ],
     "categoryCode": "drama_anime",
     "categoryName": "日劇動漫",
@@ -14197,7 +14211,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2027-01-02/vocab_v-shousetsu.mp3",
     "dates": [
-      "2027-01-02"
+      "2027-01-02",
+      "2027-01-03"
     ],
     "difficulties": [
       "intermediate"
@@ -14791,6 +14806,480 @@ window.JP_V3_VOCAB = [
         "g-ue-de"
       ],
       "audioPath": "data/audio/2027-01-02/adv_example_E07.mp3"
+    }
+  },
+  {
+    "id": "v-nimotsu-okuru",
+    "word": "荷物を送る",
+    "reading": "にもつをおくる",
+    "ruby": "荷物《にもつ》を送《おく》る",
+    "pos": "常用搭配",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "寄送行李",
+    "nuance": "「送る」可用於寄送包裹、行李或信件，日本旅遊善用飯店寄行李非常方便。",
+    "exampleIds": [
+      "E02"
+    ],
+    "audioPath": "data/audio/2027-01-03/beg_vocab_v-nimotsu-okuru.mp3",
+    "dates": [
+      "2027-01-03"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "ホテルから空港まで荷物を送ります。",
+      "kana": "ホテルからくうこうまでにもつをおくります。",
+      "ruby": "ホテルから空港《くうこう》まで荷物《にもつ》を送《おく》ります。",
+      "zh": "我要從飯店把行李寄到機場。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-nimotsu-okuru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-03/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-fuku-kiru",
+    "word": "服を着る",
+    "reading": "ふくをきる",
+    "ruby": "服《ふく》を着《き》る",
+    "pos": "常用搭配",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "穿衣服",
+    "nuance": "「着る」用於穿在上半身或全身的衣物（如襯衫、外套、洋裝）。",
+    "exampleIds": [
+      "E03"
+    ],
+    "audioPath": "data/audio/2027-01-03/beg_vocab_v-fuku-kiru.mp3",
+    "dates": [
+      "2027-01-03"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "今日は好きな色の服を着ます。",
+      "kana": "きょうはすきないろのふくをきます。",
+      "ruby": "今日《きょう》は好《す》きな色《いろ》の服《ふく》を着《き》ます。",
+      "zh": "今天我要穿喜歡顏色的衣服。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-fuku-kiru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-03/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-sampo",
+    "word": "散歩",
+    "reading": "さんぽ",
+    "ruby": "散歩《さんぽ》",
+    "pos": "名詞・する動詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "散步",
+    "nuance": "搭配助詞「を」表示在某處散步，例如「原宿を散歩する」。",
+    "exampleIds": [
+      "E04"
+    ],
+    "audioPath": "data/audio/2027-01-03/beg_vocab_v-sampo.mp3",
+    "dates": [
+      "2027-01-03"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "原宿の近くをゆっくり散歩しました。",
+      "kana": "はらじゅくのちかくをゆっくりさんぽしました。",
+      "ruby": "原宿《はらじゅく》の近《ちか》くをゆっくり散歩《さんぽ》しました。",
+      "zh": "我在原宿附近悠閒地散步了。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-sampo"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-03/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-yasumu",
+    "word": "休む",
+    "reading": "やすむ",
+    "ruby": "休《やす》む",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "休息、請假",
+    "nuance": "既可指短暫休息，也可用於「会社を休む」（向公司請假）。",
+    "exampleIds": [
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-03/beg_vocab_v-yasumu.mp3",
+    "dates": [
+      "2027-01-03"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E07",
+      "ja": "ずっと座ってはいけませんから、ときどき休みます。",
+      "kana": "ずっとすわってはいけませんから、ときどきやすみます。",
+      "ruby": "ずっと座《すわ》ってはいけませんから、ときどき休《やす》みます。",
+      "zh": "因為不可以一直坐著，所以我偶爾會休息一下。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-yasumu"
+      ],
+      "grammarIds": [
+        "g-te-wa-ikemasen"
+      ],
+      "audioPath": "data/audio/2027-01-03/beg_example_E07.mp3"
+    }
+  },
+  {
+    "id": "v-sampai",
+    "word": "参拝",
+    "reading": "さんぱい",
+    "ruby": "参拝《さんぱい》",
+    "pos": "名詞・サ變動詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "參拜（神社、寺廟）",
+    "nuance": "新年首次去神社或寺廟參拜稱為「初詣（はつもうで）」，一般參拜動作可用「参拝する」。",
+    "exampleIds": [
+      "E04"
+    ],
+    "audioPath": "data/audio/2027-01-03/vocab_v-sampai.mp3",
+    "dates": [
+      "2027-01-03"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "朝早く明治神宮へ参拝に行ったのに、もう人がたくさんいました。",
+      "kana": "あさはやくめいじじんぐうへさんぱいにいったのに、もうひとがたくさんいました。",
+      "ruby": "朝《あさ》早《はや》く明治神宮《めいじじんぐう》へ参拝《さんぱい》に行《い》ったのに、もう人《ひと》がたくさんいました。",
+      "zh": "明明一大早就去明治神宮參拜了，現場卻已經有很多人了。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-sampai"
+      ],
+      "grammarIds": [
+        "g-noni"
+      ],
+      "audioPath": "data/audio/2027-01-03/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-furikaeru",
+    "word": "振り返る",
+    "reading": "ふりかえる",
+    "ruby": "振《ふ》り返《かえ》る",
+    "pos": "動詞",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "回顧、回想；回頭看",
+    "nuance": "複合動詞，除字面上的「回頭看」外，也常用於「一週間を振り返る」（回顧一週）等總結經歷的場合。",
+    "exampleIds": [
+      "E01"
+    ],
+    "audioPath": "data/audio/2027-01-03/adv_vocab_v-furikaeru.mp3",
+    "dates": [
+      "2027-01-03"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "年末年始の一週間を振り返れば振り返るほど、充実した時間だったと感じる。",
+      "kana": "ねんまつねんしのいっしゅうかんをふりかえればふりかえるほど、じゅうじつしたじかんだったとかんじる。",
+      "ruby": "年末年始《ねんまつねんし》の一週間《いっしゅうかん》を振《ふ》り返《かえ》れば振《ふ》り返《かえ》るほど、充実《じゅうじつ》した時間《じかん》だったと感《かん》じる。",
+      "zh": "越是回顧跨年這一週，越覺得過得十分充實。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-furikaeru"
+      ],
+      "grammarIds": [
+        "g-ba-hodo"
+      ],
+      "audioPath": "data/audio/2027-01-03/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-otoshi",
+    "word": "お通し",
+    "reading": "おとおし",
+    "ruby": "お通《とお》し",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "居酒屋開胃小菜（計入席位費）",
+    "nuance": "日本居酒屋特有的文化，未點餐也會隨第一杯飲料送上，通常會計入數百日圓的「お通し代」。關西地區多稱為「突き出し」。",
+    "exampleIds": [
+      "E02"
+    ],
+    "audioPath": "data/audio/2027-01-03/adv_vocab_v-otoshi.mp3",
+    "dates": [
+      "2027-01-03"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "この居酒屋のお通しは値段が安いわりに、季節の食材を使った丁寧な味だった。",
+      "kana": "このいざかやのおとおしはねだんがやすいわりに、きせつのしょくざいをつかったていねいなあじだった。",
+      "ruby": "この居酒屋《いざかや》のお通《とお》しは値段《ねだん》が安《やす》いわりに、季節《きせつ》の食材《しょくざい》を使《つか》った丁寧《ていねい》な味《あじ》だった。",
+      "zh": "這家居酒屋的開胃小菜就價格便宜來說，卻是運用當季食材製作的講究美味。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-otoshi"
+      ],
+      "grammarIds": [
+        "g-warini"
+      ],
+      "audioPath": "data/audio/2027-01-03/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-takuhaibin",
+    "word": "宅配便",
+    "reading": "たくはいびん",
+    "ruby": "宅配便《たくはいびん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "宅配服務、宅急便",
+    "nuance": "日本飯店櫃檯普遍提供「宅配便」寄送服務，旅客常利用此服務將大型行李寄至機場或下一間飯店。",
+    "exampleIds": [
+      "E03"
+    ],
+    "audioPath": "data/audio/2027-01-03/adv_vocab_v-takuhaibin.mp3",
+    "dates": [
+      "2027-01-03"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "ホテルの宅配便で重いスーツケースを空港へ送れば、移動がずっと楽になるに違いない。",
+      "kana": "ホテルのたくはいびんでおもいスーツケースをくうこうへおくれば、いどうがずっとらくになるにちがいない。",
+      "ruby": "ホテルの宅配便《たくはいびん》で重《おも》いスーツケースを空港《くうこう》へ送《おく》れば、移動《いどう》がずっと楽《らく》になるに違《ちが》いない。",
+      "zh": "只要透過飯店的宅配服務把沉重的行李箱寄到機場，移動一定會輕鬆許多。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-takuhaibin"
+      ],
+      "grammarIds": [
+        "g-ni-chigainai"
+      ],
+      "audioPath": "data/audio/2027-01-03/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-ki-ni-suru",
+    "word": "気にする",
+    "reading": "きにする",
+    "ruby": "気《き》にする",
+    "pos": "詞組",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "在意、介意",
+    "nuance": "常見搭配為「周りの目を気にする」（在意旁人的眼光），否定形「気にせず」常用來表達「不介意地、自在地」。",
+    "exampleIds": [
+      "E04"
+    ],
+    "audioPath": "data/audio/2027-01-03/adv_vocab_v-ki-ni-suru.mp3",
+    "dates": [
+      "2027-01-03"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "周りの目を気にするわりに、意外と明るい色の服も自然に着こなしている。",
+      "kana": "まわりのめをきにするわりに、いがいとあかるいいろのふくもしぜんにきこなしている。",
+      "ruby": "周《まわ》りの目《め》を気《き》にするわりに、意外《いがい》と明《あか》るい色《いろ》の服《ふく》も自然《しぜん》に着《き》こなしている。",
+      "zh": "就他很在意旁人眼光這點來說，卻意外地把亮色系衣服駕馭得很自然。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-ki-ni-suru"
+      ],
+      "grammarIds": [
+        "g-warini"
+      ],
+      "audioPath": "data/audio/2027-01-03/adv_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-taishouteki",
+    "word": "対照的",
+    "reading": "たいしょうてき",
+    "ruby": "対照的《たいしょうてき》",
+    "pos": "な形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "成對比的、截然不同的",
+    "nuance": "常用於文化觀察或新聞評論，描寫兩個地點、風格或性格形成鮮明反差，如「対照的な雰囲気」。",
+    "exampleIds": [
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-03/adv_vocab_v-taishouteki.mp3",
+    "dates": [
+      "2027-01-03"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "静かな明治神宮と賑やかな原宿の対照的な雰囲気は、訪れる人を惹きつけるに違いない。",
+      "kana": "しずかなめいじじんぐうとにぎやかなはらじゅくのたいしょうてきなふんいきは、おとずれるひとをひきつけるにちがいない。",
+      "ruby": "静《しず》かな明治神宮《めいじじんぐう》と賑《にぎ》やかな原宿《はらじゅく》の対照的《たいしょうてき》な雰囲気《ふんいき》は、訪《おとず》れる人《ひと》を惹《ひ》きつけるに違《ちが》いない。",
+      "zh": "寧靜的明治神宮與熱鬧的原宿那種截然不同的氛圍，肯定能深深吸引來訪的人。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-taishouteki"
+      ],
+      "grammarIds": [
+        "g-ni-chigainai"
+      ],
+      "audioPath": "data/audio/2027-01-03/adv_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-minaosu",
+    "word": "見直す",
+    "reading": "みなおす",
+    "ruby": "見直《みなお》す",
+    "pos": "動詞",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "重新檢視、調整改善；改觀",
+    "nuance": "在健康保健與生活管理話題中非常高頻，如「生活習慣を見直す」（重新檢視生活習慣）、「姿勢を見直す」。",
+    "exampleIds": [
+      "E06",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-03/adv_vocab_v-minaosu.mp3",
+    "dates": [
+      "2027-01-03"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "長く歩いて腰が痛くなったのをきっかけに、普段の座り方や姿勢を見直すことにした。",
+      "kana": "ながくあるいてこしがいたくなったのをきっかけに、ふだんのすわりかたやしせいをみなおすことにした。",
+      "ruby": "長《なが》く歩《ある》いて腰《こし》が痛《いた》くなったのをきっかけに、普段《ふだん》の座《すわ》り方《かた》や姿勢《しせい》を見直《みなお》すことにした。",
+      "zh": "以走了很久導致腰痠背痛為契機，我決定重新檢視自己平常的坐姿與體態。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-shisei",
+        "v-minaosu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-03/adv_example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-kyoukansuru",
+    "word": "共感する",
+    "reading": "きょうかんする",
+    "ruby": "共感《きょうかん》する",
+    "pos": "動詞",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "產生共鳴、感同身受",
+    "nuance": "常用助詞「に」接對象，如「主人公に共感する」（對主角產生共鳴），是社群討論與影評書評的必備動詞。",
+    "exampleIds": [
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-03/adv_vocab_v-kyoukansuru.mp3",
+    "dates": [
+      "2027-01-03"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "review",
+    "categoryName": "週總複習",
+    "categorySeal": "復",
+    "sampleExample": {
+      "id": "E07",
+      "ja": "その小説は読めば読むほど登場人物の悩みに共感するので、友人にも薦めたくなった。",
+      "kana": "そのしょうせつはよめばよむほどとうじょうじんぶつのなやみにきょうかんするので、ゆうじんにもすすめたくなった。",
+      "ruby": "その小説《しょうせつ》は読《よ》めば読《よ》むほど登場人物《とうじょうじんぶつ》の悩《なや》みに共感《きょうかん》するので、友人《ゆうじん》にも薦《すす》めたくなった。",
+      "zh": "那本小說越讀越能對登場人物的煩惱產生共鳴，讓我忍不住也想推薦給朋友。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-kyoukansuru"
+      ],
+      "grammarIds": [
+        "g-ba-hodo"
+      ],
+      "audioPath": "data/audio/2027-01-03/adv_example_E07.mp3"
     }
   }
 ];
