@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2027-01-02T15:01:44+08:00",
+  "updatedAt": "2027-01-02T15:13:33+08:00",
   "entries": [
     {
       "date": "2026-12-15",
@@ -280,6 +280,20 @@
       "urls": [],
       "subTopic": null,
       "selectionMode": "review",
+      "catalogIds": []
+    },
+    {
+      "date": "2027-01-04",
+      "week": "2027-W01",
+      "categoryCode": "life",
+      "titleZh": "日本新年初賣：精打細算買食品福袋",
+      "subtitleJa": "物価高のなかで人気のデパート初売りと食品福袋",
+      "titleKey": "物価高のなかで人気のデパート初売りと食品福袋",
+      "urls": [
+        "https://news.web.nhk/newsweb/na/nd-20270102de00356"
+      ],
+      "subTopic": null,
+      "selectionMode": "rss",
       "catalogIds": []
     }
   ]

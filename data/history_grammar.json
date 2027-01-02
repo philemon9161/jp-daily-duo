@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2027-01-02T15:01:44+08:00",
+  "updatedAt": "2027-01-02T15:13:33+08:00",
   "entries": [
     {
       "pattern": "～ことになった",
@@ -1287,6 +1287,87 @@
       "lastDate": "2027-01-02",
       "dates": [
         "2027-01-02"
+      ]
+    },
+    {
+      "pattern": "この／その／あの＋名詞",
+      "patternKey": "この／その／あの＋名詞",
+      "firstDate": "2027-01-04",
+      "lastDate": "2027-01-04",
+      "dates": [
+        "2027-01-04"
+      ]
+    },
+    {
+      "pattern": "～はいくらですか",
+      "patternKey": "はいくらですか",
+      "firstDate": "2027-01-04",
+      "lastDate": "2027-01-04",
+      "dates": [
+        "2027-01-04"
+      ]
+    },
+    {
+      "pattern": "～をください",
+      "patternKey": "をください",
+      "firstDate": "2027-01-04",
+      "lastDate": "2027-01-04",
+      "dates": [
+        "2027-01-04"
+      ]
+    },
+    {
+      "pattern": "～と～とどちらが～ですか",
+      "patternKey": "ととどちらがですか",
+      "firstDate": "2027-01-04",
+      "lastDate": "2027-01-04",
+      "dates": [
+        "2027-01-04"
+      ]
+    },
+    {
+      "pattern": "～ことにする",
+      "patternKey": "ことにする",
+      "firstDate": "2027-01-04",
+      "lastDate": "2027-01-04",
+      "dates": [
+        "2027-01-04"
+      ]
+    },
+    {
+      "pattern": "～ようです",
+      "patternKey": "ようです",
+      "firstDate": "2027-01-04",
+      "lastDate": "2027-01-04",
+      "dates": [
+        "2027-01-04"
+      ]
+    },
+    {
+      "pattern": "～せいで",
+      "patternKey": "せいで",
+      "firstDate": "2027-01-04",
+      "lastDate": "2027-01-04",
+      "dates": [
+        "2027-01-04"
+      ]
+    },
+    {
+      "pattern": "～ことから",
+      "patternKey": "ことから",
+      "firstDate": "2027-01-04",
+      "lastDate": "2027-01-04",
+      "dates": [
+        "2027-01-04"
+      ]
+    },
+    {
+      "pattern": "～ほど",
+      "patternKey": "ほど",
+      "firstDate": "2027-01-04",
+      "lastDate": "2027-01-04",
+      "dates": [
+        "2027-01-04"
       ]
     }
   ]

@@ -3805,10 +3805,12 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-20/adv_vocab_v-urikireru.mp3",
     "dates": [
-      "2026-12-20"
+      "2026-12-20",
+      "2027-01-04"
     ],
     "difficulties": [
-      "advanced"
+      "advanced",
+      "intermediate"
     ],
     "categoryCode": "review",
     "categoryName": "週總複習",
@@ -15280,6 +15282,744 @@ window.JP_V3_VOCAB = [
         "g-ba-hodo"
       ],
       "audioPath": "data/audio/2027-01-03/adv_example_E07.mp3"
+    }
+  },
+  {
+    "id": "v-depaato",
+    "word": "デパート",
+    "reading": "デパート",
+    "ruby": "デパート",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "百貨公司",
+    "nuance": "來自英文「department store」的簡稱，日本大型百貨的地下樓層（日文稱「デパ地下」）通常專賣熟食與伴手禮。",
+    "exampleIds": [
+      "E01"
+    ],
+    "audioPath": "data/audio/2027-01-04/beg_vocab_v-depaato.mp3",
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "正月にデパートで福袋を売ります。",
+      "kana": "しょうがつにデパートでふくぶくろをうります。",
+      "ruby": "正月《しょうがつ》にデパートで福袋《ふくぶくろ》を売《う》ります。",
+      "zh": "新年時，百貨公司會販賣福袋。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-depaato",
+        "v-fukubukuro",
+        "v-uru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-04/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-fukubukuro",
+    "word": "福袋",
+    "reading": "ふくぶくろ",
+    "ruby": "福袋《ふくぶくろ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "福袋",
+    "nuance": "日本新年特賣（日文稱「初売り」）時推出的超值商品袋，近年流行先公開內容物的實用款。",
+    "exampleIds": [
+      "E01",
+      "E02",
+      "E03",
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-04/beg_vocab_v-fukubukuro.mp3",
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "正月にデパートで福袋を売ります。",
+      "kana": "しょうがつにデパートでふくぶくろをうります。",
+      "ruby": "正月《しょうがつ》にデパートで福袋《ふくぶくろ》を売《う》ります。",
+      "zh": "新年時，百貨公司會販賣福袋。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-depaato",
+        "v-fukubukuro",
+        "v-uru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-04/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-tabemono",
+    "word": "食べ物",
+    "reading": "たべもの",
+    "ruby": "食《た》べ物《もの》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "食物、食品",
+    "nuance": "日常口語泛指各種吃的東西，對應喝的東西是「飲み物」。",
+    "exampleIds": [
+      "E02",
+      "E04"
+    ],
+    "audioPath": "data/audio/2027-01-04/beg_vocab_v-tabemono.mp3",
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "この食べ物の福袋はいくらですか。",
+      "kana": "このたべもののふくぶくろはいくらですか。",
+      "ruby": "この食《た》べ物《もの》の福袋《ふくぶくろ》はいくらですか。",
+      "zh": "這個食品福袋多少錢？",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-tabemono",
+        "v-fukubukuro",
+        "v-ikura"
+      ],
+      "grammarIds": [
+        "g-kono-sono-ano",
+        "g-ikura-desu-ka"
+      ],
+      "audioPath": "data/audio/2027-01-04/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-uru",
+    "word": "売る",
+    "reading": "うる",
+    "ruby": "売《う》る",
+    "pos": "動詞",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "販賣、賣",
+    "nuance": "五段動詞（「ます」形為「売ります」），表示店家販賣商品常用進行狀態「売っています」。",
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-04/beg_vocab_v-uru.mp3",
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "正月にデパートで福袋を売ります。",
+      "kana": "しょうがつにデパートでふくぶくろをうります。",
+      "ruby": "正月《しょうがつ》にデパートで福袋《ふくぶくろ》を売《う》ります。",
+      "zh": "新年時，百貨公司會販賣福袋。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-depaato",
+        "v-fukubukuro",
+        "v-uru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-04/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-takai",
+    "word": "高い",
+    "reading": "たかい",
+    "ruby": "高《たか》い",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "昂貴的、貴的",
+    "nuance": "除了表示價格高（反義詞「安い」），也可表示身高或建築物很高（反義詞「低い」）。",
+    "exampleIds": [
+      "E04"
+    ],
+    "audioPath": "data/audio/2027-01-04/beg_vocab_v-takai.mp3",
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "最近は食べ物が高いです。",
+      "kana": "さいきんはたべものがたかいです。",
+      "ruby": "最近《さいきん》は食《た》べ物《もの》が高《たか》いです。",
+      "zh": "最近食物很貴。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-tabemono",
+        "v-takai"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-04/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-naka",
+    "word": "中",
+    "reading": "なか",
+    "ruby": "中《なか》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "裡面、內部",
+    "nuance": "常以「名詞＋の中」表示某個容器或袋子的裡面，例如「袋の中」。",
+    "exampleIds": [
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-04/beg_vocab_v-naka.mp3",
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E07",
+      "ja": "袋の中にりんごとお茶が入っています。",
+      "kana": "ふくろのなかにりんごとおちゃがはいっています。",
+      "ruby": "袋《ふくろ》の中《なか》にりんごとお茶《ちゃ》が入《はい》っています。",
+      "zh": "袋子裡面裝著蘋果和茶。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-naka"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-04/beg_example_E07.mp3"
+    }
+  },
+  {
+    "id": "v-akeru",
+    "word": "開ける",
+    "reading": "あける",
+    "ruby": "開《あ》ける",
+    "pos": "動詞",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "打開",
+    "nuance": "一段他動詞（「ます」形為「開けます」），可用於打開袋子、盒子、門或窗戶。",
+    "exampleIds": [
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-04/beg_vocab_v-akeru.mp3",
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "家で福袋を開けます。",
+      "kana": "いえでふくぶくろをあけます。",
+      "ruby": "家《いえ》で福袋《ふくぶくろ》を開《あ》けます。",
+      "zh": "我要在家裡打開福袋。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-fukubukuro",
+        "v-akeru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-04/beg_example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-ikura",
+    "word": "いくら",
+    "reading": "いくら",
+    "ruby": "いくら",
+    "pos": "疑問詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "多少錢",
+    "nuance": "專門用來詢問金額或價格的疑問詞，常搭配「～はいくらですか」使用。",
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-04/beg_vocab_v-ikura.mp3",
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "この食べ物の福袋はいくらですか。",
+      "kana": "このたべもののふくぶくろはいくらですか。",
+      "ruby": "この食《た》べ物《もの》の福袋《ふくぶくろ》はいくらですか。",
+      "zh": "這個食品福袋多少錢？",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-tabemono",
+        "v-fukubukuro",
+        "v-ikura"
+      ],
+      "grammarIds": [
+        "g-kono-sono-ano",
+        "g-ikura-desu-ka"
+      ],
+      "audioPath": "data/audio/2027-01-04/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-depato",
+    "word": "デパート",
+    "reading": "でぱーと",
+    "ruby": "デパート",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "百貨公司",
+    "nuance": "來自英文 department store，百貨地下美食街常簡稱為「デパ地下」。",
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-04/vocab_v-depato.mp3",
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "お正月にデパートで食品の福袋を買いました。",
+      "kana": "おしょうがつにでぱーとでしょくひんのふくぶくろをかいました。",
+      "ruby": "お正月《しょうがつ》にデパートで食品《しょくひん》の福袋《ふくぶくろ》を買《か》いました。",
+      "zh": "我在過年期間到百貨公司買了食品福袋。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-depato",
+        "v-fukubukuro"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-04/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-uriba",
+    "word": "売り場",
+    "reading": "うりば",
+    "ruby": "売《う》り場《ば》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "賣場；專櫃",
+    "nuance": "前接商品名稱即可構成各類專區，如「食品売り場」（食品賣場）、「パン売り場」（麵包專櫃）。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-04/vocab_v-uriba.mp3",
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "地下の食品売り場で、店員さんが見本を見せてくれました。",
+      "kana": "ちかのしょくひんうりばで、てんいんさんがみほんをみせてくれました。",
+      "ruby": "地下《ちか》の食品《しょくひん》売《う》り場《ば》で、店員《てんいん》さんが見本《みほん》を見《み》せてくれました。",
+      "zh": "在地下食品賣場，店員拿了樣品給我看。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-uriba",
+        "v-miseru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-04/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-miseru",
+    "word": "見せる",
+    "reading": "みせる",
+    "ruby": "見《み》せる",
+    "pos": "動詞（一段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "給……看；展示",
+    "nuance": "表示讓對方看到某物，在店裡請求店員展示樣品時常用「見せてもらえますか」。",
+    "exampleIds": [
+      "E02"
+    ],
+    "audioPath": "data/audio/2027-01-04/vocab_v-miseru.mp3",
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "地下の食品売り場で、店員さんが見本を見せてくれました。",
+      "kana": "ちかのしょくひんうりばで、てんいんさんがみほんをみせてくれました。",
+      "ruby": "地下《ちか》の食品《しょくひん》売《う》り場《ば》で、店員《てんいん》さんが見本《みほん》を見《み》せてくれました。",
+      "zh": "在地下食品賣場，店員拿了樣品給我看。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-uriba",
+        "v-miseru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-04/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-nakami",
+    "word": "中身",
+    "reading": "なかみ",
+    "ruby": "中身《なかみ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "內容物；裡面裝的東西",
+    "nuance": "指袋子、盒子或容器裡面裝的物品，常搭配「中身が分かる」（看得到內容物）。",
+    "exampleIds": [
+      "E04"
+    ],
+    "audioPath": "data/audio/2027-01-04/vocab_v-nakami.mp3",
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "中身が分かる食品の福袋を選ぶことにしました。",
+      "kana": "なかみがわかるしょくひんのふくぶくろをえらぶことにしました。",
+      "ruby": "中身《なかみ》が分《わ》かる食品《しょくひん》の福袋《ふくぶくろ》を選《えら》ぶことにしました。",
+      "zh": "我決定挑選看得到內容物的食品福袋。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-nakami",
+        "v-fukubukuro"
+      ],
+      "grammarIds": [
+        "g-koto-ni-suru"
+      ],
+      "audioPath": "data/audio/2027-01-04/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-otoku",
+    "word": "お得",
+    "reading": "おとく",
+    "ruby": "お得《とく》",
+    "pos": "な形容詞／名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "超值；實惠",
+    "nuance": "由「得」（好處、實惠）加上禮貌前綴「お」構成，常用「お得な福袋」（超值福袋）。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-04/vocab_v-otoku.mp3",
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "お菓子の福袋とレトルト食品の福袋と、どちらがお得ですか。",
+      "kana": "おかしのふくぶくろとれとるとしょくひんのふくぶくろと、どちらがおとくですか。",
+      "ruby": "お菓子《かし》の福袋《ふくぶくろ》とレトルト食品《しょくひん》の福袋《ふくぶくろ》と、どちらがお得《とく》ですか。",
+      "zh": "點心福袋和調理包福袋，哪一種比較實惠呢？",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-fukubukuro",
+        "v-otoku"
+      ],
+      "grammarIds": [
+        "g-dochira-ga"
+      ],
+      "audioPath": "data/audio/2027-01-04/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-fuyasu",
+    "word": "増やす",
+    "reading": "ふやす",
+    "ruby": "増《ふ》やす",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "增加（他動詞）",
+    "nuance": "表示人為地讓數量變多，常搭配助詞「を」使用（如「福袋を増やす」）；對應自動詞為「増える」。",
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-04/vocab_v-fuyasu.mp3",
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "このデパートは今年、食品の福袋を増やしました。",
+      "kana": "このでぱーとはことし、しょくひんのふくぶくろをふやしました。",
+      "ruby": "このデパートは今年《ことし》、食品《しょくひん》の福袋《ふくぶくろ》を増《ふ》やしました。",
+      "zh": "這家百貨公司今年增加了食品福袋的數量。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-depato",
+        "v-fukubukuro",
+        "v-fuyasu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-04/example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-hatsuuri",
+    "word": "初売り",
+    "reading": "はつうり",
+    "ruby": "初売《はつう》り",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "新年初賣、開春特賣",
+    "nuance": "指日本商家在新年開工第一天（多為元旦或一月二日）舉辦的新春首賣活動，常搭配「初売りが始まる」「初売りに行く」。",
+    "exampleIds": [
+      "E01",
+      "E04"
+    ],
+    "audioPath": "data/audio/2027-01-04/adv_vocab_v-hatsuuri.mp3",
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "元日の初売りでは、人気の食品福袋を求めて長い列ができるほどにぎわっていた。",
+      "kana": "がんじつのはつうりでは、にんきのしょくひんふくぶくろをもとめてながいれつができるほどにぎわっていた。",
+      "ruby": "元日《がんじつ》の初売《はつう》りでは、人気《にんき》の食品《しょくひん》福袋《ふくぶくろ》を求《もと》めて長《なが》い列《れつ》ができるほどにぎわっていた。",
+      "zh": "元旦的新年初賣熱鬧非凡，為了搶購人氣食品福袋，現場甚至排起了長長的人龍。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-hatsuuri",
+        "v-fukubukuro"
+      ],
+      "grammarIds": [
+        "g-hodo"
+      ],
+      "audioPath": "data/audio/2027-01-04/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-neagari",
+    "word": "値上がり",
+    "reading": "ねあがり",
+    "ruby": "値上《ねあ》がり",
+    "pos": "名詞・する動詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "漲價、價格上漲",
+    "nuance": "強調商品價格或生活成本自然或整體走高，新聞常見「食料品の値上がり」「値上がりが続く」。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-04/adv_vocab_v-neagari.mp3",
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "最近の急な値上がりのせいで、いつもの買い物でも価格をしっかり見るようになった。",
+      "kana": "さいきんのきゅうなねあがりのせいで、いつものかいものでもかかくをしっかりみるようになった。",
+      "ruby": "最近《さいきん》の急《きゅう》な値上《ねあ》がりのせいで、いつもの買《か》い物《もの》でも価格《かかく》をしっかり見《み》るようになった。",
+      "zh": "因為最近物價急遽上漲，就連平常採買時，我也開始仔細留意價格了。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-neagari"
+      ],
+      "grammarIds": [
+        "g-seide"
+      ],
+      "audioPath": "data/audio/2027-01-04/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-mudanisuru",
+    "word": "無駄にする",
+    "reading": "むだにする",
+    "ruby": "無駄《むだ》にする",
+    "pos": "慣用搭配",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "浪費、白費",
+    "nuance": "表示沒有妥善利用而浪費掉，可用於食物、時間、金錢或機會，如「食材を無駄にする」「時間を無駄にしない」。",
+    "exampleIds": [
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-04/adv_vocab_v-mudanisuru.mp3",
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "せっかく安く買っても中身を食べきれないと無駄にしてしまうので、慎重に選んでいる。",
+      "kana": "せっかくやすくかってもなかみをたべきれないとむだにしてしまうので、しんちょうにえらんでいる。",
+      "ruby": "せっかく安《やす》く買《か》っても中身《なかみ》を食《た》べきれないと無駄《むだ》にしてしまうので、慎重《しんちょう》に選《えら》んでいる。",
+      "zh": "好不容易便宜買回來，如果裡面的東西吃不完就浪費了，所以我挑選時都很謹慎。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-nakami",
+        "v-mudanisuru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-04/adv_example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-juushisuru",
+    "word": "重視する",
+    "reading": "じゅうしする",
+    "ruby": "重視《じゅうし》する",
+    "pos": "する動詞",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "重視、看重",
+    "nuance": "偏正式與新聞評論常用的動詞，表示將某項要素放在優先考量，如「実用性を重視する」「品質を重視する」。",
+    "exampleIds": [
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-04/adv_vocab_v-juushisuru.mp3",
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "sampleExample": {
+      "id": "E07",
+      "ja": "生活費の値上がりが続いていることから、見た目よりも実用性を重視する人が増えている。",
+      "kana": "せいかつひのねあがりがつづいていることから、みためよりもじつようせいをじゅうしするひとがふえている。",
+      "ruby": "生活費《せいかつひ》の値上《ねあ》がりが続《つづ》いていることから、見《み》た目《め》よりも実用性《じつようせい》を重視《じゅうし》する人《ひと》が増《ふ》えている。",
+      "zh": "由於生活費持續上漲，比起外觀，更重視實用性的人越來越多了。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-neagari",
+        "v-juushisuru"
+      ],
+      "grammarIds": [
+        "g-kotokara"
+      ],
+      "audioPath": "data/audio/2027-01-04/adv_example_E07.mp3"
     }
   }
 ];

@@ -15066,5 +15066,909 @@ window.JP_V3_GRAMMAR = [
         "audioPath": "data/audio/2027-01-03/adv_example_E08.mp3"
       }
     ]
+  },
+  {
+    "id": "g-kono-sono-ano",
+    "pattern": "この／その／あの＋名詞",
+    "tier": "core",
+    "level": "N5",
+    "connection": "この／その／あの ＋ 名詞",
+    "meaning": "這個／那個／那個（指定特定名詞）",
+    "nuance": "用來指稱特定的人事物。離說話者近用「この」，離聽話者近用「その」，離雙方都遠用「あの」。在賣場挑選商品時非常常用。",
+    "patternAudioPath": "data/audio/2027-01-04/beg_grammar_g-kono-sono-ano_pattern.mp3",
+    "demoJa": "この福袋は人気です。",
+    "demoKana": "このふくぶくろはにんきです。",
+    "demoRuby": "この福袋《ふくぶくろ》は人気《にんき》です。",
+    "demoZh": "這個福袋很受歡迎。",
+    "demoAudioPath": "data/audio/2027-01-04/beg_grammar_g-kono-sono-ano_demo.mp3",
+    "contrast": {
+      "target": "これ／それ／あれ",
+      "difference": "「この／その／あの」後面必須加上名詞（如「この福袋」）；「これ／それ／あれ」本身就是代名詞，後面不可直接接名詞，而是直接接助詞（如「これはいくらですか」）。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "このパンはおいしいです。",
+          "kana": "このパンはおいしいです。",
+          "ruby": "このパンはおいしいです。",
+          "zh": "這個麵包很好吃。",
+          "audioPath": "data/audio/2027-01-04/beg_grammar_g-kono-sono-ano_cmain1.mp3"
+        },
+        {
+          "ja": "あのデパートは広いです。",
+          "kana": "あのデパートはひろいです。",
+          "ruby": "あのデパートは広《ひろ》いです。",
+          "zh": "那間百貨公司很寬敞。",
+          "audioPath": "data/audio/2027-01-04/beg_grammar_g-kono-sono-ano_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "これはわたしの本です。",
+          "kana": "これはわたしのほんです。",
+          "ruby": "これはわたしの本《ほん》です。",
+          "zh": "這是我的書。",
+          "audioPath": "data/audio/2027-01-04/beg_grammar_g-kono-sono-ano_ctarget1.mp3"
+        },
+        {
+          "ja": "それはいくらですか。",
+          "kana": "それはいくらですか。",
+          "ruby": "それはいくらですか。",
+          "zh": "那個多少錢？",
+          "audioPath": "data/audio/2027-01-04/beg_grammar_g-kono-sono-ano_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E03",
+      "E05",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "この食べ物の福袋はいくらですか。",
+        "kana": "このたべもののふくぶくろはいくらですか。",
+        "ruby": "この食《た》べ物《もの》の福袋《ふくぶくろ》はいくらですか。",
+        "zh": "這個食品福袋多少錢？",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-tabemono",
+          "v-fukubukuro",
+          "v-ikura"
+        ],
+        "grammarIds": [
+          "g-kono-sono-ano",
+          "g-ikura-desu-ka"
+        ],
+        "audioPath": "data/audio/2027-01-04/beg_example_E02.mp3"
+      },
+      {
+        "id": "E03",
+        "ja": "その大きい福袋をください。",
+        "kana": "そのおおきいふくぶくろをください。",
+        "ruby": "その大《おお》きい福袋《ふくぶくろ》をください。",
+        "zh": "請給我那個大福袋。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-fukubukuro"
+        ],
+        "grammarIds": [
+          "g-kono-sono-ano",
+          "g-wo-kudasai"
+        ],
+        "audioPath": "data/audio/2027-01-04/beg_example_E03.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "あの店ではパンやお茶を売っています。",
+        "kana": "あのみせではパンやおちゃをうっています。",
+        "ruby": "あの店《みせ》ではパンやお茶《ちゃ》を売《う》っています。",
+        "zh": "那家店有在賣麵包和茶。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-uru"
+        ],
+        "grammarIds": [
+          "g-kono-sono-ano"
+        ],
+        "audioPath": "data/audio/2027-01-04/beg_example_E05.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "そのお茶はいくらですか。このお茶をください。",
+        "kana": "そのおちゃはいくらですか。このおちゃをください。",
+        "ruby": "そのお茶《ちゃ》はいくらですか。このお茶《ちゃ》をください。",
+        "zh": "請問那款茶多少錢？請給我這款茶。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-ikura"
+        ],
+        "grammarIds": [
+          "g-kono-sono-ano",
+          "g-ikura-desu-ka",
+          "g-wo-kudasai"
+        ],
+        "audioPath": "data/audio/2027-01-04/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ikura-desu-ka",
+    "pattern": "～はいくらですか",
+    "tier": "core",
+    "level": "N5",
+    "connection": "名詞 ＋ は ＋ いくらですか",
+    "meaning": "……多少錢？",
+    "nuance": "在商店、餐廳或百貨賣場詢問商品價格的基本句型。開口前加上「すみません」會更有禮貌。",
+    "patternAudioPath": "data/audio/2027-01-04/beg_grammar_g-ikura-desu-ka_pattern.mp3",
+    "demoJa": "このお菓子はいくらですか。",
+    "demoKana": "このおかしはいくらですか。",
+    "demoRuby": "このお菓子《かし》はいくらですか。",
+    "demoZh": "這個點心多少錢？",
+    "demoAudioPath": "data/audio/2027-01-04/beg_grammar_g-ikura-desu-ka_demo.mp3",
+    "contrast": {
+      "target": "～はいくつですか",
+      "difference": "「～はいくらですか」用來詢問物品的價錢；「～はいくつですか」則用來詢問物品的數量（有幾個）或年齡（幾歲），購物時要分清楚。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "このりんごはいくらですか。",
+          "kana": "このりんごはいくらですか。",
+          "ruby": "このりんごはいくらですか。",
+          "zh": "這個蘋果多少錢？",
+          "audioPath": "data/audio/2027-01-04/beg_grammar_g-ikura-desu-ka_cmain1.mp3"
+        },
+        {
+          "ja": "あのかばんはいくらですか。",
+          "kana": "あのかばんはいくらですか。",
+          "ruby": "あのかばんはいくらですか。",
+          "zh": "那個包包多少錢？",
+          "audioPath": "data/audio/2027-01-04/beg_grammar_g-ikura-desu-ka_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "袋のりんごはいくつですか。",
+          "kana": "ふくろのりんごはいくつですか。",
+          "ruby": "袋《ふくろ》のりんごはいくつですか。",
+          "zh": "袋子裡的蘋果有幾個？",
+          "audioPath": "data/audio/2027-01-04/beg_grammar_g-ikura-desu-ka_ctarget1.mp3"
+        },
+        {
+          "ja": "お子さんはいくつですか。",
+          "kana": "おこさんはいくつですか。",
+          "ruby": "お子《こ》さんはいくつですか。",
+          "zh": "請問您的小孩幾歲？",
+          "audioPath": "data/audio/2027-01-04/beg_grammar_g-ikura-desu-ka_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "この食べ物の福袋はいくらですか。",
+        "kana": "このたべもののふくぶくろはいくらですか。",
+        "ruby": "この食《た》べ物《もの》の福袋《ふくぶくろ》はいくらですか。",
+        "zh": "這個食品福袋多少錢？",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-tabemono",
+          "v-fukubukuro",
+          "v-ikura"
+        ],
+        "grammarIds": [
+          "g-kono-sono-ano",
+          "g-ikura-desu-ka"
+        ],
+        "audioPath": "data/audio/2027-01-04/beg_example_E02.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "そのお茶はいくらですか。このお茶をください。",
+        "kana": "そのおちゃはいくらですか。このおちゃをください。",
+        "ruby": "そのお茶《ちゃ》はいくらですか。このお茶《ちゃ》をください。",
+        "zh": "請問那款茶多少錢？請給我這款茶。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-ikura"
+        ],
+        "grammarIds": [
+          "g-kono-sono-ano",
+          "g-ikura-desu-ka",
+          "g-wo-kudasai"
+        ],
+        "audioPath": "data/audio/2027-01-04/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-wo-kudasai",
+    "pattern": "～をください",
+    "tier": "core",
+    "level": "N5",
+    "connection": "名詞 ＋ をください",
+    "meaning": "請給我……",
+    "nuance": "購物結帳或點餐時，向店員指定想購買物品的萬用禮貌說法。若已決定好要買哪一款，直接指著說「これをください」也很自然。",
+    "patternAudioPath": "data/audio/2027-01-04/beg_grammar_g-wo-kudasai_pattern.mp3",
+    "demoJa": "この福袋をください。",
+    "demoKana": "このふくぶくろをください。",
+    "demoRuby": "この福袋《ふくぶくろ》をください。",
+    "demoZh": "請給我這個福袋。",
+    "demoAudioPath": "data/audio/2027-01-04/beg_grammar_g-wo-kudasai_demo.mp3",
+    "contrast": {
+      "target": "～てください",
+      "difference": "「～をください」前面接名詞，表示「請給我某個物品」；「～てください」前面接動詞「て」形，表示「請對方做某個動作」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "水をください。",
+          "kana": "みずをください。",
+          "ruby": "水《みず》をください。",
+          "zh": "請給我水。",
+          "audioPath": "data/audio/2027-01-04/beg_grammar_g-wo-kudasai_cmain1.mp3"
+        },
+        {
+          "ja": "このパンをください。",
+          "kana": "このパンをください。",
+          "ruby": "このパンをください。",
+          "zh": "請給我這個麵包。",
+          "audioPath": "data/audio/2027-01-04/beg_grammar_g-wo-kudasai_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "ここに名前を書いてください。",
+          "kana": "ここになまえをかいてください。",
+          "ruby": "ここに名前《なまえ》を書《か》いてください。",
+          "zh": "請在這裡寫上名字。",
+          "audioPath": "data/audio/2027-01-04/beg_grammar_g-wo-kudasai_ctarget1.mp3"
+        },
+        {
+          "ja": "その袋を見せてください。",
+          "kana": "そのふくろをみせてください。",
+          "ruby": "その袋《ふくろ》を見《み》せてください。",
+          "zh": "請讓我看一下那個袋子。",
+          "audioPath": "data/audio/2027-01-04/beg_grammar_g-wo-kudasai_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "その大きい福袋をください。",
+        "kana": "そのおおきいふくぶくろをください。",
+        "ruby": "その大《おお》きい福袋《ふくぶくろ》をください。",
+        "zh": "請給我那個大福袋。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-fukubukuro"
+        ],
+        "grammarIds": [
+          "g-kono-sono-ano",
+          "g-wo-kudasai"
+        ],
+        "audioPath": "data/audio/2027-01-04/beg_example_E03.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "そのお茶はいくらですか。このお茶をください。",
+        "kana": "そのおちゃはいくらですか。このおちゃをください。",
+        "ruby": "そのお茶《ちゃ》はいくらですか。このお茶《ちゃ》をください。",
+        "zh": "請問那款茶多少錢？請給我這款茶。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-ikura"
+        ],
+        "grammarIds": [
+          "g-kono-sono-ano",
+          "g-ikura-desu-ka",
+          "g-wo-kudasai"
+        ],
+        "audioPath": "data/audio/2027-01-04/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-dochira-ga",
+    "pattern": "～と～とどちらが～ですか",
+    "tier": "core",
+    "level": "N5",
+    "connection": "名詞 A＋と＋名詞 B＋と＋どちらが＋形容詞／動詞＋ですか",
+    "meaning": "A 和 B，哪一個比較……？",
+    "nuance": "用來詢問兩個事物當中「哪一個比較……」。口語中第二個「と」常可省略，在商店向店員比較兩款商品時非常實用。",
+    "patternAudioPath": "data/audio/2027-01-04/grammar_g-dochira-ga_pattern.mp3",
+    "demoJa": "Ａの福袋とＢの福袋と、どちらがお得ですか。",
+    "demoKana": "えーのふくぶくろとびーのふくぶくろと、どちらがおとくですか。",
+    "demoRuby": "Ａの福袋《ふくぶくろ》とＢの福袋《ふくぶくろ》と、どちらがお得《とく》ですか。",
+    "demoZh": "A 福袋和 B 福袋，哪一個比較實惠呢？",
+    "demoAudioPath": "data/audio/2027-01-04/grammar_g-dochira-ga_demo.mp3",
+    "contrast": {
+      "target": "～の中でどれがいちばん～ですか",
+      "difference": "「～と～とどちらが～ですか」專用於「兩者」之間的比較；當比較對象有「三個以上」時，則須改用「～の中でどれ（／何）がいちばん～ですか」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "コーヒーと紅茶と、どちらが好きですか。",
+          "kana": "こーひーとこうちゃと、どちらがすきですか。",
+          "ruby": "コーヒーと紅茶《こうちゃ》と、どちらが好《す》きですか。",
+          "zh": "咖啡和紅茶，你比較喜歡哪一種？",
+          "audioPath": "data/audio/2027-01-04/grammar_g-dochira-ga_cmain1.mp3"
+        },
+        {
+          "ja": "バスと電車と、どちらが速いですか。",
+          "kana": "ばすとでんしゃと、どちらがはやいですか。",
+          "ruby": "バスと電車《でんしゃ》と、どちらが速《はや》いですか。",
+          "zh": "公車和電車，哪一個比較快？",
+          "audioPath": "data/audio/2027-01-04/grammar_g-dochira-ga_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "この三つの福袋の中で、どれがいちばん人気ですか。",
+          "kana": "このみっつのふくぶくろのなかで、どれがいちばんにんきですか。",
+          "ruby": "この三《みっ》つの福袋《ふくぶくろ》の中《なか》で、どれがいちばん人気《にんき》ですか。",
+          "zh": "這三個福袋當中，哪一個最受歡迎？",
+          "audioPath": "data/audio/2027-01-04/grammar_g-dochira-ga_ctarget1.mp3"
+        },
+        {
+          "ja": "果物の中で、どれがいちばん甘いですか。",
+          "kana": "くだもののなかで、どれがいちばんあまいですか。",
+          "ruby": "果物《くだもの》の中《なか》で、どれがいちばん甘《あま》いですか。",
+          "zh": "水果當中，哪一種最甜？",
+          "audioPath": "data/audio/2027-01-04/grammar_g-dochira-ga_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03"
+    ],
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "お菓子の福袋とレトルト食品の福袋と、どちらがお得ですか。",
+        "kana": "おかしのふくぶくろとれとるとしょくひんのふくぶくろと、どちらがおとくですか。",
+        "ruby": "お菓子《かし》の福袋《ふくぶくろ》とレトルト食品《しょくひん》の福袋《ふくぶくろ》と、どちらがお得《とく》ですか。",
+        "zh": "點心福袋和調理包福袋，哪一種比較實惠呢？",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-fukubukuro",
+          "v-otoku"
+        ],
+        "grammarIds": [
+          "g-dochira-ga"
+        ],
+        "audioPath": "data/audio/2027-01-04/example_E03.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-koto-ni-suru",
+    "pattern": "～ことにする",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞辭書形／ない形＋ことにする（ことにします／ことにしました）",
+    "meaning": "決定（做／不做）……",
+    "nuance": "表達經過思考後，由自己主動做出的決定。點餐或購物時常用「～ことにします」表示當場決定，過去已經決定好的事則常用「～ことにしました」。",
+    "patternAudioPath": "data/audio/2027-01-04/grammar_g-koto-ni-suru_pattern.mp3",
+    "demoJa": "今年は食品の福袋を買うことにしました。",
+    "demoKana": "ことしはしょくひんのふくぶくろをかうことにしました。",
+    "demoRuby": "今年《ことし》は食品《しょくひん》の福袋《ふくぶくろ》を買《か》うことにしました。",
+    "demoZh": "今年我決定買食品福袋。",
+    "demoAudioPath": "data/audio/2027-01-04/grammar_g-koto-ni-suru_demo.mp3",
+    "contrast": {
+      "target": "～ことになる",
+      "difference": "「～ことにする」表示說話者「自己主動決定」某件事；而「～ことになる」則表示由公司、學校或客觀狀況等「外部因素決定」的結果。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "健康のために、毎日歩くことにしました。",
+          "kana": "けんこうのために、まいにちあるくことにしました。",
+          "ruby": "健康《けんこう》のために、毎日《まいにち》歩《ある》くことにしました。",
+          "zh": "為了健康，我決定每天走路。",
+          "audioPath": "data/audio/2027-01-04/grammar_g-koto-ni-suru_cmain1.mp3"
+        },
+        {
+          "ja": "高いので、今回は買わないことにします。",
+          "kana": "たかいので、こんかいはかわないことにします。",
+          "ruby": "高《たか》いので、今回《こんかい》は買《か》わないことにします。",
+          "zh": "因為太貴了，這次決定不買了。",
+          "audioPath": "data/audio/2027-01-04/grammar_g-koto-ni-suru_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "来週、東京へ出張することになりました。",
+          "kana": "らいしゅう、とうきょうへしゅっちょうすることになりました。",
+          "ruby": "来週《らいしゅう》、東京《とうきょう》へ出張《しゅっちょう》することになりました。",
+          "zh": "下週確定要去東京出差了。",
+          "audioPath": "data/audio/2027-01-04/grammar_g-koto-ni-suru_ctarget1.mp3"
+        },
+        {
+          "ja": "この店は来月から日曜日も開くことになりました。",
+          "kana": "このみせはらいげつからにちようびもあくことになりました。",
+          "ruby": "この店《みせ》は来月《らいげつ》から日曜日《にちようび》も開《あ》くことになりました。",
+          "zh": "這家店確定從下個月起星期天也營業。",
+          "audioPath": "data/audio/2027-01-04/grammar_g-koto-ni-suru_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "中身が分かる食品の福袋を選ぶことにしました。",
+        "kana": "なかみがわかるしょくひんのふくぶくろをえらぶことにしました。",
+        "ruby": "中身《なかみ》が分《わ》かる食品《しょくひん》の福袋《ふくぶくろ》を選《えら》ぶことにしました。",
+        "zh": "我決定挑選看得到內容物的食品福袋。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-nakami",
+          "v-fukubukuro"
+        ],
+        "grammarIds": [
+          "g-koto-ni-suru"
+        ],
+        "audioPath": "data/audio/2027-01-04/example_E04.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "すぐ売り切れるので、来年はこの商品の数を増やすことにしました。",
+        "kana": "すぐうりきれるので、らいねんはこのしょうひんのかずをふやすことにしました。",
+        "ruby": "すぐ売《う》り切《き》れるので、来年《らいねん》はこの商品《しょうひん》の数《かず》を増《ふ》やすことにしました。",
+        "zh": "因為很快就會賣完，我們決定明年增加這款商品的數量。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-urikireru",
+          "v-fuyasu"
+        ],
+        "grammarIds": [
+          "g-koto-ni-suru"
+        ],
+        "audioPath": "data/audio/2027-01-04/example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-you-da",
+    "pattern": "～ようです",
+    "tier": "support",
+    "level": "N4",
+    "connection": "動詞・い形容詞普通形／な形容詞＋な／名詞＋の＋ようです",
+    "meaning": "好像……；似乎……",
+    "nuance": "根據現場看到、聽到或感受到的線索，委婉表達「好像……、似乎……」的推測。店員介紹商品或說明賣場狀況時，也常藉此讓語氣更柔和。",
+    "patternAudioPath": "data/audio/2027-01-04/grammar_g-you-da_pattern.mp3",
+    "demoJa": "この売り場はとてもにぎやかなようです。",
+    "demoKana": "このうりばはとてもにぎやかなようです。",
+    "demoRuby": "この売《う》り場《ば》はとてもにぎやかなようです。",
+    "demoZh": "這個賣場似乎非常熱鬧。",
+    "demoAudioPath": "data/audio/2027-01-04/grammar_g-you-da_demo.mp3",
+    "contrast": {
+      "target": "～そうです（傳聞）",
+      "difference": "「～ようです」是根據說話者親眼觀察或現場狀況所做出的推測（好像……）；而「～そうです（傳聞）」則是轉述從新聞、別人或天氣預報聽來的資訊（聽說……）。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "外は雨が降っているようです。",
+          "kana": "そとはあめがふっているようです。",
+          "ruby": "外《そと》は雨《あめ》が降《ふ》っているようです。",
+          "zh": "外面好像正在下雨。",
+          "audioPath": "data/audio/2027-01-04/grammar_g-you-da_cmain1.mp3"
+        },
+        {
+          "ja": "この箱の中は軽いようです。",
+          "kana": "このはこのなかはかるいようです。",
+          "ruby": "この箱《はこ》の中《なか》は軽《かる》いようです。",
+          "zh": "這個箱子裡面好像很輕。",
+          "audioPath": "data/audio/2027-01-04/grammar_g-you-da_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "天気予報によると、明日は寒いそうです。",
+          "kana": "てんきよほうによると、あしたはさむいそうです。",
+          "ruby": "天気予報《てんきよほう》によると、明日《あした》は寒《さむ》いそうです。",
+          "zh": "根據氣象預報，明天聽說會很冷。",
+          "audioPath": "data/audio/2027-01-04/grammar_g-you-da_ctarget1.mp3"
+        },
+        {
+          "ja": "あのデパートの福袋は毎年人気だそうです。",
+          "kana": "あのでぱーとのふくぶくろはまいとしにんきだそうです。",
+          "ruby": "あのデパートの福袋《ふくぶくろ》は毎年《まいとし》人気《にんき》だそうです。",
+          "zh": "聽說那家百貨公司的福袋每年都很受歡迎。",
+          "audioPath": "data/audio/2027-01-04/grammar_g-you-da_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E06",
+      "E07"
+    ],
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E06",
+        "ja": "人気の福袋は、午前中に売り切れたようです。",
+        "kana": "にんきのふくぶくろは、ごぜんちゅうにうりきれたようです。",
+        "ruby": "人気《にんき》の福袋《ふくぶくろ》は、午前中《ごぜんちゅう》に売《う》り切《き》れたようです。",
+        "zh": "人氣福袋似乎在上午就已經賣完了。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-fukubukuro",
+          "v-urikireru"
+        ],
+        "grammarIds": [
+          "g-you-da"
+        ],
+        "audioPath": "data/audio/2027-01-04/example_E06.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "パン売り場の福袋は、値段がとてもお得なようです。",
+        "kana": "ぱんうりばのふくぶくろは、ねだんがとてもおとくなようです。",
+        "ruby": "パン売《う》り場《ば》の福袋《ふくぶくろ》は、値段《ねだん》がとてもお得《とく》なようです。",
+        "zh": "麵包專櫃的福袋價格好像非常實惠。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-uriba",
+          "v-fukubukuro",
+          "v-otoku"
+        ],
+        "grammarIds": [
+          "g-you-da"
+        ],
+        "audioPath": "data/audio/2027-01-04/example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-seide",
+    "pattern": "～せいで",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞普通形・い形容詞＋せいで／な形容詞＋なせいで／名詞＋のせいで",
+    "meaning": "因為……（導致負面結果）；都怪……",
+    "nuance": "表示造成負面或不理想結果的原因，相當於中文的「因為……」「都怪……」。後項多為困擾、損失或遺憾的情況，句尾常搭配「～てしまった」或表示負擔增加的敘述。",
+    "patternAudioPath": "data/audio/2027-01-04/adv_grammar_g-seide_pattern.mp3",
+    "demoJa": "長引く値上がりのせいで、外食を控える家庭が増えている。",
+    "demoKana": "ながびくねあがりのせいで、がいしょくをひかえるかていがふえている。",
+    "demoRuby": "長引《ながび》く値上《ねあ》がりのせいで、外食《がいしょく》を控《ひか》える家庭《かてい》が増《ふ》えている。",
+    "demoZh": "因為物價漲勢遲遲未歇，減少外食的家庭越來越多了。",
+    "demoAudioPath": "data/audio/2027-01-04/adv_grammar_g-seide_demo.mp3",
+    "contrast": {
+      "target": "～おかげで",
+      "difference": "「～せいで」用於說明導致不良或遺憾結果的原因，帶有責怪或無奈語氣；相對地，「～おかげで」則用於正面、令人感謝的結果，表示「多虧了……」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "大雪のせいで、デパートの開店時間が一時間遅れた。",
+          "kana": "おおゆきのせいで、デパートのかいてんじかんがいちじかんおくれた。",
+          "ruby": "大雪《おおゆき》のせいで、デパートの開店時間《かいてんじかん》が一時間《いちじかん》遅《おく》れた。",
+          "zh": "因為大雪的緣故，百貨公司的開店時間延後了一個小時。",
+          "audioPath": "data/audio/2027-01-04/adv_grammar_g-seide_cmain1.mp3"
+        },
+        {
+          "ja": "夜更かしをしたせいで、元日の初売りに寝坊してしまった。",
+          "kana": "よふかしをしたせいで、がんじつのはつうりにねぼうしてしまった。",
+          "ruby": "夜更《よふ》かしをしたせいで、元日《がんじつ》の初売《はつう》りに寝坊《ねぼう》してしまった。",
+          "zh": "都怪自己熬夜，結果元旦的新年初賣睡過頭了。",
+          "audioPath": "data/audio/2027-01-04/adv_grammar_g-seide_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "事前に予約したおかげで、並ばずに目当ての福袋を受け取れた。",
+          "kana": "じぜんによやくしたおかげで、ならばずにめあてのふくぶくろをうけとれた。",
+          "ruby": "事前《じぜん》に予約《よやく》したおかげで、並《なら》ばずに目当《めあ》ての福袋《ふくぶくろ》を受《う》け取《と》れた。",
+          "zh": "多虧事先預約，不用排隊就領到了想要的福袋。",
+          "audioPath": "data/audio/2027-01-04/adv_grammar_g-seide_ctarget1.mp3"
+        },
+        {
+          "ja": "店員さんの親切な案内のおかげで、予算に合うセットが見つかった。",
+          "kana": "てんいんさんのしんせつなあんないのおかげで、よさんにあうセットがみつかった。",
+          "ruby": "店員《てんいん》さんの親切《しんせつ》な案内《あんない》のおかげで、予算《よさん》に合《あ》うセットが見《み》つかった。",
+          "zh": "多虧店員親切的介紹，讓我找到了符合預算的組合。",
+          "audioPath": "data/audio/2027-01-04/adv_grammar_g-seide_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "最近の急な値上がりのせいで、いつもの買い物でも価格をしっかり見るようになった。",
+        "kana": "さいきんのきゅうなねあがりのせいで、いつものかいものでもかかくをしっかりみるようになった。",
+        "ruby": "最近《さいきん》の急《きゅう》な値上《ねあ》がりのせいで、いつもの買《か》い物《もの》でも価格《かかく》をしっかり見《み》るようになった。",
+        "zh": "因為最近物價急遽上漲，就連平常採買時，我也開始仔細留意價格了。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-neagari"
+        ],
+        "grammarIds": [
+          "g-seide"
+        ],
+        "audioPath": "data/audio/2027-01-04/adv_example_E02.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "目当ての福袋が午前中に売り切れてしまったせいで、午後に来た客は別の店を回るしかなかった。",
+        "kana": "めあてのふくぶくろがごぜんちゅうにうりきれてしまったせいで、ごごにきたきゃくはべつのみせをまわるしかなかった。",
+        "ruby": "目当《めあ》ての福袋《ふくぶくろ》が午前中《ごぜんちゅう》に売《う》り切《き》れてしまったせいで、午後《ごご》に来《き》た客《きゃく》は別《べつ》の店《みせ》を回《まわ》るしかなかった。",
+        "zh": "因為鎖定的福袋在上午就售罄了，下午才來的顧客只好轉往其他店家逛逛。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-fukubukuro",
+          "v-urikireru"
+        ],
+        "grammarIds": [
+          "g-seide"
+        ],
+        "audioPath": "data/audio/2027-01-04/adv_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-kotokara",
+    "pattern": "～ことから",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞普通形・い形容詞＋ことから／な形容詞＋な・である＋ことから／名詞＋である＋ことから",
+    "meaning": "因為……；從……這一點來看",
+    "nuance": "用來提出客觀事實作為原因、理由或判斷根據，常見於新聞報導與文章說明中。前項陳述觀察到的現象或背景，後項則帶出由此產生的趨勢、結果或推論。",
+    "patternAudioPath": "data/audio/2027-01-04/adv_grammar_g-kotokara_pattern.mp3",
+    "demoJa": "毎日の食費を抑えたいという声が多いことから、デパートは食品福袋を充実させている。",
+    "demoKana": "まいにちのしょくひをおさえたいというこえがおおいことから、デパートはしょくひんふくぶくろをじゅうじつさせている。",
+    "demoRuby": "毎日《まいにち》の食費《しょくひ》を抑《おさ》えたいという声《こえ》が多《おお》いことから、デパートは食品《しょくひん》福袋《ふくぶくろ》を充実《じゅうじつ》させている。",
+    "demoZh": "由於希望能壓低日常伙食費的呼聲很高，百貨公司正積極充實食品福袋的陣容。",
+    "demoAudioPath": "data/audio/2027-01-04/adv_grammar_g-kotokara_demo.mp3",
+    "contrast": {
+      "target": "～ので",
+      "difference": "「～ことから」偏書面與新聞報導語氣，常用於客觀說明社會趨勢的原因、命名由來或推論依據，後項不接請求或命令；「～ので」則是口語與書面皆通用的柔和因果句型，後項可接意志、勸誘或請求。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "保存がきくことから、レトルト食品や缶詰の福袋が支持されている。",
+          "kana": "ほぞんがきくことから、レトルトしょくひんやかんづめのふくぶくろがしじされている。",
+          "ruby": "保存《ほぞん》がきくことから、レトルト食品《しょくひん》や缶詰《かんづめ》の福袋《ふくぶくろ》が支持《しじ》されている。",
+          "zh": "由於便於保存，調理包與罐頭福袋深受消費者青睞。",
+          "audioPath": "data/audio/2027-01-04/adv_grammar_g-kotokara_cmain1.mp3"
+        },
+        {
+          "ja": "朝早くから長い列ができていたことから、この店の人気の高さがうかがえる。",
+          "kana": "あさはやくからながいれつができていたことから、このみせのにんきのたかさがうかがえる。",
+          "ruby": "朝早《あさはや》くから長《なが》い列《れつ》ができていたことから、この店《みせ》の人気《にんき》の高《たか》さがうかがえる。",
+          "zh": "從一大早就排起長長人龍來看，足見這間店的高人氣。",
+          "audioPath": "data/audio/2027-01-04/adv_grammar_g-kotokara_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "今日は寒いので、温かい飲み物を買ってから帰ろう。",
+          "kana": "きょうはさむいので、あたたかいのみものをかってからかえろう。",
+          "ruby": "今日《きょう》は寒《さむ》いので、温《あたた》かい飲《の》み物《もの》を買《か》ってから帰《かえ》ろう。",
+          "zh": "今天很冷，買杯熱飲再回家吧。",
+          "audioPath": "data/audio/2027-01-04/adv_grammar_g-kotokara_ctarget1.mp3"
+        },
+        {
+          "ja": "売り場がとても混んでいるので、少し時間をずらして行きます。",
+          "kana": "うりばがとてもこんでいるので、すこしじかんをずらしていきます。",
+          "ruby": "売《う》り場《ば》がとても混《こ》んでいるので、少《すこ》し時間《じかん》をずらして行《い》きます。",
+          "zh": "因為賣場非常擁擠，我稍微錯開時間再過去。",
+          "audioPath": "data/audio/2027-01-04/adv_grammar_g-kotokara_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "中身を事前に確認できることから、最近は実用的な食品福袋を選ぶ消費者が多い。",
+        "kana": "なかみをじぜんにかくにんできることから、さいきんはじつようてきなしょくひんふくぶくろをえらぶしょうひしゃがおおい。",
+        "ruby": "中身《なかみ》を事前《じぜん》に確認《かくにん》できることから、最近《さいきん》は実用的《じつようてき》な食品《しょくひん》福袋《ふくぶくろ》を選《えら》ぶ消費者《しょうひしゃ》が多《おお》い。",
+        "zh": "由於可以事先確認內容物，最近選擇實用型食品福袋的消費者相當多。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-nakami",
+          "v-fukubukuro"
+        ],
+        "grammarIds": [
+          "g-kotokara"
+        ],
+        "audioPath": "data/audio/2027-01-04/adv_example_E03.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "生活費の値上がりが続いていることから、見た目よりも実用性を重視する人が増えている。",
+        "kana": "せいかつひのねあがりがつづいていることから、みためよりもじつようせいをじゅうしするひとがふえている。",
+        "ruby": "生活費《せいかつひ》の値上《ねあ》がりが続《つづ》いていることから、見《み》た目《め》よりも実用性《じつようせい》を重視《じゅうし》する人《ひと》が増《ふ》えている。",
+        "zh": "由於生活費持續上漲，比起外觀，更重視實用性的人越來越多了。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-neagari",
+          "v-juushisuru"
+        ],
+        "grammarIds": [
+          "g-kotokara"
+        ],
+        "audioPath": "data/audio/2027-01-04/adv_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-hodo",
+    "pattern": "～ほど",
+    "tier": "support",
+    "level": "N3",
+    "connection": "動詞辭書形・ない形・た形＋ほど／い形容詞＋ほど／な形容詞＋なほど／名詞＋ほど",
+    "meaning": "達到……的程度；……到甚至……",
+    "nuance": "藉由舉出具體的現象或例子，來形容後項狀態的程度之高，相當於中文的「……到甚至……的程度」。常用於強調人氣極高、規模龐大或感受非常強烈。",
+    "patternAudioPath": "data/audio/2027-01-04/adv_grammar_g-hodo_pattern.mp3",
+    "demoJa": "この店の食品福袋は、毎年すぐに売り切れるほど評判がいい。",
+    "demoKana": "このみせのしょくひんふくぶくろは、まいとしすぐにうりきれるほどひょうばんがいい。",
+    "demoRuby": "この店《みせ》の食品《しょくひん》福袋《ふくぶくろ》は、毎年《まいとし》すぐに売《う》り切《き》れるほど評判《ひょうばん》がいい。",
+    "demoZh": "這間店的食品福袋口碑好到每年都立刻銷售一空。",
+    "demoAudioPath": "data/audio/2027-01-04/adv_grammar_g-hodo_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "dates": [
+      "2027-01-04"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "life",
+    "categoryName": "生活消費",
+    "categorySeal": "暮",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "元日の初売りでは、人気の食品福袋を求めて長い列ができるほどにぎわっていた。",
+        "kana": "がんじつのはつうりでは、にんきのしょくひんふくぶくろをもとめてながいれつができるほどにぎわっていた。",
+        "ruby": "元日《がんじつ》の初売《はつう》りでは、人気《にんき》の食品《しょくひん》福袋《ふくぶくろ》を求《もと》めて長《なが》い列《れつ》ができるほどにぎわっていた。",
+        "zh": "元旦的新年初賣熱鬧非凡，為了搶購人氣食品福袋，現場甚至排起了長長的人龍。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-hatsuuri",
+          "v-fukubukuro"
+        ],
+        "grammarIds": [
+          "g-hodo"
+        ],
+        "audioPath": "data/audio/2027-01-04/adv_example_E01.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "有名な菓子店の詰め合わせは、開店から三十分で売り切れるほど人気が高い。",
+        "kana": "ゆうめいなかしてんのつめあわせは、かいてんからさんじゅっぷんでうりきれるほどにんきがたかい。",
+        "ruby": "有名《ゆうめい》な菓子店《かしてん》の詰《つ》め合《あ》わせは、開店《かいてん》から三十分《さんじゅっぷん》で売《う》り切《き》れるほど人気《にんき》が高《たか》い。",
+        "zh": "知名甜點店的綜合禮盒人氣高到開店三十分鐘就銷售一空。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-urikireru"
+        ],
+        "grammarIds": [
+          "g-hodo"
+        ],
+        "audioPath": "data/audio/2027-01-04/adv_example_E05.mp3"
+      }
+    ]
   }
 ];
