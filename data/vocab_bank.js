@@ -16021,5 +16021,988 @@ window.JP_V3_VOCAB = [
       ],
       "audioPath": "data/audio/2027-01-04/adv_example_E07.mp3"
     }
+  },
+  {
+    "id": "v-aisatsu-suru",
+    "word": "挨拶する",
+    "reading": "あいさつする",
+    "ruby": "挨拶《あいさつ》する",
+    "pos": "動詞（サ變）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "打招呼、問候",
+    "nuance": "常搭配助詞「に」表示向某人打招呼，如「みんなに挨拶します」。",
+    "exampleIds": [
+      "E01"
+    ],
+    "audioPath": "data/audio/2027-01-05/beg_vocab_v-aisatsu-suru.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "朝、会社でみんなに挨拶します。",
+      "kana": "あさ、かいしゃでみんなにあいさつします。",
+      "ruby": "朝《あさ》、会社《かいしゃ》でみんなに挨拶《あいさつ》します。",
+      "zh": "早上在公司跟大家打招呼。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-aisatsu-suru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-05/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-ohayou-gozaimasu",
+    "word": "おはようございます",
+    "reading": "おはようございます",
+    "ruby": "おはようございます",
+    "pos": "慣用問候語",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "早安（禮貌說法）",
+    "nuance": "在公司對主管與同事早上打招呼的標準用語；即使關係親近，職場中仍多加上「ございます」。",
+    "exampleIds": [
+      "E02"
+    ],
+    "audioPath": "data/audio/2027-01-05/beg_vocab_v-ohayou-gozaimasu.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "九時に会社へ来ます。おはようございます。",
+      "kana": "くじにかいしゃへきます。おはようございます。",
+      "ruby": "九時《くじ》に会社《かいしゃ》へ来《き》ます。おはようございます。",
+      "zh": "九點到公司。早安。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-ohayou-gozaimasu"
+      ],
+      "grammarIds": [
+        "g-jikan-ni"
+      ],
+      "audioPath": "data/audio/2027-01-05/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-otsukaresamadesu",
+    "word": "お疲れ様です",
+    "reading": "おつかれさまです",
+    "ruby": "お疲《つか》れ様《さま》です",
+    "pos": "慣用問候語",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "辛苦了",
+    "nuance": "上班期間遇見同事常用「お疲れ様です」；下班道別或目送同事離開時則多用過去式「お疲れ様でした」。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-05/beg_vocab_v-otsukaresamadesu.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "部屋に健太さんがいます。「お疲れ様です」と言います。",
+      "kana": "へやにけんたさんがいます。「おつかれさまです」といいます。",
+      "ruby": "部屋《へや》に健太《けんた》さんがいます。「お疲《つか》れ様《さま》です」と言《い》います。",
+      "zh": "健太在房間裡，我跟他說聲「辛苦了」。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-otsukaresamadesu"
+      ],
+      "grammarIds": [
+        "g-ga-imasu"
+      ],
+      "audioPath": "data/audio/2027-01-05/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-osaki-ni-shitsureishimasu",
+    "word": "お先に失礼します",
+    "reading": "おさきにしつれいします",
+    "ruby": "お先《さき》に失礼《しつれい》します",
+    "pos": "慣用問候語",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "我先告辭了",
+    "nuance": "當辦公室裡還有其他人仍在工作、自己準備先下班離開時必說的禮貌用語。",
+    "exampleIds": [
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-05/beg_vocab_v-osaki-ni-shitsureishimasu.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E07",
+      "ja": "席にまだ人がいますから、帰るときに「お先に失礼します」と言います。",
+      "kana": "せきにまだひとがいますから、かえるときに「おさきにしつれいします」といいます。",
+      "ruby": "席《せき》にまだ人《ひと》がいますから、帰《かえ》るときに「お先《さき》に失礼《しつれい》します」と言《い》います。",
+      "zh": "因為座位上還有人，所以回家時會說「我先告辭了」。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-osaki-ni-shitsureishimasu",
+        "v-kaeru"
+      ],
+      "grammarIds": [
+        "g-ga-imasu"
+      ],
+      "audioPath": "data/audio/2027-01-05/beg_example_E07.mp3"
+    }
+  },
+  {
+    "id": "v-hiruyasumi",
+    "word": "昼休み",
+    "reading": "ひるやすみ",
+    "ruby": "昼休《ひるやす》み",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "午休、中午休息時間",
+    "nuance": "日本公司多半在十二點左右開始「昼休み」，約一小時。",
+    "exampleIds": [
+      "E04"
+    ],
+    "audioPath": "data/audio/2027-01-05/beg_vocab_v-hiruyasumi.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "十二時に昼休みが始まります。",
+      "kana": "じゅうにじにひるやすみがはじまります。",
+      "ruby": "十二時《じゅうにじ》に昼休《ひるやす》みが始《はじ》まります。",
+      "zh": "十二點開始午休。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-hiruyasumi"
+      ],
+      "grammarIds": [
+        "g-jikan-ni"
+      ],
+      "audioPath": "data/audio/2027-01-05/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-hirugohan",
+    "word": "昼ご飯",
+    "reading": "ひるごはん",
+    "ruby": "昼《ひる》ご飯《はん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "午餐、午飯",
+    "nuance": "日常會話最常使用的「午餐」說法，也可說「お昼ご飯」。",
+    "exampleIds": [
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-05/beg_vocab_v-hirugohan.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "昼ご飯はもう食べましたか。",
+      "kana": "ひるごはんはもうたべましたか。",
+      "ruby": "昼《ひる》ご飯《はん》はもう食《た》べましたか。",
+      "zh": "你已經吃過午餐了嗎？",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-hirugohan"
+      ],
+      "grammarIds": [
+        "g-mou-mashita"
+      ],
+      "audioPath": "data/audio/2027-01-05/beg_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-kaeru",
+    "word": "帰る",
+    "reading": "かえる",
+    "ruby": "帰《かえ》る",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "回家、回去",
+    "nuance": "五段動詞，ます形為「帰ります」。常搭配時間點「六時に帰ります」。",
+    "exampleIds": [
+      "E06",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-05/beg_vocab_v-kaeru.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "今日の仕事はもう終わりました。六時に帰ります。",
+      "kana": "きょうのしごとはもうおわりました。ろくじにかえります。",
+      "ruby": "今日《きょう》の仕事《しごと》はもう終《お》わりました。六時《ろくじ》に帰《かえ》ります。",
+      "zh": "今天的工作已經結束了，我六點回家。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-kaeru"
+      ],
+      "grammarIds": [
+        "g-mou-mashita",
+        "g-jikan-ni"
+      ],
+      "audioPath": "data/audio/2027-01-05/beg_example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-ashita",
+    "word": "あした",
+    "reading": "あした",
+    "ruby": "あした",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "明天",
+    "nuance": "漢字寫作「明日」，日常口語讀作「あした」。下班道別時常搭配「また」說「また明日」（明天見），親切又自然。",
+    "exampleIds": [
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-05/beg_vocab_v-ashita.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E08",
+      "ja": "お疲れ様でした。また明日会いましょう。",
+      "kana": "おつかれさまでした。またあしたあいましょう。",
+      "ruby": "お疲《つか》れ様《さま》でした。また明日《あした》会《あ》いましょう。",
+      "zh": "辛苦了，我們明天見吧。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-otsukaresamadesu",
+        "v-ashita"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-05/beg_example_E08.mp3"
+    }
+  },
+  {
+    "id": "v-hajimeru",
+    "word": "始める",
+    "reading": "はじめる",
+    "ruby": "始《はじ》める",
+    "pos": "動詞（一段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "開始（某事）",
+    "nuance": "他動詞，表示主動開始工作或會議，遠距上班開工報備時常說「これから仕事を始めます」。",
+    "exampleIds": [
+      "E01"
+    ],
+    "audioPath": "data/audio/2027-01-05/vocab_v-hajimeru.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "おはようございます。今日から家でテレワークを始めます。",
+      "kana": "おはようございます。きょうからいえでてれわーくをはじめます。",
+      "ruby": "おはようございます。今日《きょう》から家《いえ》でテレワークを始《はじ》めます。",
+      "zh": "早安！我從今天起開始在家遠距上班。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-telework",
+        "v-hajimeru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-05/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-maiku",
+    "word": "マイク",
+    "reading": "まいく",
+    "ruby": "マイク",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "麥克風",
+    "nuance": "來自英文 microphone，線上會議中常搭配「オンにする」（打開）或「オフにする」（靜音）。",
+    "exampleIds": [
+      "E05",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-05/vocab_v-maiku.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "マイクをオンにしたので、もう声が聞こえるはずです。",
+      "kana": "まいくをおんにしたので、もうこえがきこえるはずです。",
+      "ruby": "マイクをオンにしたので、もう声《こえ》が聞《き》こえるはずです。",
+      "zh": "我已經打開麥克風了，現在應該聽得到聲音了。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-maiku",
+        "v-kikoeru"
+      ],
+      "grammarIds": [
+        "g-hazu-da"
+      ],
+      "audioPath": "data/audio/2027-01-05/example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-chatto",
+    "word": "チャット",
+    "reading": "ちゃっと",
+    "ruby": "チャット",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "聊天室；即時訊息",
+    "nuance": "線上會議軟體或企業通訊工具中的文字訊息區，常用「チャットに送る」「チャットに貼る」分享連結。",
+    "exampleIds": [
+      "E06",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-05/vocab_v-chatto.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "会議のリンクは、さっきチャットに貼ったはずです。",
+      "kana": "かいぎのりんくは、さっきちゃっとにはったはずです。",
+      "ruby": "会議《かいぎ》のリンクは、さっきチャットに貼《は》ったはずです。",
+      "zh": "會議連結我剛才應該已經貼到聊天室了。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-chatto"
+      ],
+      "grammarIds": [
+        "g-hazu-da"
+      ],
+      "audioPath": "data/audio/2027-01-05/example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-telework",
+    "word": "テレワーク",
+    "reading": "てれわーく",
+    "ruby": "テレワーク",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "遠距上班；遠端辦公",
+    "nuance": "日本職場泛指不在公司辦公室、利用網路在家或外地工作的方式，也常與「在宅勤務」互換使用。",
+    "exampleIds": [
+      "E01",
+      "E02"
+    ],
+    "audioPath": "data/audio/2027-01-05/vocab_v-telework.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "おはようございます。今日から家でテレワークを始めます。",
+      "kana": "おはようございます。きょうからいえでてれわーくをはじめます。",
+      "ruby": "おはようございます。今日《きょう》から家《いえ》でテレワークを始《はじ》めます。",
+      "zh": "早安！我從今天起開始在家遠距上班。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-telework",
+        "v-hajimeru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-05/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-renraku-suru",
+    "word": "連絡する",
+    "reading": "れんらくする",
+    "ruby": "連絡《れんらく》する",
+    "pos": "動詞（する動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "聯絡；報備",
+    "nuance": "職場上上下線報備或告知進度時必用，對象可用助詞「に」標示，如「チームに連絡する」。",
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-05/vocab_v-renraku-suru.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "テレワークの予定について、毎朝チームに連絡します。",
+      "kana": "てれわーくのよていについて、まいあさちーむにれんらくします。",
+      "ruby": "テレワークの予定《よてい》について、毎朝《まいあさ》チームに連絡《れんらく》します。",
+      "zh": "我每天早上都會跟團隊回報遠距上班的工作安排。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-telework",
+        "v-renraku-suru"
+      ],
+      "grammarIds": [
+        "g-ni-tsuite"
+      ],
+      "audioPath": "data/audio/2027-01-05/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-gamen",
+    "word": "画面",
+    "reading": "がめん",
+    "ruby": "画面《がめん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "畫面；螢幕",
+    "nuance": "指電腦或手機顯示的畫面，線上簡報時常用「画面が見えますか」（看得到畫面嗎）向對方確認。",
+    "exampleIds": [
+      "E03",
+      "E04"
+    ],
+    "audioPath": "data/audio/2027-01-05/vocab_v-gamen.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "これから資料の画面を共有するところです。",
+      "kana": "これからしりょうのがめんをきょうゆうするところです。",
+      "ruby": "これから資料《しりょう》の画面《がめん》を共有《きょうゆう》するところです。",
+      "zh": "我現在正要分享資料畫面。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-gamen",
+        "v-kyouyuu-suru"
+      ],
+      "grammarIds": [
+        "g-tokoro-da"
+      ],
+      "audioPath": "data/audio/2027-01-05/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-kyouyuu-suru",
+    "word": "共有する",
+    "reading": "きょうゆうする",
+    "ruby": "共有《きょうゆう》する",
+    "pos": "動詞（する動詞）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "共享；分享",
+    "nuance": "線上會議高頻詞，除了「画面を共有する」（共享畫面），也常用於「情報を共有する」（分享資訊）。",
+    "exampleIds": [
+      "E03",
+      "E04"
+    ],
+    "audioPath": "data/audio/2027-01-05/vocab_v-kyouyuu-suru.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "これから資料の画面を共有するところです。",
+      "kana": "これからしりょうのがめんをきょうゆうするところです。",
+      "ruby": "これから資料《しりょう》の画面《がめん》を共有《きょうゆう》するところです。",
+      "zh": "我現在正要分享資料畫面。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-gamen",
+        "v-kyouyuu-suru"
+      ],
+      "grammarIds": [
+        "g-tokoro-da"
+      ],
+      "audioPath": "data/audio/2027-01-05/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-kikoeru",
+    "word": "聞こえる",
+    "reading": "きこえる",
+    "ruby": "聞《き》こえる",
+    "pos": "動詞（一段）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "聽得見；傳來聲音",
+    "nuance": "自動詞，表示聲音自然傳入耳中，會議開場或斷訊時常問「私の声は聞こえますか」（聽得到我的聲音嗎）。",
+    "exampleIds": [
+      "E05",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-05/vocab_v-kikoeru.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "マイクをオンにしたので、もう声が聞こえるはずです。",
+      "kana": "まいくをおんにしたので、もうこえがきこえるはずです。",
+      "ruby": "マイクをオンにしたので、もう声《こえ》が聞《き》こえるはずです。",
+      "zh": "我已經打開麥克風了，現在應該聽得到聲音了。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-maiku",
+        "v-kikoeru"
+      ],
+      "grammarIds": [
+        "g-hazu-da"
+      ],
+      "audioPath": "data/audio/2027-01-05/example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-kotowaru",
+    "word": "断る",
+    "reading": "ことわる",
+    "ruby": "断《ことわ》る",
+    "pos": "五段他動詞",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "拒絕、婉拒",
+    "nuance": "指拒絕他人的請求、邀約或提案。商務場合為避免生硬，常搭配緩衝語使用，如「丁寧に断る」「角を立てずに断る」。",
+    "exampleIds": [
+      "E01",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-05/adv_vocab_v-kotowaru.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "今週はスケジュールが詰まっているため、急な依頼は丁寧に断るしかない。",
+      "kana": "こんしゅうはスケジュールがつまっているため、きゅうないらいはていねいにことわるしかない。",
+      "ruby": "今週《こんしゅう》はスケジュールが詰《つ》まっているため、急《きゅう》な依頼《いらい》は丁寧《ていねい》に断《ことわ》るしかない。",
+      "zh": "因為這週排程已經滿檔，面對臨時委託也只能禮貌婉拒了。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-sukejuru",
+        "v-kotowaru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-05/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-nouki",
+    "word": "納期",
+    "reading": "のうき",
+    "ruby": "納期《のうき》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "交期、交貨期限",
+    "nuance": "指商品、專案或資料約定交付的最後期限，是日本職場專案管理的高頻詞彙，常用於「納期を守る」「納期を延ばす」。",
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-05/adv_vocab_v-nouki.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "新しい納期に関して、取引先と早めに交渉を始めたほうがいい。",
+      "kana": "あたらしいのうきにかんして、とりひきさきとはやめにこうしょうをはじめたほうがいい。",
+      "ruby": "新《あたら》しい納期《のうき》に関《かん》して、取引先《とりひきさき》と早《はや》めに交渉《こうしょう》を始《はじ》めたほうがいい。",
+      "zh": "關於新的交期，最好盡早與合作廠商展開協商。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-nouki",
+        "v-koushou"
+      ],
+      "grammarIds": [
+        "g-ni-kanshite"
+      ],
+      "audioPath": "data/audio/2027-01-05/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-kyoushuku",
+    "word": "恐縮",
+    "reading": "きょうしゅく",
+    "ruby": "恐縮《きょうしゅく》",
+    "pos": "名詞・する動詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "過意不去、不好意思（商務謙遜用語）",
+    "nuance": "商務場合極具代表性的緩衝語（クッション言葉），用於拒絕、請求或致謝前表達謙遜與體諒，如「大変恐縮ですが」「恐縮しております」。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-05/adv_vocab_v-kyoushuku.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "大変恐縮ですが、品質を落としてまで急いで対応するわけにはいきません。",
+      "kana": "たいへんきょうしゅくですが、ひんしつをおとしてまでいそいでたいおうするわけにはいきません。",
+      "ruby": "大変《たいへん》恐縮《きょうしゅく》ですが、品質《ひんしつ》を落《お》としてまで急《いそ》いで対応《たいおう》するわけにはいきません。",
+      "zh": "非常不好意思，我們無法為了趕工而犧牲品質來處理。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-kyoushuku",
+        "v-taiousuru"
+      ],
+      "grammarIds": [
+        "g-wake-ni-wa-ikanai"
+      ],
+      "audioPath": "data/audio/2027-01-05/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-taiousuru",
+    "word": "対応する",
+    "reading": "たいおうする",
+    "ruby": "対応《たいおう》する",
+    "pos": "する動詞",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "因應、處理、配合辦理",
+    "nuance": "指針對客戶需求、突發狀況或業務變更做出具體處理，商務協商常見「対応可能です」「柔軟に対応する」。",
+    "exampleIds": [
+      "E03",
+      "E04"
+    ],
+    "audioPath": "data/audio/2027-01-05/adv_vocab_v-taiousuru.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "大変恐縮ですが、品質を落としてまで急いで対応するわけにはいきません。",
+      "kana": "たいへんきょうしゅくですが、ひんしつをおとしてまでいそいでたいおうするわけにはいきません。",
+      "ruby": "大変《たいへん》恐縮《きょうしゅく》ですが、品質《ひんしつ》を落《お》としてまで急《いそ》いで対応《たいおう》するわけにはいきません。",
+      "zh": "非常不好意思，我們無法為了趕工而犧牲品質來處理。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-kyoushuku",
+        "v-taiousuru"
+      ],
+      "grammarIds": [
+        "g-wake-ni-wa-ikanai"
+      ],
+      "audioPath": "data/audio/2027-01-05/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-shuuseisuru",
+    "word": "修正する",
+    "reading": "しゅうせいする",
+    "ruby": "修正《しゅうせい》する",
+    "pos": "する動詞",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "修改、修正",
+    "nuance": "較「直す」更正式，常用於企劃書、簡報、合約或計畫內容的調整與潤飾，如「資料を修正する」「方針を修正する」。",
+    "exampleIds": [
+      "E04",
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-05/adv_vocab_v-shuuseisuru.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "表現の一部を修正する程度であれば、今日の夕方までに対応できます。",
+      "kana": "ひょうげんのいちぶをしゅうせいするていどであれば、きょうのゆうがたまでにたいおうできます。",
+      "ruby": "表現《ひょうげん》の一部《いちぶ》を修正《しゅうせい》する程度《ていど》であれば、今日《きょう》の夕方《ゆうがた》までに対応《たいおう》できます。",
+      "zh": "如果只是修改部分措辭的程度，今天傍晚前就能配合處理。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-shuuseisuru",
+        "v-taiousuru"
+      ],
+      "grammarIds": [
+        "g-deareba"
+      ],
+      "audioPath": "data/audio/2027-01-05/adv_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-teian",
+    "word": "提案",
+    "reading": "ていあん",
+    "ruby": "提案《ていあん》",
+    "pos": "名詞・する動詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "提案、建議方案",
+    "nuance": "指向客戶或團隊主動提出具體構想或替代做法，如「代替案を提案する」「提案をまとめる」。",
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-05/adv_vocab_v-teian.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "無理のないスケジュールであれば、今回の提案も前向きに進められます。",
+      "kana": "むりのないスケジュールであれば、こんかいのていあんもまえむきにすすめられます。",
+      "ruby": "無理《むり》のないスケジュールであれば、今回《こんかい》の提案《ていあん》も前向《まえむ》きに進《すす》められます。",
+      "zh": "只要是合乎常理的排程，這次的提案也能積極推動下去。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-sukejuru",
+        "v-teian"
+      ],
+      "grammarIds": [
+        "g-deareba"
+      ],
+      "audioPath": "data/audio/2027-01-05/adv_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-koushou",
+    "word": "交渉",
+    "reading": "こうしょう",
+    "ruby": "交渉《こうしょう》",
+    "pos": "名詞・する動詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "協商、交涉、談判",
+    "nuance": "指雙方為了達成共識而就條件、價格或交期進行溝通協調，如「納期について交渉する」「交渉を進める」。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-05/adv_vocab_v-koushou.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "新しい納期に関して、取引先と早めに交渉を始めたほうがいい。",
+      "kana": "あたらしいのうきにかんして、とりひきさきとはやめにこうしょうをはじめたほうがいい。",
+      "ruby": "新《あたら》しい納期《のうき》に関《かん》して、取引先《とりひきさき》と早《はや》めに交渉《こうしょう》を始《はじ》めたほうがいい。",
+      "zh": "關於新的交期，最好盡早與合作廠商展開協商。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-nouki",
+        "v-koushou"
+      ],
+      "grammarIds": [
+        "g-ni-kanshite"
+      ],
+      "audioPath": "data/audio/2027-01-05/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-sukejuru",
+    "word": "スケジュール",
+    "reading": "すけじゅーる",
+    "ruby": "スケジュール",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "行程、排程、時程表",
+    "nuance": "外來語，廣泛用於職場專案排程與個人行程管理，常見搭配有「スケジュールが詰まっている」「スケジュールを組む」。",
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-05/adv_vocab_v-sukejuru.mp3",
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "今週はスケジュールが詰まっているため、急な依頼は丁寧に断るしかない。",
+      "kana": "こんしゅうはスケジュールがつまっているため、きゅうないらいはていねいにことわるしかない。",
+      "ruby": "今週《こんしゅう》はスケジュールが詰《つ》まっているため、急《きゅう》な依頼《いらい》は丁寧《ていねい》に断《ことわ》るしかない。",
+      "zh": "因為這週排程已經滿檔，面對臨時委託也只能禮貌婉拒了。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-sukejuru",
+        "v-kotowaru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-05/adv_example_E01.mp3"
+    }
   }
 ];

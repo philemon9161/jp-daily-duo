@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2027-01-02T15:13:33+08:00",
+  "updatedAt": "2027-01-02T15:24:28+08:00",
   "entries": [
     {
       "date": "2026-12-15",
@@ -35,6 +35,23 @@
         "wt-trv-int-04",
         "wt-trv-beg-04",
         "wt-trv-adv-04"
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "week": "2027-W01",
+      "subTopic": "work",
+      "selectionMode": "catalog",
+      "titleZh": "遠距上班與線上會議溝通禮儀",
+      "tierCatalogIds": {
+        "beginner": "wt-wrk-beg-02",
+        "intermediate": "wt-wrk-int-04",
+        "advanced": "wt-wrk-adv-02"
+      },
+      "catalogIds": [
+        "wt-wrk-int-04",
+        "wt-wrk-beg-02",
+        "wt-wrk-adv-02"
       ]
     }
   ]

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2027-01-02T15:13:33+08:00",
+  "updatedAt": "2027-01-02T15:24:28+08:00",
   "entries": [
     {
       "pattern": "～ことになった",
@@ -1368,6 +1368,87 @@
       "lastDate": "2027-01-04",
       "dates": [
         "2027-01-04"
+      ]
+    },
+    {
+      "pattern": "時間＋に",
+      "patternKey": "時間＋に",
+      "firstDate": "2027-01-05",
+      "lastDate": "2027-01-05",
+      "dates": [
+        "2027-01-05"
+      ]
+    },
+    {
+      "pattern": "もう～ました",
+      "patternKey": "もうました",
+      "firstDate": "2027-01-05",
+      "lastDate": "2027-01-05",
+      "dates": [
+        "2027-01-05"
+      ]
+    },
+    {
+      "pattern": "～がいます",
+      "patternKey": "がいます",
+      "firstDate": "2027-01-05",
+      "lastDate": "2027-01-05",
+      "dates": [
+        "2027-01-05"
+      ]
+    },
+    {
+      "pattern": "～ところだ",
+      "patternKey": "ところだ",
+      "firstDate": "2027-01-05",
+      "lastDate": "2027-01-05",
+      "dates": [
+        "2027-01-05"
+      ]
+    },
+    {
+      "pattern": "～はずだ",
+      "patternKey": "はずだ",
+      "firstDate": "2027-01-05",
+      "lastDate": "2027-01-05",
+      "dates": [
+        "2027-01-05"
+      ]
+    },
+    {
+      "pattern": "～について",
+      "patternKey": "について",
+      "firstDate": "2027-01-05",
+      "lastDate": "2027-01-05",
+      "dates": [
+        "2027-01-05"
+      ]
+    },
+    {
+      "pattern": "～わけにはいかない",
+      "patternKey": "わけにはいかない",
+      "firstDate": "2027-01-05",
+      "lastDate": "2027-01-05",
+      "dates": [
+        "2027-01-05"
+      ]
+    },
+    {
+      "pattern": "～であれば",
+      "patternKey": "であれば",
+      "firstDate": "2027-01-05",
+      "lastDate": "2027-01-05",
+      "dates": [
+        "2027-01-05"
+      ]
+    },
+    {
+      "pattern": "～に関して",
+      "patternKey": "に関して",
+      "firstDate": "2027-01-05",
+      "lastDate": "2027-01-05",
+      "dates": [
+        "2027-01-05"
       ]
     }
   ]

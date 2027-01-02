@@ -15970,5 +15970,862 @@ window.JP_V3_GRAMMAR = [
         "audioPath": "data/audio/2027-01-04/adv_example_E05.mp3"
       }
     ]
+  },
+  {
+    "id": "g-jikan-ni",
+    "pattern": "時間＋に",
+    "tier": "core",
+    "level": "N5",
+    "connection": "具體時間名詞（～時・～月～日・～曜日）＋に＋動詞",
+    "meaning": "在（具體時間點）……",
+    "nuance": "助詞「に」接在帶有具體數字的時間名詞（如幾點、幾月幾日、星期幾）後方，表示動作發生的明確時間點。注意「今日」「明日」「毎日」等不帶數字的時間詞後面不加「に」。",
+    "patternAudioPath": "data/audio/2027-01-05/beg_grammar_g-jikan-ni_pattern.mp3",
+    "demoJa": "十二時に昼ご飯を食べます。",
+    "demoKana": "じゅうにじにひるごはんをたべます。",
+    "demoRuby": "十二時《じゅうにじ》に昼《ひる》ご飯《はん》を食《た》べます。",
+    "demoZh": "十二點吃午餐。",
+    "demoAudioPath": "data/audio/2027-01-05/beg_grammar_g-jikan-ni_demo.mp3",
+    "contrast": {
+      "target": "～から～まで",
+      "difference": "「時間＋に」用來標示動作發生的單一明確時間點（如九點、十二點）；而「～から～まで」則是表示一段連續時間的起點與終點（如從十二點到一點）。另外像「今日」「明日」「毎日」這類不含具體數字的時間詞，後面不加「に」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "九時に会社へ来ます。",
+          "kana": "くじにかいしゃへきます。",
+          "ruby": "九時《くじ》に会社《かいしゃ》へ来《き》ます。",
+          "zh": "九點到公司。",
+          "audioPath": "data/audio/2027-01-05/beg_grammar_g-jikan-ni_cmain1.mp3"
+        },
+        {
+          "ja": "六時に家へ帰ります。",
+          "kana": "ろくじにいえへかえります。",
+          "ruby": "六時《ろくじ》に家《いえ》へ帰《かえ》ります。",
+          "zh": "六點回家。",
+          "audioPath": "data/audio/2027-01-05/beg_grammar_g-jikan-ni_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "十二時から一時まで昼休みです。",
+          "kana": "じゅうにじからいちじまでひるやすみです。",
+          "ruby": "十二時《じゅうにじ》から一時《いちじ》まで昼休《ひるやす》みです。",
+          "zh": "從十二點到一點是午休時間。",
+          "audioPath": "data/audio/2027-01-05/beg_grammar_g-jikan-ni_ctarget1.mp3"
+        },
+        {
+          "ja": "九時から五時まで働きます。",
+          "kana": "くじからごじまではたらきます。",
+          "ruby": "九時《くじ》から五時《ごじ》まで働《はたら》きます。",
+          "zh": "從九點工作到五點。",
+          "audioPath": "data/audio/2027-01-05/beg_grammar_g-jikan-ni_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E04",
+      "E06"
+    ],
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "九時に会社へ来ます。おはようございます。",
+        "kana": "くじにかいしゃへきます。おはようございます。",
+        "ruby": "九時《くじ》に会社《かいしゃ》へ来《き》ます。おはようございます。",
+        "zh": "九點到公司。早安。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-ohayou-gozaimasu"
+        ],
+        "grammarIds": [
+          "g-jikan-ni"
+        ],
+        "audioPath": "data/audio/2027-01-05/beg_example_E02.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "十二時に昼休みが始まります。",
+        "kana": "じゅうにじにひるやすみがはじまります。",
+        "ruby": "十二時《じゅうにじ》に昼休《ひるやす》みが始《はじ》まります。",
+        "zh": "十二點開始午休。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-hiruyasumi"
+        ],
+        "grammarIds": [
+          "g-jikan-ni"
+        ],
+        "audioPath": "data/audio/2027-01-05/beg_example_E04.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "今日の仕事はもう終わりました。六時に帰ります。",
+        "kana": "きょうのしごとはもうおわりました。ろくじにかえります。",
+        "ruby": "今日《きょう》の仕事《しごと》はもう終《お》わりました。六時《ろくじ》に帰《かえ》ります。",
+        "zh": "今天的工作已經結束了，我六點回家。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-kaeru"
+        ],
+        "grammarIds": [
+          "g-mou-mashita",
+          "g-jikan-ni"
+        ],
+        "audioPath": "data/audio/2027-01-05/beg_example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-mou-mashita",
+    "pattern": "もう～ました",
+    "tier": "core",
+    "level": "N5",
+    "connection": "もう＋動詞ます形過去式（～ました）",
+    "meaning": "已經……了",
+    "nuance": "副詞「もう」搭配動詞過去式「～ました」，表示某件事「已經完成」。在辦公室常用來確認同事「已經吃飯了嗎」或告知對方「工作已經做完了」。",
+    "patternAudioPath": "data/audio/2027-01-05/beg_grammar_g-mou-mashita_pattern.mp3",
+    "demoJa": "仕事はもう終わりました。",
+    "demoKana": "しごとはもうおわりました。",
+    "demoRuby": "仕事《しごと》はもう終《お》わりました。",
+    "demoZh": "工作已經結束了。",
+    "demoAudioPath": "data/audio/2027-01-05/beg_grammar_g-mou-mashita_demo.mp3",
+    "contrast": {
+      "target": "まだ～ていません",
+      "difference": "「もう～ました」表示動作「已經完成」，常搭配動詞過去式「～ました」；若要回答「還沒完成」，則不能說「もう～ませんでした」，必須改用「まだです」或「まだ～ていません」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "昼ご飯はもう食べました。",
+          "kana": "ひるごはんはもうたべました。",
+          "ruby": "昼《ひる》ご飯《はん》はもう食《た》べました。",
+          "zh": "午餐已經吃過了。",
+          "audioPath": "data/audio/2027-01-05/beg_grammar_g-mou-mashita_cmain1.mp3"
+        },
+        {
+          "ja": "今日の仕事はもう終わりました。",
+          "kana": "きょうのしごとはもうおわりました。",
+          "ruby": "今日《きょう》の仕事《しごと》はもう終《お》わりました。",
+          "zh": "今天的工作已經結束了。",
+          "audioPath": "data/audio/2027-01-05/beg_grammar_g-mou-mashita_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "昼ご飯はまだ食べていません。",
+          "kana": "ひるごはんはまだたべていません。",
+          "ruby": "昼《ひる》ご飯《はん》はまだ食《た》べていません。",
+          "zh": "午餐還沒吃。",
+          "audioPath": "data/audio/2027-01-05/beg_grammar_g-mou-mashita_ctarget1.mp3"
+        },
+        {
+          "ja": "今日の仕事はまだ終わっていません。",
+          "kana": "きょうのしごとはまだおわっていません。",
+          "ruby": "今日《きょう》の仕事《しごと》はまだ終《お》わっていません。",
+          "zh": "今天的工作還沒結束。",
+          "audioPath": "data/audio/2027-01-05/beg_grammar_g-mou-mashita_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "昼ご飯はもう食べましたか。",
+        "kana": "ひるごはんはもうたべましたか。",
+        "ruby": "昼《ひる》ご飯《はん》はもう食《た》べましたか。",
+        "zh": "你已經吃過午餐了嗎？",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-hirugohan"
+        ],
+        "grammarIds": [
+          "g-mou-mashita"
+        ],
+        "audioPath": "data/audio/2027-01-05/beg_example_E05.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "今日の仕事はもう終わりました。六時に帰ります。",
+        "kana": "きょうのしごとはもうおわりました。ろくじにかえります。",
+        "ruby": "今日《きょう》の仕事《しごと》はもう終《お》わりました。六時《ろくじ》に帰《かえ》ります。",
+        "zh": "今天的工作已經結束了，我六點回家。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-kaeru"
+        ],
+        "grammarIds": [
+          "g-mou-mashita",
+          "g-jikan-ni"
+        ],
+        "audioPath": "data/audio/2027-01-05/beg_example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ga-imasu",
+    "pattern": "～がいます",
+    "tier": "support",
+    "level": "N5",
+    "connection": "場所＋に＋人・動物＋がいます",
+    "meaning": "（某處）有……（人・動物）",
+    "nuance": "表示某個場所裡有特定的人或動物。前方通常以「場所＋に」標示位置，再以「人・動物＋がいます」說明誰在那個地方。",
+    "patternAudioPath": "data/audio/2027-01-05/beg_grammar_g-ga-imasu_pattern.mp3",
+    "demoJa": "席にまだ人がいます。",
+    "demoKana": "せきにまだひとがいます。",
+    "demoRuby": "席《せき》にまだ人《ひと》がいます。",
+    "demoZh": "座位上還有人。",
+    "demoAudioPath": "data/audio/2027-01-05/beg_grammar_g-ga-imasu_demo.mp3",
+    "contrast": {
+      "target": "～があります",
+      "difference": "「～がいます」專門用來表示人或動物等有生命體的存在；而「～があります」則用來表示物品、建築物或無生命事物的存在，兩者不可混用。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "部屋に健太さんがいます。",
+          "kana": "へやにけんたさんがいます。",
+          "ruby": "部屋《へや》に健太《けんた》さんがいます。",
+          "zh": "健太在房間裡。",
+          "audioPath": "data/audio/2027-01-05/beg_grammar_g-ga-imasu_cmain1.mp3"
+        },
+        {
+          "ja": "会社にやさしい人がいます。",
+          "kana": "かいしゃにやさしいひとがいます。",
+          "ruby": "会社《かいしゃ》にやさしい人《ひと》がいます。",
+          "zh": "公司裡有親切的人。",
+          "audioPath": "data/audio/2027-01-05/beg_grammar_g-ga-imasu_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "机の上に資料があります。",
+          "kana": "つくえのうえにしりょうがあります。",
+          "ruby": "机《つくえ》の上《うえ》に資料《しりょう》があります。",
+          "zh": "桌上有資料。",
+          "audioPath": "data/audio/2027-01-05/beg_grammar_g-ga-imasu_ctarget1.mp3"
+        },
+        {
+          "ja": "会社の近くに公園があります。",
+          "kana": "かいしゃのちかくにこうえんがあります。",
+          "ruby": "会社《かいしゃ》の近《ちか》くに公園《こうえん》があります。",
+          "zh": "公司附近有公園。",
+          "audioPath": "data/audio/2027-01-05/beg_grammar_g-ga-imasu_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "部屋に健太さんがいます。「お疲れ様です」と言います。",
+        "kana": "へやにけんたさんがいます。「おつかれさまです」といいます。",
+        "ruby": "部屋《へや》に健太《けんた》さんがいます。「お疲《つか》れ様《さま》です」と言《い》います。",
+        "zh": "健太在房間裡，我跟他說聲「辛苦了」。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-otsukaresamadesu"
+        ],
+        "grammarIds": [
+          "g-ga-imasu"
+        ],
+        "audioPath": "data/audio/2027-01-05/beg_example_E03.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "席にまだ人がいますから、帰るときに「お先に失礼します」と言います。",
+        "kana": "せきにまだひとがいますから、かえるときに「おさきにしつれいします」といいます。",
+        "ruby": "席《せき》にまだ人《ひと》がいますから、帰《かえ》るときに「お先《さき》に失礼《しつれい》します」と言《い》います。",
+        "zh": "因為座位上還有人，所以回家時會說「我先告辭了」。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-osaki-ni-shitsureishimasu",
+          "v-kaeru"
+        ],
+        "grammarIds": [
+          "g-ga-imasu"
+        ],
+        "audioPath": "data/audio/2027-01-05/beg_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-tokoro-da",
+    "pattern": "～ところだ",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞辭書形／ている形／た形＋ところだ（ところです）",
+    "meaning": "正要……／正在……／剛剛……",
+    "nuance": "接在動詞不同形態後方，精準表達動作所處的時間點：辭書形表示「正要開始」、「ている」形表示「正在進行」、「た」形表示「就在剛剛完成」，在遠距上班報備進度時十分常用。",
+    "patternAudioPath": "data/audio/2027-01-05/grammar_g-tokoro-da_pattern.mp3",
+    "demoJa": "今から会議の画面を共有するところです。",
+    "demoKana": "いまからかいぎのがめんをきょうゆうするところです。",
+    "demoRuby": "今《いま》から会議《かいぎ》の画面《がめん》を共有《きょうゆう》するところです。",
+    "demoZh": "我現在正要分享會議畫面。",
+    "demoAudioPath": "data/audio/2027-01-05/grammar_g-tokoro-da_demo.mp3",
+    "contrast": {
+      "target": "～たばかり",
+      "difference": "「～たところだ」強調客觀時間上「就在幾秒或幾分鐘前剛做完」；「～たばかり」則偏向說話者主觀覺得「才剛……沒多久」，即使已經過了幾天或幾週也能使用。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "ちょうど今、チームに連絡したところです。",
+          "kana": "ちょうどいま、ちーむにれんらくしたところです。",
+          "ruby": "ちょうど今《いま》、チームに連絡《れんらく》したところです。",
+          "zh": "我就在剛剛才跟團隊聯絡完。",
+          "audioPath": "data/audio/2027-01-05/grammar_g-tokoro-da_cmain1.mp3"
+        },
+        {
+          "ja": "これから資料を送るところです。少し待ってください。",
+          "kana": "これからしりょうをおくるところです。すこしまってください。",
+          "ruby": "これから資料《しりょう》を送《おく》るところです。少《すこ》し待《ま》ってください。",
+          "zh": "我正要傳送資料，請稍等一下。",
+          "audioPath": "data/audio/2027-01-05/grammar_g-tokoro-da_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "先月この会社に入ったばかりです。",
+          "kana": "せんげつこのかいしゃにはいったばかりです。",
+          "ruby": "先月《せんげつ》この会社《かいしゃ》に入《はい》ったばかりです。",
+          "zh": "我上個月才剛進這家公司。",
+          "audioPath": "data/audio/2027-01-05/grammar_g-tokoro-da_ctarget1.mp3"
+        },
+        {
+          "ja": "新しいパソコンを買ったばかりなので、まだ操作に慣れていません。",
+          "kana": "あたらしいぱそこんをかったばかりなので、まだそうさになれていません。",
+          "ruby": "新《あたら》しいパソコンを買《か》ったばかりなので、まだ操作《そうさ》に慣《な》れていません。",
+          "zh": "因為才剛買新電腦，操作上還不太習慣。",
+          "audioPath": "data/audio/2027-01-05/grammar_g-tokoro-da_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "これから資料の画面を共有するところです。",
+        "kana": "これからしりょうのがめんをきょうゆうするところです。",
+        "ruby": "これから資料《しりょう》の画面《がめん》を共有《きょうゆう》するところです。",
+        "zh": "我現在正要分享資料畫面。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-gamen",
+          "v-kyouyuu-suru"
+        ],
+        "grammarIds": [
+          "g-tokoro-da"
+        ],
+        "audioPath": "data/audio/2027-01-05/example_E03.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "仕事が終わったので、チャットでチームに連絡したところです。",
+        "kana": "しごとがおわったので、ちゃっとでちーむにれんらくしたところです。",
+        "ruby": "仕事《しごと》が終《お》わったので、チャットでチームに連絡《れんらく》したところです。",
+        "zh": "工作結束了，我剛剛才在聊天室跟團隊聯絡完。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-chatto",
+          "v-renraku-suru"
+        ],
+        "grammarIds": [
+          "g-tokoro-da"
+        ],
+        "audioPath": "data/audio/2027-01-05/example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-hazu-da",
+    "pattern": "～はずだ",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞普通形／い形容詞普通形／な形容詞＋な／名詞＋の＋はずだ（はずです）",
+    "meaning": "應該……；照理說……",
+    "nuance": "根據客觀事實、經驗或事先安排，表達「照理說應該如此」的合理推斷。線上會議確認資料已寄出或音訊設定無誤時非常實用。",
+    "patternAudioPath": "data/audio/2027-01-05/grammar_g-hazu-da_pattern.mp3",
+    "demoJa": "マイクをオンにすれば、ちゃんと聞こえるはずです。",
+    "demoKana": "まいくをおんにすれば、ちゃんときこえるはずです。",
+    "demoRuby": "マイクをオンにすれば、ちゃんと聞《き》こえるはずです。",
+    "demoZh": "只要打開麥克風，應該就能聽得很清楚了。",
+    "demoAudioPath": "data/audio/2027-01-05/grammar_g-hazu-da_demo.mp3",
+    "contrast": {
+      "target": "～かもしれません",
+      "difference": "「～はずだ」有明確依據，確信度高，相當於「照理說應該」；「～かもしれません」則是依據較少的主觀猜測，確信度較低，相當於「也許、說不定」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "さっきチャットに送ったので、もう届いているはずです。",
+          "kana": "さっきちゃっとにおくったので、もうとどいているはずです。",
+          "ruby": "さっきチャットに送《おく》ったので、もう届《とど》いているはずです。",
+          "zh": "我剛才傳到聊天室了，應該已經收到了。",
+          "audioPath": "data/audio/2027-01-05/grammar_g-hazu-da_cmain1.mp3"
+        },
+        {
+          "ja": "田中さんは今日テレワークのはずです。",
+          "kana": "たなかさんはきょうてれわーくのはずです。",
+          "ruby": "田中《たなか》さんは今日《きょう》テレワークのはずです。",
+          "zh": "田中先生今天應該是遠距上班。",
+          "audioPath": "data/audio/2027-01-05/grammar_g-hazu-da_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "ネットの調子が悪いので、声が途切れるかもしれません。",
+          "kana": "ねっとのちょうしがわるいので、こえがとぎれるかもしれません。",
+          "ruby": "ネットの調子《ちょうし》が悪《わる》いので、声《こえ》が途切《とぎ》れるかもしれません。",
+          "zh": "因為網路狀況不太好，聲音說不定會斷斷續續的。",
+          "audioPath": "data/audio/2027-01-05/grammar_g-hazu-da_ctarget1.mp3"
+        },
+        {
+          "ja": "会議が少し長くなるかもしれません。",
+          "kana": "かいぎがすこしながくなるかもしれません。",
+          "ruby": "会議《かいぎ》が少《すこ》し長《なが》くなるかもしれません。",
+          "zh": "會議也許會稍微拉長一點。",
+          "audioPath": "data/audio/2027-01-05/grammar_g-hazu-da_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E05",
+      "E06"
+    ],
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "マイクをオンにしたので、もう声が聞こえるはずです。",
+        "kana": "まいくをおんにしたので、もうこえがきこえるはずです。",
+        "ruby": "マイクをオンにしたので、もう声《こえ》が聞《き》こえるはずです。",
+        "zh": "我已經打開麥克風了，現在應該聽得到聲音了。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-maiku",
+          "v-kikoeru"
+        ],
+        "grammarIds": [
+          "g-hazu-da"
+        ],
+        "audioPath": "data/audio/2027-01-05/example_E05.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "会議のリンクは、さっきチャットに貼ったはずです。",
+        "kana": "かいぎのりんくは、さっきちゃっとにはったはずです。",
+        "ruby": "会議《かいぎ》のリンクは、さっきチャットに貼《は》ったはずです。",
+        "zh": "會議連結我剛才應該已經貼到聊天室了。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-chatto"
+        ],
+        "grammarIds": [
+          "g-hazu-da"
+        ],
+        "audioPath": "data/audio/2027-01-05/example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ni-tsuite",
+    "pattern": "～について",
+    "tier": "support",
+    "level": "N4",
+    "connection": "名詞＋について（＋動詞）／名詞＋についての＋名詞",
+    "meaning": "關於……；針對……",
+    "nuance": "表示討論、說明、調查或思考的主題。在職場會議開場說明議程時，常搭配「話す」「説明する」「確認する」等動詞使用。",
+    "patternAudioPath": "data/audio/2027-01-05/grammar_g-ni-tsuite_pattern.mp3",
+    "demoJa": "今日のオンライン会議では、新しい予定について話します。",
+    "demoKana": "きょうのおんらいんかいぎでは、あたらしいよていについてはなします。",
+    "demoRuby": "今日《きょう》のオンライン会議《かいぎ》では、新《あたら》しい予定《よてい》について話《はな》します。",
+    "demoZh": "今天的線上會議要討論新的行程安排。",
+    "demoAudioPath": "data/audio/2027-01-05/grammar_g-ni-tsuite_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E02",
+      "E04"
+    ],
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "テレワークの予定について、毎朝チームに連絡します。",
+        "kana": "てれわーくのよていについて、まいあさちーむにれんらくします。",
+        "ruby": "テレワークの予定《よてい》について、毎朝《まいあさ》チームに連絡《れんらく》します。",
+        "zh": "我每天早上都會跟團隊回報遠距上班的工作安排。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-telework",
+          "v-renraku-suru"
+        ],
+        "grammarIds": [
+          "g-ni-tsuite"
+        ],
+        "audioPath": "data/audio/2027-01-05/example_E02.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "画面を共有しながら、新しい企画について説明しました。",
+        "kana": "がめんをきょうゆうしながら、あたらしいきかくについてせつめいしました。",
+        "ruby": "画面《がめん》を共有《きょうゆう》しながら、新《あたら》しい企画《きかく》について説明《せつめい》しました。",
+        "zh": "我一邊分享畫面，一邊說明了新的企劃。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-gamen",
+          "v-kyouyuu-suru"
+        ],
+        "grammarIds": [
+          "g-ni-tsuite"
+        ],
+        "audioPath": "data/audio/2027-01-05/example_E04.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-wake-ni-wa-ikanai",
+    "pattern": "～わけにはいかない",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞辭書形＋わけにはいかない／わけにはいきません",
+    "meaning": "不能……；基於規定、立場或現實考量而無法……",
+    "nuance": "表示受限於社會常識、公司規定、工作品質或時程等客觀原因，立場上「不能這麼做」。在商務婉拒時，搭配緩衝語使用能客觀說明無法配合的底線，避免顯得情緒化。",
+    "patternAudioPath": "data/audio/2027-01-05/adv_grammar_g-wake-ni-wa-ikanai_pattern.mp3",
+    "demoJa": "大変恐縮ですが、社内規定によりその条件をお引き受けするわけにはいきません。",
+    "demoKana": "たいへんきょうしゅくですが、しゃないきていによりそのじょうけんをおひきうけするわけにはいきません。",
+    "demoRuby": "大変《たいへん》恐縮《きょうしゅく》ですが、社内規定《しゃないきてい》によりその条件《じょうけん》をお引《ひ》き受《う》けするわけにはいきません。",
+    "demoZh": "非常不好意思，依據公司內部規定，我們無法承接該項條件。",
+    "demoAudioPath": "data/audio/2027-01-05/adv_grammar_g-wake-ni-wa-ikanai_demo.mp3",
+    "contrast": {
+      "target": "～てはいけない",
+      "difference": "「～わけにはいかない」強調基於立場、規定、品質或人情等客觀考量而「無法、不能這麼做」，語氣較委婉理性，適合商務說明；「～てはいけない」則是直接明令禁止「不可以……」，用於對等關係或客戶時過於強硬。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "社内規定により、そのご要望にお応えするわけにはいきません。",
+          "kana": "しゃないきていにより、そのごようぼうにおこたえするわけにはいきません。",
+          "ruby": "社内規定《しゃないきてい》により、そのご要望《ようぼう》にお応《こた》えするわけにはいきません。",
+          "zh": "依據公司內部規定，我們無法配合該項需求。",
+          "audioPath": "data/audio/2027-01-05/adv_grammar_g-wake-ni-wa-ikanai_cmain1.mp3"
+        },
+        {
+          "ja": "他の案件の納期を遅らせるわけにはいかないので、日程を調整させてください。",
+          "kana": "ほかのあんけんののうきをおくらせるわけにはいかないので、にっていをちょうせいさせてください。",
+          "ruby": "他《ほか》の案件《あんけん》の納期《のうき》を遅《おく》らせるわけにはいかないので、日程《にってい》を調整《ちょうせい》させてください。",
+          "zh": "由於不能延誤其他專案的交期，請容許我們調整時程。",
+          "audioPath": "data/audio/2027-01-05/adv_grammar_g-wake-ni-wa-ikanai_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "会議室の中では、大きな声で話してはいけません。",
+          "kana": "かいぎしつのなかでは、おおきなこえではなしてはいけません。",
+          "ruby": "会議室《かいぎしつ》の中《なか》では、大《おお》きな声《こえ》で話《はな》してはいけません。",
+          "zh": "在會議室內不可以大聲交談。",
+          "audioPath": "data/audio/2027-01-05/adv_grammar_g-wake-ni-wa-ikanai_ctarget1.mp3"
+        },
+        {
+          "ja": "社内の資料を許可なく持ち出してはいけません。",
+          "kana": "しゃないのしりょうをきょかなくもちだしてはいけません。",
+          "ruby": "社内《しゃない》の資料《しりょう》を許可《きょか》なく持《も》ち出《だ》してはいけません。",
+          "zh": "未經許可不可以將公司內部資料帶出。",
+          "audioPath": "data/audio/2027-01-05/adv_grammar_g-wake-ni-wa-ikanai_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "大変恐縮ですが、品質を落としてまで急いで対応するわけにはいきません。",
+        "kana": "たいへんきょうしゅくですが、ひんしつをおとしてまでいそいでたいおうするわけにはいきません。",
+        "ruby": "大変《たいへん》恐縮《きょうしゅく》ですが、品質《ひんしつ》を落《お》としてまで急《いそ》いで対応《たいおう》するわけにはいきません。",
+        "zh": "非常不好意思，我們無法為了趕工而犧牲品質來處理。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-kyoushuku",
+          "v-taiousuru"
+        ],
+        "grammarIds": [
+          "g-wake-ni-wa-ikanai"
+        ],
+        "audioPath": "data/audio/2027-01-05/adv_example_E03.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "大変恐縮ですが、これ以上納期を早めるわけにはいきません。",
+        "kana": "たいへんきょうしゅくですが、これいじょうのうきをはやめるわけにはいきません。",
+        "ruby": "大変《たいへん》恐縮《きょうしゅく》ですが、これ以上《いじょう》納期《のうき》を早《はや》めるわけにはいきません。",
+        "zh": "非常不好意思，交期實在無法再進一步提前。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-kyoushuku",
+          "v-nouki"
+        ],
+        "grammarIds": [
+          "g-wake-ni-wa-ikanai"
+        ],
+        "audioPath": "data/audio/2027-01-05/adv_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-deareba",
+    "pattern": "～であれば",
+    "tier": "core",
+    "level": "N3",
+    "connection": "名詞・な形容詞詞幹＋であれば",
+    "meaning": "如果是……的話（正式條件・替代提案）",
+    "nuance": "「～なら」的正式書面與商務說法。在職場拒絕原方案後，極常搭配「代わりに～であれば対応可能です」提出可行的替代交期或折衷條件。",
+    "patternAudioPath": "data/audio/2027-01-05/adv_grammar_g-deareba_pattern.mp3",
+    "demoJa": "来週の月曜日であれば、完成版をお届けできます。",
+    "demoKana": "らいしゅうのげつようびであれば、かんせいばんをおとどけできます。",
+    "demoRuby": "来週《らいしゅう》の月曜日《げつようび》であれば、完成版《かんせいばん》をお届《とど》けできます。",
+    "demoZh": "如果是下週一的話，我們就能交付完整版。",
+    "demoAudioPath": "data/audio/2027-01-05/adv_grammar_g-deareba_demo.mp3",
+    "contrast": {
+      "target": "～なら",
+      "difference": "「～であれば」語氣正式、客觀且禮貌，適合商務信件、會議協商與提出替代方案；「～なら」則偏日常口語，用於同事私下聊天或一般生活對話較自然。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "要点のみの概要であれば、明日の午前中にお送りできます。",
+          "kana": "ようてんのみのがいようであれば、あしたのごぜんちゅうにおおくりできます。",
+          "ruby": "要点《ようてん》のみの概要《がいよう》であれば、明日《あした》の午前中《ごぜんちゅう》にお送《おく》りできます。",
+          "zh": "如果只是重點大綱的話，明天上午就能寄給您。",
+          "audioPath": "data/audio/2027-01-05/adv_grammar_g-deareba_cmain1.mp3"
+        },
+        {
+          "ja": "一部の修正であれば、本日の業務時間内に対応可能です。",
+          "kana": "いちぶのしゅうせいであれば、ほんじつのぎょうむじかんないにたいおうかのうです。",
+          "ruby": "一部《いちぶ》の修正《しゅうせい》であれば、本日《ほんじつ》の業務時間内《ぎょうむじかんない》に対応可能《たいおうかのう》です。",
+          "zh": "如果只是局部修改的話，今天上班時間內就能處理完成。",
+          "audioPath": "data/audio/2027-01-05/adv_grammar_g-deareba_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "午後の会議なら、私も参加できますよ。",
+          "kana": "ごごのかいぎなら、わたしもさんかできますよ。",
+          "ruby": "午後《ごご》の会議《かいぎ》なら、私《わたし》も参加《さんか》できますよ。",
+          "zh": "如果是下午的會議，我也可以參加喔。",
+          "audioPath": "data/audio/2027-01-05/adv_grammar_g-deareba_ctarget1.mp3"
+        },
+        {
+          "ja": "簡単な作業なら、昼休みの前に終わらせておくね。",
+          "kana": "かんたんなさぎょうなら、ひるやすみのまえにおわらせておくね。",
+          "ruby": "簡単《かんたん》な作業《さぎょう》なら、昼休《ひるやす》みの前《まえ》に終《お》わらせておくね。",
+          "zh": "如果是簡單的工作，我會在午休前先做完喔。",
+          "audioPath": "data/audio/2027-01-05/adv_grammar_g-deareba_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E04",
+      "E05"
+    ],
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "表現の一部を修正する程度であれば、今日の夕方までに対応できます。",
+        "kana": "ひょうげんのいちぶをしゅうせいするていどであれば、きょうのゆうがたまでにたいおうできます。",
+        "ruby": "表現《ひょうげん》の一部《いちぶ》を修正《しゅうせい》する程度《ていど》であれば、今日《きょう》の夕方《ゆうがた》までに対応《たいおう》できます。",
+        "zh": "如果只是修改部分措辭的程度，今天傍晚前就能配合處理。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-shuuseisuru",
+          "v-taiousuru"
+        ],
+        "grammarIds": [
+          "g-deareba"
+        ],
+        "audioPath": "data/audio/2027-01-05/adv_example_E04.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "無理のないスケジュールであれば、今回の提案も前向きに進められます。",
+        "kana": "むりのないスケジュールであれば、こんかいのていあんもまえむきにすすめられます。",
+        "ruby": "無理《むり》のないスケジュールであれば、今回《こんかい》の提案《ていあん》も前向《まえむ》きに進《すす》められます。",
+        "zh": "只要是合乎常理的排程，這次的提案也能積極推動下去。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-sukejuru",
+          "v-teian"
+        ],
+        "grammarIds": [
+          "g-deareba"
+        ],
+        "audioPath": "data/audio/2027-01-05/adv_example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ni-kanshite",
+    "pattern": "～に関して",
+    "tier": "support",
+    "level": "N3",
+    "connection": "名詞＋に関して／に関しては／に関する＋名詞",
+    "meaning": "關於……；針對……",
+    "nuance": "較「～について」更為正式的商務與書面表現，常用於會議開場、郵件主旨或協商時點出討論的議題範圍（如交期、修正內容、條件等）。",
+    "patternAudioPath": "data/audio/2027-01-05/adv_grammar_g-ni-kanshite_pattern.mp3",
+    "demoJa": "納期の変更に関して、少しご相談がございます。",
+    "demoKana": "のうきのへんこうにかんして、すこしごそうだんがございます。",
+    "demoRuby": "納期《のうき》の変更《へんこう》に関《かん》して、少《すこ》しご相談《そうだん》がございます。",
+    "demoZh": "關於交期變更一事，有件事想稍微和您商量。",
+    "demoAudioPath": "data/audio/2027-01-05/adv_grammar_g-ni-kanshite_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "dates": [
+      "2027-01-05"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "work_travel",
+    "categoryName": "職場旅遊",
+    "categorySeal": "旅",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "新しい納期に関して、取引先と早めに交渉を始めたほうがいい。",
+        "kana": "あたらしいのうきにかんして、とりひきさきとはやめにこうしょうをはじめたほうがいい。",
+        "ruby": "新《あたら》しい納期《のうき》に関《かん》して、取引先《とりひきさき》と早《はや》めに交渉《こうしょう》を始《はじ》めたほうがいい。",
+        "zh": "關於新的交期，最好盡早與合作廠商展開協商。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-nouki",
+          "v-koushou"
+        ],
+        "grammarIds": [
+          "g-ni-kanshite"
+        ],
+        "audioPath": "data/audio/2027-01-05/adv_example_E02.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "先方の提案に関して検討した結果、構成を少し修正することになった。",
+        "kana": "せんぽうのていあんにかんしてけんとうしたけっか、こうせいをすこししゅうせいすることになった。",
+        "ruby": "先方《せんぽう》の提案《ていあん》に関《かん》して検討《けんとう》した結果《けっか》、構成《こうせい》を少《すこ》し修正《しゅうせい》することになった。",
+        "zh": "針對對方的提案進行研議後，決定稍微修改整體架構。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-teian",
+          "v-shuuseisuru"
+        ],
+        "grammarIds": [
+          "g-ni-kanshite"
+        ],
+        "audioPath": "data/audio/2027-01-05/adv_example_E06.mp3"
+      }
+    ]
   }
 ];
