@@ -11436,7 +11436,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2026-12-30/beg_vocab_v-fuku.mp3",
     "dates": [
-      "2026-12-30"
+      "2026-12-30",
+      "2027-01-06"
     ],
     "difficulties": [
       "beginner",
@@ -15220,7 +15221,8 @@ window.JP_V3_VOCAB = [
     ],
     "audioPath": "data/audio/2027-01-03/adv_vocab_v-minaosu.mp3",
     "dates": [
-      "2027-01-03"
+      "2027-01-03",
+      "2027-01-06"
     ],
     "difficulties": [
       "advanced"
@@ -17003,6 +17005,788 @@ window.JP_V3_VOCAB = [
       ],
       "grammarIds": [],
       "audioPath": "data/audio/2027-01-05/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-kaji",
+    "word": "家事",
+    "reading": "かじ",
+    "ruby": "家事《かじ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "家事、家務",
+    "nuance": "指洗衣、打掃、煮飯等日常家務，常搭配動詞「する」說成「家事をする」。",
+    "exampleIds": [
+      "E01"
+    ],
+    "audioPath": "data/audio/2027-01-06/beg_vocab_v-kaji.mp3",
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "冬は大変な家事が多いです。",
+      "kana": "ふゆはたいへんなかじがおおいです。",
+      "ruby": "冬《ふゆ》は大変《たいへん》な家事《かじ》が多《おお》いです。",
+      "zh": "冬天有很多辛苦的家事。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-taihen",
+        "v-kaji"
+      ],
+      "grammarIds": [
+        "g-na-meishi"
+      ],
+      "audioPath": "data/audio/2027-01-06/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-sentaku-suru",
+    "word": "洗濯する",
+    "reading": "せんたくする",
+    "ruby": "洗濯《せんたく》する",
+    "pos": "動詞（Ⅲ類）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "洗衣服、洗滌衣物",
+    "nuance": "專指清洗衣服、毛巾、踏墊等布類物品，與泛指清洗的「洗う」有所區別。",
+    "exampleIds": [
+      "E02"
+    ],
+    "audioPath": "data/audio/2027-01-06/beg_vocab_v-sentaku-suru.mp3",
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "私は毎日タオルを洗濯します。",
+      "kana": "わたしはまいにちタオルをせんたくします。",
+      "ruby": "私《わたし》は毎日《まいにち》タオルを洗濯《せんたく》します。",
+      "zh": "我每天洗毛巾。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-taoru",
+        "v-sentaku-suru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-06/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-souji-suru",
+    "word": "掃除する",
+    "reading": "そうじする",
+    "ruby": "掃除《そうじ》する",
+    "pos": "動詞（Ⅲ類）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "打掃、清潔",
+    "nuance": "清掃房間、廁所等空間的動作，名詞形「掃除」也很常單獨使用。",
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-06/beg_vocab_v-souji-suru.mp3",
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "週末にトイレを掃除します。",
+      "kana": "しゅうまつにトイレをそうじします。",
+      "ruby": "週末《しゅうまつ》にトイレを掃除《そうじ》します。",
+      "zh": "週末打掃廁所。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-souji-suru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-06/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-arau",
+    "word": "洗う",
+    "reading": "あらう",
+    "ruby": "洗《あら》う",
+    "pos": "動詞（Ⅰ類）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "洗、清洗",
+    "nuance": "用途廣泛，可用於洗臉（「顔を洗う」）、洗手、洗碗或手洗小件物品。",
+    "exampleIds": [
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-06/beg_vocab_v-arau.mp3",
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "毎朝、冷たい水で顔を洗います。",
+      "kana": "まいあさ、つめたいみずでかおをあらいます。",
+      "ruby": "毎朝《まいあさ》、冷《つめ》たい水《みず》で顔《かお》を洗《あら》います。",
+      "zh": "每天早上用冷水洗臉。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-arau"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-06/beg_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-yameru",
+    "word": "やめる",
+    "reading": "やめる",
+    "ruby": "やめる",
+    "pos": "動詞（Ⅱ類）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "停止、不做、戒掉",
+    "nuance": "表示停止原本持續的習慣或行動，例如社群熱議的「やめた家事（不再做的家事）」。",
+    "exampleIds": [
+      "E06",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-06/beg_vocab_v-yameru.mp3",
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "私はトイレのマットをやめました。",
+      "kana": "わたしはトイレのマットをやめました。",
+      "ruby": "私《わたし》はトイレのマットをやめました。",
+      "zh": "我不再用廁所踏墊了。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-yameru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-06/beg_example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-taoru",
+    "word": "タオル",
+    "reading": "タオル",
+    "ruby": "タオル",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "毛巾",
+    "nuance": "來自英文 towel，洗臉毛巾也常稱為「フェイスタオル」。",
+    "exampleIds": [
+      "E02",
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-06/beg_vocab_v-taoru.mp3",
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "私は毎日タオルを洗濯します。",
+      "kana": "わたしはまいにちタオルをせんたくします。",
+      "ruby": "私《わたし》は毎日《まいにち》タオルを洗濯《せんたく》します。",
+      "zh": "我每天洗毛巾。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-taoru",
+        "v-sentaku-suru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-06/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-taihen",
+    "word": "大変",
+    "reading": "たいへん",
+    "ruby": "大変《たいへん》",
+    "pos": "な形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "辛苦、麻煩、不得了",
+    "nuance": "在聊天中常用來表達某件事很費力、很麻煩，或用來附和對方「辛苦了」（「大変ですね」）。",
+    "exampleIds": [
+      "E01",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-06/beg_vocab_v-taihen.mp3",
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "冬は大変な家事が多いです。",
+      "kana": "ふゆはたいへんなかじがおおいです。",
+      "ruby": "冬《ふゆ》は大変《たいへん》な家事《かじ》が多《おお》いです。",
+      "zh": "冬天有很多辛苦的家事。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-taihen",
+        "v-kaji"
+      ],
+      "grammarIds": [
+        "g-na-meishi"
+      ],
+      "audioPath": "data/audio/2027-01-06/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-kirei",
+    "word": "きれい",
+    "reading": "きれい",
+    "ruby": "きれい",
+    "pos": "な形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "乾淨、漂亮",
+    "nuance": "既可形容外觀美麗，也可形容環境或物品整潔衛生；注意它是「な形容詞」而非「い形容詞」。",
+    "exampleIds": [
+      "E03"
+    ],
+    "audioPath": "data/audio/2027-01-06/beg_vocab_v-kirei.mp3",
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "きれいなタオルで顔をふきます。",
+      "kana": "きれいなタオルでかおをふきます。",
+      "ruby": "きれいなタオルで顔《かお》をふきます。",
+      "zh": "我用乾淨的毛巾擦臉。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-kirei",
+        "v-taoru"
+      ],
+      "grammarIds": [
+        "g-na-meishi"
+      ],
+      "audioPath": "data/audio/2027-01-06/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-sentaku",
+    "word": "洗濯",
+    "reading": "せんたく",
+    "ruby": "洗濯《せんたく》",
+    "pos": "名詞・する動詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "洗衣服、洗滌",
+    "nuance": "可作「洗濯をする」使用；洗好的衣物稱為「洗濯物（せんたくもの）」。",
+    "exampleIds": [
+      "E01",
+      "E03"
+    ],
+    "audioPath": "data/audio/2027-01-06/vocab_v-sentaku.mp3",
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "休みの日に、掃除とか洗濯とかの家事をまとめてします。",
+      "kana": "やすみのひに、そうじとかせんたくとかのかじをまとめてします。",
+      "ruby": "休《やす》みの日《ひ》に、掃除《そうじ》とか洗濯《せんたく》とかの家事《かじ》をまとめてします。",
+      "zh": "我會在休假日把打掃、洗衣服之類的家事一口氣做完。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-soji",
+        "v-sentaku",
+        "v-kaji"
+      ],
+      "grammarIds": [
+        "g-toka"
+      ],
+      "audioPath": "data/audio/2027-01-06/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-soji",
+    "word": "掃除",
+    "reading": "そうじ",
+    "ruby": "掃除《そうじ》",
+    "pos": "名詞・する動詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "打掃、清掃",
+    "nuance": "常搭配場所使用，例如「部屋の掃除」「トイレの掃除」；也可直接當作「掃除する」使用。",
+    "exampleIds": [
+      "E01",
+      "E02"
+    ],
+    "audioPath": "data/audio/2027-01-06/vocab_v-soji.mp3",
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "休みの日に、掃除とか洗濯とかの家事をまとめてします。",
+      "kana": "やすみのひに、そうじとかせんたくとかのかじをまとめてします。",
+      "ruby": "休《やす》みの日《ひ》に、掃除《そうじ》とか洗濯《せんたく》とかの家事《かじ》をまとめてします。",
+      "zh": "我會在休假日把打掃、洗衣服之類的家事一口氣做完。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-soji",
+        "v-sentaku",
+        "v-kaji"
+      ],
+      "grammarIds": [
+        "g-toka"
+      ],
+      "audioPath": "data/audio/2027-01-06/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-heru",
+    "word": "減る",
+    "reading": "へる",
+    "ruby": "減《へ》る",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "減少（自動詞）",
+    "nuance": "自動詞，表示數量或次數自然減少，如「洗濯が減る」；對應的他動詞為「減らす（減少……）」。",
+    "exampleIds": [
+      "E03"
+    ],
+    "audioPath": "data/audio/2027-01-06/vocab_v-heru.mp3",
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "使い捨てシートを使っているおかげで、洗濯の量がずいぶん減りました。",
+      "kana": "つかいすてしーとをつかっているおかげで、せんたくのりょうがずいぶんへりました。",
+      "ruby": "使《つか》い捨《す》てシートを使《つか》っているおかげで、洗濯《せんたく》の量《りょう》がずいぶん減《へ》りました。",
+      "zh": "多虧使用拋棄式紙巾，要洗的衣物量減少了不少。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-sentaku",
+        "v-heru"
+      ],
+      "grammarIds": [
+        "g-okagede"
+      ],
+      "audioPath": "data/audio/2027-01-06/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-raku",
+    "word": "楽",
+    "reading": "らく",
+    "ruby": "楽《らく》",
+    "pos": "な形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "輕鬆、省力、舒服",
+    "nuance": "形容身體或心理負擔減輕，如「掃除が楽になる（打掃變輕鬆）」。注意不是「楽しい（開心的）」。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-06/vocab_v-raku.mp3",
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "トイレマットをやめたおかげで、床の掃除がとても楽になりました。",
+      "kana": "といれまっとをやめたおかげで、ゆかのそうじがとてもらくになりました。",
+      "ruby": "トイレマットをやめたおかげで、床《ゆか》の掃除《そうじ》がとても楽《らく》になりました。",
+      "zh": "多虧不用廁所踏墊，掃地板變得輕鬆許多。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-yameru",
+        "v-soji",
+        "v-raku"
+      ],
+      "grammarIds": [
+        "g-okagede"
+      ],
+      "audioPath": "data/audio/2027-01-06/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-gomi",
+    "word": "ごみ",
+    "reading": "ごみ",
+    "ruby": "ごみ",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "垃圾",
+    "nuance": "日常生活多以平假名「ごみ」或片假名「ゴミ」書寫，常見搭配有「ごみが増える（垃圾增加）」「ごみを捨てる（丟垃圾）」。",
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-06/vocab_v-gomi.mp3",
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "紙のシートを毎日使うと、ごみが少し増えるかな。",
+      "kana": "かみのしーとをまいにちつかうと、ごみがすこしふえるかな。",
+      "ruby": "紙《かみ》のシートを毎日《まいにち》使《つか》うと、ごみが少《すこ》し増《ふ》えるかな。",
+      "zh": "每天用擦臉紙的話，垃圾會不會稍微變多呢？",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-gomi"
+      ],
+      "grammarIds": [
+        "g-kana"
+      ],
+      "audioPath": "data/audio/2027-01-06/example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-tema",
+    "word": "手間",
+    "reading": "てま",
+    "ruby": "手間《てま》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "工夫；費力；麻煩",
+    "nuance": "指完成某件事所花費的時間與勞力，常搭配動詞組成「手間がかかる」（費工夫）、「手間を省く」（省去麻煩）等慣用表現。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-06/adv_vocab_v-tema.mp3",
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "トイレマットをやめれば、洗濯の手間を省けて、こまめに洗わないで済みます。",
+      "kana": "といれまっとをやめれば、せんたくのてまをはぶけて、こまめにあらわないですみます。",
+      "ruby": "トイレマットをやめれば、洗濯《せんたく》の手間《てま》を省《はぶ》けて、こまめに洗《あら》わないで済《す》みます。",
+      "zh": "只要不用廁所踏墊，就能省去洗滌的工夫，不用頻繁清洗就解決了。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-tema",
+        "v-habuku"
+      ],
+      "grammarIds": [
+        "g-naide-sumu"
+      ],
+      "audioPath": "data/audio/2027-01-06/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-habuku",
+    "word": "省く",
+    "reading": "はぶく",
+    "ruby": "省《はぶ》く",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "省去；省略",
+    "nuance": "他動詞，表示刻意拿掉不必要的步驟、費用或麻煩。在生活省力技巧中，「手間を省く」（省去工夫）幾乎是固定搭配。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-06/adv_vocab_v-habuku.mp3",
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "トイレマットをやめれば、洗濯の手間を省けて、こまめに洗わないで済みます。",
+      "kana": "といれまっとをやめれば、せんたくのてまをはぶけて、こまめにあらわないですみます。",
+      "ruby": "トイレマットをやめれば、洗濯《せんたく》の手間《てま》を省《はぶ》けて、こまめに洗《あら》わないで済《す》みます。",
+      "zh": "只要不用廁所踏墊，就能省去洗滌的工夫，不用頻繁清洗就解決了。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-tema",
+        "v-habuku"
+      ],
+      "grammarIds": [
+        "g-naide-sumu"
+      ],
+      "audioPath": "data/audio/2027-01-06/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-tsukaisute",
+    "word": "使い捨て",
+    "reading": "つかいすて",
+    "ruby": "使《つか》い捨《す》て",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "拋棄式；用完即丟",
+    "nuance": "由「使う」（使用）與「捨てる」（丟棄）複合而成，常用「使い捨ての〜」或「使い捨て用品」指洗臉紙巾、免洗餐具等一次性商品。",
+    "exampleIds": [
+      "E03",
+      "E04"
+    ],
+    "audioPath": "data/audio/2027-01-06/adv_vocab_v-tsukaisute.mp3",
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "使い捨ての洗顔シートは、タオルより衛生的だと言われています。",
+      "kana": "つかいすてのせんがんしーとは、たおるよりえいせいてきだといわれています。",
+      "ruby": "使《つか》い捨《す》ての洗顔《せんがん》シートは、タオルより衛生的《えいせいてき》だと言《い》われています。",
+      "zh": "一般認為拋棄式洗臉紙巾比毛巾更衛生。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-tsukaisute",
+        "v-eiseiteki"
+      ],
+      "grammarIds": [
+        "g-to-iwarete-iru"
+      ],
+      "audioPath": "data/audio/2027-01-06/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-eiseiteki",
+    "word": "衛生的",
+    "reading": "えいせいてき",
+    "ruby": "衛生的《えいせいてき》",
+    "pos": "な形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "衛生的；乾淨清潔的",
+    "nuance": "由名詞「衛生」加上接尾詞「的」構成的な形容詞，用於評價環境、用品或生活習慣是否合乎清潔與健康標準。",
+    "exampleIds": [
+      "E03",
+      "E04"
+    ],
+    "audioPath": "data/audio/2027-01-06/adv_vocab_v-eiseiteki.mp3",
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "使い捨ての洗顔シートは、タオルより衛生的だと言われています。",
+      "kana": "つかいすてのせんがんしーとは、たおるよりえいせいてきだといわれています。",
+      "ruby": "使《つか》い捨《す》ての洗顔《せんがん》シートは、タオルより衛生的《えいせいてき》だと言《い》われています。",
+      "zh": "一般認為拋棄式洗臉紙巾比毛巾更衛生。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-tsukaisute",
+        "v-eiseiteki"
+      ],
+      "grammarIds": [
+        "g-to-iwarete-iru"
+      ],
+      "audioPath": "data/audio/2027-01-06/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-toriireru",
+    "word": "取り入れる",
+    "reading": "とりいれる",
+    "ruby": "取《と》り入《い》れる",
+    "pos": "動詞（一段）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "採納；融入；引進",
+    "nuance": "表示把好點子、新工具或他人建議吸收並實際運用到自己的生活中，如「便利な工夫を生活に取り入れる」。",
+    "exampleIds": [
+      "E05",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-06/adv_vocab_v-toriireru.mp3",
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "「やめた家事」の投稿は大きな反響を呼び、生活に取り入れる人がどんどん増えています。",
+      "kana": "「やめたかじ」のとうこうはおおきなはんきょうをよび、せいかつにとりいれるひとがどんどんふえています。",
+      "ruby": "「やめた家事《かじ》」の投稿《とうこう》は大《おお》きな反響《はんきょう》を呼《よ》び、生活《せいかつ》に取《と》り入《い》れる人《ひと》がどんどん増《ふ》えています。",
+      "zh": "「不做的家事」貼文引發熱烈迴響，將這些做法融入生活的人愈來愈多。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-hankyou",
+        "v-toriireru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-06/adv_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-hankyou",
+    "word": "反響",
+    "reading": "はんきょう",
+    "ruby": "反響《はんきょう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "迴響；反響",
+    "nuance": "原指聲音回音，在新聞與社群語境中常指某則貼文或新聞引發廣大關注與討論，常用「大きな反響を呼ぶ」（引發熱烈迴響）。",
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-06/adv_vocab_v-hankyou.mp3",
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "「やめた家事」の投稿は大きな反響を呼び、生活に取り入れる人がどんどん増えています。",
+      "kana": "「やめたかじ」のとうこうはおおきなはんきょうをよび、せいかつにとりいれるひとがどんどんふえています。",
+      "ruby": "「やめた家事《かじ》」の投稿《とうこう》は大《おお》きな反響《はんきょう》を呼《よ》び、生活《せいかつ》に取《と》り入《い》れる人《ひと》がどんどん増《ふ》えています。",
+      "zh": "「不做的家事」貼文引發熱烈迴響，將這些做法融入生活的人愈來愈多。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-hankyou",
+        "v-toriireru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-06/adv_example_E05.mp3"
     }
   }
 ];

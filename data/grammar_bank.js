@@ -3753,7 +3753,8 @@ window.JP_V3_GRAMMAR = [
       "E08"
     ],
     "dates": [
-      "2026-12-20"
+      "2026-12-20",
+      "2027-01-06"
     ],
     "difficulties": [
       "advanced"
@@ -16825,6 +16826,751 @@ window.JP_V3_GRAMMAR = [
           "g-ni-kanshite"
         ],
         "audioPath": "data/audio/2027-01-05/adv_example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-na-meishi",
+    "pattern": "～な＋名詞",
+    "tier": "core",
+    "level": "N5",
+    "connection": "「な形容詞」詞幹＋な＋名詞",
+    "meaning": "……的（名詞）（「な形容詞」修飾名詞）",
+    "nuance": "「な形容詞」（如「きれい」「大変」「便利」）修飾後方的名詞時，中間必須加上「な」。",
+    "patternAudioPath": "data/audio/2027-01-06/beg_grammar_g-na-meishi_pattern.mp3",
+    "demoJa": "きれいなタオルを使います。",
+    "demoKana": "きれいなタオルをつかいます。",
+    "demoRuby": "きれいなタオルを使《つか》います。",
+    "demoZh": "我用乾淨的毛巾。",
+    "demoAudioPath": "data/audio/2027-01-06/beg_grammar_g-na-meishi_demo.mp3",
+    "contrast": {
+      "target": "～い＋名詞",
+      "difference": "「～な＋名詞」用於「な形容詞」修飾名詞，詞尾必須加上「な」（例如「きれいなタオル」）；「～い＋名詞」則是「い形容詞」直接接名詞，不加「な」（例如「冷たい水」）。特別留意「きれい」雖然結尾有「い」，卻是「な形容詞」，接名詞時一定要加「な」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "これは便利なシートです。",
+          "kana": "これはべんりなシートです。",
+          "ruby": "これは便利《べんり》なシートです。",
+          "zh": "這是很方便的紙巾。",
+          "audioPath": "data/audio/2027-01-06/beg_grammar_g-na-meishi_cmain1.mp3"
+        },
+        {
+          "ja": "きれいな部屋は気持ちがいいです。",
+          "kana": "きれいなへやはきもちがいいです。",
+          "ruby": "きれいな部屋《へや》は気持《きも》ちがいいです。",
+          "zh": "乾淨的房間讓人覺得很舒服。",
+          "audioPath": "data/audio/2027-01-06/beg_grammar_g-na-meishi_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "新しいタオルを買いました。",
+          "kana": "あたらしいタオルをかいました。",
+          "ruby": "新《あたら》しいタオルを買《か》いました。",
+          "zh": "我買了新的毛巾。",
+          "audioPath": "data/audio/2027-01-06/beg_grammar_g-na-meishi_ctarget1.mp3"
+        },
+        {
+          "ja": "白いシートを使います。",
+          "kana": "しろいシートをつかいます。",
+          "ruby": "白《しろ》いシートを使《つか》います。",
+          "zh": "我用白色的紙巾。",
+          "audioPath": "data/audio/2027-01-06/beg_grammar_g-na-meishi_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E03"
+    ],
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "冬は大変な家事が多いです。",
+        "kana": "ふゆはたいへんなかじがおおいです。",
+        "ruby": "冬《ふゆ》は大変《たいへん》な家事《かじ》が多《おお》いです。",
+        "zh": "冬天有很多辛苦的家事。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-taihen",
+          "v-kaji"
+        ],
+        "grammarIds": [
+          "g-na-meishi"
+        ],
+        "audioPath": "data/audio/2027-01-06/beg_example_E01.mp3"
+      },
+      {
+        "id": "E03",
+        "ja": "きれいなタオルで顔をふきます。",
+        "kana": "きれいなタオルでかおをふきます。",
+        "ruby": "きれいなタオルで顔《かお》をふきます。",
+        "zh": "我用乾淨的毛巾擦臉。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-kirei",
+          "v-taoru"
+        ],
+        "grammarIds": [
+          "g-na-meishi"
+        ],
+        "audioPath": "data/audio/2027-01-06/beg_example_E03.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ja-arimasen",
+    "pattern": "～じゃありません",
+    "tier": "core",
+    "level": "N5",
+    "connection": "名詞／「な形容詞」詞幹＋じゃありません",
+    "meaning": "不是……／不……（名詞・「な形容詞」否定）",
+    "nuance": "接在名詞或「な形容詞」詞幹後面，表示現在或習慣的否定。日常會話中常用「じゃありません」，書面或較正式場合用「ではありません」。",
+    "patternAudioPath": "data/audio/2027-01-06/beg_grammar_g-ja-arimasen_pattern.mp3",
+    "demoJa": "毎朝の掃除は大変じゃありません。",
+    "demoKana": "まいあさのそうじはたいへんじゃありません。",
+    "demoRuby": "毎朝《まいあさ》の掃除《そうじ》は大変《たいへん》じゃありません。",
+    "demoZh": "每天早上的打掃並不麻煩。",
+    "demoAudioPath": "data/audio/2027-01-06/beg_grammar_g-ja-arimasen_demo.mp3",
+    "contrast": {
+      "target": "～くないです",
+      "difference": "「～じゃありません」用於名詞與「な形容詞」的現在否定（較正式說法為「～ではありません」）；「い形容詞」的現在否定則要去掉詞尾「い」改為「～くないです」，兩者不可混用。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "この掃除は大変じゃありません。",
+          "kana": "このそうじはたいへんじゃありません。",
+          "ruby": "この掃除《そうじ》は大変《たいへん》じゃありません。",
+          "zh": "這個打掃不麻煩。",
+          "audioPath": "data/audio/2027-01-06/beg_grammar_g-ja-arimasen_cmain1.mp3"
+        },
+        {
+          "ja": "それは私のタオルじゃありません。",
+          "kana": "それはわたしのタオルじゃありません。",
+          "ruby": "それは私《わたし》のタオルじゃありません。",
+          "zh": "那不是我的毛巾。",
+          "audioPath": "data/audio/2027-01-06/beg_grammar_g-ja-arimasen_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "このシートは高くないです。",
+          "kana": "このシートはたかくないです。",
+          "ruby": "このシートは高《たか》くないです。",
+          "zh": "這款紙巾不貴。",
+          "audioPath": "data/audio/2027-01-06/beg_grammar_g-ja-arimasen_ctarget1.mp3"
+        },
+        {
+          "ja": "今日はあまり寒くないです。",
+          "kana": "きょうはあまりさむくないです。",
+          "ruby": "今日《きょう》はあまり寒《さむ》くないです。",
+          "zh": "今天不太冷。",
+          "audioPath": "data/audio/2027-01-06/beg_grammar_g-ja-arimasen_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E07",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E07",
+        "ja": "これは布のタオルじゃありません。紙のシートです。",
+        "kana": "これはぬののタオルじゃありません。かみのシートです。",
+        "ruby": "これは布《ぬの》のタオルじゃありません。紙《かみ》のシートです。",
+        "zh": "這不是布毛巾，是紙巾。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-taoru"
+        ],
+        "grammarIds": [
+          "g-ja-arimasen"
+        ],
+        "audioPath": "data/audio/2027-01-06/beg_example_E07.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "マットをやめました。今は掃除がぜんぜん大変じゃありません。",
+        "kana": "マットをやめました。いまはそうじがぜんぜんたいへんじゃありません。",
+        "ruby": "マットをやめました。今《いま》は掃除《そうじ》がぜんぜん大変《たいへん》じゃありません。",
+        "zh": "我不用踏墊了。現在打掃完全不麻煩。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-yameru",
+          "v-souji-suru",
+          "v-taihen"
+        ],
+        "grammarIds": [
+          "g-ja-arimasen",
+          "g-zenzen-nai"
+        ],
+        "audioPath": "data/audio/2027-01-06/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-zenzen-nai",
+    "pattern": "ぜんぜん～ません",
+    "tier": "support",
+    "level": "N5",
+    "connection": "ぜんぜん＋動詞・形容詞否定形",
+    "meaning": "完全不……／一點也不……",
+    "nuance": "副詞「ぜんぜん（全然）」搭配動詞或形容詞的否定形，用來強烈表達完全否定，在社群聊天分享感想時非常常用。",
+    "patternAudioPath": "data/audio/2027-01-06/beg_grammar_g-zenzen-nai_pattern.mp3",
+    "demoJa": "今はマットをぜんぜん使いません。",
+    "demoKana": "いまはマットをぜんぜんつかいません。",
+    "demoRuby": "今《いま》はマットをぜんぜん使《つか》いません。",
+    "demoZh": "現在我完全不用踏墊了。",
+    "demoAudioPath": "data/audio/2027-01-06/beg_grammar_g-zenzen-nai_demo.mp3",
+    "contrast": {
+      "target": "あまり～ません",
+      "difference": "「ぜんぜん～ません」表示「完全不……、一點也不……」，否定程度是 100%；「あまり～ません」則表示「不太……」，語氣較緩和，留有部分餘地。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "私はぜんぜん洗濯しません。",
+          "kana": "わたしはぜんぜんせんたくしません。",
+          "ruby": "私《わたし》はぜんぜん洗濯《せんたく》しません。",
+          "zh": "我完全不洗衣服。",
+          "audioPath": "data/audio/2027-01-06/beg_grammar_g-zenzen-nai_cmain1.mp3"
+        },
+        {
+          "ja": "トイレの掃除はぜんぜん難しくないです。",
+          "kana": "トイレのそうじはぜんぜんむずかしくないです。",
+          "ruby": "トイレの掃除《そうじ》はぜんぜん難《むずか》しくないです。",
+          "zh": "打掃廁所一點也不難。",
+          "audioPath": "data/audio/2027-01-06/beg_grammar_g-zenzen-nai_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "私はあまり家事をしません。",
+          "kana": "わたしはあまりかじをしません。",
+          "ruby": "私《わたし》はあまり家事《かじ》をしません。",
+          "zh": "我不太做家事。",
+          "audioPath": "data/audio/2027-01-06/beg_grammar_g-zenzen-nai_ctarget1.mp3"
+        },
+        {
+          "ja": "このタオルはあまり高くありません。",
+          "kana": "このタオルはあまりたかくありません。",
+          "ruby": "このタオルはあまり高《たか》くありません。",
+          "zh": "這條毛巾不太貴。",
+          "audioPath": "data/audio/2027-01-06/beg_grammar_g-zenzen-nai_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E08"
+    ],
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E08",
+        "ja": "マットをやめました。今は掃除がぜんぜん大変じゃありません。",
+        "kana": "マットをやめました。いまはそうじがぜんぜんたいへんじゃありません。",
+        "ruby": "マットをやめました。今《いま》は掃除《そうじ》がぜんぜん大変《たいへん》じゃありません。",
+        "zh": "我不用踏墊了。現在打掃完全不麻煩。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-yameru",
+          "v-souji-suru",
+          "v-taihen"
+        ],
+        "grammarIds": [
+          "g-ja-arimasen",
+          "g-zenzen-nai"
+        ],
+        "audioPath": "data/audio/2027-01-06/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-okagede",
+    "pattern": "～おかげで",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞普通形／い形容詞／な形容詞＋な／名詞＋の ＋ おかげで",
+    "meaning": "多虧……、託……的福",
+    "nuance": "表示因為某個原因而帶來好的結果，帶有感謝或慶幸的語氣。在社群分享省力妙招、好物心得時非常常用。",
+    "patternAudioPath": "data/audio/2027-01-06/grammar_g-okagede_pattern.mp3",
+    "demoJa": "洗顔シートに変えたおかげで、毎日の洗濯が減りました。",
+    "demoKana": "せんがんしーとにかえたおかげで、まいにちのせんたくがへりました。",
+    "demoRuby": "洗顔《せんがん》シートに変《か》えたおかげで、毎日《まいにち》の洗濯《せんたく》が減《へ》りました。",
+    "demoZh": "多虧換成洗臉紙巾，每天要洗的東西變少了。",
+    "demoAudioPath": "data/audio/2027-01-06/grammar_g-okagede_demo.mp3",
+    "contrast": {
+      "target": "～せいで",
+      "difference": "「～おかげで」用來表示帶來正面、令人感謝的好結果（多虧……）；「～せいで」則用來表示造成負面、令人困擾的壞結果（都怪……、因為……的緣故）。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "マットをやめたおかげで、トイレの掃除が早くなりました。",
+          "kana": "まっとをやめたおかげで、といれのそうじがはやくなりました。",
+          "ruby": "マットをやめたおかげで、トイレの掃除《そうじ》が早《はや》くなりました。",
+          "zh": "多虧不用踏墊，打掃廁所變快了。",
+          "audioPath": "data/audio/2027-01-06/grammar_g-okagede_cmain1.mp3"
+        },
+        {
+          "ja": "友達が教えてくれたおかげで、便利な商品が見つかりました。",
+          "kana": "ともだちがおしえてくれたおかげで、べんりなしょうひんがみつかりました。",
+          "ruby": "友達《ともだち》が教《おし》えてくれたおかげで、便利《べんり》な商品《しょうひん》が見《み》つかりました。",
+          "zh": "多虧朋友告訴我，我找到了很方便的商品。",
+          "audioPath": "data/audio/2027-01-06/grammar_g-okagede_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "雨のせいで、洗濯物がなかなか乾きません。",
+          "kana": "あめのせいで、せんたくものがなかなかかわきません。",
+          "ruby": "雨《あめ》のせいで、洗濯物《せんたくもの》がなかなか乾《かわ》きません。",
+          "zh": "因為下雨的關係，洗好的衣服遲遲不乾。",
+          "audioPath": "data/audio/2027-01-06/grammar_g-okagede_ctarget1.mp3"
+        },
+        {
+          "ja": "夜遅くまでスマホを見たせいで、今朝は眠いです。",
+          "kana": "よるおそくまですまほをみたせいで、けさはねむいです。",
+          "ruby": "夜遅《よるおそ》くまでスマホを見《み》たせいで、今朝《けさ》は眠《ねむ》いです。",
+          "zh": "都怪昨晚滑手機滑到太晚，今天早上好想睡。",
+          "audioPath": "data/audio/2027-01-06/grammar_g-okagede_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E03",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "トイレマットをやめたおかげで、床の掃除がとても楽になりました。",
+        "kana": "といれまっとをやめたおかげで、ゆかのそうじがとてもらくになりました。",
+        "ruby": "トイレマットをやめたおかげで、床《ゆか》の掃除《そうじ》がとても楽《らく》になりました。",
+        "zh": "多虧不用廁所踏墊，掃地板變得輕鬆許多。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-yameru",
+          "v-soji",
+          "v-raku"
+        ],
+        "grammarIds": [
+          "g-okagede"
+        ],
+        "audioPath": "data/audio/2027-01-06/example_E02.mp3"
+      },
+      {
+        "id": "E03",
+        "ja": "使い捨てシートを使っているおかげで、洗濯の量がずいぶん減りました。",
+        "kana": "つかいすてしーとをつかっているおかげで、せんたくのりょうがずいぶんへりました。",
+        "ruby": "使《つか》い捨《す》てシートを使《つか》っているおかげで、洗濯《せんたく》の量《りょう》がずいぶん減《へ》りました。",
+        "zh": "多虧使用拋棄式紙巾，要洗的衣物量減少了不少。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-sentaku",
+          "v-heru"
+        ],
+        "grammarIds": [
+          "g-okagede"
+        ],
+        "audioPath": "data/audio/2027-01-06/example_E03.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "毎日床をさっと拭いているおかげで、部屋がいつもきれいで、ごみもたまりません。",
+        "kana": "まいにちゆかをさっとふいているおかげで、へやがいつもきれいで、ごみもたまりません。",
+        "ruby": "毎日《まいにち》床《ゆか》をさっと拭《ふ》いているおかげで、部屋《へや》がいつもきれいで、ごみもたまりません。",
+        "zh": "多虧每天隨手擦一下地板，房間一直很乾淨，也不會累積垃圾。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-fuku",
+          "v-gomi"
+        ],
+        "grammarIds": [
+          "g-okagede"
+        ],
+        "audioPath": "data/audio/2027-01-06/example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-toka",
+    "pattern": "～とか",
+    "tier": "core",
+    "level": "N4",
+    "connection": "名詞／動詞普通形 ＋ とか（～とか）",
+    "meaning": "……之類的、像是……",
+    "nuance": "用於口語中隨意列舉一兩個代表性的例子，相當於中文的「……啦、……之類的」。可重複使用「AとかBとか」，也可以只用一次「Aとか」。",
+    "patternAudioPath": "data/audio/2027-01-06/grammar_g-toka_pattern.mp3",
+    "demoJa": "トイレマットとか、台所のマットとかを使わない人が増えています。",
+    "demoKana": "といれまっととか、だいどころのまっととかをつかわないひとがふえています。",
+    "demoRuby": "トイレマットとか、台所《だいどころ》のマットとかを使《つか》わない人《ひと》が増《ふ》えています。",
+    "demoZh": "不用廁所踏墊、廚房踏墊之類的人越來越多了。",
+    "demoAudioPath": "data/audio/2027-01-06/grammar_g-toka_demo.mp3",
+    "contrast": {
+      "target": "～や～など",
+      "difference": "「～とか」是口語表現，語氣輕鬆自然，可接名詞也能接動詞普通形，常用於日常聊天與社群發文；「～や～など」較偏向書面或正式場合，主要用來列舉名詞。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "休みの日は、掃除とか洗濯とかをします。",
+          "kana": "やすみのひは、そうじとかせんたくとかをします。",
+          "ruby": "休《やす》みの日《ひ》は、掃除《そうじ》とか洗濯《せんたく》とかをします。",
+          "zh": "放假時我會做打掃、洗衣服之類的事。",
+          "audioPath": "data/audio/2027-01-06/grammar_g-toka_cmain1.mp3"
+        },
+        {
+          "ja": "朝の時間は、ニュースを見るとか、お茶を飲むとかして過ごします。",
+          "kana": "あさのじかんは、にゅーすをみるとか、おちゃをのむとかしてすごします。",
+          "ruby": "朝《あさ》の時間《じかん》は、ニュースを見《み》るとか、お茶《ちゃ》を飲《の》むとかして過《す》ごします。",
+          "zh": "早上的時間我會看看新聞、喝喝茶之類的度過。",
+          "audioPath": "data/audio/2027-01-06/grammar_g-toka_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "この店では、タオルや洗剤などを売っています。",
+          "kana": "このみせでは、たおるやせんざいなどをうっています。",
+          "ruby": "この店《みせ》では、タオルや洗剤《せんざい》などを売《う》っています。",
+          "zh": "這家店販售毛巾和清潔劑等商品。",
+          "audioPath": "data/audio/2027-01-06/grammar_g-toka_ctarget1.mp3"
+        },
+        {
+          "ja": "記事では、掃除や料理などの工夫が紹介されています。",
+          "kana": "きじでは、そうじやりょうりなどのくふうがしょうかいされています。",
+          "ruby": "記事《きじ》では、掃除《そうじ》や料理《りょうり》などの工夫《くふう》が紹介《しょうかい》されています。",
+          "zh": "文章中介紹了打掃、做菜等方面的巧思。",
+          "audioPath": "data/audio/2027-01-06/grammar_g-toka_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E06"
+    ],
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "休みの日に、掃除とか洗濯とかの家事をまとめてします。",
+        "kana": "やすみのひに、そうじとかせんたくとかのかじをまとめてします。",
+        "ruby": "休《やす》みの日《ひ》に、掃除《そうじ》とか洗濯《せんたく》とかの家事《かじ》をまとめてします。",
+        "zh": "我會在休假日把打掃、洗衣服之類的家事一口氣做完。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-soji",
+          "v-sentaku",
+          "v-kaji"
+        ],
+        "grammarIds": [
+          "g-toka"
+        ],
+        "audioPath": "data/audio/2027-01-06/example_E01.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "家事を減らすために、マットをやめるとか、シートに変えるとか、いろいろな方法があります。",
+        "kana": "かじをへらすために、まっとをやめるとか、しーとにかえるとか、いろいろなほうほうがあります。",
+        "ruby": "家事《かじ》を減《へ》らすために、マットをやめるとか、シートに変《か》えるとか、いろいろな方法《ほうほう》があります。",
+        "zh": "為了減少家事，有不用踏墊啦、改用紙巾之類的各種方法。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-kaji",
+          "v-yameru"
+        ],
+        "grammarIds": [
+          "g-toka"
+        ],
+        "audioPath": "data/audio/2027-01-06/example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-kana",
+    "pattern": "～かな",
+    "tier": "support",
+    "level": "N4",
+    "connection": "動詞普通形／い形容詞／な形容詞語幹／名詞 ＋ かな",
+    "meaning": "會不會……呢、……吧（委婉表態・自問）",
+    "nuance": "放在句尾表示自言自語的疑問、推測，或在聊天中委婉表達自己的看法與顧慮。比起直接下結論，加上「かな」能讓不同意見聽起來更柔和、不傷和氣。",
+    "patternAudioPath": "data/audio/2027-01-06/grammar_g-kana_pattern.mp3",
+    "demoJa": "使い捨てのシートは便利だけど、少しお金がかかるかな。",
+    "demoKana": "つかいすてのしーとはべんりだけど、すこしおかねがかかるかな。",
+    "demoRuby": "使《つか》い捨《す》てのシートは便利《べんり》だけど、少《すこ》しお金《かね》がかかるかな。",
+    "demoZh": "拋棄式紙巾雖然很方便，但會不會有點花錢呢。",
+    "demoAudioPath": "data/audio/2027-01-06/grammar_g-kana_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E05",
+      "E07"
+    ],
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "紙のシートを毎日使うと、ごみが少し増えるかな。",
+        "kana": "かみのしーとをまいにちつかうと、ごみがすこしふえるかな。",
+        "ruby": "紙《かみ》のシートを毎日《まいにち》使《つか》うと、ごみが少《すこ》し増《ふ》えるかな。",
+        "zh": "每天用擦臉紙的話，垃圾會不會稍微變多呢？",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-gomi"
+        ],
+        "grammarIds": [
+          "g-kana"
+        ],
+        "audioPath": "data/audio/2027-01-06/example_E05.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "この方法なら、忙しい朝でも少し楽になるかなと思います。",
+        "kana": "このほうほうなら、いそがしいあさでもすこしらくになるかなとおもいます。",
+        "ruby": "この方法《ほうほう》なら、忙《いそが》しい朝《あさ》でも少《すこ》し楽《らく》になるかなと思《おも》います。",
+        "zh": "我覺得用這個方法的話，就算在忙碌的早上也會輕鬆一點吧。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-raku"
+        ],
+        "grammarIds": [
+          "g-kana"
+        ],
+        "audioPath": "data/audio/2027-01-06/example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-to-iwarete-iru",
+    "pattern": "～と言われている",
+    "tier": "core",
+    "level": "N3",
+    "connection": "普通形（な形容詞・名詞＋だ）＋と言われている",
+    "meaning": "據說……；一般認為……",
+    "nuance": "表示某種觀點、評價或說法在社會上或網路上廣泛流傳。口語中常簡約為「～と言われてる」，很適合在聊天時自然轉述網友評價。",
+    "patternAudioPath": "data/audio/2027-01-06/adv_grammar_g-to-iwarete-iru_pattern.mp3",
+    "demoJa": "家事の手間を減らすことで、心の余裕が生まれると言われています。",
+    "demoKana": "かじのてまをへらすことで、こころのよゆうがうまれるといわれています。",
+    "demoRuby": "家事《かじ》の手間《てま》を減《へ》らすことで、心《こころ》の余裕《よゆう》が生《う》まれると言《い》われています。",
+    "demoZh": "一般認為，減少家事的繁瑣工夫，能讓心裡多出一份餘裕。",
+    "demoAudioPath": "data/audio/2027-01-06/adv_grammar_g-to-iwarete-iru_demo.mp3",
+    "contrast": {
+      "target": "～とのことだ",
+      "difference": "「～と言われている」用於轉述社會大眾、專家或網路上流傳的普遍看法與說法；「～とのことだ」則是較正式地轉述特定人物或機構直接傳達的具體消息。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "布のマットはこまめに洗わないと衛生的ではないと言われています。",
+          "kana": "ぬののまっとはこまめにあらわないとえいせいてきではないといわれています。",
+          "ruby": "布《ぬの》のマットはこまめに洗《あら》わないと衛生的《えいせいてき》ではないと言《い》われています。",
+          "zh": "一般認為布製踏墊如果不勤勞清洗，就不夠衛生。",
+          "audioPath": "data/audio/2027-01-06/adv_grammar_g-to-iwarete-iru_cmain1.mp3"
+        },
+        {
+          "ja": "この掃除方法は時間がかからないとネット上で言われています。",
+          "kana": "このそうじほうほうはじかんがかからないとねっとじょうでいわれています。",
+          "ruby": "この掃除《そうじ》方法《ほうほう》は時間《じかん》がかからないとネット上《じょう》で言《い》われています。",
+          "zh": "網路上大家都說這個打掃方法不花時間。",
+          "audioPath": "data/audio/2027-01-06/adv_grammar_g-to-iwarete-iru_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "店員さんによると、このシートは来週再入荷するとのことです。",
+          "kana": "てんいんさんによると、このしーとはらいしゅうさいにゅうかするとのことです。",
+          "ruby": "店員《てんいん》さんによると、このシートは来週《らいしゅう》再入荷《さいにゅうか》するとのことです。",
+          "zh": "店員表示，這款紙巾下週會重新進貨。",
+          "audioPath": "data/audio/2027-01-06/adv_grammar_g-to-iwarete-iru_ctarget1.mp3"
+        },
+        {
+          "ja": "先ほど田中さんから連絡があり、少し遅れるとのことでした。",
+          "kana": "さきほどたなかさんかられんらくがあり、すこしおくれるとのことでした。",
+          "ruby": "先《さき》ほど田中《たなか》さんから連絡《れんらく》があり、少《すこ》し遅《おく》れるとのことでした。",
+          "zh": "剛才田中先生來訊表示，他會稍微晚一點到。",
+          "audioPath": "data/audio/2027-01-06/adv_grammar_g-to-iwarete-iru_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "使い捨ての洗顔シートは、タオルより衛生的だと言われています。",
+        "kana": "つかいすてのせんがんしーとは、たおるよりえいせいてきだといわれています。",
+        "ruby": "使《つか》い捨《す》ての洗顔《せんがん》シートは、タオルより衛生的《えいせいてき》だと言《い》われています。",
+        "zh": "一般認為拋棄式洗臉紙巾比毛巾更衛生。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-tsukaisute",
+          "v-eiseiteki"
+        ],
+        "grammarIds": [
+          "g-to-iwarete-iru"
+        ],
+        "audioPath": "data/audio/2027-01-06/adv_example_E03.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "当たり前の習慣を見直す投稿は、ネット上で特に反響が大きいと言われています。",
+        "kana": "あたりまえのしゅうかんをみなおすとうこうは、ねっとじょうでとくにはんきょうがおおきいといわれています。",
+        "ruby": "当《あ》たり前《まえ》の習慣《しゅうかん》を見直《みなお》す投稿《とうこう》は、ネット上《じょう》で特《とく》に反響《はんきょう》が大《おお》きいと言《い》われています。",
+        "zh": "據說重新審視理所當然習慣的貼文，在網路上特別容易獲得熱烈迴響。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-minaosu",
+          "v-hankyou"
+        ],
+        "grammarIds": [
+          "g-to-iwarete-iru"
+        ],
+        "audioPath": "data/audio/2027-01-06/adv_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-naide-sumu",
+    "pattern": "～ないで済む",
+    "tier": "support",
+    "level": "N3",
+    "connection": "動詞ない形＋で済む（／動詞ない形去ない＋ずに済む）",
+    "meaning": "不用……就解決了；省去……的麻煩",
+    "nuance": "表示原本得做某件麻煩或不願意做的事，因為採取了某種方法或運氣好而「不必做就過關了」，帶有輕鬆、慶幸的語氣。書面語常用「～ずに済む」。",
+    "patternAudioPath": "data/audio/2027-01-06/adv_grammar_g-naide-sumu_pattern.mp3",
+    "demoJa": "洗顔シートを使えば、濡れたタオルを毎日洗わないで済みます。",
+    "demoKana": "せんがんしーとをつかえば、ぬれたたおるをまいにちあらわないですみます。",
+    "demoRuby": "洗顔《せんがん》シートを使《つか》えば、濡《ぬ》れたタオルを毎日《まいにち》洗《あら》わないで済《す》みます。",
+    "demoZh": "只要使用洗臉紙巾，就不用每天清洗弄濕的毛巾了。",
+    "demoAudioPath": "data/audio/2027-01-06/adv_grammar_g-naide-sumu_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "dates": [
+      "2027-01-06"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "social",
+    "categoryName": "社群熱議",
+    "categorySeal": "話",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "トイレマットをやめれば、洗濯の手間を省けて、こまめに洗わないで済みます。",
+        "kana": "といれまっとをやめれば、せんたくのてまをはぶけて、こまめにあらわないですみます。",
+        "ruby": "トイレマットをやめれば、洗濯《せんたく》の手間《てま》を省《はぶ》けて、こまめに洗《あら》わないで済《す》みます。",
+        "zh": "只要不用廁所踏墊，就能省去洗滌的工夫，不用頻繁清洗就解決了。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-tema",
+          "v-habuku"
+        ],
+        "grammarIds": [
+          "g-naide-sumu"
+        ],
+        "audioPath": "data/audio/2027-01-06/adv_example_E02.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "便利な工夫を取り入れたので、冬の寒い日に大変な家事をしないで済みました。",
+        "kana": "べんりなくふうをとりいれたので、ふゆのさむいひにたいへんなかじをしないですみました。",
+        "ruby": "便利《べんり》な工夫《くふう》を取《と》り入《い》れたので、冬《ふゆ》の寒《さむ》い日《ひ》に大変《たいへん》な家事《かじ》をしないで済《す》みました。",
+        "zh": "因為採納了方便的省力巧思，冬天寒冷的日子裡就不用做辛苦的家事了。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-kaji",
+          "v-toriireru"
+        ],
+        "grammarIds": [
+          "g-naide-sumu"
+        ],
+        "audioPath": "data/audio/2027-01-06/adv_example_E07.mp3"
       }
     ]
   }
