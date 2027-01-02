@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2027-01-02T17:48:05+08:00",
+  "updatedAt": "2027-01-02T18:00:18+08:00",
   "entries": [
     {
       "date": "2026-12-15",
@@ -354,6 +354,22 @@
       "subTopic": "tech",
       "selectionMode": "rss",
       "catalogIds": []
+    },
+    {
+      "date": "2027-01-09",
+      "week": "2027-W01",
+      "categoryCode": "drama_anime",
+      "titleZh": "葬送的芙莉蓮：小鎮漫步與珍惜當下",
+      "subtitleJa": "小さな町の市場をめぐり、思い出と今を味わう寄り道旅",
+      "titleKey": "小さな町の市場をめぐり思い出と今を味わう寄り道旅",
+      "urls": [],
+      "subTopic": null,
+      "selectionMode": "catalog",
+      "catalogIds": [
+        "da-int-03",
+        "da-beg-05",
+        "da-adv-05"
+      ]
     }
   ]
 }

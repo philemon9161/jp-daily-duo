@@ -19375,5 +19375,1004 @@ window.JP_V3_VOCAB = [
       "grammarIds": [],
       "audioPath": "data/audio/2027-01-08/adv_example_E06.mp3"
     }
+  },
+  {
+    "id": "v-teishoku",
+    "word": "定食",
+    "reading": "ていしょく",
+    "ruby": "定食《ていしょく》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "定食、套餐",
+    "nuance": "日本食堂常見的套餐組合，通常包含主菜、白飯、味噌湯與小菜。",
+    "exampleIds": [
+      "E02",
+      "E05",
+      "E06",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-09/beg_vocab_v-teishoku.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "これは魚の定食です。とてもおいしいですよ。",
+      "kana": "これはさかなのていしょくです。とてもおいしいですよ。",
+      "ruby": "これは魚《さかな》の定食《ていしょく》です。とてもおいしいですよ。",
+      "zh": "這是魚類定食。非常好吃喔。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-sakana",
+        "v-teishoku"
+      ],
+      "grammarIds": [
+        "g-kore-sore-are"
+      ],
+      "audioPath": "data/audio/2027-01-09/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-mise",
+    "word": "店",
+    "reading": "みせ",
+    "ruby": "店《みせ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "店、餐廳、商店",
+    "nuance": "可泛指各類商店或餐廳，加上「お」說「お店」會更有禮貌。",
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-09/beg_vocab_v-mise.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "お腹がすきました。この店は安いですね。",
+      "kana": "おなかがすきました。このみせはやすいですね。",
+      "ruby": "お腹《なか》がすきました。この店《みせ》は安《やす》いですね。",
+      "zh": "肚子餓了。這間店很便宜呢。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-onaka-ga-suku",
+        "v-mise"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-09/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-gohan",
+    "word": "ご飯",
+    "reading": "ごはん",
+    "ruby": "ご飯《はん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "白飯、飯、餐點",
+    "nuance": "既可單指煮好的白飯，也可泛指三餐（如「朝ご飯」、「昼ご飯」）。",
+    "exampleIds": [
+      "E03",
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-09/beg_vocab_v-gohan.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "これは温かいお茶と白いご飯です。",
+      "kana": "これはあたたかいおちゃとしろいごはんです。",
+      "ruby": "これは温《あたた》かいお茶《ちゃ》と白《しろ》いご飯《はん》です。",
+      "zh": "這是熱茶和白飯。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-ocha",
+        "v-gohan"
+      ],
+      "grammarIds": [
+        "g-kore-sore-are"
+      ],
+      "audioPath": "data/audio/2027-01-09/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-sakana",
+    "word": "魚",
+    "reading": "さかな",
+    "ruby": "魚《さかな》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "魚",
+    "nuance": "烤魚常說「焼き魚（やきざかな）」，是定食屋的經典主菜。",
+    "exampleIds": [
+      "E02",
+      "E04",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-09/beg_vocab_v-sakana.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "これは魚の定食です。とてもおいしいですよ。",
+      "kana": "これはさかなのていしょくです。とてもおいしいですよ。",
+      "ruby": "これは魚《さかな》の定食《ていしょく》です。とてもおいしいですよ。",
+      "zh": "這是魚類定食。非常好吃喔。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-sakana",
+        "v-teishoku"
+      ],
+      "grammarIds": [
+        "g-kore-sore-are"
+      ],
+      "audioPath": "data/audio/2027-01-09/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-ocha",
+    "word": "お茶",
+    "reading": "おちゃ",
+    "ruby": "お茶《ちゃ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "茶、熱茶",
+    "nuance": "在日本定食屋通常指綠茶或焙茶，常用「温かいお茶」表示熱茶。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-09/beg_vocab_v-ocha.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "これは温かいお茶と白いご飯です。",
+      "kana": "これはあたたかいおちゃとしろいごはんです。",
+      "ruby": "これは温《あたた》かいお茶《ちゃ》と白《しろ》いご飯《はん》です。",
+      "zh": "這是熱茶和白飯。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-ocha",
+        "v-gohan"
+      ],
+      "grammarIds": [
+        "g-kore-sore-are"
+      ],
+      "audioPath": "data/audio/2027-01-09/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-karai",
+    "word": "からい",
+    "reading": "からい",
+    "ruby": "からい",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "辣的",
+    "nuance": "漢字寫作「辛い」，為い形容詞，否定形為「辛くないです（不辣）」。",
+    "exampleIds": [
+      "E04"
+    ],
+    "audioPath": "data/audio/2027-01-09/beg_vocab_v-karai.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "この魚の料理は辛くないです。とてもおいしいです。",
+      "kana": "このさかなのりょうりはからくないです。とてもおいしいです。",
+      "ruby": "この魚《さかな》の料理《りょうり》は辛《から》くないです。とてもおいしいです。",
+      "zh": "這道魚料理不辣，非常好吃。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-sakana",
+        "v-karai"
+      ],
+      "grammarIds": [
+        "g-kunaidesu"
+      ],
+      "audioPath": "data/audio/2027-01-09/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-onaka-ga-suku",
+    "word": "お腹がすく",
+    "reading": "おなかがすく",
+    "ruby": "お腹《なか》がすく",
+    "pos": "慣用搭配",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "肚子餓",
+    "nuance": "常用過去形「お腹がすきました」表達現在「肚子餓了」。",
+    "exampleIds": [
+      "E01"
+    ],
+    "audioPath": "data/audio/2027-01-09/beg_vocab_v-onaka-ga-suku.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "お腹がすきました。この店は安いですね。",
+      "kana": "おなかがすきました。このみせはやすいですね。",
+      "ruby": "お腹《なか》がすきました。この店《みせ》は安《やす》いですね。",
+      "zh": "肚子餓了。這間店很便宜呢。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-onaka-ga-suku",
+        "v-mise"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-09/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-yobu",
+    "word": "呼ぶ",
+    "reading": "よぶ",
+    "ruby": "呼《よ》ぶ",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "叫、呼叫",
+    "nuance": "在餐廳呼叫店員點餐時常說「店員さんを呼ぶ」。",
+    "exampleIds": [
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-09/beg_vocab_v-yobu.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E08",
+      "ja": "店員さんを呼びます。魚の定食をひとつお願いします。",
+      "kana": "てんいんさんをよびます。さかなのていしょくをひとつおねがいします。",
+      "ruby": "店員《てんいん》さんを呼《よ》びます。魚《さかな》の定食《ていしょく》をひとつお願《ねが》いします。",
+      "zh": "我來叫店員。麻煩來一份魚類定食。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-yobu",
+        "v-sakana",
+        "v-teishoku"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-09/beg_example_E08.mp3"
+    }
+  },
+  {
+    "id": "v-ryokou",
+    "word": "旅行",
+    "reading": "りょこう",
+    "ruby": "旅行《りょこう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "旅行、旅遊",
+    "nuance": "指離開平常居住地前往外地觀光或遊歷，可搭配「する」作動詞「旅行する」，常見用法如「家族旅行」（家族旅遊）、「一人旅行」（獨自旅行）。",
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-09/vocab_v-ryokou.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "次の休みは、小さな町へゆっくり旅行に行ったらどうですか。",
+      "kana": "つぎのやすみは、ちいさなまちへゆっくりりょこうにいったらどうですか。",
+      "ruby": "次《つぎ》の休《やす》みは、小《ちい》さな町《まち》へゆっくり旅行《りょこう》に行《い》ったらどうですか。",
+      "zh": "下次放假時，去小鎮來趟悠閒的旅行怎麼樣？",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-ryokou",
+        "v-yukkuri"
+      ],
+      "grammarIds": [
+        "g-tara-dou-desu-ka"
+      ],
+      "audioPath": "data/audio/2027-01-09/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-yukkuri",
+    "word": "ゆっくり",
+    "reading": "ゆっくり",
+    "ruby": "ゆっくり",
+    "pos": "副詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "慢慢地、悠閒地、從容地",
+    "nuance": "除了表示動作速度放慢（如「ゆっくり歩く」慢慢走），也常用於「ゆっくり休む」（好好休息），帶有不慌不忙、放鬆心情的語感。",
+    "exampleIds": [
+      "E01",
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-09/vocab_v-yukkuri.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "次の休みは、小さな町へゆっくり旅行に行ったらどうですか。",
+      "kana": "つぎのやすみは、ちいさなまちへゆっくりりょこうにいったらどうですか。",
+      "ruby": "次《つぎ》の休《やす》みは、小《ちい》さな町《まち》へゆっくり旅行《りょこう》に行《い》ったらどうですか。",
+      "zh": "下次放假時，去小鎮來趟悠閒的旅行怎麼樣？",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-ryokou",
+        "v-yukkuri"
+      ],
+      "grammarIds": [
+        "g-tara-dou-desu-ka"
+      ],
+      "audioPath": "data/audio/2027-01-09/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-isogu",
+    "word": "急ぐ",
+    "reading": "いそぐ",
+    "ruby": "急《いそ》ぐ",
+    "pos": "動詞",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "趕時間、急忙、加快腳步",
+    "nuance": "五段動詞，常用否定形「急がないで」（別著急、不趕時間）表達放慢步調，也常見於「駅へ急ぐ」（趕往車站）。",
+    "exampleIds": [
+      "E02",
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-09/vocab_v-isogu.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "急がないで、昔ながらの商店街を歩いてみてよかったです。",
+      "kana": "いそがないで、むかしながらのしょうてんがいをあるいてみてよかったです。",
+      "ruby": "急《いそ》がないで、昔《むかし》ながらの商店街《しょうてんがい》を歩《ある》いてみてよかったです。",
+      "zh": "沒有趕時間，去走走傳統老商店街真是太好了。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-isogu",
+        "v-shoutengai"
+      ],
+      "grammarIds": [
+        "g-te-yokatta"
+      ],
+      "audioPath": "data/audio/2027-01-09/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-kissaten",
+    "word": "喫茶店",
+    "reading": "きっさてん",
+    "ruby": "喫茶店《きっさてん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "咖啡館、傳統茶室",
+    "nuance": "指提供咖啡、紅茶與輕食甜點的傳統日式咖啡館，通常氣氛沉靜懷舊，很適合旅途中放慢腳步歇息。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-09/vocab_v-kissaten.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "時間があるなら、駅前の喫茶店にも寄り道したらどうですか。",
+      "kana": "じかんがあるなら、えきまえのきっさてんにもよりみちしたらどうですか。",
+      "ruby": "時間《じかん》があるなら、駅前《えきまえ》の喫茶店《きっさてん》にも寄《よ》り道《みち》したらどうですか。",
+      "zh": "如果有時間的話，也順道去車站前的咖啡館坐坐怎麼樣？",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-kissaten",
+        "v-yorimichi-suru"
+      ],
+      "grammarIds": [
+        "g-tara-dou-desu-ka"
+      ],
+      "audioPath": "data/audio/2027-01-09/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-shoutengai",
+    "word": "商店街",
+    "reading": "しょうてんがい",
+    "ruby": "商店街《しょうてんがい》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "商店街",
+    "nuance": "指車站周邊或社區裡集結各種傳統小店、點心鋪與餐館的街道，常帶有濃厚的在地人情味與懷舊氛圍。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-09/vocab_v-shoutengai.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "急がないで、昔ながらの商店街を歩いてみてよかったです。",
+      "kana": "いそがないで、むかしながらのしょうてんがいをあるいてみてよかったです。",
+      "ruby": "急《いそ》がないで、昔《むかし》ながらの商店街《しょうてんがい》を歩《ある》いてみてよかったです。",
+      "zh": "沒有趕時間，去走走傳統老商店街真是太好了。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-isogu",
+        "v-shoutengai"
+      ],
+      "grammarIds": [
+        "g-te-yokatta"
+      ],
+      "audioPath": "data/audio/2027-01-09/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-yorimichi-suru",
+    "word": "寄り道する",
+    "reading": "よりみちする",
+    "ruby": "寄《よ》り道《みち》する",
+    "pos": "動詞",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "繞道、順路去別處逛逛",
+    "nuance": "指在前往目的地的途中不直奔終點，而是臨時轉進感興趣的小巷、咖啡館或小店逛逛，帶有隨興探索的樂趣。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-09/vocab_v-yorimichi-suru.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "時間があるなら、駅前の喫茶店にも寄り道したらどうですか。",
+      "kana": "じかんがあるなら、えきまえのきっさてんにもよりみちしたらどうですか。",
+      "ruby": "時間《じかん》があるなら、駅前《えきまえ》の喫茶店《きっさてん》にも寄《よ》り道《みち》したらどうですか。",
+      "zh": "如果有時間的話，也順道去車站前的咖啡館坐坐怎麼樣？",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-kissaten",
+        "v-yorimichi-suru"
+      ],
+      "grammarIds": [
+        "g-tara-dou-desu-ka"
+      ],
+      "audioPath": "data/audio/2027-01-09/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-yuuhi",
+    "word": "夕日",
+    "reading": "ゆうひ",
+    "ruby": "夕日《ゆうひ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "夕陽、落日",
+    "nuance": "指傍晚西沉的太陽，常搭配「夕日が沈む」（夕陽西下）、「夕日を眺める」（眺望夕陽），用來營造溫暖而帶點感傷的風景。",
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-09/vocab_v-yuuhi.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "川のそばで夕日を見ながら、静かな時間を味わえてよかったです。",
+      "kana": "かわのそばでゆうひをみながら、しずかなじかんをあじわえてよかったです。",
+      "ruby": "川《かわ》のそばで夕日《ゆうひ》を見《み》ながら、静《しず》かな時間《じかん》を味《あじ》わえてよかったです。",
+      "zh": "能在河邊看著夕陽、細細品味寧靜的時光，真是太好了。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-yuuhi",
+        "v-ajiwau"
+      ],
+      "grammarIds": [
+        "g-te-yokatta"
+      ],
+      "audioPath": "data/audio/2027-01-09/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-ajiwau",
+    "word": "味わう",
+    "reading": "あじわう",
+    "ruby": "味《あじ》わう",
+    "pos": "動詞",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "品嚐、細細體會",
+    "nuance": "五段動詞，除了細細品嚐食物風味（「お菓子を味わう」），也可引申為靜心感受時間、風景或旅途心情（「旅の時間を味わう」）。",
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-09/vocab_v-ajiwau.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "川のそばで夕日を見ながら、静かな時間を味わえてよかったです。",
+      "kana": "かわのそばでゆうひをみながら、しずかなじかんをあじわえてよかったです。",
+      "ruby": "川《かわ》のそばで夕日《ゆうひ》を見《み》ながら、静《しず》かな時間《じかん》を味《あじ》わえてよかったです。",
+      "zh": "能在河邊看著夕陽、細細品味寧靜的時光，真是太好了。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-yuuhi",
+        "v-ajiwau"
+      ],
+      "grammarIds": [
+        "g-te-yokatta"
+      ],
+      "audioPath": "data/audio/2027-01-09/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-shokutaku",
+    "word": "食卓",
+    "reading": "しょくたく",
+    "ruby": "食卓《しょくたく》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "餐桌",
+    "nuance": "指一家人或親友圍坐用餐的桌子，常引申為家庭日常交流與生活氣氛的象徵，語氣較「テーブル」更有生活溫度。",
+    "exampleIds": [
+      "E01",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-09/adv_vocab_v-shokutaku.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "食卓での何気ない一言に、その人の本音が表れるものだ。",
+      "kana": "しょくたくでのなにげないひとことに、そのひとのほんねがあらわれるものだ。",
+      "ruby": "食卓《しょくたく》での何気《なにげ》ない一言《ひとこと》に、その人《ひと》の本音《ほんね》が表《あらわ》れるものだ。",
+      "zh": "餐桌上一句不經意的話，往往最能流露出一個人的真心話。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-shokutaku",
+        "v-nanigenai"
+      ],
+      "grammarIds": [
+        "g-monoda"
+      ],
+      "audioPath": "data/audio/2027-01-09/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-shiboru",
+    "word": "絞る",
+    "reading": "しぼる",
+    "ruby": "絞《しぼ》る",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "擠（果汁等）、擰乾",
+    "nuance": "本課用於「レモンを絞る」（擠檸檬），也常用於擰乾毛巾或「知恵を絞る」（絞盡腦汁）等慣用搭配。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-09/adv_vocab_v-shiboru.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "唐揚げにレモンを絞る気持ちも、分からないこともない。",
+      "kana": "からあげにレモンをしぼるきもちも、わからないこともない。",
+      "ruby": "唐揚《からあ》げにレモンを絞《しぼ》る気持《きも》ちも、分《わ》からないこともない。",
+      "zh": "想在炸雞上擠檸檬的心情，我也不是不能理解。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-shiboru"
+      ],
+      "grammarIds": [
+        "g-naikotomonai"
+      ],
+      "audioPath": "data/audio/2027-01-09/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-nanigenai",
+    "word": "何気ない",
+    "reading": "なにげない",
+    "ruby": "何気《なにげ》ない",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "不經意的、若無其事的",
+    "nuance": "形容無意間流露的言行、舉動或日常片刻，常搭配「一言」、「気遣い」或「時間」，強調自然不做作。",
+    "exampleIds": [
+      "E01"
+    ],
+    "audioPath": "data/audio/2027-01-09/adv_vocab_v-nanigenai.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "食卓での何気ない一言に、その人の本音が表れるものだ。",
+      "kana": "しょくたくでのなにげないひとことに、そのひとのほんねがあらわれるものだ。",
+      "ruby": "食卓《しょくたく》での何気《なにげ》ない一言《ひとこと》に、その人《ひと》の本音《ほんね》が表《あらわ》れるものだ。",
+      "zh": "餐桌上一句不經意的話，往往最能流露出一個人的真心話。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-shokutaku",
+        "v-nanigenai"
+      ],
+      "grammarIds": [
+        "g-monoda"
+      ],
+      "audioPath": "data/audio/2027-01-09/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-shokugyou",
+    "word": "職業",
+    "reading": "しょくぎょう",
+    "ruby": "職業《しょくぎょう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "職業",
+    "nuance": "指賴以維生的正式職業類別，語氣比「仕事」更偏向社會角色與職涯選擇，常搭配「～を職業にする」。",
+    "exampleIds": [
+      "E03",
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-09/adv_vocab_v-shokugyou.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "好きなことを職業にすれば、必ず幸せになれるとはいえない。",
+      "kana": "すきなことをしょくぎょうにすれば、かならずしあわせになれるとはいえない。",
+      "ruby": "好《す》きなことを職業《しょくぎょう》にすれば、必《かなら》ず幸《しあわ》せになれるとはいえない。",
+      "zh": "把喜歡的事情當成職業，並不能說就一定會獲得幸福。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-shokugyou"
+      ],
+      "grammarIds": [
+        "g-towa-ienai"
+      ],
+      "audioPath": "data/audio/2027-01-09/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-risou",
+    "word": "理想",
+    "reading": "りそう",
+    "ruby": "理想《りそう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "理想",
+    "nuance": "指心中追求的完美目標或憧憬，常與「現実」對舉，用於討論人生規劃、夢想與價值觀。",
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-09/adv_vocab_v-risou.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "大人になっても、理想と現実の間で揺れるものだ。",
+      "kana": "おとなになっても、りそうとげんじつのあいだでゆれるものだ。",
+      "ruby": "大人《おとな》になっても、理想《りそう》と現実《げんじつ》の間《あいだ》で揺《ゆ》れるものだ。",
+      "zh": "即使長大成人，也總會在理想與現實之間搖擺不定。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-risou",
+        "v-genjitsu"
+      ],
+      "grammarIds": [
+        "g-monoda"
+      ],
+      "audioPath": "data/audio/2027-01-09/adv_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-genjitsu",
+    "word": "現実",
+    "reading": "げんじつ",
+    "ruby": "現実《げんじつ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "現實",
+    "nuance": "指眼前客觀存在的實際狀況，常與「理想」形成對比，也常以「現実的」形容務實、切合實際。",
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-09/adv_vocab_v-genjitsu.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "大人になっても、理想と現実の間で揺れるものだ。",
+      "kana": "おとなになっても、りそうとげんじつのあいだでゆれるものだ。",
+      "ruby": "大人《おとな》になっても、理想《りそう》と現実《げんじつ》の間《あいだ》で揺《ゆ》れるものだ。",
+      "zh": "即使長大成人，也總會在理想與現實之間搖擺不定。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-risou",
+        "v-genjitsu"
+      ],
+      "grammarIds": [
+        "g-monoda"
+      ],
+      "audioPath": "data/audio/2027-01-09/adv_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-tamotsu",
+    "word": "保つ",
+    "reading": "たもつ",
+    "ruby": "保《たも》つ",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "保持、維持",
+    "nuance": "指有意識地維持某種良好狀態或平衡，常見搭配如「距離を保つ」（保持距離）、「健康を保つ」（維持健康）。",
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-09/adv_vocab_v-tamotsu.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "仕事と趣味の距離を保つのは、決して簡単なこととはいえない。",
+      "kana": "しごととしゅみのきょりをたもつのは、けっしてかんたんなこととはいえない。",
+      "ruby": "仕事《しごと》と趣味《しゅみ》の距離《きょり》を保《たも》つのは、決《けっ》して簡単《かんたん》なこととはいえない。",
+      "zh": "維持工作與興趣之間的距離，絕不能說是一件簡單的事。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-tamotsu"
+      ],
+      "grammarIds": [
+        "g-towa-ienai"
+      ],
+      "audioPath": "data/audio/2027-01-09/adv_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-mayou",
+    "word": "迷う",
+    "reading": "まよう",
+    "ruby": "迷《まよ》う",
+    "pos": "動詞（五段）",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "猶豫、迷惘",
+    "nuance": "除了指迷路之外，也常用於面臨多個選項而猶豫不決、難以抉擇的心理狀態。",
+    "exampleIds": [
+      "E06",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-09/adv_vocab_v-mayou.mp3",
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "今の職業を続けるべきか迷う日は、私にもないこともない。",
+      "kana": "いまのしょくぎょうをつづけるべきかまようひは、わたしにもないこともない。",
+      "ruby": "今《いま》の職業《しょくぎょう》を続《つづ》けるべきか迷《まよ》う日《ひ》は、私《わたし》にもないこともない。",
+      "zh": "猶豫著該不該繼續現在這份職業的日子，其實我也不是沒有過。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-shokugyou",
+        "v-mayou"
+      ],
+      "grammarIds": [
+        "g-naikotomonai"
+      ],
+      "audioPath": "data/audio/2027-01-09/adv_example_E06.mp3"
+    }
   }
 ];

@@ -19155,5 +19155,955 @@ window.JP_V3_GRAMMAR = [
         "audioPath": "data/audio/2027-01-08/adv_example_E07.mp3"
       }
     ]
+  },
+  {
+    "id": "g-kore-sore-are",
+    "pattern": "これ／それ／あれ",
+    "tier": "core",
+    "level": "N5",
+    "connection": "これ／それ／あれ ＋ 助詞（は・を・が等）",
+    "meaning": "這個／那個／那個（遠處）",
+    "nuance": "指示物品的代名詞。「これ」指離說話者近的東西，「それ」指離聽話者近的東西，「あれ」指離雙方都遠的東西。看菜單或點餐時非常常用。",
+    "patternAudioPath": "data/audio/2027-01-09/beg_grammar_g-kore-sore-are_pattern.mp3",
+    "demoJa": "これは日本の定食です。",
+    "demoKana": "これはにほんのていしょくです。",
+    "demoRuby": "これは日本《にほん》の定食《ていしょく》です。",
+    "demoZh": "這是日本的定食。",
+    "demoAudioPath": "data/audio/2027-01-09/beg_grammar_g-kore-sore-are_demo.mp3",
+    "contrast": {
+      "target": "この／その／あの＋名詞",
+      "difference": "「これ／それ／あれ」本身就是代名詞，後面直接接助詞（如「これは」）；而「この／その／あの」不能單獨使用，後面必須加上名詞（如「この定食」）。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "これは焼き魚の定食です。",
+          "kana": "これはやきざかなのていしょくです。",
+          "ruby": "これは焼《や》き魚《ざかな》の定食《ていしょく》です。",
+          "zh": "這是烤魚定食。",
+          "audioPath": "data/audio/2027-01-09/beg_grammar_g-kore-sore-are_cmain1.mp3"
+        },
+        {
+          "ja": "あれはお茶です。",
+          "kana": "あれはおちゃです。",
+          "ruby": "あれはお茶《ちゃ》です。",
+          "zh": "那個是茶。",
+          "audioPath": "data/audio/2027-01-09/beg_grammar_g-kore-sore-are_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "この定食はとても安いです。",
+          "kana": "このていしょくはとてもやすいです。",
+          "ruby": "この定食《ていしょく》はとても安《やす》いです。",
+          "zh": "這份定食非常便宜。",
+          "audioPath": "data/audio/2027-01-09/beg_grammar_g-kore-sore-are_ctarget1.mp3"
+        },
+        {
+          "ja": "あの店は人気があります。",
+          "kana": "あのみせはにんきがあります。",
+          "ruby": "あの店《みせ》は人気《にんき》があります。",
+          "zh": "那間店很受歡迎。",
+          "audioPath": "data/audio/2027-01-09/beg_grammar_g-kore-sore-are_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E03"
+    ],
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "これは魚の定食です。とてもおいしいですよ。",
+        "kana": "これはさかなのていしょくです。とてもおいしいですよ。",
+        "ruby": "これは魚《さかな》の定食《ていしょく》です。とてもおいしいですよ。",
+        "zh": "這是魚類定食。非常好吃喔。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-sakana",
+          "v-teishoku"
+        ],
+        "grammarIds": [
+          "g-kore-sore-are"
+        ],
+        "audioPath": "data/audio/2027-01-09/beg_example_E02.mp3"
+      },
+      {
+        "id": "E03",
+        "ja": "これは温かいお茶と白いご飯です。",
+        "kana": "これはあたたかいおちゃとしろいごはんです。",
+        "ruby": "これは温《あたた》かいお茶《ちゃ》と白《しろ》いご飯《はん》です。",
+        "zh": "這是熱茶和白飯。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-ocha",
+          "v-gohan"
+        ],
+        "grammarIds": [
+          "g-kore-sore-are"
+        ],
+        "audioPath": "data/audio/2027-01-09/beg_example_E03.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-kunaidesu",
+    "pattern": "～くないです",
+    "tier": "core",
+    "level": "N5",
+    "connection": "い形容詞去「い」 ＋ くないです（例外：いい → よくないです）",
+    "meaning": "不……（い形容詞否定）",
+    "nuance": "い形容詞的禮貌否定形，將詞尾的「い」改為「くないです」，用來形容「不辣」、「不貴」、「不燙」等味道或狀態。",
+    "patternAudioPath": "data/audio/2027-01-09/beg_grammar_g-kunaidesu_pattern.mp3",
+    "demoJa": "このお茶は熱くないです。",
+    "demoKana": "このおちゃはあつくないです。",
+    "demoRuby": "このお茶《ちゃ》は熱《あつ》くないです。",
+    "demoZh": "這杯茶不燙。",
+    "demoAudioPath": "data/audio/2027-01-09/beg_grammar_g-kunaidesu_demo.mp3",
+    "contrast": {
+      "target": "～じゃありません",
+      "difference": "「～くないです」用於い形容詞的否定（如「辛くないです」）；名詞與な形容詞的否定則必須用「～じゃありません」（如「魚じゃありません」、「静かじゃありません」）。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "この料理は辛くないです。",
+          "kana": "このりょうりはからくないです。",
+          "ruby": "この料理《りょうり》は辛《から》くないです。",
+          "zh": "這道料理不辣。",
+          "audioPath": "data/audio/2027-01-09/beg_grammar_g-kunaidesu_cmain1.mp3"
+        },
+        {
+          "ja": "あの店の定食は高くないです。",
+          "kana": "あのみせのていしょくはたかくないです。",
+          "ruby": "あの店《みせ》の定食《ていしょく》は高《たか》くないです。",
+          "zh": "那間店的定食不貴。",
+          "audioPath": "data/audio/2027-01-09/beg_grammar_g-kunaidesu_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "これは魚じゃありません。肉です。",
+          "kana": "これはさかなじゃありません。にくです。",
+          "ruby": "これは魚《さかな》じゃありません。肉《にく》です。",
+          "zh": "這不是魚，是肉。",
+          "audioPath": "data/audio/2027-01-09/beg_grammar_g-kunaidesu_ctarget1.mp3"
+        },
+        {
+          "ja": "この店は静かじゃありません。にぎやかです。",
+          "kana": "このみせはしずかじゃありません。にぎやかです。",
+          "ruby": "この店《みせ》は静《しず》かじゃありません。にぎやかです。",
+          "zh": "這間店不安靜，很熱鬧。",
+          "audioPath": "data/audio/2027-01-09/beg_grammar_g-kunaidesu_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E04",
+      "E05"
+    ],
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "この魚の料理は辛くないです。とてもおいしいです。",
+        "kana": "このさかなのりょうりはからくないです。とてもおいしいです。",
+        "ruby": "この魚《さかな》の料理《りょうり》は辛《から》くないです。とてもおいしいです。",
+        "zh": "這道魚料理不辣，非常好吃。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-sakana",
+          "v-karai"
+        ],
+        "grammarIds": [
+          "g-kunaidesu"
+        ],
+        "audioPath": "data/audio/2027-01-09/beg_example_E04.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "この店の定食は高くないです。",
+        "kana": "このみせのていしょくはたかくないです。",
+        "ruby": "この店《みせ》の定食《ていしょく》は高《たか》くないです。",
+        "zh": "這間店的定食不貴。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-mise",
+          "v-teishoku"
+        ],
+        "grammarIds": [
+          "g-kunaidesu"
+        ],
+        "audioPath": "data/audio/2027-01-09/beg_example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-nani-o-masuka",
+    "pattern": "何を～ますか",
+    "tier": "support",
+    "level": "N5",
+    "connection": "何（なに） ＋ を ＋ 動詞ます形 ＋ か",
+    "meaning": "要（吃／喝／做）什麼？",
+    "nuance": "用來詢問動作的對象是「什麼」。在「を」前面時，「何」要讀作「なに」。與朋友進店點餐時非常實用。",
+    "patternAudioPath": "data/audio/2027-01-09/beg_grammar_g-nani-o-masuka_pattern.mp3",
+    "demoJa": "今日は何を食べますか。",
+    "demoKana": "きょうはなにをたべますか。",
+    "demoRuby": "今日《きょう》は何《なに》を食《た》べますか。",
+    "demoZh": "今天要吃什麼？",
+    "demoAudioPath": "data/audio/2027-01-09/beg_grammar_g-nani-o-masuka_demo.mp3",
+    "contrast": {
+      "target": "どれを～ますか",
+      "difference": "「何を～ますか」是在沒有特定範圍時詢問「要做什麼／吃什麼」；若眼前已有明確選項（例如菜單上的幾道菜），則可用「どれを～ますか」詢問「要選哪一個」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "昼ご飯は何を食べますか。",
+          "kana": "ひるごはんはなにをたべますか。",
+          "ruby": "昼《ひる》ご飯《はん》は何《なに》を食《た》べますか。",
+          "zh": "午餐要吃什麼？",
+          "audioPath": "data/audio/2027-01-09/beg_grammar_g-nani-o-masuka_cmain1.mp3"
+        },
+        {
+          "ja": "店で何を飲みますか。",
+          "kana": "みせでなにをのみますか。",
+          "ruby": "店《みせ》で何《なに》を飲《の》みますか。",
+          "zh": "在店裡要喝什麼？",
+          "audioPath": "data/audio/2027-01-09/beg_grammar_g-nani-o-masuka_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "このメニューからどれを選びますか。",
+          "kana": "このメニューからどれをえらびますか。",
+          "ruby": "このメニューからどれを選《えら》びますか。",
+          "zh": "從這份菜單裡要選哪一個？",
+          "audioPath": "data/audio/2027-01-09/beg_grammar_g-nani-o-masuka_ctarget1.mp3"
+        },
+        {
+          "ja": "定食はどれを食べますか。",
+          "kana": "ていしょくはどれをたべますか。",
+          "ruby": "定食《ていしょく》はどれを食《た》べますか。",
+          "zh": "定食要吃哪一份？",
+          "audioPath": "data/audio/2027-01-09/beg_grammar_g-nani-o-masuka_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E06",
+      "E07"
+    ],
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E06",
+        "ja": "お昼ご飯は何を食べますか。私は定食を食べます。",
+        "kana": "おひるごはんはなにをたべますか。わたしはていしょくをたべます。",
+        "ruby": "お昼《ひる》ご飯《はん》は何《なに》を食《た》べますか。私《わたし》は定食《ていしょく》を食《た》べます。",
+        "zh": "午餐要吃什麼？我要吃定食。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-gohan",
+          "v-teishoku"
+        ],
+        "grammarIds": [
+          "g-nani-o-masuka"
+        ],
+        "audioPath": "data/audio/2027-01-09/beg_example_E06.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "何を飲みますか。温かいお茶を飲みます。",
+        "kana": "なにをのみますか。あたたかいおちゃをのみます。",
+        "ruby": "何《なに》を飲《の》みますか。温《あたた》かいお茶《ちゃ》を飲《の》みます。",
+        "zh": "要喝什麼？我要喝熱茶。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-ocha"
+        ],
+        "grammarIds": [
+          "g-nani-o-masuka"
+        ],
+        "audioPath": "data/audio/2027-01-09/beg_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-te-yokatta",
+    "pattern": "～てよかった",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞て形／い形容詞くて／な形容詞・名詞で ＋ よかった",
+    "meaning": "做了……真是太好了、幸好……",
+    "nuance": "回顧某個選擇、行動或體驗後，發自內心感到欣慰、慶幸或滿足。口語中也常用否定形「～なくてよかった」（幸好沒有……）。",
+    "patternAudioPath": "data/audio/2027-01-09/grammar_g-te-yokatta_pattern.mp3",
+    "demoJa": "今日は急がないで、この町に来てよかったです。",
+    "demoKana": "きょうはいそがないで、このまちにきてよかったです。",
+    "demoRuby": "今日《きょう》は急《いそ》がないで、この町《まち》に来《き》てよかったです。",
+    "demoZh": "今天沒有趕時間，能來到這座小鎮真是太好了。",
+    "demoAudioPath": "data/audio/2027-01-09/grammar_g-te-yokatta_demo.mp3",
+    "contrast": {
+      "target": "～てうれしい",
+      "difference": "「～てよかった」偏向回顧某個選擇或結果後，覺得「幸好那樣做／那樣發展真好」的欣慰與肯定；「～てうれしい」則單純表達當下心裡感到「高興、開心」的直接情緒。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "傘を持ってきてよかったです。",
+          "kana": "かさをもってきてよかったです。",
+          "ruby": "傘《かさ》を持《も》ってきてよかったです。",
+          "zh": "有帶傘來真是太好了。",
+          "audioPath": "data/audio/2027-01-09/grammar_g-te-yokatta_cmain1.mp3"
+        },
+        {
+          "ja": "昔の友達とゆっくり話せてよかったです。",
+          "kana": "むかしのともだちとゆっくりはなせてよかったです。",
+          "ruby": "昔《むかし》の友達《ともだち》とゆっくり話《はな》せてよかったです。",
+          "zh": "能和以前的朋友悠閒地聊聊，真是太好了。",
+          "audioPath": "data/audio/2027-01-09/grammar_g-te-yokatta_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "久しぶりにあなたに会えてうれしいです。",
+          "kana": "ひさしぶりにあなたにあえてうれしいです。",
+          "ruby": "久《ひさ》しぶりにあなたに会《あ》えてうれしいです。",
+          "zh": "好久沒見了，能見到你真開心。",
+          "audioPath": "data/audio/2027-01-09/grammar_g-te-yokatta_ctarget1.mp3"
+        },
+        {
+          "ja": "誕生日のお祝いメッセージをもらってうれしいです。",
+          "kana": "たんじょうびのおいわいメッセージをもらってうれしいです。",
+          "ruby": "誕生日《たんじょうび》のお祝《いわ》いメッセージをもらってうれしいです。",
+          "zh": "收到生日祝福訊息，我好開心。",
+          "audioPath": "data/audio/2027-01-09/grammar_g-te-yokatta_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E04",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "急がないで、昔ながらの商店街を歩いてみてよかったです。",
+        "kana": "いそがないで、むかしながらのしょうてんがいをあるいてみてよかったです。",
+        "ruby": "急《いそ》がないで、昔《むかし》ながらの商店街《しょうてんがい》を歩《ある》いてみてよかったです。",
+        "zh": "沒有趕時間，去走走傳統老商店街真是太好了。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-isogu",
+          "v-shoutengai"
+        ],
+        "grammarIds": [
+          "g-te-yokatta"
+        ],
+        "audioPath": "data/audio/2027-01-09/example_E02.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "川のそばで夕日を見ながら、静かな時間を味わえてよかったです。",
+        "kana": "かわのそばでゆうひをみながら、しずかなじかんをあじわえてよかったです。",
+        "ruby": "川《かわ》のそばで夕日《ゆうひ》を見《み》ながら、静《しず》かな時間《じかん》を味《あじ》わえてよかったです。",
+        "zh": "能在河邊看著夕陽、細細品味寧靜的時光，真是太好了。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-yuuhi",
+          "v-ajiwau"
+        ],
+        "grammarIds": [
+          "g-te-yokatta"
+        ],
+        "audioPath": "data/audio/2027-01-09/example_E04.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "帰り道に少し寄り道して、きれいな夕日を見られてよかったです。",
+        "kana": "かえりみちにすこしよりみちして、きれいなゆうひをみられてよかったです。",
+        "ruby": "帰《かえ》り道《みち》に少《すこ》し寄《よ》り道《みち》して、きれいな夕日《ゆうひ》を見《み》られてよかったです。",
+        "zh": "回程時稍微繞了點路，能看到這麼美的夕陽真是太好了。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-yorimichi-suru",
+          "v-yuuhi"
+        ],
+        "grammarIds": [
+          "g-te-yokatta"
+        ],
+        "audioPath": "data/audio/2027-01-09/example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-tara-dou-desu-ka",
+    "pattern": "～たらどうですか",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞た形 ＋ らどうですか",
+    "meaning": "要不要……呢？、……怎麼樣？",
+    "nuance": "用來向對方溫和提出建議或新點子，常用於朋友或平輩之間分享好主意；對長輩或上司使用時，改說「～たらどうでしょうか」會更有禮貌。",
+    "patternAudioPath": "data/audio/2027-01-09/grammar_g-tara-dou-desu-ka_pattern.mp3",
+    "demoJa": "たまには計画を決めずに、小さな町を歩いてみたらどうですか。",
+    "demoKana": "たまにはけいかくをきめずに、ちいさなまちをあるいてみたらどうですか。",
+    "demoRuby": "たまには計画《けいかく》を決《き》めずに、小《ちい》さな町《まち》を歩《ある》いてみたらどうですか。",
+    "demoZh": "偶爾不排行程，試著在小鎮裡隨意走走怎麼樣？",
+    "demoAudioPath": "data/audio/2027-01-09/grammar_g-tara-dou-desu-ka_demo.mp3",
+    "contrast": {
+      "target": "～ませんか",
+      "difference": "「～たらどうですか」是針對對方的情況「提出建議或點子」，說話者不一定一起參與；「～ませんか」則是禮貌地「邀請對方一起做某事」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "疲れているなら、少し休んだらどうですか。",
+          "kana": "つかれているなら、すこしやすんだらどうですか。",
+          "ruby": "疲《つか》れているなら、少《すこ》し休《やす》んだらどうですか。",
+          "zh": "如果累了，稍微休息一下怎麼樣？",
+          "audioPath": "data/audio/2027-01-09/grammar_g-tara-dou-desu-ka_cmain1.mp3"
+        },
+        {
+          "ja": "駅の近くの古い喫茶店に行ったらどうですか。",
+          "kana": "えきのちかくのふるいきっさてんにいったらどうですか。",
+          "ruby": "駅《えき》の近《ちか》くの古《ふる》い喫茶店《きっさてん》に行《い》ったらどうですか。",
+          "zh": "去車站附近的老咖啡館看看怎麼樣？",
+          "audioPath": "data/audio/2027-01-09/grammar_g-tara-dou-desu-ka_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "今度の日曜日に一緒に喫茶店へ行きませんか。",
+          "kana": "こんどのにちようびにいっしょにきっさてんへいきませんか。",
+          "ruby": "今度《こんど》の日曜日《にちようび》に一緒《いっしょ》に喫茶店《きっさてん》へ行《い》きませんか。",
+          "zh": "這個星期天要不要一起去咖啡館呢？",
+          "audioPath": "data/audio/2027-01-09/grammar_g-tara-dou-desu-ka_ctarget1.mp3"
+        },
+        {
+          "ja": "川のそばでお茶を飲みませんか。",
+          "kana": "かわのそばでおちゃをのみませんか。",
+          "ruby": "川《かわ》のそばでお茶《ちゃ》を飲《の》みませんか。",
+          "zh": "要不要一起在河邊喝杯茶呢？",
+          "audioPath": "data/audio/2027-01-09/grammar_g-tara-dou-desu-ka_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E03",
+      "E05"
+    ],
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "次の休みは、小さな町へゆっくり旅行に行ったらどうですか。",
+        "kana": "つぎのやすみは、ちいさなまちへゆっくりりょこうにいったらどうですか。",
+        "ruby": "次《つぎ》の休《やす》みは、小《ちい》さな町《まち》へゆっくり旅行《りょこう》に行《い》ったらどうですか。",
+        "zh": "下次放假時，去小鎮來趟悠閒的旅行怎麼樣？",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-ryokou",
+          "v-yukkuri"
+        ],
+        "grammarIds": [
+          "g-tara-dou-desu-ka"
+        ],
+        "audioPath": "data/audio/2027-01-09/example_E01.mp3"
+      },
+      {
+        "id": "E03",
+        "ja": "時間があるなら、駅前の喫茶店にも寄り道したらどうですか。",
+        "kana": "じかんがあるなら、えきまえのきっさてんにもよりみちしたらどうですか。",
+        "ruby": "時間《じかん》があるなら、駅前《えきまえ》の喫茶店《きっさてん》にも寄《よ》り道《みち》したらどうですか。",
+        "zh": "如果有時間的話，也順道去車站前的咖啡館坐坐怎麼樣？",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-kissaten",
+          "v-yorimichi-suru"
+        ],
+        "grammarIds": [
+          "g-tara-dou-desu-ka"
+        ],
+        "audioPath": "data/audio/2027-01-09/example_E03.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "せっかくの旅行ですから、そんなに急がないで少し休んだらどうですか。",
+        "kana": "せっかくのりょこうですから、そんなにいそがないですこしやすんだらどうですか。",
+        "ruby": "せっかくの旅行《りょこう》ですから、そんなに急《いそ》がないで少《すこ》し休《やす》んだらどうですか。",
+        "zh": "難得出來旅行，別那麼趕，稍微休息一下怎麼樣？",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-ryokou",
+          "v-isogu"
+        ],
+        "grammarIds": [
+          "g-tara-dou-desu-ka"
+        ],
+        "audioPath": "data/audio/2027-01-09/example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-aida-ni",
+    "pattern": "～間に",
+    "tier": "support",
+    "level": "N4",
+    "connection": "動詞ている形／ない形／い形容詞／な形容詞＋な／名詞＋の ＋ 間に",
+    "meaning": "在……的期間內、趁著……的時候",
+    "nuance": "表示在某個狀態或動作持續進行的這段時間裡，於其中某個時間點發生了另一件事，常用來描寫旅途中的偶遇或把握眼前美好時光。",
+    "patternAudioPath": "data/audio/2027-01-09/grammar_g-aida-ni_pattern.mp3",
+    "demoJa": "夕日が沈まない間に、川のそばまで歩きましょう。",
+    "demoKana": "ゆうひがしずまないあいだに、かわのそばまであるきましょう。",
+    "demoRuby": "夕日《ゆうひ》が沈《しず》まない間《あいだ》に、川《かわ》のそばまで歩《ある》きましょう。",
+    "demoZh": "趁著夕陽還沒西下，我們走到河邊吧。",
+    "demoAudioPath": "data/audio/2027-01-09/grammar_g-aida-ni_demo.mp3",
+    "contrast": {
+      "target": "～間",
+      "difference": "「～間に」強調在某段期間內的「某個瞬間或部分時間」發生了某件事；「～間」（不加「に」）則強調在「整個期間內一直持續」做某個動作或維持某種狀態。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "電車を待っている間に、温かいお茶を買いました。",
+          "kana": "でんしゃをまっているあいだに、あたたかいおちゃをかいました。",
+          "ruby": "電車《でんしゃ》を待《ま》っている間《あいだ》に、温《あたた》かいお茶《ちゃ》を買《か》いました。",
+          "zh": "在等電車的空檔，我買了杯熱茶。",
+          "audioPath": "data/audio/2027-01-09/grammar_g-aida-ni_cmain1.mp3"
+        },
+        {
+          "ja": "町を歩いている間に、かわいいパン屋を見つけました。",
+          "kana": "まちをあるいているあいだに、かわいいパンやをみつけました。",
+          "ruby": "町《まち》を歩《ある》いている間《あいだ》に、かわいいパン屋《や》を見《み》つけました。",
+          "zh": "在鎮上散步的途中，我發現了一間可愛的麵包店。",
+          "audioPath": "data/audio/2027-01-09/grammar_g-aida-ni_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "夏休みの間、ずっと祖母の家で過ごしました。",
+          "kana": "なつやすみのあいだ、ずっとそぼのいえですごしました。",
+          "ruby": "夏休《なつやす》みの間《あいだ》、ずっと祖母《そぼ》の家《いえ》で過《す》ごしました。",
+          "zh": "整個暑假期間，我一直都待在奶奶家。",
+          "audioPath": "data/audio/2027-01-09/grammar_g-aida-ni_ctarget1.mp3"
+        },
+        {
+          "ja": "雨が降っている間、静かなカフェで本を読んでいました。",
+          "kana": "あめがふっているあいだ、しずかなカフェでほんをよんでいました。",
+          "ruby": "雨《あめ》が降《ふ》っている間《あいだ》、静《しず》かなカフェで本《ほん》を読《よ》んでいました。",
+          "zh": "下雨的這段時間，我一直在安靜的咖啡廳裡看書。",
+          "audioPath": "data/audio/2027-01-09/grammar_g-aida-ni_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E06",
+      "E07"
+    ],
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E06",
+        "ja": "商店街をゆっくり歩いている間に、子どものころの思い出が浮かびました。",
+        "kana": "しょうてんがいをゆっくりあるいているあいだに、こどものころのおもいでがうかびました。",
+        "ruby": "商店街《しょうてんがい》をゆっくり歩《ある》いている間《あいだ》に、子《こ》どものころの思《おも》い出《で》が浮《う》かびました。",
+        "zh": "在商店街悠閒漫步的時候，腦海浮現了小時候的回憶。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-shoutengai",
+          "v-yukkuri"
+        ],
+        "grammarIds": [
+          "g-aida-ni"
+        ],
+        "audioPath": "data/audio/2027-01-09/example_E06.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "喫茶店が開いている間に、この町の有名な甘いお菓子を味わいましょう。",
+        "kana": "きっさてんがあいているあいだに、このまちのゆうめいなあまいおかしをあじわいましょう。",
+        "ruby": "喫茶店《きっさてん》が開《あ》いている間《あいだ》に、この町《まち》の有名《ゆうめい》な甘《あま》いお菓子《かし》を味《あじ》わいましょう。",
+        "zh": "趁著咖啡館還開著，我們來品嚐這座小鎮有名的甜點吧。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-kissaten",
+          "v-ajiwau"
+        ],
+        "grammarIds": [
+          "g-aida-ni"
+        ],
+        "audioPath": "data/audio/2027-01-09/example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-monoda",
+    "pattern": "～ものだ",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞辭書形／い形容詞／な形容詞＋な ＋ ものだ",
+    "meaning": "本來就是……；總是……（表達一般常理與感嘆）",
+    "nuance": "用於敘述普遍的道理、人情世故或帶著餘韻的感嘆，在日劇金句與深度對談中極為常見，能讓發言顯得沉穩且有共鳴。",
+    "patternAudioPath": "data/audio/2027-01-09/adv_grammar_g-monoda_pattern.mp3",
+    "demoJa": "好きなことでも、仕事になると大変なものだ。",
+    "demoKana": "すきなことでも、しごとになるとたいへんなものだ。",
+    "demoRuby": "好《す》きなことでも、仕事《しごと》になると大変《たいへん》なものだ。",
+    "demoZh": "就算是喜歡的事，一旦變成工作，總是會很辛苦的。",
+    "demoAudioPath": "data/audio/2027-01-09/adv_grammar_g-monoda_demo.mp3",
+    "contrast": {
+      "target": "～ことだ",
+      "difference": "「～ものだ」用來陳述一般常理、普遍現象或帶有感嘆語氣的人生體會（本來就是……、總是……）；而「～ことだ」則是針對具體目標提出建議或忠告（應該……、最好……）。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "時間がたつのは本当に早いものだ。",
+          "kana": "じかんがたつのはほんとうにはやいものだ。",
+          "ruby": "時間《じかん》がたつのは本当《ほんとう》に早《はや》いものだ。",
+          "zh": "時間流逝得真是快啊。",
+          "audioPath": "data/audio/2027-01-09/adv_grammar_g-monoda_cmain1.mp3"
+        },
+        {
+          "ja": "初めての一人暮らしは、誰にとっても不安なものだ。",
+          "kana": "はじめてのひとりぐらしは、だれにとってもふあんなものだ。",
+          "ruby": "初《はじ》めての一人暮《ひとりぐ》らしは、誰《だれ》にとっても不安《ふあん》なものだ。",
+          "zh": "第一次獨自生活，對任何人來說總是會感到不安的。",
+          "audioPath": "data/audio/2027-01-09/adv_grammar_g-monoda_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "上達したければ、毎日少しずつ練習することだ。",
+          "kana": "じょうたつしたければ、まいにちすこしずつれんしゅうすることだ。",
+          "ruby": "上達《じょうたつ》したければ、毎日《まいにち》少《すこ》しずつ練習《れんしゅう》することだ。",
+          "zh": "如果想進步，最好每天一點一點地練習。",
+          "audioPath": "data/audio/2027-01-09/adv_grammar_g-monoda_ctarget1.mp3"
+        },
+        {
+          "ja": "健康を守るには、よく寝て栄養をとることだ。",
+          "kana": "けんこうをまもるには、よくねてえいようをとることだ。",
+          "ruby": "健康《けんこう》を守《まも》るには、よく寝《ね》て栄養《えいよう》をとることだ。",
+          "zh": "想維持健康，就是要睡飽並攝取營養。",
+          "audioPath": "data/audio/2027-01-09/adv_grammar_g-monoda_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E04"
+    ],
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "食卓での何気ない一言に、その人の本音が表れるものだ。",
+        "kana": "しょくたくでのなにげないひとことに、そのひとのほんねがあらわれるものだ。",
+        "ruby": "食卓《しょくたく》での何気《なにげ》ない一言《ひとこと》に、その人《ひと》の本音《ほんね》が表《あらわ》れるものだ。",
+        "zh": "餐桌上一句不經意的話，往往最能流露出一個人的真心話。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-shokutaku",
+          "v-nanigenai"
+        ],
+        "grammarIds": [
+          "g-monoda"
+        ],
+        "audioPath": "data/audio/2027-01-09/adv_example_E01.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "大人になっても、理想と現実の間で揺れるものだ。",
+        "kana": "おとなになっても、りそうとげんじつのあいだでゆれるものだ。",
+        "ruby": "大人《おとな》になっても、理想《りそう》と現実《げんじつ》の間《あいだ》で揺《ゆ》れるものだ。",
+        "zh": "即使長大成人，也總會在理想與現實之間搖擺不定。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-risou",
+          "v-genjitsu"
+        ],
+        "grammarIds": [
+          "g-monoda"
+        ],
+        "audioPath": "data/audio/2027-01-09/adv_example_E04.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-towa-ienai",
+    "pattern": "～とはいえない",
+    "tier": "core",
+    "level": "N3",
+    "connection": "普通形（な形容詞・名詞＋だ／省略だ） ＋ とはいえない",
+    "meaning": "不能說是……；未必稱得上……",
+    "nuance": "用來委婉地否定過於武斷的結論，避免語氣過於強硬，適合在討論價值觀、職涯選擇或表達不同立場時使用。",
+    "patternAudioPath": "data/audio/2027-01-09/adv_grammar_g-towa-ienai_pattern.mp3",
+    "demoJa": "高価な料理だからといって、一番おいしいとはいえない。",
+    "demoKana": "こうかなりょうりだからといって、いちばんおいしいとはいえない。",
+    "demoRuby": "高価《こうか》な料理《りょうり》だからといって、一番《いちばん》おいしいとはいえない。",
+    "demoZh": "不能因為是昂貴的料理，就說它是最美味的。",
+    "demoAudioPath": "data/audio/2027-01-09/adv_grammar_g-towa-ienai_demo.mp3",
+    "contrast": {
+      "target": "～とは限らない",
+      "difference": "「～とはいえない」側重說話者從客觀判斷或標準出發，委婉否定某項評價（不能說是……、還稱不上……）；而「～とは限らない」則強調「未必所有情況都如此」，指出存在例外。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "この計画はまだ十分だとはいえない。",
+          "kana": "このけいかくはまだじゅうぶんだとはいえない。",
+          "ruby": "この計画《けいかく》はまだ十分《じゅうぶん》だとはいえない。",
+          "zh": "這個計畫還不能說已經足夠完善。",
+          "audioPath": "data/audio/2027-01-09/adv_grammar_g-towa-ienai_cmain1.mp3"
+        },
+        {
+          "ja": "忙しいからといって、充実しているとはいえない。",
+          "kana": "いそがしいからといって、じゅうじつしているとはいえない。",
+          "ruby": "忙《いそが》しいからといって、充実《じゅうじつ》しているとはいえない。",
+          "zh": "不能只因為忙碌，就說生活過得很充實。",
+          "audioPath": "data/audio/2027-01-09/adv_grammar_g-towa-ienai_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "有名な店がいつも空いているとは限らない。",
+          "kana": "ゆうめいなみせがいつもすいているとはかぎらない。",
+          "ruby": "有名《ゆうめい》な店《みせ》がいつも空《す》いているとは限《かぎ》らない。",
+          "zh": "有名的店未必總是空著沒人。",
+          "audioPath": "data/audio/2027-01-09/adv_grammar_g-towa-ienai_ctarget1.mp3"
+        },
+        {
+          "ja": "努力すれば必ず勝てるとは限らない。",
+          "kana": "どりょくすればかならずかてるとはかぎらない。",
+          "ruby": "努力《どりょく》すれば必《かなら》ず勝《か》てるとは限《かぎ》らない。",
+          "zh": "努力了也未必一定能贏。",
+          "audioPath": "data/audio/2027-01-09/adv_grammar_g-towa-ienai_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E05"
+    ],
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "好きなことを職業にすれば、必ず幸せになれるとはいえない。",
+        "kana": "すきなことをしょくぎょうにすれば、かならずしあわせになれるとはいえない。",
+        "ruby": "好《す》きなことを職業《しょくぎょう》にすれば、必《かなら》ず幸《しあわ》せになれるとはいえない。",
+        "zh": "把喜歡的事情當成職業，並不能說就一定會獲得幸福。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-shokugyou"
+        ],
+        "grammarIds": [
+          "g-towa-ienai"
+        ],
+        "audioPath": "data/audio/2027-01-09/adv_example_E03.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "仕事と趣味の距離を保つのは、決して簡単なこととはいえない。",
+        "kana": "しごととしゅみのきょりをたもつのは、けっしてかんたんなこととはいえない。",
+        "ruby": "仕事《しごと》と趣味《しゅみ》の距離《きょり》を保《たも》つのは、決《けっ》して簡単《かんたん》なこととはいえない。",
+        "zh": "維持工作與興趣之間的距離，絕不能說是一件簡單的事。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-tamotsu"
+        ],
+        "grammarIds": [
+          "g-towa-ienai"
+        ],
+        "audioPath": "data/audio/2027-01-09/adv_example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-naikotomonai",
+    "pattern": "～ないこともない",
+    "tier": "support",
+    "level": "N3",
+    "connection": "動詞ない形／い形容詞くない／な形容詞・名詞ではない ＋ こともない",
+    "meaning": "也不是不……；並非沒有……",
+    "nuance": "屬於典型的日語委婉表達，透過雙重否定來柔化肯定語氣，展現說話者內心的猶豫、體諒或留有轉圜空間的態度。",
+    "patternAudioPath": "data/audio/2027-01-09/adv_grammar_g-naikotomonai_pattern.mp3",
+    "demoJa": "少し疲れているが、散歩くらいなら行けないこともない。",
+    "demoKana": "すこしつかれているが、さんぽくらいならいけないこともない。",
+    "demoRuby": "少《すこ》し疲《つか》れているが、散歩《さんぽ》くらいなら行《い》けないこともない。",
+    "demoZh": "雖然有點累，但只是去散個步的話也不是不行。",
+    "demoAudioPath": "data/audio/2027-01-09/adv_grammar_g-naikotomonai_demo.mp3",
+    "contrast": {
+      "target": "～かもしれない",
+      "difference": "「～ないこともない」透過雙重否定表達「也不是不……、在某種程度上可以／有此想法」，帶有消極肯定或保留餘地的語氣；而「～かもしれない」則是單純推測可能性（說不定……），較不帶猶豫保留的主觀態度。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "その提案には、賛成できないこともない。",
+          "kana": "そのていあんには、さんせいできないこともない。",
+          "ruby": "その提案《ていあん》には、賛成《さんせい》できないこともない。",
+          "zh": "對於那個提案，我也不是不能贊成。",
+          "audioPath": "data/audio/2027-01-09/adv_grammar_g-naikotomonai_cmain1.mp3"
+        },
+        {
+          "ja": "やり方を変えれば、間に合わないこともないだろう。",
+          "kana": "やりかたをかえれば、まにあわないこともないだろう。",
+          "ruby": "やり方《かた》を変《か》えれば、間《ま》に合《あ》わないこともないだろう。",
+          "zh": "如果換個做法，應該也不是來不及吧。",
+          "audioPath": "data/audio/2027-01-09/adv_grammar_g-naikotomonai_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "明日は午後から雨が降るかもしれない。",
+          "kana": "あしたはごごからあめがふるかもしれない。",
+          "ruby": "明日《あした》は午後《ごご》から雨《あめ》が降《ふ》るかもしれない。",
+          "zh": "明天下午說不定會下雨。",
+          "audioPath": "data/audio/2027-01-09/adv_grammar_g-naikotomonai_ctarget1.mp3"
+        },
+        {
+          "ja": "このままでは、予定に遅れるかもしれない。",
+          "kana": "このままでは、よていにおくれるかもしれない。",
+          "ruby": "このままでは、予定《よてい》に遅《おく》れるかもしれない。",
+          "zh": "照這樣下去，說不定會趕不上預定時間。",
+          "audioPath": "data/audio/2027-01-09/adv_grammar_g-naikotomonai_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "dates": [
+      "2027-01-09"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "drama_anime",
+    "categoryName": "日劇動漫",
+    "categorySeal": "劇",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "唐揚げにレモンを絞る気持ちも、分からないこともない。",
+        "kana": "からあげにレモンをしぼるきもちも、わからないこともない。",
+        "ruby": "唐揚《からあ》げにレモンを絞《しぼ》る気持《きも》ちも、分《わ》からないこともない。",
+        "zh": "想在炸雞上擠檸檬的心情，我也不是不能理解。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-shiboru"
+        ],
+        "grammarIds": [
+          "g-naikotomonai"
+        ],
+        "audioPath": "data/audio/2027-01-09/adv_example_E02.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "今の職業を続けるべきか迷う日は、私にもないこともない。",
+        "kana": "いまのしょくぎょうをつづけるべきかまようひは、わたしにもないこともない。",
+        "ruby": "今《いま》の職業《しょくぎょう》を続《つづ》けるべきか迷《まよ》う日《ひ》は、私《わたし》にもないこともない。",
+        "zh": "猶豫著該不該繼續現在這份職業的日子，其實我也不是沒有過。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-shokugyou",
+          "v-mayou"
+        ],
+        "grammarIds": [
+          "g-naikotomonai"
+        ],
+        "audioPath": "data/audio/2027-01-09/adv_example_E06.mp3"
+      }
+    ]
   }
 ];

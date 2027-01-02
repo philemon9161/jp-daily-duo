@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2027-01-02T17:48:05+08:00",
+  "updatedAt": "2027-01-02T18:00:18+08:00",
   "entries": [
     {
       "pattern": "～ことになった",
@@ -1692,6 +1692,87 @@
       "lastDate": "2027-01-08",
       "dates": [
         "2027-01-08"
+      ]
+    },
+    {
+      "pattern": "これ／それ／あれ",
+      "patternKey": "これ／それ／あれ",
+      "firstDate": "2027-01-09",
+      "lastDate": "2027-01-09",
+      "dates": [
+        "2027-01-09"
+      ]
+    },
+    {
+      "pattern": "～くないです",
+      "patternKey": "くないです",
+      "firstDate": "2027-01-09",
+      "lastDate": "2027-01-09",
+      "dates": [
+        "2027-01-09"
+      ]
+    },
+    {
+      "pattern": "何を～ますか",
+      "patternKey": "何をますか",
+      "firstDate": "2027-01-09",
+      "lastDate": "2027-01-09",
+      "dates": [
+        "2027-01-09"
+      ]
+    },
+    {
+      "pattern": "～てよかった",
+      "patternKey": "てよかった",
+      "firstDate": "2027-01-09",
+      "lastDate": "2027-01-09",
+      "dates": [
+        "2027-01-09"
+      ]
+    },
+    {
+      "pattern": "～たらどうですか",
+      "patternKey": "たらどうですか",
+      "firstDate": "2027-01-09",
+      "lastDate": "2027-01-09",
+      "dates": [
+        "2027-01-09"
+      ]
+    },
+    {
+      "pattern": "～間に",
+      "patternKey": "間に",
+      "firstDate": "2027-01-09",
+      "lastDate": "2027-01-09",
+      "dates": [
+        "2027-01-09"
+      ]
+    },
+    {
+      "pattern": "～ものだ",
+      "patternKey": "ものだ",
+      "firstDate": "2027-01-09",
+      "lastDate": "2027-01-09",
+      "dates": [
+        "2027-01-09"
+      ]
+    },
+    {
+      "pattern": "～とはいえない",
+      "patternKey": "とはいえない",
+      "firstDate": "2027-01-09",
+      "lastDate": "2027-01-09",
+      "dates": [
+        "2027-01-09"
+      ]
+    },
+    {
+      "pattern": "～ないこともない",
+      "patternKey": "ないこともない",
+      "firstDate": "2027-01-09",
+      "lastDate": "2027-01-09",
+      "dates": [
+        "2027-01-09"
       ]
     }
   ]

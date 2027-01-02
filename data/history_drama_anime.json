@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2027-01-02T17:48:05+08:00",
+  "updatedAt": "2027-01-02T18:00:18+08:00",
   "entries": [
     {
       "date": "2026-12-19",
@@ -48,6 +48,22 @@
         "da-int-10",
         "da-beg-07",
         "da-adv-08"
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "week": "2027-W01",
+      "selectionMode": "catalog",
+      "titleZh": "葬送的芙莉蓮：小鎮漫步與珍惜當下",
+      "tierCatalogIds": {
+        "beginner": "da-beg-05",
+        "intermediate": "da-int-03",
+        "advanced": "da-adv-05"
+      },
+      "catalogIds": [
+        "da-int-03",
+        "da-beg-05",
+        "da-adv-05"
       ]
     }
   ]
