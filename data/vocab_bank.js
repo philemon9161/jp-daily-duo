@@ -18596,5 +18596,784 @@ window.JP_V3_VOCAB = [
       "grammarIds": [],
       "audioPath": "data/audio/2027-01-07/adv_example_E04.mp3"
     }
+  },
+  {
+    "id": "v-pasokon",
+    "word": "パソコン",
+    "reading": "パソコン",
+    "ruby": "パソコン",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "電腦（個人電腦）",
+    "nuance": "「パーソナルコンピュータ」的簡稱，日常最常用的說法，指桌機或筆電。",
+    "exampleIds": [
+      "E01",
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-08/beg_vocab_v-pasokon.mp3",
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "家で、パソコンでインターネットをよく見ます。",
+      "kana": "いえで、パソコンでインターネットをよくみます。",
+      "ruby": "家《いえ》で、パソコンでインターネットをよく見《み》ます。",
+      "zh": "我在家裡常常用電腦上網。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-pasokon",
+        "v-intaanetto"
+      ],
+      "grammarIds": [
+        "g-hindo-fukushi"
+      ],
+      "audioPath": "data/audio/2027-01-08/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-intaanetto",
+    "word": "インターネット",
+    "reading": "インターネット",
+    "ruby": "インターネット",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "網際網路、網路",
+    "nuance": "日常口語也常簡稱為「ネット」，常見搭配有「インターネットを見る（上網瀏覽）」「インターネットで調べる（上網查）」。",
+    "exampleIds": [
+      "E01"
+    ],
+    "audioPath": "data/audio/2027-01-08/beg_vocab_v-intaanetto.mp3",
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "家で、パソコンでインターネットをよく見ます。",
+      "kana": "いえで、パソコンでインターネットをよくみます。",
+      "ruby": "家《いえ》で、パソコンでインターネットをよく見《み》ます。",
+      "zh": "我在家裡常常用電腦上網。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-pasokon",
+        "v-intaanetto"
+      ],
+      "grammarIds": [
+        "g-hindo-fukushi"
+      ],
+      "audioPath": "data/audio/2027-01-08/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-shitsumon-suru",
+    "word": "質問する",
+    "reading": "しつもんする",
+    "ruby": "質問《しつもん》する",
+    "pos": "動詞（サ變）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "提問、發問",
+    "nuance": "提問的對象用助詞「に」標示，例如「先生に質問する（向老師提問）」、「AIに質問する（問 AI）」。",
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-08/beg_vocab_v-shitsumon-suru.mp3",
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "わからない言葉の意味をAIに質問します。",
+      "kana": "わからないことばのいみをエーアイにしつもんします。",
+      "ruby": "わからない言葉《ことば》の意味《いみ》をAIに質問《しつもん》します。",
+      "zh": "我會向 AI 提問不懂的詞彙意思。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-imi",
+        "v-shitsumon-suru"
+      ],
+      "grammarIds": [
+        "g-ni-taishou"
+      ],
+      "audioPath": "data/audio/2027-01-08/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-oboeru",
+    "word": "覚える",
+    "reading": "おぼえる",
+    "ruby": "覚《おぼ》える",
+    "pos": "動詞（一段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "記住、學會",
+    "nuance": "表示把單字、知識或技能記進腦子裡；反義詞是「忘れる（忘記）」。",
+    "exampleIds": [
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-08/beg_vocab_v-oboeru.mp3",
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "大事な言葉の意味をノートに書いて、覚えます。",
+      "kana": "だいじなことばのいみをノートにかいて、おぼえます。",
+      "ruby": "大事《だいじ》な言葉《ことば》の意味《いみ》をノートに書《か》いて、覚《おぼ》えます。",
+      "zh": "我會把重要單字的意思寫在筆記本上，記起來。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-imi",
+        "v-oboeru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-08/beg_example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-wasureru",
+    "word": "忘れる",
+    "reading": "わすれる",
+    "ruby": "忘《わす》れる",
+    "pos": "動詞（一段）",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "忘記",
+    "nuance": "可用於忘記事情、單字，也可用於忘記帶東西（如「傘を忘れる」）。",
+    "exampleIds": [
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-08/beg_vocab_v-wasureru.mp3",
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E07",
+      "ja": "ときどき、新しい言葉をすぐ忘れます。",
+      "kana": "ときどき、あたらしいことばをすぐわすれます。",
+      "ruby": "ときどき、新《あたら》しい言葉《ことば》をすぐ忘《わす》れます。",
+      "zh": "我偶爾會馬上忘記新單字。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-wasureru"
+      ],
+      "grammarIds": [
+        "g-hindo-fukushi"
+      ],
+      "audioPath": "data/audio/2027-01-08/beg_example_E07.mp3"
+    }
+  },
+  {
+    "id": "v-hayai",
+    "word": "速い",
+    "reading": "はやい",
+    "ruby": "速《はや》い",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "快的（速度）",
+    "nuance": "指速度快、反應快；注意與表示時間早的「早い」發音相同但漢字不同。",
+    "exampleIds": [
+      "E03"
+    ],
+    "audioPath": "data/audio/2027-01-08/beg_vocab_v-hayai.mp3",
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "AIの答えはとても速いです。",
+      "kana": "エーアイのこたえはとてもはやいです。",
+      "ruby": "AIの答《こた》えはとても速《はや》いです。",
+      "zh": "AI 的回答非常快。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-hayai"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-08/beg_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-imi",
+    "word": "意味",
+    "reading": "いみ",
+    "ruby": "意味《いみ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "意思、意義",
+    "nuance": "學習語言時最常用的詞之一，常見搭配為「言葉の意味（詞彙的意思）」。",
+    "exampleIds": [
+      "E02",
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-08/beg_vocab_v-imi.mp3",
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "わからない言葉の意味をAIに質問します。",
+      "kana": "わからないことばのいみをエーアイにしつもんします。",
+      "ruby": "わからない言葉《ことば》の意味《いみ》をAIに質問《しつもん》します。",
+      "zh": "我會向 AI 提問不懂的詞彙意思。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-imi",
+        "v-shitsumon-suru"
+      ],
+      "grammarIds": [
+        "g-ni-taishou"
+      ],
+      "audioPath": "data/audio/2027-01-08/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-kantan",
+    "word": "簡単",
+    "reading": "かんたん",
+    "ruby": "簡単《かんたん》",
+    "pos": "な形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "簡單、容易",
+    "nuance": "修飾名詞時加「な」，如「簡単な答え（簡單的答案）」。",
+    "exampleIds": [
+      "E04"
+    ],
+    "audioPath": "data/audio/2027-01-08/beg_vocab_v-kantan.mp3",
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "このアプリは簡単ですから、よく使います。",
+      "kana": "このアプリはかんたんですから、よくつかいます。",
+      "ruby": "このアプリは簡単《かんたん》ですから、よく使《つか》います。",
+      "zh": "這個應用程式很簡單，所以我常常使用。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-kantan"
+      ],
+      "grammarIds": [
+        "g-hindo-fukushi"
+      ],
+      "audioPath": "data/audio/2027-01-08/beg_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-kensaku-suru",
+    "word": "検索する",
+    "reading": "けんさくする",
+    "ruby": "検索《けんさく》する",
+    "pos": "動詞",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "搜尋、檢索",
+    "nuance": "指在網路、資料庫或手機 App 中輸入關鍵字尋找資訊，常用搭配有「ネットで検索する」（上網搜尋）、「検索エンジン」（搜尋引擎）。",
+    "exampleIds": [
+      "E02",
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-08/vocab_v-kensaku-suru.mp3",
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "まずは自分で検索して、新しい情報を集めるといいですよ。",
+      "kana": "まずはじぶんでけんさくして、あたらしいじょうほうをあつめるといいですよ。",
+      "ruby": "まずは自分《じぶん》で検索《けんさく》して、新《あたら》しい情報《じょうほう》を集《あつ》めるといいですよ。",
+      "zh": "不妨先自己搜尋，蒐集最新的資訊喔。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-kensaku-suru",
+        "v-jouhou"
+      ],
+      "grammarIds": [
+        "g-to-ii"
+      ],
+      "audioPath": "data/audio/2027-01-08/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-matomeru",
+    "word": "まとめる",
+    "reading": "まとめる",
+    "ruby": "まとめる",
+    "pos": "動詞",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "整理、統整、彙整",
+    "nuance": "一段動詞（他動詞），指將零散的資料、筆記或意見歸納整理成清楚的重點，如「ノートにまとめる」（整理到筆記本上）。",
+    "exampleIds": [
+      "E03",
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-08/vocab_v-matomeru.mp3",
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "AIがまとめた文章を読むだけでは、すぐ忘れることがあります。",
+      "kana": "AIがまとめたぶんしょうをよむだけでは、すぐわすれることがあります。",
+      "ruby": "AIがまとめた文章《ぶんしょう》を読《よ》むだけでは、すぐ忘《わす》れることがあります。",
+      "zh": "光看 AI 整理好的文章，有時候很快就會忘記。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-matomeru",
+        "v-wasureru"
+      ],
+      "grammarIds": [
+        "g-koto-ga-aru"
+      ],
+      "audioPath": "data/audio/2027-01-08/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-jouhou",
+    "word": "情報",
+    "reading": "じょうほう",
+    "ruby": "情報《じょうほう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "資訊、訊息",
+    "nuance": "廣泛指新聞、網路資料、旅遊情報等各種資訊，常見搭配有「情報を集める」（蒐集資訊）、「新しい情報」（最新資訊）。",
+    "exampleIds": [
+      "E02",
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-08/vocab_v-jouhou.mp3",
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "まずは自分で検索して、新しい情報を集めるといいですよ。",
+      "kana": "まずはじぶんでけんさくして、あたらしいじょうほうをあつめるといいですよ。",
+      "ruby": "まずは自分《じぶん》で検索《けんさく》して、新《あたら》しい情報《じょうほう》を集《あつ》めるといいですよ。",
+      "zh": "不妨先自己搜尋，蒐集最新的資訊喔。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-kensaku-suru",
+        "v-jouhou"
+      ],
+      "grammarIds": [
+        "g-to-ii"
+      ],
+      "audioPath": "data/audio/2027-01-08/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-jikken",
+    "word": "実験",
+    "reading": "じっけん",
+    "ruby": "実験《じっけん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "實驗",
+    "nuance": "指科學或研究上的實驗測試，動詞常搭配「実験を行う」（進行實驗）或「実験する」（做實驗）。",
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-08/vocab_v-jikken.mp3",
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "大学の実験で、二つの勉強方法の結果を調べました。",
+      "kana": "だいがくのじっけんで、ふたつのべんきょうほうほうのけっかをしらべました。",
+      "ruby": "大学《だいがく》の実験《じっけん》で、二《ふた》つの勉強方法《べんきょうほうほう》の結果《けっか》を調《しら》べました。",
+      "zh": "大學透過實驗，調查了兩種學習方法的結果。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-jikken",
+        "v-kekka"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-08/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-kekka",
+    "word": "結果",
+    "reading": "けっか",
+    "ruby": "結果《けっか》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "結果",
+    "nuance": "指實驗、考試、調查或行動之後產生的成果，常用片語「その結果」（結果、因此）用來銜接前後文。",
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-08/vocab_v-kekka.mp3",
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "大学の実験で、二つの勉強方法の結果を調べました。",
+      "kana": "だいがくのじっけんで、ふたつのべんきょうほうほうのけっかをしらべました。",
+      "ruby": "大学《だいがく》の実験《じっけん》で、二《ふた》つの勉強方法《べんきょうほうほう》の結果《けっか》を調《しら》べました。",
+      "zh": "大學透過實驗，調查了兩種學習方法的結果。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-jikken",
+        "v-kekka"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-08/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-kioku",
+    "word": "記憶",
+    "reading": "きおく",
+    "ruby": "記憶《きおく》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "記憶",
+    "nuance": "指留在腦海中的印象或學到的內容，常用「記憶に残る」（留在記憶裡）等搭配。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-08/adv_vocab_v-kioku.mp3",
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "八日間の実験で、調べ方の違いが記憶にどう影響するかが確かめられた。",
+      "kana": "ようかかんのじっけんで、しらべかたのちがいがきおくにどうえいきょうするかがたしかめられた。",
+      "ruby": "八日間《ようかかん》の実験《じっけん》で、調《しら》べ方《かた》の違《ちが》いが記憶《きおく》にどう影響《えいきょう》するかが確《たし》かめられた。",
+      "zh": "透過為期八天的實驗，驗證了不同的查資料方式會如何影響記憶。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-jikken",
+        "v-kioku"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-08/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-seiri-suru",
+    "word": "整理する",
+    "reading": "せいりする",
+    "ruby": "整理《せいり》する",
+    "pos": "動詞（サ変）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "整理、歸納",
+    "nuance": "指將雜亂的物品、資料或思緒有條理地歸納清楚，常與「情報を整理する」「考えを整理する」搭配。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-08/adv_vocab_v-seiri-suru.mp3",
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "AIに情報を整理してもらうのが効率的だとしても、それだけで十分に理解できるわけではない。",
+      "kana": "エーアイにじょうほうをせいりしてもらうのがこうりつてきだとしても、それだけでじゅうぶんにりかいできるわけではない。",
+      "ruby": "AIに情報《じょうほう》を整理《せいり》してもらうのが効率的《こうりつてき》だとしても、それだけで十分《じゅうぶん》に理解《りかい》できるわけではない。",
+      "zh": "即使請 AI 協助整理資訊很有效率，也不代表單靠這樣就能充分理解。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-seiri-suru",
+        "v-kouritsuteki"
+      ],
+      "grammarIds": [
+        "g-toshitemo"
+      ],
+      "audioPath": "data/audio/2027-01-08/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-chishiki",
+    "word": "知識",
+    "reading": "ちしき",
+    "ruby": "知識《ちしき》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "知識",
+    "nuance": "指透過學習與經驗累積的理解，常與「知識を深める」「知識が身につく」連用。",
+    "exampleIds": [
+      "E04",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-08/adv_vocab_v-chishiki.mp3",
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "答えをすぐ手に入れたとしても、それが深い知識として身につくわけではない。",
+      "kana": "こたえをすぐてにいれたとしても、それがふかいちしきとしてみにつくわけではない。",
+      "ruby": "答《こた》えをすぐ手《て》に入《い》れたとしても、それが深《ふか》い知識《ちしき》として身《み》につくわけではない。",
+      "zh": "即使馬上獲得答案，也不代表這些內容就能內化為深入的知識。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-chishiki"
+      ],
+      "grammarIds": [
+        "g-toshitemo"
+      ],
+      "audioPath": "data/audio/2027-01-08/adv_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-kouritsuteki",
+    "word": "効率的",
+    "reading": "こうりつてき",
+    "ruby": "効率的《こうりつてき》",
+    "pos": "な形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "有效率的",
+    "nuance": "形容能以較少時間或精力達成良好成果，在職場與學習情境中非常常見。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-08/adv_vocab_v-kouritsuteki.mp3",
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "AIに情報を整理してもらうのが効率的だとしても、それだけで十分に理解できるわけではない。",
+      "kana": "エーアイにじょうほうをせいりしてもらうのがこうりつてきだとしても、それだけでじゅうぶんにりかいできるわけではない。",
+      "ruby": "AIに情報《じょうほう》を整理《せいり》してもらうのが効率的《こうりつてき》だとしても、それだけで十分《じゅうぶん》に理解《りかい》できるわけではない。",
+      "zh": "即使請 AI 協助整理資訊很有效率，也不代表單靠這樣就能充分理解。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-seiri-suru",
+        "v-kouritsuteki"
+      ],
+      "grammarIds": [
+        "g-toshitemo"
+      ],
+      "audioPath": "data/audio/2027-01-08/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-tsukaiwakeru",
+    "word": "使い分ける",
+    "reading": "つかいわける",
+    "ruby": "使《つか》い分《わ》ける",
+    "pos": "動詞（一段）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "區分使用、視情況搭配使用",
+    "nuance": "由「使う」與「分ける」組成的複合動詞，強調依目的或場合切換不同工具或方法。",
+    "exampleIds": [
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-08/adv_vocab_v-tsukaiwakeru.mp3",
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "AIと検索をうまく使い分けて初めて、効率と理解の両方を高められる。",
+      "kana": "エーアイとけんさくをうまくつかいわけてはじめて、こうりつとりかいのりょうほうをたかめられる。",
+      "ruby": "AIと検索《けんさく》をうまく使《つか》い分《わ》けて初《はじ》めて、効率《こうりつ》と理解《りかい》の両方《りょうほう》を高《たか》められる。",
+      "zh": "妥善搭配運用 AI 與搜尋之後，才真正能同時提升效率與理解度。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-tsukaiwakeru"
+      ],
+      "grammarIds": [
+        "g-te-hajimete"
+      ],
+      "audioPath": "data/audio/2027-01-08/adv_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-handan-suru",
+    "word": "判断する",
+    "reading": "はんだんする",
+    "ruby": "判断《はんだん》する",
+    "pos": "動詞（サ変）",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "判斷",
+    "nuance": "指根據事實或條件做出評估與決定，如判斷資訊真偽或選擇合適做法。",
+    "exampleIds": [
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-08/adv_vocab_v-handan-suru.mp3",
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "複数の記事を検索して比べることで、情報の正確さを自分で判断する力が育つ。",
+      "kana": "ふくすうのきじをけんさくしてくらべることで、じょうほうのせいかくさをじぶんではんだんするちからがそだつ。",
+      "ruby": "複数《ふくすう》の記事《きじ》を検索《けんさく》して比《くら》べることで、情報《じょうほう》の正確《せいかく》さを自分《じぶん》で判断《はんだん》する力《ちから》が育《そだ》つ。",
+      "zh": "透過搜尋並比對多篇文章，能培養獨立判斷資訊正確與否的能力。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-kensaku-suru",
+        "v-handan-suru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-08/adv_example_E06.mp3"
+    }
   }
 ];

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2027-01-02T17:28:48+08:00",
+  "updatedAt": "2027-01-02T17:48:05+08:00",
   "entries": [
     {
       "date": "2026-12-15",
@@ -338,6 +338,20 @@
         "https://mag.japaaan.com/archives/302066"
       ],
       "subTopic": null,
+      "selectionMode": "rss",
+      "catalogIds": []
+    },
+    {
+      "date": "2027-01-08",
+      "week": "2027-W01",
+      "categoryCode": "med_tech",
+      "titleZh": "問AI還是上網查？學習效果大不同",
+      "subtitleJa": "調べものはAIチャットと検索エンジンのどちらが身につく？",
+      "titleKey": "調べものはaiチャットと検索エンジンのどちらが身につく",
+      "urls": [
+        "https://www.itmedia.co.jp/news/article/2612/31/2000004461/"
+      ],
+      "subTopic": "tech",
       "selectionMode": "rss",
       "catalogIds": []
     }

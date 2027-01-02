@@ -18281,5 +18281,879 @@ window.JP_V3_GRAMMAR = [
         "audioPath": "data/audio/2027-01-07/adv_example_E08.mp3"
       }
     ]
+  },
+  {
+    "id": "g-ni-taishou",
+    "pattern": "～に（動作の相手・対象）",
+    "tier": "core",
+    "level": "N5",
+    "connection": "人・對象（名詞）＋に＋動詞",
+    "meaning": "向……、對……（動作的對象）",
+    "nuance": "助詞「に」接在人或對象後面，表示「質問します（提問）」「聞きます（詢問）」「電話します（打電話）」等動作所指向的對象。現在也常直接用在「AIに質問します」。",
+    "patternAudioPath": "data/audio/2027-01-08/beg_grammar_g-ni-taishou_pattern.mp3",
+    "demoJa": "わからないことをAIに質問します。",
+    "demoKana": "わからないことをエーアイにしつもんします。",
+    "demoRuby": "わからないことをAIに質問《しつもん》します。",
+    "demoZh": "我會向 AI 提問不懂的事。",
+    "demoAudioPath": "data/audio/2027-01-08/beg_grammar_g-ni-taishou_demo.mp3",
+    "contrast": {
+      "target": "～で（道具・手段）",
+      "difference": "「～に」表示提問、詢問或告知等動作的對象（向誰發問）；「～で」則表示使用的工具或手段（用什麼查資料）。查資料時常兩者並用，例如「パソコンでAIに質問します」（用電腦向 AI 提問）。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "わからないことをAIに質問します。",
+          "kana": "わからないことをエーアイにしつもんします。",
+          "ruby": "わからないことをAIに質問《しつもん》します。",
+          "zh": "我會向 AI 提問不懂的事。",
+          "audioPath": "data/audio/2027-01-08/beg_grammar_g-ni-taishou_cmain1.mp3"
+        },
+        {
+          "ja": "新しい言葉の意味を先生に聞きます。",
+          "kana": "あたらしいことばのいみをせんせいにききます。",
+          "ruby": "新《あたら》しい言葉《ことば》の意味《いみ》を先生《せんせい》に聞《き》きます。",
+          "zh": "我會向老師詢問新單字的意思。",
+          "audioPath": "data/audio/2027-01-08/beg_grammar_g-ni-taishou_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "パソコンでインターネットを見ます。",
+          "kana": "パソコンでインターネットをみます。",
+          "ruby": "パソコンでインターネットを見《み》ます。",
+          "zh": "我用電腦上網。",
+          "audioPath": "data/audio/2027-01-08/beg_grammar_g-ni-taishou_ctarget1.mp3"
+        },
+        {
+          "ja": "スマホで新しい言葉を調べます。",
+          "kana": "スマホであたらしいことばをしらべます。",
+          "ruby": "スマホで新《あたら》しい言葉《ことば》を調《しら》べます。",
+          "zh": "我用手機查新單字。",
+          "audioPath": "data/audio/2027-01-08/beg_grammar_g-ni-taishou_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "わからない言葉の意味をAIに質問します。",
+        "kana": "わからないことばのいみをエーアイにしつもんします。",
+        "ruby": "わからない言葉《ことば》の意味《いみ》をAIに質問《しつもん》します。",
+        "zh": "我會向 AI 提問不懂的詞彙意思。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-imi",
+          "v-shitsumon-suru"
+        ],
+        "grammarIds": [
+          "g-ni-taishou"
+        ],
+        "audioPath": "data/audio/2027-01-08/beg_example_E02.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "テストの前に、先生か友達に質問します。",
+        "kana": "テストのまえに、せんせいかともだちにしつもんします。",
+        "ruby": "テストの前《まえ》に、先生《せんせい》か友達《ともだち》に質問《しつもん》します。",
+        "zh": "考試前，我會向老師或朋友發問。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-shitsumon-suru"
+        ],
+        "grammarIds": [
+          "g-ka",
+          "g-ni-taishou"
+        ],
+        "audioPath": "data/audio/2027-01-08/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-ka",
+    "pattern": "～か～",
+    "tier": "core",
+    "level": "N5",
+    "connection": "名詞A＋か＋名詞B",
+    "meaning": "A 或 B（列舉選項）",
+    "nuance": "助詞「か」放在兩個名詞之間，表示「……或……」，用來表達二選一或不限定哪一個的選項。後面可以直接接「で」「に」「を」等助詞。",
+    "patternAudioPath": "data/audio/2027-01-08/beg_grammar_g-ka_pattern.mp3",
+    "demoJa": "パソコンかスマホで調べます。",
+    "demoKana": "パソコンかスマホでしらべます。",
+    "demoRuby": "パソコンかスマホで調《しら》べます。",
+    "demoZh": "我會用電腦或手機查資料。",
+    "demoAudioPath": "data/audio/2027-01-08/beg_grammar_g-ka_demo.mp3",
+    "contrast": {
+      "target": "～と～（並列）",
+      "difference": "「AかB」表示「A 或 B（其中之一）」，用於提出選項；「AとB」則表示「A 和 B（兩者都有）」，用於並列全部項目。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "パソコンかスマホで調べます。",
+          "kana": "パソコンかスマホでしらべます。",
+          "ruby": "パソコンかスマホで調《しら》べます。",
+          "zh": "我會用電腦或手機查資料。",
+          "audioPath": "data/audio/2027-01-08/beg_grammar_g-ka_cmain1.mp3"
+        },
+        {
+          "ja": "水かお茶を飲みます。",
+          "kana": "みずかおちゃをのみます。",
+          "ruby": "水《みず》かお茶《ちゃ》を飲《の》みます。",
+          "zh": "我會喝水或茶。",
+          "audioPath": "data/audio/2027-01-08/beg_grammar_g-ka_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "パソコンとスマホを使います。",
+          "kana": "パソコンとスマホをつかいます。",
+          "ruby": "パソコンとスマホを使《つか》います。",
+          "zh": "我會同時使用電腦和手機。",
+          "audioPath": "data/audio/2027-01-08/beg_grammar_g-ka_ctarget1.mp3"
+        },
+        {
+          "ja": "ノートと本を買います。",
+          "kana": "ノートとほんをかいます。",
+          "ruby": "ノートと本《ほん》を買《か》います。",
+          "zh": "我會買筆記本和書。",
+          "audioPath": "data/audio/2027-01-08/beg_grammar_g-ka_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "パソコンかスマホで、新しい言葉を調べます。",
+        "kana": "パソコンかスマホで、あたらしいことばをしらべます。",
+        "ruby": "パソコンかスマホで、新《あたら》しい言葉《ことば》を調《しら》べます。",
+        "zh": "我會用電腦或手機查新單字。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-pasokon"
+        ],
+        "grammarIds": [
+          "g-ka"
+        ],
+        "audioPath": "data/audio/2027-01-08/beg_example_E05.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "テストの前に、先生か友達に質問します。",
+        "kana": "テストのまえに、せんせいかともだちにしつもんします。",
+        "ruby": "テストの前《まえ》に、先生《せんせい》か友達《ともだち》に質問《しつもん》します。",
+        "zh": "考試前，我會向老師或朋友發問。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-shitsumon-suru"
+        ],
+        "grammarIds": [
+          "g-ka",
+          "g-ni-taishou"
+        ],
+        "audioPath": "data/audio/2027-01-08/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-hindo-fukushi",
+    "pattern": "よく／ときどき～ます",
+    "tier": "support",
+    "level": "N5",
+    "connection": "よく／ときどき＋動詞ます形",
+    "meaning": "常常……／偶爾……（表示頻率）",
+    "nuance": "「よく」表示「常常、經常」，「ときどき」表示「偶爾、有時」，兩者都放在動詞前面搭配肯定形使用，用來說明平常的生活或學習習慣。",
+    "patternAudioPath": "data/audio/2027-01-08/beg_grammar_g-hindo-fukushi_pattern.mp3",
+    "demoJa": "家で、インターネットをよく見ます。",
+    "demoKana": "いえで、インターネットをよくみます。",
+    "demoRuby": "家《いえ》で、インターネットをよく見《み》ます。",
+    "demoZh": "我在家裡常常上網。",
+    "demoAudioPath": "data/audio/2027-01-08/beg_grammar_g-hindo-fukushi_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E01",
+      "E04",
+      "E07"
+    ],
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "家で、パソコンでインターネットをよく見ます。",
+        "kana": "いえで、パソコンでインターネットをよくみます。",
+        "ruby": "家《いえ》で、パソコンでインターネットをよく見《み》ます。",
+        "zh": "我在家裡常常用電腦上網。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-pasokon",
+          "v-intaanetto"
+        ],
+        "grammarIds": [
+          "g-hindo-fukushi"
+        ],
+        "audioPath": "data/audio/2027-01-08/beg_example_E01.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "このアプリは簡単ですから、よく使います。",
+        "kana": "このアプリはかんたんですから、よくつかいます。",
+        "ruby": "このアプリは簡単《かんたん》ですから、よく使《つか》います。",
+        "zh": "這個應用程式很簡單，所以我常常使用。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-kantan"
+        ],
+        "grammarIds": [
+          "g-hindo-fukushi"
+        ],
+        "audioPath": "data/audio/2027-01-08/beg_example_E04.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "ときどき、新しい言葉をすぐ忘れます。",
+        "kana": "ときどき、あたらしいことばをすぐわすれます。",
+        "ruby": "ときどき、新《あたら》しい言葉《ことば》をすぐ忘《わす》れます。",
+        "zh": "我偶爾會馬上忘記新單字。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-wasureru"
+        ],
+        "grammarIds": [
+          "g-hindo-fukushi"
+        ],
+        "audioPath": "data/audio/2027-01-08/beg_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-koto-ga-aru",
+    "pattern": "～ことがある（有時會）",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞辭書形／ない形 ＋ ことがある",
+    "meaning": "有時候會……、偶爾會……",
+    "nuance": "接在動詞辭書形或「ない形」後方，表示偶爾出現的情況或頻率不高的習慣，常用於客觀說明工具的限制或日常小狀況。",
+    "patternAudioPath": "data/audio/2027-01-08/grammar_g-koto-ga-aru_pattern.mp3",
+    "demoJa": "急いで調べると、大事なことを忘れることがあります。",
+    "demoKana": "いそいでしらべると、だいじなことをわすれることがあります。",
+    "demoRuby": "急《いそ》いで調《しら》べると、大事《だいじ》なことを忘《わす》れることがあります。",
+    "demoZh": "急著查資料時，有時候會忘記重要的事情。",
+    "demoAudioPath": "data/audio/2027-01-08/grammar_g-koto-ga-aru_demo.mp3",
+    "contrast": {
+      "target": "～たことがある",
+      "difference": "「動詞辭書形＋ことがある」表示某件事並非每次都發生，而是「有時候會……、偶爾會……」；「動詞た形＋ことがある」則表示過去「曾經……過」的經驗。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "忙しいときは、朝ご飯を食べないことがあります。",
+          "kana": "いそがしいときは、あさごはんをたべないことがあります。",
+          "ruby": "忙《いそが》しいときは、朝《あさ》ご飯《はん》を食《た》べないことがあります。",
+          "zh": "忙的時候，偶爾會不吃早餐。",
+          "audioPath": "data/audio/2027-01-08/grammar_g-koto-ga-aru_cmain1.mp3"
+        },
+        {
+          "ja": "休みの日は、カフェで本を読むことがあります。",
+          "kana": "やすみのひは、カフェでほんをよむことがあります。",
+          "ruby": "休《やす》みの日《ひ》は、カフェで本《ほん》を読《よ》むことがあります。",
+          "zh": "放假時，有時候會在咖啡廳看書。",
+          "audioPath": "data/audio/2027-01-08/grammar_g-koto-ga-aru_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "一度だけ北海道へ行ったことがあります。",
+          "kana": "いちどだけほっかいどうへいったことがあります。",
+          "ruby": "一度《いちど》だけ北海道《ほっかいどう》へ行《い》ったことがあります。",
+          "zh": "我只去過北海道一次。",
+          "audioPath": "data/audio/2027-01-08/grammar_g-koto-ga-aru_ctarget1.mp3"
+        },
+        {
+          "ja": "このアプリを使ったことがありますか。",
+          "kana": "このアプリをつかったことがありますか。",
+          "ruby": "このアプリを使《つか》ったことがありますか。",
+          "zh": "你曾經用過這個 App 嗎？",
+          "audioPath": "data/audio/2027-01-08/grammar_g-koto-ga-aru_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E05"
+    ],
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "AIがまとめた文章を読むだけでは、すぐ忘れることがあります。",
+        "kana": "AIがまとめたぶんしょうをよむだけでは、すぐわすれることがあります。",
+        "ruby": "AIがまとめた文章《ぶんしょう》を読《よ》むだけでは、すぐ忘《わす》れることがあります。",
+        "zh": "光看 AI 整理好的文章，有時候很快就會忘記。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-matomeru",
+          "v-wasureru"
+        ],
+        "grammarIds": [
+          "g-koto-ga-aru"
+        ],
+        "audioPath": "data/audio/2027-01-08/example_E03.mp3"
+      },
+      {
+        "id": "E05",
+        "ja": "AIが古い情報を出すこともあるので、自分で検索して確かめます。",
+        "kana": "AIがふるいじょうほうをだすこともあるので、じぶんでけんさくしてたしかめます。",
+        "ruby": "AIが古《ふる》い情報《じょうほう》を出《だ》すこともあるので、自分《じぶん》で検索《けんさく》して確《たし》かめます。",
+        "zh": "因為 AI 有時候也會提供過時的資訊，所以我會自己搜尋確認。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-jouhou",
+          "v-kensaku-suru"
+        ],
+        "grammarIds": [
+          "g-koto-ga-aru"
+        ],
+        "audioPath": "data/audio/2027-01-08/example_E05.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-to-ii",
+    "pattern": "～といい",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞辭書形／ない形 ＋ といい",
+    "meaning": "如果……就很好、建議……會不錯",
+    "nuance": "用於溫和地向對方提出建議（常搭配「ですよ」），或表達對某個做法的正面評價，在分享學習心得或生活技巧時非常自然。",
+    "patternAudioPath": "data/audio/2027-01-08/grammar_g-to-ii_pattern.mp3",
+    "demoJa": "毎日少しずつ声に出して読むといいですよ。",
+    "demoKana": "まいにちすこしずつこえにだしてよむといいですよ。",
+    "demoRuby": "毎日《まいにち》少《すこ》しずつ声《こえ》に出《だ》して読《よ》むといいですよ。",
+    "demoZh": "每天一點一點地唸出聲來，會很不錯喔。",
+    "demoAudioPath": "data/audio/2027-01-08/grammar_g-to-ii_demo.mp3",
+    "contrast": {
+      "target": "～たほうがいい",
+      "difference": "「～といい」語氣柔和親切，用來輕鬆提議「如果這樣做會很不錯」或表達期盼；「～たほうがいい」的建議力道較強，偏向「最好這樣做、應該這樣做」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "分からない言葉は、すぐメモするといいですよ。",
+          "kana": "わからないことばは、すぐメモするといいですよ。",
+          "ruby": "分《わ》からない言葉《ことば》は、すぐメモするといいですよ。",
+          "zh": "遇到不懂的單字，不妨馬上做個筆記喔。",
+          "audioPath": "data/audio/2027-01-08/grammar_g-to-ii_cmain1.mp3"
+        },
+        {
+          "ja": "疲れたときは、少し目を休めるといいですね。",
+          "kana": "つかれたときは、すこしめをやすめるといいですね。",
+          "ruby": "疲《つか》れたときは、少《すこ》し目《め》を休《やす》めるといいですね。",
+          "zh": "覺得累的時候，讓眼睛稍微休息一下很不錯呢。",
+          "audioPath": "data/audio/2027-01-08/grammar_g-to-ii_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "熱があるなら、早く病院へ行ったほうがいいですよ。",
+          "kana": "ねつがあるなら、はやくびょういんへいったほうがいいですよ。",
+          "ruby": "熱《ねつ》があるなら、早《はや》く病院《びょういん》へ行《い》ったほうがいいですよ。",
+          "zh": "如果發燒了，最好早點去醫院喔。",
+          "audioPath": "data/audio/2027-01-08/grammar_g-to-ii_ctarget1.mp3"
+        },
+        {
+          "ja": "パスワードは誰にも教えないほうがいいです。",
+          "kana": "パスワードはだれにもおしえないほうがいいです。",
+          "ruby": "パスワードは誰《だれ》にも教《おし》えないほうがいいです。",
+          "zh": "密碼最好不要告訴任何人。",
+          "audioPath": "data/audio/2027-01-08/grammar_g-to-ii_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E06",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "まずは自分で検索して、新しい情報を集めるといいですよ。",
+        "kana": "まずはじぶんでけんさくして、あたらしいじょうほうをあつめるといいですよ。",
+        "ruby": "まずは自分《じぶん》で検索《けんさく》して、新《あたら》しい情報《じょうほう》を集《あつ》めるといいですよ。",
+        "zh": "不妨先自己搜尋，蒐集最新的資訊喔。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-kensaku-suru",
+          "v-jouhou"
+        ],
+        "grammarIds": [
+          "g-to-ii"
+        ],
+        "audioPath": "data/audio/2027-01-08/example_E02.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "しっかり覚えるために、調べたことを自分の言葉でノートにまとめるといいですよ。",
+        "kana": "しっかりおぼえるために、しらべたことをじぶんのことばでノートにまとめるといいですよ。",
+        "ruby": "しっかり覚《おぼ》えるために、調《しら》べたことを自分《じぶん》の言葉《ことば》でノートにまとめるといいですよ。",
+        "zh": "為了牢牢記住，不妨把查到的內容用自己的話整理在筆記本裡喔。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-matomeru",
+          "v-oboeru"
+        ],
+        "grammarIds": [
+          "g-to-ii"
+        ],
+        "audioPath": "data/audio/2027-01-08/example_E06.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "実験の結果を参考にして、目的に合ったツールを選ぶといいですよ。",
+        "kana": "じっけんのけっかをさんこうにして、もくてきにあったツールをえらぶといいですよ。",
+        "ruby": "実験《じっけん》の結果《けっか》を参考《さんこう》にして、目的《もくてき》に合《あ》ったツールを選《えら》ぶといいですよ。",
+        "zh": "可以參考實驗結果，挑選符合目的的工具喔。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-jikken",
+          "v-kekka"
+        ],
+        "grammarIds": [
+          "g-to-ii"
+        ],
+        "audioPath": "data/audio/2027-01-08/example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-made",
+    "pattern": "～まで",
+    "tier": "support",
+    "level": "N5",
+    "connection": "名詞／動詞辭書形 ＋ まで",
+    "meaning": "直到……為止",
+    "nuance": "接在時間名詞或動詞辭書形後方，表示持續動作的終點，例如「分かるまで」（直到懂為止）、「テストの日まで」（直到考試那天為止）。",
+    "patternAudioPath": "data/audio/2027-01-08/grammar_g-made_pattern.mp3",
+    "demoJa": "よく分かるまで、いろいろなサイトを見て調べます。",
+    "demoKana": "よくわかるまで、いろいろなサイトをみてしらべます。",
+    "demoRuby": "よく分《わ》かるまで、いろいろなサイトを見《み》て調《しら》べます。",
+    "demoZh": "我會瀏覽各種網站查資料，直到徹底弄懂為止。",
+    "demoAudioPath": "data/audio/2027-01-08/grammar_g-made_demo.mp3",
+    "contrast": {
+      "target": "～までに",
+      "difference": "「～まで」表示動作或狀態一直「持續到」某個時間點或結果達成；「～までに」則表示必須在某個截止期限「之前完成」該動作。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "夜の十時まで図書館で勉強しました。",
+          "kana": "よるのじゅうじまでとしょかんでべんきょうしました。",
+          "ruby": "夜《よる》の十時《じゅうじ》まで図書館《としょかん》で勉強《べんきょう》しました。",
+          "zh": "我在圖書館唸書一直唸到晚上十點。",
+          "audioPath": "data/audio/2027-01-08/grammar_g-made_cmain1.mp3"
+        },
+        {
+          "ja": "雨がやむまで、ここで待ちましょう。",
+          "kana": "あめがやむまで、ここでまちましょう。",
+          "ruby": "雨《あめ》がやむまで、ここで待《ま》ちましょう。",
+          "zh": "我們在這裡等到雨停吧。",
+          "audioPath": "data/audio/2027-01-08/grammar_g-made_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "金曜日の五時までに資料を送ってください。",
+          "kana": "きんようびのごじまでにしりょうをおくってください。",
+          "ruby": "金曜日《きんようび》の五時《ごじ》までに資料《しりょう》を送《おく》ってください。",
+          "zh": "請在星期五五點前把資料寄過來。",
+          "audioPath": "data/audio/2027-01-08/grammar_g-made_ctarget1.mp3"
+        },
+        {
+          "ja": "会議が始まるまでに、パソコンの準備をします。",
+          "kana": "かいぎがはじまるまでに、パソコンのじゅんびをします。",
+          "ruby": "会議《かいぎ》が始《はじ》まるまでに、パソコンの準備《じゅんび》をします。",
+          "zh": "在會議開始前，我會先把電腦準備好。",
+          "audioPath": "data/audio/2027-01-08/grammar_g-made_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E07"
+    ],
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "分かるまで、AIに何回でも質問して覚えます。",
+        "kana": "わかるまで、AIになんかいでもしつもんしておぼえます。",
+        "ruby": "分《わ》かるまで、AIに何回《なんかい》でも質問《しつもん》して覚《おぼ》えます。",
+        "zh": "我會一再向 AI 提問，直到弄懂並記住為止。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-shitsumon-suru",
+          "v-oboeru"
+        ],
+        "grammarIds": [
+          "g-made"
+        ],
+        "audioPath": "data/audio/2027-01-08/example_E01.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "忘れる前に、先生に質問してテストの日まで毎日復習します。",
+        "kana": "わすれるまえに、せんせいにしつもんしてテストのひまでまいにちふくしゅうします。",
+        "ruby": "忘《わす》れる前《まえ》に、先生《せんせい》に質問《しつもん》してテストの日《ひ》まで毎日復習《まいにちふくしゅう》します。",
+        "zh": "趁還沒忘記之前先向老師提問，並每天複習直到考試那天。",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-wasureru",
+          "v-shitsumon-suru"
+        ],
+        "grammarIds": [
+          "g-made"
+        ],
+        "audioPath": "data/audio/2027-01-08/example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-toshitemo",
+    "pattern": "～としても",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞普通形／い形容詞普通形／な形容詞＋だ／名詞＋だ＋としても",
+    "meaning": "即使……也……、就算……也……",
+    "nuance": "表示即使假定前項的條件或情況成立，後項的結果或結論也不會改變。常搭配「～わけではない」「～ない」等表現，用於客觀討論或提出保留意見。",
+    "patternAudioPath": "data/audio/2027-01-08/adv_grammar_g-toshitemo_pattern.mp3",
+    "demoJa": "便利なツールを使ったとしても、必ずしも学習効果が高まるわけではない。",
+    "demoKana": "べんりなツールをつかったとしても、かならずしもがくしゅうこうかがたかまるわけではない。",
+    "demoRuby": "便利《べんり》なツールを使《つか》ったとしても、必《かなら》ずしも学習効果《がくしゅうこうか》が高《たか》まるわけではない。",
+    "demoZh": "即使使用了方便的工具，學習效果也未必會提升。",
+    "demoAudioPath": "data/audio/2027-01-08/adv_grammar_g-toshitemo_demo.mp3",
+    "contrast": {
+      "target": "～ても",
+      "difference": "「～としても」帶有「即使假設前項成立，結論也不變」的論理讓步語氣，多用於討論、評估或假設情境；「～ても」用途較廣，除了假設之外也常用於日常已知事實或一般條件的讓步。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "高い教材を買ったとしても、語学が上達するわけではない。",
+          "kana": "たかいきょうざいをかったとしても、ごがくがじょうたつするわけではない。",
+          "ruby": "高《たか》い教材《きょうざい》を買《か》ったとしても、語学《ごがく》が上達《じょうたつ》するわけではない。",
+          "zh": "即使買了昂貴的教材，也不代表語言能力就會進步。",
+          "audioPath": "data/audio/2027-01-08/adv_grammar_g-toshitemo_cmain1.mp3"
+        },
+        {
+          "ja": "ネットに載っているとしても、すべての情報が正しいわけではない。",
+          "kana": "ネットにのっているとしても、すべてのじょうほうがただしいわけではない。",
+          "ruby": "ネットに載《の》っているとしても、すべての情報《じょうほう》が正《ただ》しいわけではない。",
+          "zh": "即使刊登在網路上，也不代表所有資訊都是正確的。",
+          "audioPath": "data/audio/2027-01-08/adv_grammar_g-toshitemo_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "分からないことがあっても、自分で調べれば理解が深まる。",
+          "kana": "わからないことがあっても、じぶんでしらべればりかいがふかまる。",
+          "ruby": "分《わ》からないことがあっても、自分《じぶん》で調《しら》べれば理解《りかい》が深《ふか》まる。",
+          "zh": "即使有不懂的地方，只要自己查資料就能加深理解。",
+          "audioPath": "data/audio/2027-01-08/adv_grammar_g-toshitemo_ctarget1.mp3"
+        },
+        {
+          "ja": "何度読んでも、難しい専門用語はすぐには覚えられない。",
+          "kana": "なんどよんでも、むずかしいせんもんようごはすぐにはおぼえられない。",
+          "ruby": "何度《なんど》読《よ》んでも、難《むずか》しい専門用語《せんもんようご》はすぐには覚《おぼ》えられない。",
+          "zh": "即使讀了好幾遍，難懂的專有名詞也沒辦法馬上背起來。",
+          "audioPath": "data/audio/2027-01-08/adv_grammar_g-toshitemo_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E04"
+    ],
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "AIに情報を整理してもらうのが効率的だとしても、それだけで十分に理解できるわけではない。",
+        "kana": "エーアイにじょうほうをせいりしてもらうのがこうりつてきだとしても、それだけでじゅうぶんにりかいできるわけではない。",
+        "ruby": "AIに情報《じょうほう》を整理《せいり》してもらうのが効率的《こうりつてき》だとしても、それだけで十分《じゅうぶん》に理解《りかい》できるわけではない。",
+        "zh": "即使請 AI 協助整理資訊很有效率，也不代表單靠這樣就能充分理解。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-seiri-suru",
+          "v-kouritsuteki"
+        ],
+        "grammarIds": [
+          "g-toshitemo"
+        ],
+        "audioPath": "data/audio/2027-01-08/adv_example_E03.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "答えをすぐ手に入れたとしても、それが深い知識として身につくわけではない。",
+        "kana": "こたえをすぐてにいれたとしても、それがふかいちしきとしてみにつくわけではない。",
+        "ruby": "答《こた》えをすぐ手《て》に入《い》れたとしても、それが深《ふか》い知識《ちしき》として身《み》につくわけではない。",
+        "zh": "即使馬上獲得答案，也不代表這些內容就能內化為深入的知識。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-chishiki"
+        ],
+        "grammarIds": [
+          "g-toshitemo"
+        ],
+        "audioPath": "data/audio/2027-01-08/adv_example_E04.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-te-hajimete",
+    "pattern": "～て初めて",
+    "tier": "core",
+    "level": "N3",
+    "connection": "動詞て形＋初めて",
+    "meaning": "……之後才第一次（體會到／明白／做到）……",
+    "nuance": "表示在經歷前項的動作或體驗之後，才首次察覺、理解某件事或達成某種狀態，強調前項是不可或缺的契機，常用於回顧經驗與學習體悟。",
+    "patternAudioPath": "data/audio/2027-01-08/adv_grammar_g-te-hajimete_pattern.mp3",
+    "demoJa": "複数の資料を自分で比べて初めて、情報の正確さを判断できるようになる。",
+    "demoKana": "ふくすうのしりょうをじぶんでくらべてはじめて、じょうほうのせいかくさをはんだんできるようになる。",
+    "demoRuby": "複数《ふくすう》の資料《しりょう》を自分《じぶん》で比《くら》べて初《はじ》めて、情報《じょうほう》の正確《せいかく》さを判断《はんだん》できるようになる。",
+    "demoZh": "親自比對多份資料之後，才真正能夠判斷資訊的正確性。",
+    "demoAudioPath": "data/audio/2027-01-08/adv_grammar_g-te-hajimete_demo.mp3",
+    "contrast": {
+      "target": "～てから",
+      "difference": "「～て初めて」強調經歷前項之後「才第一次體會到或明白」後項，帶有深刻體悟的語氣；「～てから」僅單純表示動作的先後順序「做了……之後再……」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "自分で調べてメモを取って初めて、専門用語の意味がよく分かった。",
+          "kana": "じぶんでしらべてメモをとってはじめて、せんもんようごのいみがよくわかった。",
+          "ruby": "自分《じぶん》で調《しら》べてメモを取《と》って初《はじ》めて、専門用語《せんもんようご》の意味《いみ》がよく分《わ》かった。",
+          "zh": "自己查資料並做筆記之後，才真正理解了專有名詞的意思。",
+          "audioPath": "data/audio/2027-01-08/adv_grammar_g-te-hajimete_cmain1.mp3"
+        },
+        {
+          "ja": "実際に実験を行って初めて、予想と違う結果に気づいた。",
+          "kana": "じっさいにじっけんをおこなってはじめて、よそうとちがうけっかにきづいた。",
+          "ruby": "実際《じっさい》に実験《じっけん》を行《おこな》って初《はじ》めて、予想《よそう》と違《ちが》う結果《けっか》に気《き》づいた。",
+          "zh": "實際進行實驗之後，才真正注意到與預期不同的結果。",
+          "audioPath": "data/audio/2027-01-08/adv_grammar_g-te-hajimete_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "まずAIで概要を調べてから、詳しい記事を読むようにしている。",
+          "kana": "まずエーアイでがいようをしらべてから、くわしいきじをよむようにしている。",
+          "ruby": "まずAIで概要《がいよう》を調《しら》べてから、詳《くわ》しい記事《きじ》を読《よ》むようにしている。",
+          "zh": "我習慣先用 AI 查詢概要，再閱讀詳細的文章。",
+          "audioPath": "data/audio/2027-01-08/adv_grammar_g-te-hajimete_ctarget1.mp3"
+        },
+        {
+          "ja": "資料をすべて整理してから、レポートを書き始めた。",
+          "kana": "しりょうをすべてせいりしてから、レポートをかきはじめた。",
+          "ruby": "資料《しりょう》をすべて整理《せいり》してから、レポートを書《か》き始《はじ》めた。",
+          "zh": "把資料全部整理好之後，才開始寫報告。",
+          "audioPath": "data/audio/2027-01-08/adv_grammar_g-te-hajimete_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "AIと検索をうまく使い分けて初めて、効率と理解の両方を高められる。",
+        "kana": "エーアイとけんさくをうまくつかいわけてはじめて、こうりつとりかいのりょうほうをたかめられる。",
+        "ruby": "AIと検索《けんさく》をうまく使《つか》い分《わ》けて初《はじ》めて、効率《こうりつ》と理解《りかい》の両方《りょうほう》を高《たか》められる。",
+        "zh": "妥善搭配運用 AI 與搜尋之後，才真正能同時提升效率與理解度。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-tsukaiwakeru"
+        ],
+        "grammarIds": [
+          "g-te-hajimete"
+        ],
+        "audioPath": "data/audio/2027-01-08/adv_example_E05.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "AIで情報を効率的に整理したあと、自分で確認して初めて細かい点に気づく。",
+        "kana": "エーアイでじょうほうをこうりつてきにせいりしたあと、じぶんでかくにんしてはじめてこまかいてんにきづく。",
+        "ruby": "AIで情報《じょうほう》を効率的《こうりつてき》に整理《せいり》したあと、自分《じぶん》で確認《かくにん》して初《はじ》めて細《こま》かい点《てん》に気《き》づく。",
+        "zh": "先用 AI 有效率地整理資訊，再親自確認過後，才真正會注意到細節。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-kouritsuteki",
+          "v-seiri-suru"
+        ],
+        "grammarIds": [
+          "g-te-hajimete"
+        ],
+        "audioPath": "data/audio/2027-01-08/adv_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-tabi-ni",
+    "pattern": "～たびに",
+    "tier": "support",
+    "level": "N3",
+    "connection": "動詞辭書形／名詞＋の＋たびに",
+    "meaning": "每當……就……、每次……總是……",
+    "nuance": "表示只要發生前項的動作或事件，後項就必定隨之發生或出現同樣的反應，不可用於每天固定必然發生的事（如「朝起きるたびに」不自然）。",
+    "patternAudioPath": "data/audio/2027-01-08/adv_grammar_g-tabi-ni_pattern.mp3",
+    "demoJa": "新しい機能が登場するたびに、私たちの学び方も変わっていく。",
+    "demoKana": "あたらしいきのうがとうじょうするたびに、わたしたちのまなびかたもかわっていく。",
+    "demoRuby": "新《あたら》しい機能《きのう》が登場《とうじょう》するたびに、私《わたし》たちの学《まな》び方《かた》も変《か》わっていく。",
+    "demoZh": "每當有新功能問世，我們的學習方式也會隨之改變。",
+    "demoAudioPath": "data/audio/2027-01-08/adv_grammar_g-tabi-ni_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E01",
+      "E07"
+    ],
+    "dates": [
+      "2027-01-08"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "med_tech",
+    "categoryName": "醫療科技",
+    "categorySeal": "技",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "知らない用語が出るたびに、まず自分で検索するようにしている。",
+        "kana": "しらないようごがでるたびに、まずじぶんでけんさくするようにしている。",
+        "ruby": "知《し》らない用語《ようご》が出《で》るたびに、まず自分《じぶん》で検索《けんさく》するようにしている。",
+        "zh": "每當遇到不認識的術語時，我都會盡量先自己上網搜尋。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-kensaku-suru"
+        ],
+        "grammarIds": [
+          "g-tabi-ni"
+        ],
+        "audioPath": "data/audio/2027-01-08/adv_example_E01.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "自分で調べてメモを取るたびに、新しい知識が記憶にしっかり残る気がする。",
+        "kana": "じぶんでしらべてメモをとるたびに、あたらしいちしきがきおくにしっかりのこるきがする。",
+        "ruby": "自分《じぶん》で調《しら》べてメモを取《と》るたびに、新《あたら》しい知識《ちしき》が記憶《きおく》にしっかり残《のこ》る気《き》がする。",
+        "zh": "每當自己查資料並做筆記時，總覺得新知識能牢牢留在記憶裡。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-kioku",
+          "v-chishiki"
+        ],
+        "grammarIds": [
+          "g-tabi-ni"
+        ],
+        "audioPath": "data/audio/2027-01-08/adv_example_E07.mp3"
+      }
+    ]
   }
 ];

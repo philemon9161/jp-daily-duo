@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2027-01-02T17:28:48+08:00",
+  "updatedAt": "2027-01-02T17:48:05+08:00",
   "entries": [
     {
       "pattern": "～ことになった",
@@ -1611,6 +1611,87 @@
       "lastDate": "2027-01-07",
       "dates": [
         "2027-01-07"
+      ]
+    },
+    {
+      "pattern": "～に（動作の相手・対象）",
+      "patternKey": "に動作の相手対象",
+      "firstDate": "2027-01-08",
+      "lastDate": "2027-01-08",
+      "dates": [
+        "2027-01-08"
+      ]
+    },
+    {
+      "pattern": "～か～",
+      "patternKey": "か",
+      "firstDate": "2027-01-08",
+      "lastDate": "2027-01-08",
+      "dates": [
+        "2027-01-08"
+      ]
+    },
+    {
+      "pattern": "よく／ときどき～ます",
+      "patternKey": "よく／ときどきます",
+      "firstDate": "2027-01-08",
+      "lastDate": "2027-01-08",
+      "dates": [
+        "2027-01-08"
+      ]
+    },
+    {
+      "pattern": "～ことがある（有時會）",
+      "patternKey": "ことがある有時會",
+      "firstDate": "2027-01-08",
+      "lastDate": "2027-01-08",
+      "dates": [
+        "2027-01-08"
+      ]
+    },
+    {
+      "pattern": "～といい",
+      "patternKey": "といい",
+      "firstDate": "2027-01-08",
+      "lastDate": "2027-01-08",
+      "dates": [
+        "2027-01-08"
+      ]
+    },
+    {
+      "pattern": "～まで",
+      "patternKey": "まで",
+      "firstDate": "2027-01-08",
+      "lastDate": "2027-01-08",
+      "dates": [
+        "2027-01-08"
+      ]
+    },
+    {
+      "pattern": "～としても",
+      "patternKey": "としても",
+      "firstDate": "2027-01-08",
+      "lastDate": "2027-01-08",
+      "dates": [
+        "2027-01-08"
+      ]
+    },
+    {
+      "pattern": "～て初めて",
+      "patternKey": "て初めて",
+      "firstDate": "2027-01-08",
+      "lastDate": "2027-01-08",
+      "dates": [
+        "2027-01-08"
+      ]
+    },
+    {
+      "pattern": "～たびに",
+      "patternKey": "たびに",
+      "firstDate": "2027-01-08",
+      "lastDate": "2027-01-08",
+      "dates": [
+        "2027-01-08"
       ]
     }
   ]
