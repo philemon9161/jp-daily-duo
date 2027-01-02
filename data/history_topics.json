@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2027-01-02T15:37:23+08:00",
+  "updatedAt": "2027-01-02T17:28:48+08:00",
   "entries": [
     {
       "date": "2026-12-15",
@@ -322,6 +322,20 @@
       "urls": [
         "https://grapee.jp/2400017",
         "https://grapee.jp/2399247"
+      ],
+      "subTopic": null,
+      "selectionMode": "rss",
+      "catalogIds": []
+    },
+    {
+      "date": "2027-01-07",
+      "week": "2027-W01",
+      "categoryCode": "culture",
+      "titleZh": "日本新年開筆習俗：寫下新年的期許",
+      "subtitleJa": "新年の抱負を筆で書く「書き初め」の由来と楽しみ方",
+      "titleKey": "新年の抱負を筆で書く書き初めの由来と楽しみ方",
+      "urls": [
+        "https://mag.japaaan.com/archives/302066"
       ],
       "subTopic": null,
       "selectionMode": "rss",

@@ -17788,5 +17788,813 @@ window.JP_V3_VOCAB = [
       "grammarIds": [],
       "audioPath": "data/audio/2027-01-06/adv_example_E05.mp3"
     }
+  },
+  {
+    "id": "v-kaku",
+    "word": "書く",
+    "reading": "かく",
+    "ruby": "書《か》く",
+    "pos": "動詞",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "寫、書寫",
+    "nuance": "最基礎的書寫動詞，搭配助詞「を」表示寫的內容，搭配「に」表示寫在紙上。",
+    "exampleIds": [
+      "E01",
+      "E02",
+      "E03",
+      "E04"
+    ],
+    "audioPath": "data/audio/2027-01-07/beg_vocab_v-kaku.mp3",
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "お正月に漢字を書きます。",
+      "kana": "おしょうがつにかんじをかきます。",
+      "ruby": "お正月《しょうがつ》に漢字《かんじ》を書《か》きます。",
+      "zh": "新年時會寫漢字。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-oshougatsu",
+        "v-kanji",
+        "v-kaku"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-07/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-kotoshi",
+    "word": "今年",
+    "reading": "ことし",
+    "ruby": "今年《ことし》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "今年",
+    "nuance": "表示「今年」的時間名詞，與「去年（きょねん）」「来年（らいねん）」一起記憶最方便。",
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-07/beg_vocab_v-kotoshi.mp3",
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "今年の漢字を大きい紙に書きました。",
+      "kana": "ことしのかんじをおおきいかみにかきました。",
+      "ruby": "今年《ことし》の漢字《かんじ》を大《おお》きい紙《かみ》に書《か》きました。",
+      "zh": "我把今年的漢字寫在大張的紙上了。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-kotoshi",
+        "v-kanji",
+        "v-ookii",
+        "v-kaku"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-07/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-oshougatsu",
+    "word": "お正月",
+    "reading": "おしょうがつ",
+    "ruby": "お正月《しょうがつ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "新年、過年",
+    "nuance": "指日本國曆 1 月初的新年期間，日常對話常加上禮貌接頭詞「お」說成「お正月」。",
+    "exampleIds": [
+      "E01",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-07/beg_vocab_v-oshougatsu.mp3",
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "お正月に漢字を書きます。",
+      "kana": "おしょうがつにかんじをかきます。",
+      "ruby": "お正月《しょうがつ》に漢字《かんじ》を書《か》きます。",
+      "zh": "新年時會寫漢字。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-oshougatsu",
+        "v-kanji",
+        "v-kaku"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-07/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-kanji",
+    "word": "漢字",
+    "reading": "かんじ",
+    "ruby": "漢字《かんじ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "漢字",
+    "nuance": "日文書寫系統之一，在「書き初め」中常會挑選一兩個漢字來代表新年期許。",
+    "exampleIds": [
+      "E01",
+      "E02",
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-07/beg_vocab_v-kanji.mp3",
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "お正月に漢字を書きます。",
+      "kana": "おしょうがつにかんじをかきます。",
+      "ruby": "お正月《しょうがつ》に漢字《かんじ》を書《か》きます。",
+      "zh": "新年時會寫漢字。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-oshougatsu",
+        "v-kanji",
+        "v-kaku"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-07/beg_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-jouzu",
+    "word": "上手",
+    "reading": "じょうず",
+    "ruby": "上手《じょうず》",
+    "pos": "な形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "擅長、拿手、寫得好",
+    "nuance": "用來稱讚他人擅長某件事（如「字が上手です」），通常不用來誇獎自己。",
+    "exampleIds": [
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-07/beg_vocab_v-jouzu.mp3",
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E06",
+      "ja": "美咲さんは字がとても上手です。",
+      "kana": "みさきさんはじがとてもじょうずです。",
+      "ruby": "美咲《みさき》さんは字《じ》がとても上手《じょうず》です。",
+      "zh": "美咲的字寫得非常好。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-jouzu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-07/beg_example_E06.mp3"
+    }
+  },
+  {
+    "id": "v-renshuusuru",
+    "word": "練習する",
+    "reading": "れんしゅうする",
+    "ruby": "練習《れんしゅう》する",
+    "pos": "動詞",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "練習",
+    "nuance": "名詞「練習」加上「する」即成為動詞，常用於練習寫字、語言或料理。",
+    "exampleIds": [
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-07/beg_vocab_v-renshuusuru.mp3",
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E05",
+      "ja": "毎日漢字を練習します。",
+      "kana": "まいにちかんじをれんしゅうします。",
+      "ruby": "毎日《まいにち》漢字《かんじ》を練習《れんしゅう》します。",
+      "zh": "我每天練習漢字。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-kanji",
+        "v-renshuusuru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-07/beg_example_E05.mp3"
+    }
+  },
+  {
+    "id": "v-tobu",
+    "word": "飛ぶ",
+    "reading": "とぶ",
+    "ruby": "飛《と》ぶ",
+    "pos": "動詞",
+    "isVerbOrCollocation": true,
+    "level": "N5",
+    "meaning": "飛、飄揚",
+    "nuance": "除了鳥或飛機「飛」，也可用來形容紙片、灰燼在空中飄飛。",
+    "exampleIds": [
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-07/beg_vocab_v-tobu.mp3",
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "beginner",
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E07",
+      "ja": "紙が空へ高く飛びます。",
+      "kana": "かみがそらへたかくとびます。",
+      "ruby": "紙《かみ》が空《そら》へ高《たか》く飛《と》びます。",
+      "zh": "紙往天空高高飛去。",
+      "level": "N5",
+      "voice": "female",
+      "vocabIds": [
+        "v-tobu"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-07/beg_example_E07.mp3"
+    }
+  },
+  {
+    "id": "v-ookii",
+    "word": "大きい",
+    "reading": "おおきい",
+    "ruby": "大《おお》きい",
+    "pos": "い形容詞",
+    "isVerbOrCollocation": false,
+    "level": "N5",
+    "meaning": "大的",
+    "nuance": "修飾名詞時直接放在名詞前面，如「大きい紙（大張的紙）」、「大きい字（大字）」。",
+    "exampleIds": [
+      "E02"
+    ],
+    "audioPath": "data/audio/2027-01-07/beg_vocab_v-ookii.mp3",
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "今年の漢字を大きい紙に書きました。",
+      "kana": "ことしのかんじをおおきいかみにかきました。",
+      "ruby": "今年《ことし》の漢字《かんじ》を大《おお》きい紙《かみ》に書《か》きました。",
+      "zh": "我把今年的漢字寫在大張的紙上了。",
+      "level": "N5",
+      "voice": "male",
+      "vocabIds": [
+        "v-kotoshi",
+        "v-kanji",
+        "v-ookii",
+        "v-kaku"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-07/beg_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-kakizome",
+    "word": "書き初め",
+    "reading": "かきぞめ",
+    "ruby": "書《か》き初《ぞ》め",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "新年開筆（書法）",
+    "nuance": "指每年 1 月 2 日用毛筆寫下新年期許或吉祥話的日本傳統活動，動詞常用「書き初めをする」。",
+    "exampleIds": [
+      "E01",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-07/vocab_v-kakizome.mp3",
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "日本では、一月二日に筆を持って書き初めをします。",
+      "kana": "にほんでは、いちがつふつかにふでをもってかきぞめをします。",
+      "ruby": "日本《にほん》では、一月二日《いちがつふつか》に筆《ふで》を持《も》って書《か》き初《ぞ》めをします。",
+      "zh": "在日本，人們會在 1 月 2 日拿起毛筆進行新年開筆。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-fude",
+        "v-kakizome"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-07/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-fude",
+    "word": "筆",
+    "reading": "ふで",
+    "ruby": "筆《ふで》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "毛筆、畫筆",
+    "nuance": "寫書法或畫畫用的筆，如「筆を持つ」（拿毛筆）、「筆で書く」（用毛筆寫）。",
+    "exampleIds": [
+      "E01",
+      "E06"
+    ],
+    "audioPath": "data/audio/2027-01-07/vocab_v-fude.mp3",
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "日本では、一月二日に筆を持って書き初めをします。",
+      "kana": "にほんでは、いちがつふつかにふでをもってかきぞめをします。",
+      "ruby": "日本《にほん》では、一月二日《いちがつふつか》に筆《ふで》を持《も》って書《か》き初《ぞ》めをします。",
+      "zh": "在日本，人們會在 1 月 2 日拿起毛筆進行新年開筆。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-fude",
+        "v-kakizome"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-07/example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-mokuhyou",
+    "word": "目標",
+    "reading": "もくひょう",
+    "ruby": "目標《もくひょう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "目標",
+    "nuance": "常用搭配有「目標を立てる」（訂立目標）、「目標を達成する」（達成目標）。",
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-07/vocab_v-mokuhyou.mp3",
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "今年は新しい目標を紙に書こうと思っています。",
+      "kana": "ことしはあたらしいもくひょうをかみにかこうとおもっています。",
+      "ruby": "今年《ことし》は新《あたら》しい目標《もくひょう》を紙《かみ》に書《か》こうと思《おも》っています。",
+      "zh": "我打算今年把新的目標寫在紙上。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-mokuhyou"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-07/example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-shuukan",
+    "word": "習慣",
+    "reading": "しゅうかん",
+    "ruby": "習慣《しゅうかん》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N4",
+    "meaning": "習俗、習慣",
+    "nuance": "可指個人日常習慣，也常用於指一個國家或地區流傳下來的風俗習慣。",
+    "exampleIds": [
+      "E03",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-07/vocab_v-shuukan.mp3",
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "昔からある日本の習慣をこれからも大切にしていきたいです。",
+      "kana": "むかしからあるにほんのしゅうかんをこれからもたいせつにしていきたいです。",
+      "ruby": "昔《むかし》からある日本《にほん》の習慣《しゅうかん》をこれからも大切《たいせつ》にしていきたいです。",
+      "zh": "我希望今後也能繼續珍惜流傳已久的日本習俗。",
+      "level": "N4",
+      "voice": "female",
+      "vocabIds": [
+        "v-shuukan"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-07/example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-negau",
+    "word": "願う",
+    "reading": "ねがう",
+    "ruby": "願《ねが》う",
+    "pos": "動詞",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "祈願、期盼",
+    "nuance": "五段動詞，用於表達誠心祈求健康、幸福或願望實現，如「健康を願う」。",
+    "exampleIds": [
+      "E04",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-07/vocab_v-negau.mp3",
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "書いた紙を火で燃やして、一年間の健康を願います。",
+      "kana": "かいたかみをひでもやして、いちねんかんのけんこうをねがいます。",
+      "ruby": "書《か》いた紙《かみ》を火《ひ》で燃《も》やして、一年間《いちねんかん》の健康《けんこう》を願《ねが》います。",
+      "zh": "把寫好的紙用火焚燒，祈願一整年的健康。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-moyasu",
+        "v-negau"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-07/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-moyasu",
+    "word": "燃やす",
+    "reading": "もやす",
+    "ruby": "燃《も》やす",
+    "pos": "動詞",
+    "isVerbOrCollocation": true,
+    "level": "N4",
+    "meaning": "焚燒、燃燒（他動詞）",
+    "nuance": "他動詞，表示「把某物點火燒掉」（如「紙を燃やす」）；對應的自動詞為「燃える」。",
+    "exampleIds": [
+      "E04",
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-07/vocab_v-moyasu.mp3",
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "intermediate",
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "書いた紙を火で燃やして、一年間の健康を願います。",
+      "kana": "かいたかみをひでもやして、いちねんかんのけんこうをねがいます。",
+      "ruby": "書《か》いた紙《かみ》を火《ひ》で燃《も》やして、一年間《いちねんかん》の健康《けんこう》を願《ねが》います。",
+      "zh": "把寫好的紙用火焚燒，祈願一整年的健康。",
+      "level": "N4",
+      "voice": "male",
+      "vocabIds": [
+        "v-moyasu",
+        "v-negau"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-07/example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-yurai",
+    "word": "由来",
+    "reading": "ゆらい",
+    "ruby": "由来《ゆらい》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "由來、起源",
+    "nuance": "常用搭配為「～が由来だ」、「～に由来する（源自於……）」，適合介紹文化與地名典故。",
+    "exampleIds": [
+      "E01"
+    ],
+    "audioPath": "data/audio/2027-01-07/adv_vocab_v-yurai.mp3",
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E01",
+      "ja": "書き初めの由来は、平安時代の宮中儀式にあるとされている。",
+      "kana": "かきぞめのゆらいは、へいあんじだいのきゅうちゅうぎしきにあるとされている。",
+      "ruby": "書《か》き初《ぞ》めの由来《ゆらい》は、平安時代《へいあんじだい》の宮中儀式《きゅうちゅうぎしき》にあるとされている。",
+      "zh": "新年開筆的由來，據說源自平安時代的宮中儀式。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-kakizome",
+        "v-yurai"
+      ],
+      "grammarIds": [
+        "g-to-sareteiru"
+      ],
+      "audioPath": "data/audio/2027-01-07/adv_example_E01.mp3"
+    }
+  },
+  {
+    "id": "v-houfu",
+    "word": "抱負",
+    "reading": "ほうふ",
+    "ruby": "抱負《ほうふ》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "抱負、新年期許、志向",
+    "nuance": "比「目標」更具個人志向與期許感，新年常見搭配為「新年の抱負を語る（暢談新年期許）」。",
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-07/adv_vocab_v-houfu.mp3",
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "今年の抱負を考えながら、一字ずつ願いを込めて筆を動かした。",
+      "kana": "ことしのほうふをかんがえながら、いちじずつねがいをこめてふでをうごかした。",
+      "ruby": "今年《ことし》の抱負《ほうふ》を考《かんが》えながら、一字《いちじ》ずつ願《ねが》いを込《こ》めて筆《ふで》を動《うご》かした。",
+      "zh": "我一邊思考今年的抱負，一邊將心願傾注於每一個字中揮動毛筆。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-houfu",
+        "v-negai-o-komeru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-07/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-fuushuu",
+    "word": "風習",
+    "reading": "ふうしゅう",
+    "ruby": "風習《ふうしゅう》",
+    "pos": "名詞",
+    "isVerbOrCollocation": false,
+    "level": "N3",
+    "meaning": "風俗、習俗",
+    "nuance": "指某地區或社會長久流傳的生活習慣，常搭配「風習が残る（保留著習俗）」、「風習を受け継ぐ（傳承習俗）」。",
+    "exampleIds": [
+      "E04",
+      "E05"
+    ],
+    "audioPath": "data/audio/2027-01-07/adv_vocab_v-fuushuu.mp3",
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "もともと貴族の行事だった風習が、江戸時代に寺子屋を通じて庶民にも広まった。",
+      "kana": "もともときぞくのぎょうじだったふうしゅうが、えどじだいにてらこやをつうじてしょみんにもひろまった。",
+      "ruby": "もともと貴族《きぞく》の行事《ぎょうじ》だった風習《ふうしゅう》が、江戸時代《えどじだい》に寺子屋《てらこや》を通《つう》じて庶民《しょみん》にも広《ひろ》まった。",
+      "zh": "原本屬於貴族活動的習俗，在江戶時代透過寺子屋普及到了一般百姓之間。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-fuushuu",
+        "v-hiromaru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-07/adv_example_E04.mp3"
+    }
+  },
+  {
+    "id": "v-joutatsu",
+    "word": "上達する",
+    "reading": "じょうたつする",
+    "ruby": "上達《じょうたつ》する",
+    "pos": "自動詞",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "進步、精進（技藝、能力）",
+    "nuance": "用於書法、語言、料理、運動等技能的提升，常見搭配「日本語が上達する」、「腕が上達する」。",
+    "exampleIds": [
+      "E03",
+      "E07"
+    ],
+    "audioPath": "data/audio/2027-01-07/adv_vocab_v-joutatsu.mp3",
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E03",
+      "ja": "書き初めを燃やした煙が高く上がれば上がるほど、字が上達すると信じられている。",
+      "kana": "かきぞめをもやしたけむりがたかくあがればあがるほど、じがじょうたつするとしんじられている。",
+      "ruby": "書《か》き初《ぞ》めを燃《も》やした煙《けむり》が高《たか》く上《あ》がれば上《あ》がるほど、字《じ》が上達《じょうたつ》すると信《しん》じられている。",
+      "zh": "人們相信，焚燒新年開筆作品時煙霧飄得越高，字就會寫得越進步。",
+      "level": "N3",
+      "voice": "female",
+      "vocabIds": [
+        "v-moyasu",
+        "v-joutatsu"
+      ],
+      "grammarIds": [
+        "g-ba-hodo"
+      ],
+      "audioPath": "data/audio/2027-01-07/adv_example_E03.mp3"
+    }
+  },
+  {
+    "id": "v-negai-o-komeru",
+    "word": "願いを込める",
+    "reading": "ねがいをこめる",
+    "ruby": "願《ねが》いを込《こ》める",
+    "pos": "慣用搭配",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "寄託願望、傾注心願",
+    "nuance": "「込める」表示將情感或心意注入其中，如「感謝を込める（傾注感謝）」、「心を込める（用心）」。",
+    "exampleIds": [
+      "E02",
+      "E08"
+    ],
+    "audioPath": "data/audio/2027-01-07/adv_vocab_v-negai-o-komeru.mp3",
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E02",
+      "ja": "今年の抱負を考えながら、一字ずつ願いを込めて筆を動かした。",
+      "kana": "ことしのほうふをかんがえながら、いちじずつねがいをこめてふでをうごかした。",
+      "ruby": "今年《ことし》の抱負《ほうふ》を考《かんが》えながら、一字《いちじ》ずつ願《ねが》いを込《こ》めて筆《ふで》を動《うご》かした。",
+      "zh": "我一邊思考今年的抱負，一邊將心願傾注於每一個字中揮動毛筆。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-houfu",
+        "v-negai-o-komeru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-07/adv_example_E02.mp3"
+    }
+  },
+  {
+    "id": "v-hiromaru",
+    "word": "広まる",
+    "reading": "ひろまる",
+    "ruby": "広《ひろ》まる",
+    "pos": "自動詞",
+    "isVerbOrCollocation": true,
+    "level": "N3",
+    "meaning": "傳開、普及（自動詞）",
+    "nuance": "表示文化、消息或習慣自然擴散普及；對應他動詞為「広める（主動推廣）」。",
+    "exampleIds": [
+      "E04"
+    ],
+    "audioPath": "data/audio/2027-01-07/adv_vocab_v-hiromaru.mp3",
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "sampleExample": {
+      "id": "E04",
+      "ja": "もともと貴族の行事だった風習が、江戸時代に寺子屋を通じて庶民にも広まった。",
+      "kana": "もともときぞくのぎょうじだったふうしゅうが、えどじだいにてらこやをつうじてしょみんにもひろまった。",
+      "ruby": "もともと貴族《きぞく》の行事《ぎょうじ》だった風習《ふうしゅう》が、江戸時代《えどじだい》に寺子屋《てらこや》を通《つう》じて庶民《しょみん》にも広《ひろ》まった。",
+      "zh": "原本屬於貴族活動的習俗，在江戶時代透過寺子屋普及到了一般百姓之間。",
+      "level": "N3",
+      "voice": "male",
+      "vocabIds": [
+        "v-fuushuu",
+        "v-hiromaru"
+      ],
+      "grammarIds": [],
+      "audioPath": "data/audio/2027-01-07/adv_example_E04.mp3"
+    }
   }
 ];

@@ -15009,7 +15009,8 @@ window.JP_V3_GRAMMAR = [
       "E08"
     ],
     "dates": [
-      "2027-01-03"
+      "2027-01-03",
+      "2027-01-07"
     ],
     "difficulties": [
       "advanced"
@@ -17571,6 +17572,713 @@ window.JP_V3_GRAMMAR = [
           "g-naide-sumu"
         ],
         "audioPath": "data/audio/2027-01-06/adv_example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-doushite",
+    "pattern": "どうして～ますか",
+    "tier": "core",
+    "level": "N5",
+    "connection": "「どうして」＋ 句子（「ます」／「です」）＋「か」",
+    "meaning": "為什麼……？",
+    "nuance": "用來詢問事情的原因或理由，相當於中文的「為什麼……？」。回答時常在句尾加上「～からです」（因為……）。",
+    "patternAudioPath": "data/audio/2027-01-07/beg_grammar_g-doushite_pattern.mp3",
+    "demoJa": "どうして一月二日に書きますか。",
+    "demoKana": "どうしていちがつふつかにかきますか。",
+    "demoRuby": "どうして一月《いちがつ》二日《ふつか》に書《か》きますか。",
+    "demoZh": "為什麼要在 1 月 2 日寫呢？",
+    "demoAudioPath": "data/audio/2027-01-07/beg_grammar_g-doushite_demo.mp3",
+    "contrast": {
+      "target": "どうですか",
+      "difference": "「どうして」用來詢問原因或理由（為什麼）；「どう」則用來詢問狀態、感想或方法（怎麼樣、如何）。兩者字形相近，初學者容易混淆。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "どうして日本語を勉強しますか。",
+          "kana": "どうしてにほんごをべんきょうしますか。",
+          "ruby": "どうして日本語《にほんご》を勉強《べんきょう》しますか。",
+          "zh": "你為什麼學日文呢？",
+          "audioPath": "data/audio/2027-01-07/beg_grammar_g-doushite_cmain1.mp3"
+        },
+        {
+          "ja": "どうして今日休みますか。",
+          "kana": "どうしてきょうやすみますか。",
+          "ruby": "どうして今日《きょう》休《やす》みますか。",
+          "zh": "今天為什麼請假呢？",
+          "audioPath": "data/audio/2027-01-07/beg_grammar_g-doushite_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "日本の生活はどうですか。",
+          "kana": "にほんのせいかつはどうですか。",
+          "ruby": "日本《にほん》の生活《せいかつ》はどうですか。",
+          "zh": "日本的生活過得怎麼樣呢？",
+          "audioPath": "data/audio/2027-01-07/beg_grammar_g-doushite_ctarget1.mp3"
+        },
+        {
+          "ja": "この漢字はどうですか。",
+          "kana": "このかんじはどうですか。",
+          "ruby": "この漢字《かんじ》はどうですか。",
+          "zh": "這個漢字怎麼樣？",
+          "audioPath": "data/audio/2027-01-07/beg_grammar_g-doushite_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E04"
+    ],
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E04",
+        "ja": "どうして一月二日に書きますか。",
+        "kana": "どうしていちがつふつかにかきますか。",
+        "ruby": "どうして一月《いちがつ》二日《ふつか》に書《か》きますか。",
+        "zh": "為什麼要在 1 月 2 日寫呢？",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-kaku"
+        ],
+        "grammarIds": [
+          "g-doushite"
+        ],
+        "audioPath": "data/audio/2027-01-07/beg_example_E04.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-itsu",
+    "pattern": "いつ～ますか",
+    "tier": "core",
+    "level": "N5",
+    "connection": "「いつ」＋ 動詞「ます」形 ＋「か」",
+    "meaning": "什麼時候……？",
+    "nuance": "用來詢問某個動作或活動發生的時間，相當於中文的「什麼時候……？」。注意「いつ」本身後面不需要加助詞「に」。",
+    "patternAudioPath": "data/audio/2027-01-07/beg_grammar_g-itsu_pattern.mp3",
+    "demoJa": "書き初めはいつ書きますか。",
+    "demoKana": "かきぞめはいつかきますか。",
+    "demoRuby": "書《か》き初《ぞ》めはいつ書《か》きますか。",
+    "demoZh": "新年開筆是什麼時候寫呢？",
+    "demoAudioPath": "data/audio/2027-01-07/beg_grammar_g-itsu_demo.mp3",
+    "contrast": {
+      "target": "何時に～ますか",
+      "difference": "「いつ」用來詢問大範圍的時間（年、月、日、星期或時段），後面不加「に」；「何時に」則是專門詢問具體的「幾點鐘」，必須搭配助詞「に」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "日本へいつ行きますか。",
+          "kana": "にほんへいついきますか。",
+          "ruby": "日本《にほん》へいつ行《い》きますか。",
+          "zh": "你什麼時候要去日本？",
+          "audioPath": "data/audio/2027-01-07/beg_grammar_g-itsu_cmain1.mp3"
+        },
+        {
+          "ja": "お正月の休みはいつ終わりますか。",
+          "kana": "おしょうがつのやすみはいつおわりますか。",
+          "ruby": "お正月《しょうがつ》の休《やす》みはいつ終《お》わりますか。",
+          "zh": "新年假期什麼時候結束？",
+          "audioPath": "data/audio/2027-01-07/beg_grammar_g-itsu_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "毎日、朝は何時に起きますか。",
+          "kana": "まいにち、あさはなんじにおきますか。",
+          "ruby": "毎日《まいにち》、朝《あさ》は何時《なんじ》に起《お》きますか。",
+          "zh": "你每天早上幾點起床？",
+          "audioPath": "data/audio/2027-01-07/beg_grammar_g-itsu_ctarget1.mp3"
+        },
+        {
+          "ja": "学校は何時に始まりますか。",
+          "kana": "がっこうはなんじにはじまりますか。",
+          "ruby": "学校《がっこう》は何時《なんじ》に始《はじ》まりますか。",
+          "zh": "學校幾點開始上課？",
+          "audioPath": "data/audio/2027-01-07/beg_grammar_g-itsu_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03"
+    ],
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "書き初めはいつ書きますか。",
+        "kana": "かきぞめはいつかきますか。",
+        "ruby": "書《か》き初《ぞ》めはいつ書《か》きますか。",
+        "zh": "新年開筆是什麼時候寫呢？",
+        "level": "N5",
+        "voice": "female",
+        "vocabIds": [
+          "v-kaku"
+        ],
+        "grammarIds": [
+          "g-itsu"
+        ],
+        "audioPath": "data/audio/2027-01-07/beg_example_E03.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-katta",
+    "pattern": "～かったです",
+    "tier": "support",
+    "level": "N5",
+    "connection": "「い形容詞」去「い」＋「かったです」",
+    "meaning": "（當時）很……（「い形容詞」過去式）",
+    "nuance": "表示「い形容詞」的過去肯定狀態，用來回顧過去的感受或經驗。注意「いい（好）」的過去式是例外，要變成「よかったです」。",
+    "patternAudioPath": "data/audio/2027-01-07/beg_grammar_g-katta_pattern.mp3",
+    "demoJa": "お正月はとても楽しかったです。",
+    "demoKana": "おしょうがつはとてもたのしかったです。",
+    "demoRuby": "お正月《しょうがつ》はとても楽《たの》しかったです。",
+    "demoZh": "新年過得非常開心。",
+    "demoAudioPath": "data/audio/2027-01-07/beg_grammar_g-katta_demo.mp3",
+    "contrast": {
+      "target": "～でした（名詞・な形容詞過去式）",
+      "difference": "「い形容詞」變過去式時，要把字尾的「い」改為「かったです」；名詞與「な形容詞」的過去式則是直接加「でした」，不可把「い形容詞」直接接「でした」。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "昨日のテストは難しかったです。",
+          "kana": "きのうのてすとはむずかしかったです。",
+          "ruby": "昨日《きのう》のテストは難《むずか》しかったです。",
+          "zh": "昨天的考試很難。",
+          "audioPath": "data/audio/2027-01-07/beg_grammar_g-katta_cmain1.mp3"
+        },
+        {
+          "ja": "去年の冬は寒かったです。",
+          "kana": "きょねんのふゆはさむかったです。",
+          "ruby": "去年《きょねん》の冬《ふゆ》は寒《さむ》かったです。",
+          "zh": "去年的冬天很冷。",
+          "audioPath": "data/audio/2027-01-07/beg_grammar_g-katta_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "昨日は休みでした。",
+          "kana": "きのうはやすみでした。",
+          "ruby": "昨日《きのう》は休《やす》みでした。",
+          "zh": "昨天是休假日。",
+          "audioPath": "data/audio/2027-01-07/beg_grammar_g-katta_ctarget1.mp3"
+        },
+        {
+          "ja": "子どものとき、漢字が好きでした。",
+          "kana": "こどものとき、かんじがすきでした。",
+          "ruby": "子《こ》どものとき、漢字《かんじ》が好《す》きでした。",
+          "zh": "小時候我很喜歡漢字。",
+          "audioPath": "data/audio/2027-01-07/beg_grammar_g-katta_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E08"
+    ],
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "beginner"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E08",
+        "ja": "今年のお正月はとても楽しかったです。",
+        "kana": "ことしのおしょうがつはとてもたのしかったです。",
+        "ruby": "今年《ことし》のお正月《しょうがつ》はとても楽《たの》しかったです。",
+        "zh": "今年的新年過得非常開心。",
+        "level": "N5",
+        "voice": "male",
+        "vocabIds": [
+          "v-kotoshi",
+          "v-oshougatsu"
+        ],
+        "grammarIds": [
+          "g-katta"
+        ],
+        "audioPath": "data/audio/2027-01-07/beg_example_E08.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-you-to-omou",
+    "pattern": "～（よ）うと思う",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞意志形 ＋ と思う／と思っている",
+    "meaning": "打算……、想要……",
+    "nuance": "接在動詞意志形後方，表示「打算……、想要……」。「～（よ）うと思う」常用於當下決定；「～（よ）うと思っている」則表示從之前就一直懷抱的想法，非常適合用來分享新年目標。",
+    "patternAudioPath": "data/audio/2027-01-07/grammar_g-you-to-omou_pattern.mp3",
+    "demoJa": "今年こそ毎日運動しようと思っています。",
+    "demoKana": "ことしこそまいにちうんどうしようとおもっています。",
+    "demoRuby": "今年《ことし》こそ毎日《まいにち》運動《うんどう》しようと思《おも》っています。",
+    "demoZh": "今年我一定要每天運動，我正這麼打算著。",
+    "demoAudioPath": "data/audio/2027-01-07/grammar_g-you-to-omou_demo.mp3",
+    "contrast": {
+      "target": "～つもりだ",
+      "difference": "「～（よ）うと思う」表示說話者當下浮現或持續思考中的意向，語氣較柔和；「～つもりだ」則表示事先已經下定決心的明確計畫，意志較堅定。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "週末は家でゆっくり休もうと思います。",
+          "kana": "しゅうまつはいえでゆっくりやすもうとおもいます。",
+          "ruby": "週末《しゅうまつ》は家《いえ》でゆっくり休《やす》もうと思《おも》います。",
+          "zh": "週末我打算在家好好休息。",
+          "audioPath": "data/audio/2027-01-07/grammar_g-you-to-omou_cmain1.mp3"
+        },
+        {
+          "ja": "今年は新しい趣味を始めようと思っています。",
+          "kana": "ことしはあたらしいしゅみをはじめようとおもっています。",
+          "ruby": "今年《ことし》は新《あたら》しい趣味《しゅみ》を始《はじ》めようと思《おも》っています。",
+          "zh": "我今年一直想開始培養新的興趣。",
+          "audioPath": "data/audio/2027-01-07/grammar_g-you-to-omou_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "来月、京都へ旅行に行くつもりです。",
+          "kana": "らいげつ、きょうとへりょこうにいくつもりです。",
+          "ruby": "来月《らいげつ》、京都《きょうと》へ旅行《りょこう》に行《い》くつもりです。",
+          "zh": "我計畫下個月要去京都旅行。",
+          "audioPath": "data/audio/2027-01-07/grammar_g-you-to-omou_ctarget1.mp3"
+        },
+        {
+          "ja": "今年の夏は絶対に資格を取るつもりです。",
+          "kana": "ことしのなつはぜったいにしかくをとるつもりです。",
+          "ruby": "今年《ことし》の夏《なつ》は絶対《ぜったい》に資格《しかく》を取《と》るつもりです。",
+          "zh": "今年夏天我一定要考到證照。",
+          "audioPath": "data/audio/2027-01-07/grammar_g-you-to-omou_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E02",
+      "E07"
+    ],
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E02",
+        "ja": "今年は新しい目標を紙に書こうと思っています。",
+        "kana": "ことしはあたらしいもくひょうをかみにかこうとおもっています。",
+        "ruby": "今年《ことし》は新《あたら》しい目標《もくひょう》を紙《かみ》に書《か》こうと思《おも》っています。",
+        "zh": "我打算今年把新的目標寫在紙上。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-mokuhyou"
+        ],
+        "grammarIds": [],
+        "audioPath": "data/audio/2027-01-07/example_E02.mp3"
+      },
+      {
+        "id": "E07",
+        "ja": "次の書き初めでは、自分の目標に合った漢字を選ぼうと思います。",
+        "kana": "つぎのかきぞめでは、じぶんのもくひょうにあったかんじをえらぼうとおもいます。",
+        "ruby": "次《つぎ》の書《か》き初《ぞ》めでは、自分《じぶん》の目標《もくひょう》に合《あ》った漢字《かんじ》を選《えら》ぼうと思《おも》います。",
+        "zh": "下次新年開筆時，我打算挑選一個符合自己目標的漢字。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-kakizome",
+          "v-mokuhyou"
+        ],
+        "grammarIds": [],
+        "audioPath": "data/audio/2027-01-07/example_E07.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-te-iku",
+    "pattern": "～ていく",
+    "tier": "core",
+    "level": "N4",
+    "connection": "動詞「て」形 ＋ いく",
+    "meaning": "繼續……下去、逐漸……下去",
+    "nuance": "接在動詞「て」形後方，表示動作或狀態從現在往未來持續發展、延伸下去，常用來表達對未來的期許、習慣的延續或逐漸產生的變化。",
+    "patternAudioPath": "data/audio/2027-01-07/grammar_g-te-iku_pattern.mp3",
+    "demoJa": "これからも日本語の勉強を続けていきます。",
+    "demoKana": "これからもにほんごのべんきょうをつづけていきます。",
+    "demoRuby": "これからも日本語《にほんご》の勉強《べんきょう》を続《つづ》けていきます。",
+    "demoZh": "今後我也會繼續學習日文。",
+    "demoAudioPath": "data/audio/2027-01-07/grammar_g-te-iku_demo.mp3",
+    "contrast": {
+      "target": "～てくる",
+      "difference": "「～ていく」表示動作或變化從「現在持續到未來」，或由近向遠發展；「～てくる」則表示從「過去持續到現在」，或變化逐漸顯現到眼前。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "これからもっと寒くなっていくでしょう。",
+          "kana": "これからもっとさむくなっていくでしょう。",
+          "ruby": "これからもっと寒《さむ》くなっていくでしょう。",
+          "zh": "接下來應該會變得越來越冷吧。",
+          "audioPath": "data/audio/2027-01-07/grammar_g-te-iku_cmain1.mp3"
+        },
+        {
+          "ja": "大切な伝統を次の世代へ伝えていきたいです。",
+          "kana": "たいせつなでんとうをつぎのせだいへつたえていきたいです。",
+          "ruby": "大切《たいせつ》な伝統《でんとう》を次《つぎ》の世代《せだい》へ伝《つた》えていきたいです。",
+          "zh": "我希望能將珍貴的傳統繼續傳承給下一個世代。",
+          "audioPath": "data/audio/2027-01-07/grammar_g-te-iku_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "最近、少しずつ日本語が分かってきました。",
+          "kana": "さいきん、すこしずつにほんごがわかってきました。",
+          "ruby": "最近《さいきん》、少《すこ》しずつ日本語《にほんご》が分《わ》かってきました。",
+          "zh": "最近漸漸聽得懂日文了。",
+          "audioPath": "data/audio/2027-01-07/grammar_g-te-iku_ctarget1.mp3"
+        },
+        {
+          "ja": "この習慣は昔からずっと続いてきました。",
+          "kana": "このしゅうかんはむかしからずっとつづいてきました。",
+          "ruby": "この習慣《しゅうかん》は昔《むかし》からずっと続《つづ》いてきました。",
+          "zh": "這項習俗從以前一直延續至今。",
+          "audioPath": "data/audio/2027-01-07/grammar_g-te-iku_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E03",
+      "E06"
+    ],
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E03",
+        "ja": "昔からある日本の習慣をこれからも大切にしていきたいです。",
+        "kana": "むかしからあるにほんのしゅうかんをこれからもたいせつにしていきたいです。",
+        "ruby": "昔《むかし》からある日本《にほん》の習慣《しゅうかん》をこれからも大切《たいせつ》にしていきたいです。",
+        "zh": "我希望今後也能繼續珍惜流傳已久的日本習俗。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-shuukan"
+        ],
+        "grammarIds": [],
+        "audioPath": "data/audio/2027-01-07/example_E03.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "毎日少しずつ練習すれば、筆の使い方も上手になっていきますよ。",
+        "kana": "まいにちすこしずつれんしゅうすれば、ふでのつかいかたもじょうずになっていきますよ。",
+        "ruby": "毎日《まいにち》少《すこ》しずつ練習《れんしゅう》すれば、筆《ふで》の使《つか》い方《かた》も上手《じょうず》になっていきますよ。",
+        "zh": "只要每天一點一滴地練習，用毛筆的技巧也會越來越熟練喔。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-fude",
+          "v-jouzu"
+        ],
+        "grammarIds": [],
+        "audioPath": "data/audio/2027-01-07/example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-te-junjo",
+    "pattern": "～て（動作の順序）",
+    "tier": "support",
+    "level": "N5",
+    "connection": "動詞1「て」形 ＋ 動詞2",
+    "meaning": "……然後……（動作的先後順序）",
+    "nuance": "用動詞「て」形連接兩個以上的動作，表示依照時間順序接連進行「先做 A，再做 B」，是描述日常流程與儀式步驟時最基礎也最實用的句型。",
+    "patternAudioPath": "data/audio/2027-01-07/grammar_g-te-junjo_pattern.mp3",
+    "demoJa": "朝起きて、温かいお茶を飲みます。",
+    "demoKana": "あさおきて、あたたかいおちゃをのみます。",
+    "demoRuby": "朝《あさ》起《お》きて、温《あたた》かいお茶《ちゃ》を飲《の》みます。",
+    "demoZh": "早上起床後，喝杯熱茶。",
+    "demoAudioPath": "data/audio/2027-01-07/grammar_g-te-junjo_demo.mp3",
+    "contrast": {
+      "target": "～てから",
+      "difference": "「～て」自然地依時間順序列舉連續動作，語氣平順；「～てから」則特別強調「完成前一個動作之後，才做下一個動作」的先後條件。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "家に帰って、すぐ手を洗います。",
+          "kana": "いえにかえって、すぐてをあらいます。",
+          "ruby": "家《いえ》に帰《かえ》って、すぐ手《て》を洗《あら》います。",
+          "zh": "回到家後，馬上洗手。",
+          "audioPath": "data/audio/2027-01-07/grammar_g-te-junjo_cmain1.mp3"
+        },
+        {
+          "ja": "筆を持って、ゆっくり目標を書きました。",
+          "kana": "ふでをもって、ゆっくりもくひょうをかきました。",
+          "ruby": "筆《ふで》を持《も》って、ゆっくり目標《もくひょう》を書《か》きました。",
+          "zh": "拿起毛筆，慢慢寫下了目標。",
+          "audioPath": "data/audio/2027-01-07/grammar_g-te-junjo_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "よく考えてから、答えを言ってください。",
+          "kana": "よくかんがえてから、こたえをいってください。",
+          "ruby": "よく考《かんが》えてから、答《こた》えを言《い》ってください。",
+          "zh": "請仔細思考之後再說出答案。",
+          "audioPath": "data/audio/2027-01-07/grammar_g-te-junjo_ctarget1.mp3"
+        },
+        {
+          "ja": "宿題を終わらせてから、テレビを見ます。",
+          "kana": "しゅくだいをおわらせてから、テレビをみます。",
+          "ruby": "宿題《しゅくだい》を終《お》わらせてから、テレビを見《み》ます。",
+          "zh": "寫完功課之後再看電視。",
+          "audioPath": "data/audio/2027-01-07/grammar_g-te-junjo_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E04"
+    ],
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "intermediate"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "日本では、一月二日に筆を持って書き初めをします。",
+        "kana": "にほんでは、いちがつふつかにふでをもってかきぞめをします。",
+        "ruby": "日本《にほん》では、一月二日《いちがつふつか》に筆《ふで》を持《も》って書《か》き初《ぞ》めをします。",
+        "zh": "在日本，人們會在 1 月 2 日拿起毛筆進行新年開筆。",
+        "level": "N4",
+        "voice": "female",
+        "vocabIds": [
+          "v-fude",
+          "v-kakizome"
+        ],
+        "grammarIds": [],
+        "audioPath": "data/audio/2027-01-07/example_E01.mp3"
+      },
+      {
+        "id": "E04",
+        "ja": "書いた紙を火で燃やして、一年間の健康を願います。",
+        "kana": "かいたかみをひでもやして、いちねんかんのけんこうをねがいます。",
+        "ruby": "書《か》いた紙《かみ》を火《ひ》で燃《も》やして、一年間《いちねんかん》の健康《けんこう》を願《ねが》います。",
+        "zh": "把寫好的紙用火焚燒，祈願一整年的健康。",
+        "level": "N4",
+        "voice": "male",
+        "vocabIds": [
+          "v-moyasu",
+          "v-negau"
+        ],
+        "grammarIds": [],
+        "audioPath": "data/audio/2027-01-07/example_E04.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-to-sareteiru",
+    "pattern": "～とされている",
+    "tier": "core",
+    "level": "N3",
+    "connection": "普通形（な形容詞・名詞可省略「だ」）＋とされている",
+    "meaning": "被認為……、據說……（客觀認定或傳統說法）",
+    "nuance": "用於陳述歷史由來、文化習俗、專業見解或社會普遍認可的說法，帶有客觀、書面的語感，常見於新聞報導與文化解說。",
+    "patternAudioPath": "data/audio/2027-01-07/adv_grammar_g-to-sareteiru_pattern.mp3",
+    "demoJa": "新年最初の仕事は一月二日に始めると縁起がよいとされている。",
+    "demoKana": "しんねんさいしょのしごとはいちがつふつかにはじめるとえんぎがよいとされている。",
+    "demoRuby": "新年《しんねん》最初《さいしょ》の仕事《しごと》は一月二日《いちがつふつか》に始《はじ》めると縁起《えんぎ》がよいとされている。",
+    "demoZh": "新年第一項工作被認為選在一月二日開始最為吉利。",
+    "demoAudioPath": "data/audio/2027-01-07/adv_grammar_g-to-sareteiru_demo.mp3",
+    "contrast": {
+      "target": "～と言われている",
+      "difference": "「～とされている」語氣較正式且客觀，常用於歷史考據、傳統禮俗、學術觀點或社會公認的規範；「～と言われている」則偏重一般大眾流傳的說法或日常耳聞，口語與書面皆常見。",
+      "wrongExample": null,
+      "rightExample": null,
+      "mainExamples": [
+        {
+          "ja": "この寺は七百年以上前に建てられたとされている。",
+          "kana": "このてらはななひゃくねんいじょうまえにたてられたとされている。",
+          "ruby": "この寺《てら》は七百年《ななひゃくねん》以上《いじょう》前《まえ》に建《た》てられたとされている。",
+          "zh": "這座寺廟據考證建於七百多年前。",
+          "audioPath": "data/audio/2027-01-07/adv_grammar_g-to-sareteiru_cmain1.mp3"
+        },
+        {
+          "ja": "日本では、お正月に掃除をするのは縁起がよくないとされている。",
+          "kana": "にほんでは、おしょうがつにそうじをするのはえんぎがよくないとされている。",
+          "ruby": "日本《にほん》では、お正月《しょうがつ》に掃除《そうじ》をするのは縁起《えんぎ》がよくないとされている。",
+          "zh": "在日本，過年期間打掃被認為不太吉利。",
+          "audioPath": "data/audio/2027-01-07/adv_grammar_g-to-sareteiru_cmain2.mp3"
+        }
+      ],
+      "targetExamples": [
+        {
+          "ja": "この地方の温泉は肌にいいと言われている。",
+          "kana": "このちほうのおんせんははだにいいといわれている。",
+          "ruby": "この地方《ちほう》の温泉《おんせん》は肌《はだ》にいいと言《い》われている。",
+          "zh": "聽說這個地區的溫泉對皮膚很好。",
+          "audioPath": "data/audio/2027-01-07/adv_grammar_g-to-sareteiru_ctarget1.mp3"
+        },
+        {
+          "ja": "今年の冬は例年より雪が多いと言われている。",
+          "kana": "ことしのふゆはれいねんよりゆきがおおいといわれている。",
+          "ruby": "今年《ことし》の冬《ふゆ》は例年《れいねん》より雪《ゆき》が多《おお》いと言《い》われている。",
+          "zh": "大家都在說今年冬天的雪會比往年多。",
+          "audioPath": "data/audio/2027-01-07/adv_grammar_g-to-sareteiru_ctarget2.mp3"
+        }
+      ]
+    },
+    "exampleIds": [
+      "E01",
+      "E06"
+    ],
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E01",
+        "ja": "書き初めの由来は、平安時代の宮中儀式にあるとされている。",
+        "kana": "かきぞめのゆらいは、へいあんじだいのきゅうちゅうぎしきにあるとされている。",
+        "ruby": "書《か》き初《ぞ》めの由来《ゆらい》は、平安時代《へいあんじだい》の宮中儀式《きゅうちゅうぎしき》にあるとされている。",
+        "zh": "新年開筆的由來，據說源自平安時代的宮中儀式。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-kakizome",
+          "v-yurai"
+        ],
+        "grammarIds": [
+          "g-to-sareteiru"
+        ],
+        "audioPath": "data/audio/2027-01-07/adv_example_E01.mp3"
+      },
+      {
+        "id": "E06",
+        "ja": "元日は年神様を迎える日なので、書き初めは一月二日に行うのがよいとされている。",
+        "kana": "がんじつはとしがみさまをむかえるひなので、かきぞめはいちがつふつかにおこなうのがよいとされている。",
+        "ruby": "元日《がんじつ》は年神様《としがみさま》を迎《むか》える日《ひ》なので、書《か》き初《ぞ》めは一月二日《いちがつふつか》に行《おこな》うのがよいとされている。",
+        "zh": "因為元旦是迎接年神的日子，所以新年開筆被認為選在一月二日舉行最為妥當。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-kakizome"
+        ],
+        "grammarIds": [
+          "g-to-sareteiru"
+        ],
+        "audioPath": "data/audio/2027-01-07/adv_example_E06.mp3"
+      }
+    ]
+  },
+  {
+    "id": "g-dake-de-naku",
+    "pattern": "～だけでなく～も",
+    "tier": "support",
+    "level": "N3",
+    "connection": "名詞／普通形（な形容詞＋な）＋だけでなく、～も",
+    "meaning": "不僅……也……、不只……連……也……",
+    "nuance": "表示範圍不侷限於前項，而是進一步涵蓋後項的補充說明，後句常搭配「～も／～でも」呼應，口語與書面語皆廣泛使用。",
+    "patternAudioPath": "data/audio/2027-01-07/adv_grammar_g-dake-de-naku_pattern.mp3",
+    "demoJa": "お正月だけでなく、季節ごとの行事も大切にしたいと思っている。",
+    "demoKana": "おしょうがつだけでなく、きせつごとのぎょうじもたいせつにしたいとおもっている。",
+    "demoRuby": "お正月《しょうがつ》だけでなく、季節《きせつ》ごとの行事《ぎょうじ》も大切《たいせつ》にしたいと思《おも》っている。",
+    "demoZh": "不只過年，每個季節的傳統活動我也都想好好珍惜。",
+    "demoAudioPath": "data/audio/2027-01-07/adv_grammar_g-dake-de-naku_demo.mp3",
+    "contrast": null,
+    "exampleIds": [
+      "E05",
+      "E08"
+    ],
+    "dates": [
+      "2027-01-07"
+    ],
+    "difficulties": [
+      "advanced"
+    ],
+    "categoryCode": "culture",
+    "categoryName": "時事文化",
+    "categorySeal": "文",
+    "linkedExamples": [
+      {
+        "id": "E05",
+        "ja": "日本だけでなく、台湾にも新年に毛筆で縁起のいい言葉を書く風習がある。",
+        "kana": "にほんだけでなく、たいわんにもしんねんにもうひつでえんぎのいいことばをかくふうしゅうがある。",
+        "ruby": "日本《にほん》だけでなく、台湾《たいわん》にも新年《しんねん》に毛筆《もうひつ》で縁起《えんぎ》のいい言葉《ことば》を書《か》く風習《ふうしゅう》がある。",
+        "zh": "不僅是日本，台灣也有在新年用毛筆寫吉祥話的習俗。",
+        "level": "N3",
+        "voice": "female",
+        "vocabIds": [
+          "v-fuushuu"
+        ],
+        "grammarIds": [
+          "g-dake-de-naku"
+        ],
+        "audioPath": "data/audio/2027-01-07/adv_example_E05.mp3"
+      },
+      {
+        "id": "E08",
+        "ja": "子どもだけでなく、大人も新しい年の抱負に願いを込めて書き初めを楽しんでいる。",
+        "kana": "こどもだけでなく、おとなもあたらしいとしのほうふにねがいをこめてかきぞめをたのしんでいる。",
+        "ruby": "子《こ》どもだけでなく、大人《おとな》も新《あたら》しい年《とし》の抱負《ほうふ》に願《ねが》いを込《こ》めて書《か》き初《ぞ》めを楽《たの》しんでいる。",
+        "zh": "不只是孩童，大人也會將心願寄託在新年抱負中，享受開筆寫字的樂趣。",
+        "level": "N3",
+        "voice": "male",
+        "vocabIds": [
+          "v-houfu",
+          "v-negai-o-komeru"
+        ],
+        "grammarIds": [
+          "g-dake-de-naku"
+        ],
+        "audioPath": "data/audio/2027-01-07/adv_example_E08.mp3"
       }
     ]
   }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2027-01-02T15:37:23+08:00",
+  "updatedAt": "2027-01-02T17:28:48+08:00",
   "entries": [
     {
       "pattern": "～ことになった",
@@ -1530,6 +1530,87 @@
       "lastDate": "2027-01-06",
       "dates": [
         "2027-01-06"
+      ]
+    },
+    {
+      "pattern": "どうして～ますか",
+      "patternKey": "どうしてますか",
+      "firstDate": "2027-01-07",
+      "lastDate": "2027-01-07",
+      "dates": [
+        "2027-01-07"
+      ]
+    },
+    {
+      "pattern": "いつ～ますか",
+      "patternKey": "いつますか",
+      "firstDate": "2027-01-07",
+      "lastDate": "2027-01-07",
+      "dates": [
+        "2027-01-07"
+      ]
+    },
+    {
+      "pattern": "～かったです",
+      "patternKey": "かったです",
+      "firstDate": "2027-01-07",
+      "lastDate": "2027-01-07",
+      "dates": [
+        "2027-01-07"
+      ]
+    },
+    {
+      "pattern": "～（よ）うと思う",
+      "patternKey": "ようと思う",
+      "firstDate": "2027-01-07",
+      "lastDate": "2027-01-07",
+      "dates": [
+        "2027-01-07"
+      ]
+    },
+    {
+      "pattern": "～ていく",
+      "patternKey": "ていく",
+      "firstDate": "2027-01-07",
+      "lastDate": "2027-01-07",
+      "dates": [
+        "2027-01-07"
+      ]
+    },
+    {
+      "pattern": "～て（動作の順序）",
+      "patternKey": "て動作の順序",
+      "firstDate": "2027-01-07",
+      "lastDate": "2027-01-07",
+      "dates": [
+        "2027-01-07"
+      ]
+    },
+    {
+      "pattern": "～とされている",
+      "patternKey": "とされている",
+      "firstDate": "2027-01-07",
+      "lastDate": "2027-01-07",
+      "dates": [
+        "2027-01-07"
+      ]
+    },
+    {
+      "pattern": "～ば～ほど",
+      "patternKey": "ばほど",
+      "firstDate": "2027-01-07",
+      "lastDate": "2027-01-07",
+      "dates": [
+        "2027-01-07"
+      ]
+    },
+    {
+      "pattern": "～だけでなく～も",
+      "patternKey": "だけでなくも",
+      "firstDate": "2027-01-07",
+      "lastDate": "2027-01-07",
+      "dates": [
+        "2027-01-07"
       ]
     }
   ]
